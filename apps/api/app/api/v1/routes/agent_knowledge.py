@@ -12,7 +12,11 @@ from apps.api.app.dependencies.auth import require_permission
 from apps.api.app.dependencies.runtime import get_runtime
 from core.exceptions.errors import DomainValidationError
 from core.security.rbac import Permission, Principal
-from knowledge.assigned_sources import AssignedSources, validate_import_review_date
+from knowledge.assigned_sources import (
+    AssignedSources,
+    validate_import_review_date,
+    validate_source_title,
+)
 from knowledge.evaluation.supplied_sources import EvaluationSet, evaluate_sources
 from knowledge.ingestion.assigned_inputs import MAX_IMPORT_BYTES, extract_input, import_website
 from workflows.runtime import PlatformRuntime
@@ -233,6 +237,7 @@ async def add_source(
         except ValidationError:
             raise DomainValidationError("Check the source title, text or website link.") from None
         title, kind, review_by = body.title, body.kind, body.review_by
+        title = validate_source_title(title)
         customer_safe = body.customer_safe
         validate_import_review_date(review_by)
         if kind == "website":
@@ -261,6 +266,7 @@ async def add_source(
         )
         if not kind:
             raise HTTPException(415, "Upload a PDF, text or Markdown file.")
+        title = validate_source_title(title)
         validate_import_review_date(review_by)
         pages = await asyncio.to_thread(extract_input, data, mime)
     saved = await asyncio.to_thread(

@@ -33,6 +33,13 @@ MAX_AGENT_SOURCES = 100
 NO_ANSWER = "I could not find an answer in this agent's supplied sources. Add a relevant source or ask a more specific question."
 
 
+def validate_source_title(title: str) -> str:
+    title = title.strip()
+    if not title or len(title) > 200 or re.search(r"[\x00-\x1f\x7f]", title):
+        raise DomainValidationError("Enter a source title between 1 and 200 characters.")
+    return title
+
+
 def validate_import_review_date(review_by: date | None) -> None:
     if review_by and review_by < date.today():
         raise DomainValidationError("Choose a review date that is today or later.")
@@ -284,10 +291,8 @@ class AssignedSources:
         review_by: date | None = None,
         customer_safe: bool = False,
     ) -> dict[str, Any]:
-        title = title.strip()
+        title = validate_source_title(title)
         pages = [page.strip() for page in pages]
-        if not title or len(title) > 200 or re.search(r"[\x00-\x1f\x7f]", title):
-            raise DomainValidationError("Enter a source title between 1 and 200 characters.")
         if kind not in {"pdf", "website", "text", "markdown"}:
             raise DomainValidationError("Unsupported knowledge source type.")
         size = sum(map(len, pages))
