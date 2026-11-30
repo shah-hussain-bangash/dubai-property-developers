@@ -130,8 +130,10 @@ sources escalate that task without an action; other grounded tasks in the batch 
 Email subjects use source titles. WhatsApp follow-ups use cited free text only inside the
 current service window; outside it they request staff review. Their action has `template: null`
 and source citations. Due/status/reply/consent/attempt checks and send approvals remain in place.
-The database task source and scheduled worker trigger remain partial; adding knowledge does not
-activate scheduling or live messaging. Developer fixture mode retains its template workflow.
+An optional SQLite task source and worker preparation loop are now implemented. Scheduling
+prepares drafts only; adding knowledge does not activate scheduling or live messaging.
+Developer fixture mode retains its template workflow, and the existing explicit dispatch path
+remains separately approval-gated.
 
 The shared WhatsApp free-text window requires a non-future inbound timestamp no more than
 24 hours old. Invalid timestamp strings/types produce validation errors before send approval;
@@ -494,3 +496,50 @@ without replacing the current draft. A run download contains stored questions,
 results and source metadata; keep it private. It is not directly loadable as a
 question-set JSON file or a source/database backup. See the
 [saved result verification](../verification/saved-evaluation-history-local-2026-11-30.md).
+
+### Durable follow-up tasks and scheduled preparation
+
+The Workflows page now includes a manual follow-up task workspace: save schedules,
+list/view tasks and cited drafts, prepare due tasks, cancel, or confirm removal.
+UI dates are explicitly Dubai (UTC+04:00); new API dates require an offset and are
+stored/compared in UTC. Legacy `FollowUpTask` timestamp behavior is unchanged.
+Lead references/contacts are entered by staff and are not automatically verified
+against portal brief ownership or enrolled from incoming enquiries.
+
+`FOLLOWUP_TASK_PATH` enables a separate private SQLite store. The API and worker
+must use the same persistent absolute path; Compose supplies a shared private
+volume. Keep it in backups separately from the knowledge, portal and memory
+stores. Up to 200 records per organization include prepared/cancelled tasks;
+manual removal frees capacity. Creation always assigns the task ID, organization,
+creator, open input status and zero outbound attempts on the server.
+
+`GET/POST /followups` list/create, `GET/DELETE /followups/{id}` view/remove,
+`POST /followups/{id}/cancel` cancels and clears the stored draft, and
+`POST /followups/prepare-due` prepares a bounded batch for the authenticated
+organization. Read requires `workflows:read`; mutation/preparation requires
+`workflows:execute`. Responses are private/no-store. The API never accepts a
+dispatch flag or caller-supplied state/organization/reviewer.
+
+For automatic preparation, set `FOLLOWUP_SCHEDULER_ENABLED=true` in a running
+worker, with both task storage and `AGENT_KNOWLEDGE_PATH` configured. Default is
+off. `FOLLOWUP_SCAN_INTERVAL_SECONDS` (default 60, range 5–3,600) controls the pause
+between passes. Each pass processes up to 25 claims sequentially across stored
+organizations; manual API passes stay within the caller's organization. This
+does not enqueue the legacy dispatching `followup.scan` workflow.
+
+Transactional 120-second claim leases prevent concurrent workers from owning the
+same task. Expired claims can be recovered, up to three preparation attempts;
+exhaustion requires staff review. Completion requires the current unexpired
+token, so stale or cancelled/deleted claims cannot replace results. Long or
+interrupted preparation may be retried; this is not an exactly-once send ledger.
+
+The scheduler calls Follow-Up with `dispatch=False`, using its own current
+customer-approved sources and the existing typed due/status/reply/consent/window
+checks. Missing facts or eligibility requires staff review. Recorded consent and
+reply flags are task snapshots, not contact-wide/provider consent synchronization.
+Prepared text may become outdated after source changes. No send tool or send
+approval is requested. Cancellation clears the draft; removal deletes the task
+record. Private backups need their own retention policy. Durable approved-send
+recovery, automatic contact/reply synchronization and portal-brief linkage remain
+separate work. See the
+[local verification](../verification/durable-followup-preparation-local-2026-11-30.md).

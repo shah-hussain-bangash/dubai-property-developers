@@ -49,8 +49,8 @@ class FollowUpAgent(BaseAgent[FollowUpInput, FollowUpPlan]):
         allowed_tools=frozenset(
             {"documents.search", "email.render_template", "email.send", "whatsapp.send_message"}
         ),
-        status_notes="Planning + approval-gated dispatch work with mocks; DB task source and "
-        "scheduled worker trigger pending. Supplied-source drafts quote approved own material.",
+        status_notes="Durable task schedules and opt-in worker draft preparation are available. "
+        "Dispatch remains separately approval-gated; supplied-source drafts quote approved own material.",
     )
     input_model = FollowUpInput
     output_model = FollowUpPlan

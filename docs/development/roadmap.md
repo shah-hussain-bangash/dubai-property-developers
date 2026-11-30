@@ -24,7 +24,7 @@
 3. **LLM provider adapter** + prompt templates + evaluation set for sales drafts (keep approval gating).
 4. **Real embedding provider** + retrieval evaluation thresholds.
 5. **Webhook endpoints:** Meta WhatsApp inbound (signature + parser already exist), CRM sync events.
-6. **Follow-up scheduler:** periodic job that loads due tasks from the DB and enqueues `followup.scan`.
+6. **Follow-up scheduler:** optional durable SQLite tasks and worker draft preparation are implemented; see [local verification](../verification/durable-followup-preparation-local-2026-11-30.md). This prepares only, with no automatic dispatch. Durable approved-send recovery and verified contact/portal linkage remain future work.
 7. **Dashboard to API:** leads, approvals queue, conversations, analytics endpoints.
 8. **Live integration validation** in sandbox accounts (EspoCRM, Meta).
 9. **Security hardening:** RLS, payload encryption, retention job, threat model, pen test.

@@ -104,6 +104,7 @@ from workflows.engine.core import (
     InMemoryWorkflowRunStore,
     WorkflowRunner,
 )
+from workflows.followup_tasks import FollowUpTasks
 
 logger = get_logger(__name__)
 
@@ -129,6 +130,7 @@ class PlatformRuntime:
     approvals: InMemoryApprovalStore
     email_sender: MockEmailSender
     assigned_sources: AssignedSources | None = None
+    followup_tasks: FollowUpTasks | None = None
 
     # Shared runtime-owned PostgreSQL engine.
     # None when both storage backends use memory.
@@ -373,5 +375,8 @@ def build_runtime(settings: Settings) -> PlatformRuntime:
         approvals=approvals,
         email_sender=email_sender,
         assigned_sources=assigned_sources,
+        followup_tasks=FollowUpTasks(settings.followup_task_path)
+        if settings.followup_task_path
+        else None,
         _db_engine=db_engine,
     )

@@ -138,13 +138,31 @@ Next development increments, each with its own reviewable implementation:
 1. Completed locally: scoped evaluation-run results and tested question/source
    references, with explicit manual retention and deletion. Saved quotations can
    outlive source removal and must be removed through history separately.
-2. Wire durable follow-up tasks and due-task scheduling using mock delivery and
-   existing approval/consent rules; validate restart and retry behavior.
+2. Completed locally: durable follow-up tasks and opt-in due-draft preparation,
+   with restart, claim recovery and cancellation fencing. No automatic delivery
+   or send approval is added; durable approved-send recovery remains separate.
 3. Verify production identity, provider sandbox behavior, monitoring and recovery
    against the selected environment. Live credentials and access are dependencies.
 4. Repeat portfolio acceptance on the final selected revision, then make a
    separate merge/deployment decision. Voice and live partner APIs remain distinct
    implementation/access projects, not implied by the knowledge workspace.
+
+## Phase 6 Durable follow-up preparation
+
+The Workflows page now supports saved schedules, manual due-task preparation,
+inspection of cited drafts and explicit cancellation/removal. An opt-in worker
+loop reads the same private task database and prepares due drafts automatically.
+Typed consent/reply/window checks and own approved knowledge remain required;
+neither manual nor periodic preparation requests a send. Transactional leases,
+bounded recovery and stale-result rejection protect concurrent/restarted workers.
+See [implementation and local evidence](../verification/durable-followup-preparation-local-2026-11-30.md).
+
+Before extending this into business delivery, implement durable approval/outcome
+tracking, revalidate current consent/source eligibility, and verify task-to-contact
+ownership/portal linkage. Current lead references are entered manually and current
+contact state is not synchronized automatically. Production identity, provider
+sandbox validation, monitoring/recovery and final release acceptance remain later
+phases. Merging and deployment remain a separate decision.
 
 ## Later development for live business use
 
@@ -199,7 +217,7 @@ question files and verified in every reported answer. Legacy files remain staff
 checks. See the [customer evaluation record](../verification/customer-knowledge-evaluation-local-2026-11-26.md).
 No customer delivery is added.
 
-Plan separate work for durable runtime storage and consent, scheduled follow-ups,
+Plan separate work for durable runtime storage and consent, approved scheduled delivery,
 production authentication, sandbox provider validation, monitoring and recovery.
 Voice/telephony, live calendar and partner property APIs require additional
 implementation or authorized access. Better paraphrase retrieval needs independent

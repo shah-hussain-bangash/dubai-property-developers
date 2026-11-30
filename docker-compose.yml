@@ -16,6 +16,9 @@ x-app-env: &app-env
   LLM_PROVIDER: ${LLM_PROVIDER:-mock}
   AGENT_KNOWLEDGE_PATH: /app/agent-knowledge/sources.sqlite3
   AGENT_MEMORY_PATH: /app/agent-memory/memory.sqlite3
+  FOLLOWUP_TASK_PATH: /app/followup-tasks/tasks.sqlite3
+  FOLLOWUP_SCHEDULER_ENABLED: ${FOLLOWUP_SCHEDULER_ENABLED:-false}
+  FOLLOWUP_SCAN_INTERVAL_SECONDS: ${FOLLOWUP_SCAN_INTERVAL_SECONDS:-60}
 
 services:
   postgres:
@@ -68,6 +71,7 @@ services:
     volumes:
       - agent-knowledge-data:/app/agent-knowledge
       - agent-memory-data:/app/agent-memory
+      - followup-task-data:/app/followup-tasks
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:
@@ -84,6 +88,7 @@ services:
     volumes:
       - agent-knowledge-data:/app/agent-knowledge
       - agent-memory-data:/app/agent-memory
+      - followup-task-data:/app/followup-tasks
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -103,6 +108,7 @@ services:
       - api
 
 volumes:
+  followup-task-data:
   agent-memory-data:
   portal-data:
   agent-knowledge-data:
