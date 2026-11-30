@@ -17,8 +17,8 @@ export function parseEvaluationSet(value:unknown,agent:string):EvaluationSet{
  if(!['agent_id,cases','agent_id,audience,cases'].includes(Object.keys(set).sort().join(','))||(Object.hasOwn(set,'audience')&&set.audience!=='staff'&&set.audience!=='customer')||set.agent_id!==agent||!Array.isArray(set.cases)||!set.cases.length||set.cases.length>20)throw invalid();
  const ids=new Set<string>();
  for(const c of set.cases){
-  if(!c||typeof c!=='object'||Object.keys(c).sort().join(',')!=='expectation,expected_excerpt,id,question'||typeof c.id!=='string'||!/^[a-zA-Z0-9_-]{1,64}$/.test(c.id)||ids.has(c.id)||typeof c.question!=='string'||c.question.trim().length<3||c.question.length>1000)throw invalid();
-  if(c.expectation==='answer'?(typeof c.expected_excerpt!=='string'||!c.expected_excerpt.trim()||c.expected_excerpt.length>1000):c.expectation!=='no_answer'||c.expected_excerpt!==null)throw invalid();
+  if(!c||typeof c!=='object'||Object.keys(c).sort().join(',')!=='expectation,expected_excerpt,id,question'||typeof c.id!=='string'||!/^[a-zA-Z0-9_-]{1,64}$/.test(c.id)||ids.has(c.id)||typeof c.question!=='string'||[...c.question.trim()].length<3||[...c.question.trim()].length>1000)throw invalid();
+  if(c.expectation==='answer'?(typeof c.expected_excerpt!=='string'||!c.expected_excerpt.trim()||[...c.expected_excerpt.trim()].length>1000):c.expectation!=='no_answer'||c.expected_excerpt!==null)throw invalid();
   ids.add(c.id);
  }
  return {agent_id:agent,...(set.audience==='customer'?{audience:'customer' as const}:{}),cases:set.cases.map(c=>({...c,question:c.question.trim(),expected_excerpt:c.expected_excerpt?.trim()??null}))};
