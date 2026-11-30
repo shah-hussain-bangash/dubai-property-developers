@@ -383,6 +383,12 @@ class AssignedSources:
                 "AND (review_by IS NULL OR review_by>=?) AND (?=0 OR customer_safe=1) ORDER BY id",
                 (tenant, agent, date.today().isoformat(), int(customer)),
             ).fetchall()
+        return self.rank_rows([dict(row) for row in rows], terms)
+
+    @staticmethod
+    def rank_rows(rows: list[dict[str, Any]], terms: set[str]) -> list[dict[str, Any]]:
+        if not terms:
+            return []
         ranked: list[dict[str, Any]] = []
         for row in rows:
             for page_number, page in enumerate(json.loads(row["pages"]), 1):
@@ -413,6 +419,15 @@ class AssignedSources:
             if len(selected) == 3:
                 break
         return selected
+
+    def capture(self, tenant: str, agent: str) -> CapturedSources:
+        as_of = date.today().isoformat()
+        with closing(self._connect()) as db:
+            rows = db.execute(
+                "SELECT * FROM agent_sources WHERE tenant=? AND agent=? ORDER BY id",
+                (tenant, agent),
+            ).fetchall()
+        return CapturedSources(self.path, tenant, agent, as_of, [dict(row) for row in rows])
 
     def answer(
         self, tenant: str, agent: str, question: str, *, customer: bool = False
@@ -500,3 +515,49 @@ class AssignedSources:
             raise PolicyViolationError(message)
         if subject is not None and subject != citations[0].title:
             raise PolicyViolationError(message)
+
+
+class CapturedSources(AssignedSources):
+    """Evaluation answers use one captured source view, never later database reads."""
+
+    def __init__(
+        self, path: Path, tenant: str, agent: str, as_of: str, rows: list[dict[str, Any]]
+    ) -> None:
+        super().__init__(str(path))
+        self.tenant, self.agent, self.as_of, self.rows = tenant, agent, as_of, rows
+
+    def search(
+        self, tenant: str, agent: str, question: str, *, customer: bool = False
+    ) -> list[dict[str, Any]]:
+        if (tenant, agent) != (self.tenant, self.agent):
+            raise PolicyViolationError("The captured knowledge belongs to another workspace.")
+        eligible = [
+            row
+            for row in self.rows
+            if (row["review_by"] is None or row["review_by"] >= self.as_of)
+            and (not customer or row["customer_safe"] == 1)
+        ]
+        return self.rank_rows(eligible, question_terms(question))
+
+    def manifest(self) -> dict[str, Any]:
+        sources = [
+            {
+                key: row[key]
+                for key in (
+                    "id",
+                    "title",
+                    "kind",
+                    "uri",
+                    "chars",
+                    "created",
+                    "review_by",
+                    "customer_safe",
+                )
+            }
+            for row in self.rows
+        ]
+        view = {"as_of": self.as_of, "sources": sources}
+        revision = hashlib.sha256(
+            json.dumps(view, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
+        ).hexdigest()
+        return {**view, "revision": revision}

@@ -462,3 +462,35 @@ No automatic import of existing local files, evaluation-run history, retention
 job, scheduling or delivery is added. Removal deletes the saved snapshot, not an
 immutable audit event. See the
 [feature verification](../verification/workspace-question-library-local-2026-11-30.md).
+
+### Saved evaluation history
+
+The separate **Run and save current checks** action creates a private historical
+record of the editor's questions, computed results/citations, authenticated actor,
+UTC recording time and captured knowledge reference. All cases use one source
+view read from SQLite before evaluation, including fixed review-day/customer
+eligibility; concurrent source changes cannot mix revisions inside the result.
+The question and source metadata/day hashes are reproducibility references, not
+signed attestations. Full original source files/text are not archived; quoted
+answer excerpts and source metadata are retained with the report.
+
+`GET/POST /knowledge/agents/{agent}/evaluation-runs` list/record, and
+`GET/DELETE /knowledge/agents/{agent}/evaluation-runs/{id}` read/remove. Permissions
+match the question library. POST accepts a name and checks, never client-computed
+results or a forged reviewer. Up to 20 runs per organization/agent; each explicit
+run creates a new record, with no automatic retry or silent pruning.
+
+The additive `agent_evaluation_runs` table belongs in the existing private whole-
+database backup. Historical results can retain private quotations after a source
+or question set is removed or its customer approval changes. Delete history
+separately to remove those retained copies. This is not an immutable audit log or
+an automatic retention policy. Historical customer-mode reports are staff-only
+records of past eligibility, not approval for a new customer reply. Neither run
+records nor expected answers enter source retrieval. The original `/evaluate`
+preview remains read-only and does not save history.
+
+The dashboard manually lists/views/downloads/removes verified historical records
+without replacing the current draft. A run download contains stored questions,
+results and source metadata; keep it private. It is not directly loadable as a
+question-set JSON file or a source/database backup. See the
+[saved result verification](../verification/saved-evaluation-history-local-2026-11-30.md).

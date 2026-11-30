@@ -124,14 +124,20 @@ normalized saves reuse a snapshot, with a limit of 20 snapshots per agent.
 See [implementation and local verification](../verification/workspace-question-library-local-2026-11-30.md).
 
 This starts the next feature phase rather than another source-validation patch.
-It does not store evaluation-run history, schedule checks, train models or send
-customer messages. Local question files remain supported. Hosted rollout stays
+Saved evaluation history is now implemented as the next increment: authorized
+staff explicitly run/save current checks, view/download historical results and
+remove them separately. Each run retains the exact questions/report and a captured
+source metadata/day reference; every case uses the same captured knowledge view.
+See [history verification](../verification/saved-evaluation-history-local-2026-11-30.md).
+It does not schedule checks, train models or send customer messages.
+Local question files remain supported. Hosted rollout stays
 separate from development and depends on environment recovery and release review.
 
 Next development increments, each with its own reviewable implementation:
 
-1. Persist scoped evaluation-run results and the tested question/source revision,
-   with explicit retention and deletion behavior.
+1. Completed locally: scoped evaluation-run results and tested question/source
+   references, with explicit manual retention and deletion. Saved quotations can
+   outlive source removal and must be removed through history separately.
 2. Wire durable follow-up tasks and due-task scheduling using mock delivery and
    existing approval/consent rules; validate restart and retry behavior.
 3. Verify production identity, provider sandbox behavior, monitoring and recovery
@@ -156,7 +162,8 @@ The Knowledge page now adds agent-bound question sets, passage/no-answer checks,
 local save/load and downloadable cited results. Expected answers never become
 knowledge. See the [local evaluation record](../verification/agent-knowledge-evaluation-local-2026-11-26.md).
 Shared server-side named snapshots are now implemented in Phase 5. Durable
-evaluation-run history remains future work.
+evaluation-run history is now available as an explicit save action. Scheduled
+evaluation and an immutable audit/retention policy remain future work.
 
 All source import methods now expose optional review deadlines, including raw file
 uploads. The page displays stored deadlines; expiry and explicit re-import renewal
