@@ -22,7 +22,7 @@ export function parseSourceList(value:unknown,agent:string):AssignedSource[]{
  if(!Array.isArray(data.sources)||data.sources.length>100)throw invalid();
  const ids=new Set<string>();let chars=0;
  for(const source of data.sources){
-  if(!source||typeof source.id!=='string'||!/^[A-Za-z0-9_-]{1,100}$/.test(source.id)||ids.has(source.id)||typeof source.title!=='string'||!source.title.trim()||source.title.length>200||!['pdf','text','markdown','website'].includes(source.kind)||!validSourceUri(source.uri)||!Number.isSafeInteger(source.chars)||source.chars<1||source.chars>200000||typeof source.created!=='string'||source.created.length>100||!Number.isFinite(Date.parse(source.created))||![0,1].includes(source.customer_safe))throw invalid();
+  if(!source||typeof source.id!=='string'||!/^[A-Za-z0-9_-]{1,100}$/.test(source.id)||ids.has(source.id)||typeof source.title!=='string'||!source.title.trim()||[...source.title].length>200||!['pdf','text','markdown','website'].includes(source.kind)||!validSourceUri(source.uri)||!Number.isSafeInteger(source.chars)||source.chars<1||source.chars>200000||typeof source.created!=='string'||source.created.length>100||!Number.isFinite(Date.parse(source.created))||![0,1].includes(source.customer_safe))throw invalid();
   const review=source.review_by;
   if(review!==null&&(typeof review!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(review)||Number(review.slice(0,4))<1||!Number.isFinite(Date.parse(review))||new Date(review).toISOString().slice(0,10)!==review))throw invalid();
   ids.add(source.id);chars+=source.chars;
