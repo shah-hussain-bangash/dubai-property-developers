@@ -3,6 +3,7 @@ import {useEffect,useState,type FormEvent} from 'react';
 import {knowledgeRequest} from '@/services/agentKnowledge';
 import {parseEvaluationSet,parseEvaluationReport,serializeEvaluationSet,MAX_QUESTION_SET_BYTES,QUESTION_SET_SIZE_MESSAGE,type EvaluationCase,type EvaluationReport} from '@/services/knowledgeEvaluation';
 import s from './AgentKnowledgePanel.module.css';
+import {WorkspaceQuestionLibrary} from './WorkspaceQuestionLibrary';
 
 function download(name:string,text:string){
  const url=URL.createObjectURL(new Blob([text],{type:'application/json'}));
@@ -28,6 +29,7 @@ export function AgentKnowledgeEvaluation({agent,name,sourceVersion,disabled,perf
  <button type="button" className="btn" onClick={()=>{try{download(agent+(audience==='customer'?'-customer':'')+'-questions.json',serializeEvaluationSet(checked()));setError('');}catch(e){setError((e as Error).message);}}}>Save question set</button>
  <label htmlFor="evaluation-file">Load question set for this agent</label><input id="evaluation-file" type="file" accept=".json,application/json" onChange={e=>{const file=e.target.files?.[0];e.target.value='';if(!file)return;void perform(async signal=>{if(file.size>MAX_QUESTION_SET_BYTES)throw Error(QUESTION_SET_SIZE_MESSAGE);const loaded=parseEvaluationSet(JSON.parse(await file.text()),agent);if(signal.aborted)return;setAudience(loaded.audience??'staff');setCases(loaded.cases);setReport(null);setError('');});}}/>
  </fieldset></form>{error&&<p role="alert" className={s.error}>{error}</p>}
+ <WorkspaceQuestionLibrary key={agent} agent={agent} disabled={disabled} perform={perform} getChecks={checked} onLoad={loaded=>{setAudience(loaded.audience??'staff');setCases(loaded.cases);setReport(null);setError('');}}/>
  {report&&<section aria-live="polite"><p><strong>{audience==='customer'?'Customer checks · Approved sources only':'Staff checks · All eligible assigned sources'}</strong></p><h4>{report.passed} of {report.evaluated} checks passed</h4><p>Results reflect this agent’s sources at the time of this run. Run again after changing sources.</p><ol>{report.cases.map((result,i)=><li key={result.id}><strong>{result.passed?'Passed':'Failed'}: {cases[i].question}</strong><p className={s.text}>{result.answer.text}</p>{result.answer.sources.map(source=><p key={source.label}>[{source.label}] {source.title}{source.page?' · Page '+source.page:''}</p>)}</li>)}</ol><button type="button" className="btn" disabled={disabled} onClick={()=>download(agent+(audience==='customer'?'-customer':'')+'-check-results.json',JSON.stringify({questions:checked(),results:report},null,2))}>Download results</button></section>}
  </section>;
 }

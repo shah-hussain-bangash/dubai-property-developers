@@ -17,6 +17,7 @@ from knowledge.assigned_sources import (
     validate_import_review_date,
     validate_source_title,
 )
+from knowledge.evaluation.saved_sets import SavedQuestionSets, SavedSetInput
 from knowledge.evaluation.supplied_sources import EvaluationSet, evaluate_sources
 from knowledge.ingestion.assigned_inputs import MAX_IMPORT_BYTES, extract_input, import_website
 from workflows.runtime import PlatformRuntime
@@ -302,3 +303,56 @@ async def answer_from_sources(
         body.question,
         customer=body.audience == "customer",
     )
+
+
+@router.get("/{agent}/question-sets")
+async def list_question_sets(
+    agent: str,
+    runtime: PlatformRuntime = Depends(get_runtime),
+    principal: Principal = Depends(require_permission(Permission.KNOWLEDGE_READ)),
+) -> dict[str, Any]:
+    library = SavedQuestionSets(source_store(runtime, agent).path)
+    items = await asyncio.to_thread(library.list_sets, principal.tenant_id, agent)
+    return {"agent_id": agent, "question_sets": items}
+
+
+@router.post("/{agent}/question-sets")
+async def save_question_set(
+    agent: str,
+    request: Request,
+    runtime: PlatformRuntime = Depends(get_runtime),
+    principal: Principal = Depends(require_permission(Permission.WORKFLOWS_EXECUTE)),
+) -> dict[str, Any]:
+    library = SavedQuestionSets(source_store(runtime, agent).path)
+    try:
+        body = SavedSetInput.model_validate_json(await bounded_body(request))
+    except ValidationError:
+        raise DomainValidationError("Use a name and 1-20 valid questions for this agent.") from None
+    saved = await asyncio.to_thread(
+        library.save, principal.tenant_id, agent, body, principal.subject
+    )
+    return {"agent_id": agent, "question_set": saved}
+
+
+@router.get("/{agent}/question-sets/{set_id}")
+async def read_question_set(
+    agent: str,
+    set_id: str,
+    runtime: PlatformRuntime = Depends(get_runtime),
+    principal: Principal = Depends(require_permission(Permission.KNOWLEDGE_READ)),
+) -> dict[str, Any]:
+    library = SavedQuestionSets(source_store(runtime, agent).path)
+    saved = await asyncio.to_thread(library.read, principal.tenant_id, agent, set_id)
+    return {"agent_id": agent, "question_set": saved}
+
+
+@router.delete("/{agent}/question-sets/{set_id}")
+async def remove_question_set(
+    agent: str,
+    set_id: str,
+    runtime: PlatformRuntime = Depends(get_runtime),
+    principal: Principal = Depends(require_permission(Permission.WORKFLOWS_EXECUTE)),
+) -> dict[str, bool]:
+    library = SavedQuestionSets(source_store(runtime, agent).path)
+    await asyncio.to_thread(library.remove, principal.tenant_id, agent, set_id)
+    return {"removed": True}

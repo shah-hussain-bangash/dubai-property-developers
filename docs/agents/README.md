@@ -436,3 +436,29 @@ JSON source-import review dates now require calendar strings (YYYY-MM-DD), match
 explicit review operations. Timestamp/datetime aliases are rejected; omitted/null
 dates still preserve an existing deadline and cannot revive expired material. See
 the [calendar-date import record](../verification/knowledge-json-review-dates-local-2026-11-28.md).
+
+### Workspace question library
+
+The Knowledge page's saved-check editor now has a manual workspace library for
+each agent. Save a named snapshot, refresh the list, load a set into the editor,
+then explicitly run it. Loading replaces the current draft and clears old results.
+Removing a snapshot leaves knowledge sources and the current draft unchanged.
+There are up to 20 snapshots per organization/agent; identical normalized names
+and checks reuse the existing snapshot. Changed names/questions create another
+snapshot rather than overwriting a colleague's saved data.
+
+`GET/POST /knowledge/agents/{agent}/question-sets` list/save, and
+`GET/DELETE /knowledge/agents/{agent}/question-sets/{id}` read/remove. Read requires
+`knowledge:read`; save/remove require `workflows:execute`, consistent with existing
+source management. Ownership and creator come from the authenticated principal,
+not request fields. Staff and customer sets remain separate audiences.
+
+Snapshots use the additive `agent_question_sets` table in the existing configured
+`AGENT_KNOWLEDGE_PATH` SQLite database. Include the entire database in private
+backups; no new provider or service is required. Its contents are private staff
+evaluation data, never an answer corpus. Source-only JSON exports do not include
+these sets; local question-set downloads still export the selected editor draft.
+No automatic import of existing local files, evaluation-run history, retention
+job, scheduling or delivery is added. Removal deletes the saved snapshot, not an
+immutable audit event. See the
+[feature verification](../verification/workspace-question-library-local-2026-11-30.md).

@@ -113,6 +113,33 @@ not included. Hosted acceptance and release approval remain outstanding.
 
 Phase exit: a reviewer can reproduce the demonstrated behavior from the guide.
 
+## Phase 5 Develop the shared per-agent evaluation workspace
+
+The first feature is a durable workspace question library, implemented locally on
+30 November 2026. Authorized staff can save named snapshots, manually list/load
+them and remove them. Staff/customer audiences and check references survive
+restart. Organization and agent boundaries apply to every operation; evaluation
+material is stored separately and never enters source retrieval. Identical
+normalized saves reuse a snapshot, with a limit of 20 snapshots per agent.
+See [implementation and local verification](../verification/workspace-question-library-local-2026-11-30.md).
+
+This starts the next feature phase rather than another source-validation patch.
+It does not store evaluation-run history, schedule checks, train models or send
+customer messages. Local question files remain supported. Hosted rollout stays
+separate from development and depends on environment recovery and release review.
+
+Next development increments, each with its own reviewable implementation:
+
+1. Persist scoped evaluation-run results and the tested question/source revision,
+   with explicit retention and deletion behavior.
+2. Wire durable follow-up tasks and due-task scheduling using mock delivery and
+   existing approval/consent rules; validate restart and retry behavior.
+3. Verify production identity, provider sandbox behavior, monitoring and recovery
+   against the selected environment. Live credentials and access are dependencies.
+4. Repeat portfolio acceptance on the final selected revision, then make a
+   separate merge/deployment decision. Voice and live partner APIs remain distinct
+   implementation/access projects, not implied by the knowledge workspace.
+
 ## Later development for live business use
 
 The next local development increment implements optional durable agent memory and
@@ -128,7 +155,8 @@ General semantic retrieval and translation remain future work.
 The Knowledge page now adds agent-bound question sets, passage/no-answer checks,
 local save/load and downloadable cited results. Expected answers never become
 knowledge. See the [local evaluation record](../verification/agent-knowledge-evaluation-local-2026-11-26.md).
-Shared server-side datasets and evaluation history remain future work.
+Shared server-side named snapshots are now implemented in Phase 5. Durable
+evaluation-run history remains future work.
 
 All source import methods now expose optional review deadlines, including raw file
 uploads. The page displays stored deadlines; expiry and explicit re-import renewal
