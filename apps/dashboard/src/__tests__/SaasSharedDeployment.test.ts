@@ -1,0 +1,144 @@
+// @vitest-environment node
+import { randomBytes, scryptSync } from 'node:crypto';
+import { mkdtemp, readdir, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { expect, it, vi } from 'vitest';
+import { GET, PATCH, POST } from '@/app/api/saas-pilot/[...operation]/route';
+import { SESSION_COOKIE } from '@/lib/portalAuth';
+import { MEMBER_COOKIE } from '@/lib/portalMembers';
+
+function brand(id: string) {
+  const password = randomBytes(18).toString('hex');
+  const salt = randomBytes(16);
+  const key = scryptSync(password, salt, 64, { N: 32768, r: 8, p: 3, maxmem: 64 * 1024 * 1024 });
+  return {
+    password,
+    config: { id, origin: `https://${id}.example`, adminEmail: `owner@${id}.example`,
+      adminPasswordHash: ['scrypt', 32768, 8, 3, salt.toString('hex'), key.toString('hex')].join('$') },
+  };
+}
+
+type Method = 'GET' | 'POST' | 'PATCH';
+
+function api(origin: string, method: Method, operation: string, options: {
+  body?: object; cookie?: string; headers?: Record<string, string>;
+} = {}) {
+  const headers = new Headers(options.headers);
+  if (method !== 'GET' && !headers.has('origin')) headers.set('origin', origin);
+  if (options.cookie) headers.set('cookie', options.cookie);
+  if (options.body) headers.set('content-type', 'application/json');
+  return { GET, POST, PATCH }[method](new Request(`${origin}/api/saas-pilot/${operation}`, {
+    method, headers, body: options.body ? JSON.stringify(options.body) : undefined,
+  }), { params: Promise.resolve({ operation: operation.split('/') }) });
+}
+
+async function data(response: Response, status = 200) {
+  const body = await response.json();
+  expect(response.status, JSON.stringify(body)).toBe(status);
+  expect(response.headers.get('cache-control')).toContain('no-store');
+  return body;
+}
+
+function cookie(response: Response, name: string) {
+  const header = response.headers.getSetCookie().find(value => value.startsWith(name + '='));
+  expect(header).toContain('HttpOnly');
+  expect(header).toContain('Secure');
+  expect(header).toContain('Path=/api/saas-pilot');
+  expect(header).not.toContain('Domain=');
+  return header!.split(';')[0];
+}
+
+it('scopes two simultaneous brand journeys and denies access outside the selected workspace', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'dpd-shared-pilot-'));
+  try {
+    const cedar = brand('cedar');
+    const pearl = brand('pearl');
+    vi.stubEnv('DUBAI_PORTAL_DATA_DIR', root);
+    vi.stubEnv('DUBAI_PORTAL_SAAS_PILOT', JSON.stringify([cedar.config, pearl.config]));
+    const agentEmail = 'agent@example.com';
+
+    const [a, b] = await Promise.all([cedar, pearl].map(async ({ config, password }) => {
+      const { id, origin, adminEmail } = config;
+      const signup = await api(origin, 'POST', 'signup', { body: {
+        name: `${id} Agent`, email: agentEmail, password, company: 'Example Realty',
+        role: 'agent', interest: '', consent: true,
+      } });
+      await data(signup, 201);
+      const agent = cookie(signup, MEMBER_COOKIE);
+      const login = await api(origin, 'POST', 'login', { body: { email: adminEmail, password, portal: 'admin' } });
+      await data(login);
+      const owner = cookie(login, SESSION_COOKIE);
+      const { members } = await data(await api(origin, 'GET', 'agents/admin', { cookie: owner }));
+      expect(members.map((member: {name: string}) => member.name)).toEqual([`${id} Agent`]);
+      const [{ id: memberId }] = members;
+      await data(await api(origin, 'PATCH', `agents/${memberId}`, { cookie: owner, body: { status: 'approved' } }));
+      const { ticket } = await data(await api(origin, 'GET', 'intake'));
+      const name = `${id} Example`;
+      const email = 'synthetic@example.com';
+      const receipt = await data(await api(origin, 'POST', 'intake', { body: {
+        ticket, consent: true, website: '', name, email, phone: '', interest: 'Fictional apartment',
+        message: 'Synthetic enquiry.', purpose: 'Sale', budgetMax: 900000, preference: 'Email', page: 'home',
+      } }), 201);
+      const { enquiries } = await data(await api(origin, 'GET', 'enquiries', { cookie: owner }));
+      expect(enquiries).toHaveLength(1);
+      const [enquiry] = enquiries;
+      expect(enquiry).toMatchObject({ name, reference: receipt.reference, permission: 'enquiry' });
+      const { enquiry: assigned } = await data(await api(origin, 'PATCH', `enquiries/${enquiry.id}`, {
+        cookie: owner, body: { version: enquiry.version, enquiry: { assignedTo: memberId, status: 'Assigned', notes: '' } },
+      }));
+      const client = { name, email, phone: '', purpose: 'Sale', budgetMin: 0, budgetMax: 900000,
+        community: 'Dubai Marina', type: 'Apartment', minBeds: 2, stage: 'New', notes: 'Synthetic rehearsal.' };
+      const converted = await data(await api(origin, 'POST', `enquiries/${enquiry.id}/convert`, {
+        cookie: agent, body: { version: assigned.version, client },
+      }));
+      const workspace = await data(await api(origin, 'GET', 'workspace', { cookie: agent }));
+      expect(workspace.clients.map((record: {id: string}) => record.id)).toEqual([converted.client.id]);
+      return { origin, owner, agent, enquiryId: enquiry.id, memberId, client, version: assigned.version };
+    }));
+
+    const denied = await Promise.all([
+      api(b.origin, 'GET', 'enquiries', { cookie: a.owner }),
+      api(a.origin, 'GET', 'workspace', { cookie: b.agent }),
+      api(b.origin, 'POST', 'login', { body: {
+        email: cedar.config.adminEmail, password: cedar.password, portal: 'admin',
+      } }),
+      api(b.origin, 'PATCH', `enquiries/${a.enquiryId}`, { cookie: b.owner,
+        body: { version: a.version, enquiry: { status: 'Assigned', assignedTo: b.memberId, notes: '' } } }),
+      api(a.origin, 'POST', `enquiries/${b.enquiryId}/convert`, { cookie: a.agent,
+        body: { version: b.version, client: b.client } }),
+      api(b.origin, 'PATCH', `agents/${a.memberId}`, { cookie: b.owner,
+        body: { status: 'approved' } }),
+      api(b.origin, 'POST', 'logout', { cookie: b.owner, headers: { origin: a.origin } }),
+      api('https://unlisted.example', 'GET', 'intake', { headers: { 'x-forwarded-host': 'pearl.example' } }),
+    ]);
+    expect(denied.map(result => result.status)).toEqual([401, 401, 401, 404, 404, 404, 403, 404]);
+    const logout = await api(b.origin, 'POST', 'logout', { cookie: b.owner });
+    await data(logout);
+    expect(cookie(logout, SESSION_COOKIE)).toBe(SESSION_COOKIE + '=');
+    await data(await api(b.origin, 'GET', 'enquiries', { cookie: b.owner }), 401);
+    await data(await api(a.origin, 'GET', 'enquiries', { cookie: a.owner }));
+    expect((await readdir(root)).sort()).toEqual(['saas-pilot']);
+    expect((await readdir(join(root, 'saas-pilot'))).sort()).toEqual(['cedar', 'pearl']);
+  } finally {
+    vi.unstubAllEnvs();
+    await rm(root, { recursive: true, force: true });
+  }
+}, 20000);
+
+it('fails closed with the pilot disabled or ambiguous organization IDs', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'dpd-unconfigured-pilot-'));
+  try {
+    const cedar = brand('cedar');
+    const pearl = brand('pearl');
+    vi.stubEnv('DUBAI_PORTAL_DATA_DIR', root);
+    vi.stubEnv('DUBAI_PORTAL_SAAS_PILOT', '');
+    await data(await api(cedar.config.origin, 'GET', 'intake'), 404);
+    vi.stubEnv('DUBAI_PORTAL_SAAS_PILOT', JSON.stringify([cedar.config, { ...pearl.config, id: 'cedar' }]));
+    await data(await api(cedar.config.origin, 'GET', 'intake'), 404);
+    expect(await readdir(root)).toEqual([]);
+  } finally {
+    vi.unstubAllEnvs();
+    await rm(root, { recursive: true, force: true });
+  }
+});

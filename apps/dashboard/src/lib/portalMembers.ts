@@ -1,3 +1,4 @@
+import {portalDataDirectory,portalAdminEmail} from './portalOrganization';
 /** Separate local member identity. A member token never authorizes the owner gateway. */
 import {randomBytes,scrypt,timingSafeEqual,createHash} from 'node:crypto';
 import {mkdir,open,readFile,rename,stat,unlink} from 'node:fs/promises';import path from 'node:path';
@@ -13,7 +14,7 @@ const clean=(s:unknown,max:number)=>typeof s==='string'&&s.trim().length<=max&&!
 const encodedPattern=/^scrypt\$32768\$8\$3\$[a-f0-9]{32}\$[a-f0-9]{128}$/;
 const profile=({encoded,accessState,...rest}:Member):Profile=>rest;
 async function store<T>(action:(s:Store)=>T|Promise<T>,write=true):Promise<T>{
- const directory=process.env.DUBAI_PORTAL_DATA_DIR||'/app/portal-data';await mkdir(directory,{recursive:true,mode:0o700});const lock=path.join(directory,'members.lock');let handle;
+ const directory=portalDataDirectory();await mkdir(directory,{recursive:true,mode:0o700});const lock=path.join(directory,'members.lock');let handle;
  for(let i=0;i<80;i++){try{handle=await open(lock,'wx',0o600);break;}catch(e){if((e as NodeJS.ErrnoException).code!=='EEXIST')throw new Error('MEMBER_STORE_UNAVAILABLE');try{if(Date.now()-(await stat(lock)).mtimeMs>60000)await unlink(lock);}catch{}await new Promise(r=>setTimeout(r,25));}}
  if(!handle)throw new Error('MEMBER_STORE_BUSY');
  const file=path.join(directory,'members.json');
@@ -44,7 +45,7 @@ function session(s:Store,id:string,now:number){const token=randomBytes(32).toStr
 export async function memberSignup(input:Record<string,unknown>,now=Date.now()){
  const name=clean(input.name,100),company=clean(input.company??'',120),interest=clean(input.interest??'',160),email=clean(input.email,254)?.toLowerCase(),role=clean(input.role,30),password=input.password;
  if(!name||company===null||interest===null||!email||!validEmail(email)||!role||!roles.includes(role)||typeof password!=='string'||password.length<12||password.length>128||input.consent!==true)throw new Error('MEMBER_INPUT');
- const owner=(process.env.DUBAI_PORTAL_ADMIN_EMAIL||'').trim().toLowerCase();if(!owner)throw new Error('MEMBER_UNAVAILABLE');
+ const owner=portalAdminEmail();if(!owner)throw new Error('MEMBER_UNAVAILABLE');
  await attempt('signupAttempts',now);if(email===owner)throw new Error('MEMBER_EXISTS');
  const salt=randomBytes(16).toString('hex'),encoded='scrypt$32768$8$3$'+salt+'$'+(await derive(password,salt)).toString('hex');
  return store(s=>{if(s.members.some(m=>m.email===email))throw new Error('MEMBER_EXISTS');if(s.members.length>=200)throw new Error('MEMBER_CAPACITY');const member:Member={id:randomBytes(16).toString('hex'),name,email,company,role,interest,encoded,created:now};s.members.push(member);return {token:session(s,member.id,now),member:profile(member)};});
@@ -101,7 +102,7 @@ export async function prepareMemberEmail(purpose:'reset'|'verify',email:unknown,
  const recent=s.emailRequests.filter(v=>v.key===key);if(recent.length>=3||recent.some(v=>v.at>now-60000))return null;
  s.emailRequests.push({key,at:now});
  s.emailLinks=(s.emailLinks||[]).filter(v=>v.expires>now);
- if(normalized===(process.env.DUBAI_PORTAL_ADMIN_EMAIL||'').trim().toLowerCase()||!member||member.accessState?.suspended||purpose==='verify'&&member.emailVerifiedAt!==undefined)return null;
+ if(normalized===portalAdminEmail()||!member||member.accessState?.suspended||purpose==='verify'&&member.emailVerifiedAt!==undefined)return null;
  const secret=randomBytes(32).toString('base64url'),hash=digest(secret);
  s.emailLinks=s.emailLinks.filter(v=>v.memberId!==member.id||v.purpose!==purpose);
  s.emailLinks.push({digest:hash,memberId:member.id,purpose,expires:now+(purpose==='reset'?15*60000:24*3600000),credential:emailCredential(member),ready:false});
