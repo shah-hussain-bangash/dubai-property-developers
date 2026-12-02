@@ -1,3 +1,5 @@
+import { startLocalPilotIngress } from './saas-pilot-local-ingress.mjs';
+import { checkStaging } from './saas-pilot-preflight.mjs';
 import { migratePilot } from './saas-pilot-migrate.mjs';
 import assert from 'node:assert/strict';
 import { spawn, execFileSync } from 'node:child_process';
@@ -12,9 +14,12 @@ import { setTimeout as wait } from 'node:timers/promises';
 
 const root = await mkdtemp(join(tmpdir(), 'saas-pilot-browser-'));
 const brands = ['cedar', 'pearl'];
+const fixtureRevision = 'a'.repeat(40);
 const workspaces = new Map();
+const crmProviders = new Map();
 let app;
 let ingress;
+let caddy;
 let browser;
 
 function listen(server) {
@@ -22,6 +27,53 @@ function listen(server) {
     server.on('error', reject);
     server.listen(0, '127.0.0.1', () => resolve(server.address().port));
   });
+}
+
+async function fixtureCrm(brand, tls) {
+  const apiKey = randomBytes(18).toString('hex');
+  const records = new Map();
+  let creates = 0;
+  let lookups = 0;
+  let hideNextLookup = false;
+  function respond(response, status, value) {
+    response.writeHead(status, { 'Content-Type': 'application/json' }).end(JSON.stringify(value));
+  }
+  async function handle(request, response) {
+    const url = new URL(request.url, 'https://127.0.0.1');
+    if (url.pathname !== '/api/v1/Lead' || request.headers['x-api-key'] !== apiKey) {
+      return respond(response, 404, {});
+    }
+    if (request.method === 'GET') {
+      lookups++;
+      const key = url.searchParams.get('where[0][value]');
+      const matching = records.get(key);
+      const list = matching && !hideNextLookup ? [matching] : [];
+      hideNextLookup = false;
+      return respond(response, 200, { list, total: list.length });
+    }
+    if (request.method !== 'POST') return respond(response, 405, {});
+    const chunks = [];
+    for await (const chunk of request) chunks.push(chunk);
+    const payload = JSON.parse(Buffer.concat(chunks));
+    const key = payload.cPilotEnquiryKey;
+    creates++;
+    if (typeof key !== 'string' || !key.startsWith(`dpd-${brand}-`)) return respond(response, 400, {});
+    if (records.has(key)) return respond(response, 409, {});
+    const row = { id: brand + '-sandbox-lead', cPilotEnquiryKey: key };
+    records.set(key, row);
+    if (brand === 'cedar') {
+      hideNextLookup = true;
+      response.destroy();
+      return;
+    }
+    respond(response, 201, row);
+  }
+  const server = createServer(tls, (request, response) => {
+    void handle(request, response).catch(() => respond(response, 400, {}));
+  });
+  const port = await listen(server);
+  return { server, config: { origin: `https://127.0.0.1:${port}`, apiKey },
+    records, get creates() { return creates; }, get lookups() { return lookups; } };
 }
 
 async function stopApp() {
@@ -36,7 +88,10 @@ async function startApp(port, config, dataPath) {
   await stopApp();
   app = spawn(process.execPath, ['.next/standalone/server.js'], {
     env: { ...process.env, PORT: String(port), HOSTNAME: '127.0.0.1',
-      DUBAI_PORTAL_SAAS_PILOT: JSON.stringify(config), DUBAI_PORTAL_DATA_DIR: dataPath },
+      DUBAI_PORTAL_SAAS_PILOT: JSON.stringify(config), DUBAI_PORTAL_DATA_DIR: dataPath,
+      DUBAI_PORTAL_SAAS_CRM: JSON.stringify(Object.fromEntries(
+        config.map(({ id }) => [id, crmProviders.get(id).config]))),
+      NODE_EXTRA_CA_CERTS: join(root, 'loopback.pem'), DUBAI_PILOT_REVISION: fixtureRevision },
     stdio: 'inherit',
   });
   for (let attempt = 0; attempt < 40; attempt++) {
@@ -49,6 +104,101 @@ async function startApp(port, config, dataPath) {
     }
   }
   throw Error('Local dashboard did not start.');
+}
+
+async function registerAgent(page, name, email, password) {
+  await page.getByRole('button', { name: 'Register as agent' }).click();
+  await page.getByLabel('Full name').fill(name);
+  await page.getByLabel('Email address').fill(email);
+  await page.getByLabel('Create password').fill(password);
+  await page.getByLabel('Confirm password').fill(password);
+  await page.getByRole('checkbox').check();
+  await page.getByRole('button', { name: /create member account/i }).click();
+  await page.getByRole('button', { name: 'Request agent access' }).click();
+  await page.getByText('Waiting for owner approval.').waitFor();
+}
+
+async function agentSignIn(page, email, password) {
+  await page.getByRole('button', { name: 'Agent sign-in' }).click();
+  await page.getByLabel('Email address').fill(email);
+  await page.getByLabel('Password', { exact: true }).fill(password);
+  await page.getByRole('button', { name: /sign in to agent portal/i }).click();
+}
+
+async function browserApi(page, path, method = 'GET', body) {
+  return page.evaluate(async ({ path, method, body }) => {
+    const response = await fetch('/api/saas-pilot/' + path, {
+      method, cache: 'no-store',
+      ...(body ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}),
+    });
+    return { status: response.status, cache: response.headers.get('cache-control'), data: await response.json() };
+  }, { path, method, body });
+}
+
+function verifyDenial(result, status, protectedValues) {
+  assert.equal(result.status, status);
+  assert.match(result.cache ?? '', /no-store/);
+  const body = JSON.stringify(result.data);
+  for (const value of protectedValues) assert(!body.includes(value), 'A denial included a protected record value.');
+}
+
+async function verifyBrandBoundary(context, brand, otherBrandRecord) {
+  const page = await context.newPage();
+  await page.goto(brand.config.origin + '/saas-pilot');
+  const session = otherBrandRecord.ownerSession;
+  await context.addCookies([{ name: session.name, value: session.value,
+    domain: new URL(brand.config.origin).hostname, path: session.path, secure: true, httpOnly: true }]);
+  assert((await context.cookies(brand.config.origin + '/api/saas-pilot/enquiries'))
+    .some(cookie => cookie.name === session.name && cookie.value === session.value));
+  verifyDenial(await browserApi(page, 'enquiries'), 401, [otherBrandRecord.name, otherBrandRecord.id]);
+  await context.clearCookies();
+
+  await ownerSignIn(page, brand);
+  const protectedValues = [otherBrandRecord.name, otherBrandRecord.id, otherBrandRecord.bookingReference];
+  const recordPath = 'enquiries/' + otherBrandRecord.id;
+  verifyDenial(await browserApi(page, recordPath + '/follow-up'), 404, protectedValues);
+  verifyDenial(await browserApi(page, recordPath + '/viewings'), 404, protectedValues);
+  const provider = crmProviders.get(brand.config.id);
+  const previous = [provider.lookups, provider.creates];
+  verifyDenial(await browserApi(page, recordPath + '/crm', 'POST'), 404, protectedValues);
+  assert.deepEqual([provider.lookups, provider.creates], previous);
+}
+
+async function verifyUnassignedAgent(context, brand, record) {
+  const page = await context.newPage();
+  const name = brand.label + ' Unassigned Agent';
+  const email = 'unassigned@example.com';
+  const password = randomBytes(18).toString('hex');
+  await page.goto(brand.config.origin + '/saas-pilot');
+  await registerAgent(page, name, email, password);
+  const pending = await browserApi(page, 'workspace');
+  assert.equal(pending.status, 200);
+  assert.equal(pending.data.access, 'pending');
+  assert.deepEqual(pending.data.enquiries, []);
+  assert.deepEqual(pending.data.clients, []);
+  await page.getByRole('button', { name: 'Sign out' }).click();
+
+  await ownerSignIn(page, brand);
+  await page.getByRole('button', { name: 'Approve ' + name }).click();
+  await page.getByText(name + ' · approved').waitFor();
+  await page.getByRole('button', { name: 'Sign out' }).click();
+  await agentSignIn(page, email, password);
+  await page.getByRole('heading', { name: 'Assigned to you · 0' }).waitFor();
+  await page.getByText('No client briefs yet.').waitFor();
+
+  const allowed = await browserApi(page, 'playbook');
+  assert.equal(allowed.status, 200);
+  assert.deepEqual(allowed.data.entries.map(entry => entry.title), [brand.label + ' playbook']);
+  const protectedValues = [record.name, record.id, record.bookingReference];
+  const path = 'enquiries/' + record.id;
+  verifyDenial(await browserApi(page, path + '/follow-up'), 404, protectedValues);
+  verifyDenial(await browserApi(page, path + '/viewings'), 404, protectedValues);
+  verifyDenial(await browserApi(page, path + '/follow-up', 'POST',
+    { action: 'draft', version: 0, message: 'Synthetic access check.' }), 404, protectedValues);
+  verifyDenial(await browserApi(page, path + '/viewings', 'POST',
+    { action: 'propose', start: '2090-03-02T14:00', location: 'Synthetic access check' }), 404, protectedValues);
+  verifyDenial(await browserApi(page, path + '/crm', 'POST'), 403, protectedValues);
+  verifyDenial(await browserApi(page, 'enquiries/export'), 403, protectedValues);
 }
 
 async function brandJourney(context, brand) {
@@ -75,15 +225,7 @@ async function brandJourney(context, brand) {
   assert.equal(submitted.status(), 201, JSON.stringify({ body: await submitted.text(), origin: submitted.request().headers().origin, url: submitted.url() }));
   await page.getByText('Your enquiry has a place to begin.').waitFor();
 
-  await page.getByRole('button', { name: 'Register as agent' }).click();
-  await page.getByLabel('Full name').fill(agent);
-  await page.getByLabel('Email address').fill(agentEmail);
-  await page.getByLabel('Create password').fill(agentPassword);
-  await page.getByLabel('Confirm password').fill(agentPassword);
-  await page.getByRole('checkbox').check();
-  await page.getByRole('button', { name: /create member account/i }).click();
-  await page.getByRole('button', { name: 'Request agent access' }).click();
-  await page.getByText('Waiting for owner approval.').waitFor();
+  await registerAgent(page, agent, agentEmail, agentPassword);
   await page.getByRole('button', { name: 'Sign out' }).click();
   await ownerSignIn(page, brand);
   await page.getByRole('button', { name: `Approve ${agent}` }).click();
@@ -94,12 +236,20 @@ async function brandJourney(context, brand) {
   await page.getByRole('button', { name: 'Save enquiry' }).click();
   await page.getByRole('button', { name: new RegExp(buyer + '.*Assigned') }).waitFor();
   const record = await readExport(page, brand);
+  const crmSync = page.getByRole('button', { name: 'Sync or check CRM lead' });
+  await crmSync.click();
+  if (brand.config.id === 'cedar') {
+    await page.getByText(/CRM create outcome is pending/).waitFor();
+    await crmSync.click();
+  }
+  const crmLead = 'CRM lead linked · ' + brand.config.id + '-sandbox-lead';
+  await page.getByText(crmLead, { exact: true }).waitFor();
+  const provider = crmProviders.get(brand.config.id);
+  assert.equal(provider.creates, 1);
+  assert.deepEqual([...provider.records.keys()], [`dpd-${brand.config.id}-${record.id}`]);
   await page.getByRole('button', { name: 'Sign out' }).click();
 
-  await page.getByRole('button', { name: 'Agent sign-in' }).click();
-  await page.getByLabel('Email address').fill(agentEmail);
-  await page.getByLabel('Password', { exact: true }).fill(agentPassword);
-  await page.getByRole('button', { name: /sign in to agent portal/i }).click();
+  await agentSignIn(page, agentEmail, agentPassword);
   await page.getByRole('button', { name: new RegExp(buyer) }).click();
   await page.getByRole('button', { name: 'Create client brief' }).click();
   await page.getByRole('button', { name: 'Confirm client brief' }).click();
@@ -133,7 +283,7 @@ async function brandJourney(context, brand) {
   const ownerSession = (await context.cookies(brand.config.origin + '/api/saas-pilot/enquiries'))
     .find(cookie => cookie.name === 'dubai_portal_session');
   assert(ownerSession);
-  return { ...record, bookingReference, followUpReceipt, ownerSession };
+  return { ...record, bookingReference, followUpReceipt, ownerSession, crmLead };
 }
 
 async function ownerSignIn(page, brand) {
@@ -172,24 +322,32 @@ try {
   const key = join(root, 'loopback.key');
   const cert = join(root, 'loopback.pem');
   execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '1',
-    '-subj', '/CN=cedar.localhost', '-addext', 'subjectAltName=DNS:cedar.localhost,DNS:pearl.localhost',
+    '-subj', '/CN=cedar.localhost', '-addext', 'subjectAltName=DNS:cedar.localhost,DNS:pearl.localhost,IP:127.0.0.1',
     '-keyout', key, '-out', cert], { stdio: 'ignore' });
-  ingress = createServer({ key: await readFile(key), cert: await readFile(cert) }, (incoming, response) => {
-    if (!workspaces.has(incoming.headers.host)) {
-      response.writeHead(421).end();
-      return;
-    }
-    const upstream = request({ host: '127.0.0.1', port: appPort, path: incoming.url,
-      method: incoming.method, headers: { ...incoming.headers,
-        'x-forwarded-proto': 'https', 'x-forwarded-host': incoming.headers.host,
-      } }, result => {
-      response.writeHead(result.statusCode, result.headers);
-      result.pipe(response);
+  const tls = { key: await readFile(key), cert: await readFile(cert) };
+  for (const id of brands) crmProviders.set(id, await fixtureCrm(id, tls));
+  let ingressPort;
+  if (process.env.PILOT_CADDY_BINARY) {
+    caddy = await startLocalPilotIngress({ binary: process.env.PILOT_CADDY_BINARY, root, key, cert, appPort, brands });
+    ingressPort = caddy.port;
+  } else {
+    ingress = createServer(tls, (incoming, response) => {
+      if (!workspaces.has(incoming.headers.host)) {
+        response.writeHead(421).end();
+        return;
+      }
+      const upstream = request({ host: '127.0.0.1', port: appPort, path: incoming.url,
+        method: incoming.method, headers: { ...incoming.headers,
+          'x-forwarded-proto': 'https', 'x-forwarded-host': incoming.headers.host,
+        } }, result => {
+        response.writeHead(result.statusCode, result.headers);
+        result.pipe(response);
+      });
+      upstream.on('error', () => response.writeHead(502).end());
+      incoming.pipe(upstream);
     });
-    upstream.on('error', () => response.writeHead(502).end());
-    incoming.pipe(upstream);
-  });
-  const ingressPort = await listen(ingress);
+    ingressPort = await listen(ingress);
+  }
   const definitions = brands.map(id => {
     const origin = `https://${id}.localhost:${ingressPort}`;
     const label = id[0].toUpperCase() + id.slice(1);
@@ -204,11 +362,18 @@ try {
   });
   const source = join(root, 'source');
   const restored = join(root, 'restored');
+  await mkdir(source, { mode: 0o700 });
   const config = definitions.map(brand => brand.config);
   // Next's standalone output omits static assets by design.
   await mkdir('.next/standalone/.next', { recursive: true });
   await cp('.next/static', '.next/standalone/.next/static', { recursive: true });
   await startApp(appPort, config, source);
+  if (caddy) {
+    const results = await checkStaging({ revision: fixtureRevision,
+      brands: config.map(({ id, origin }) => ({ id, origin })) }, caddy.fetchLocal);
+    assert.deepEqual(results.map(row => row.id), brands);
+    console.log('HTTPS preflight passed through local Caddy for both brands.');
+  }
   browser = await chromium.launch({ ...launch, headless: true });
   const records = [];
   // Test-only certificate on loopback. Each brand gets a fresh browser context.
@@ -218,11 +383,17 @@ try {
     finally { await context.close(); }
   }
 
+  for (const [index, brand] of definitions.entries()) {
+    const context = await browser.newContext({ ignoreHTTPSErrors: true });
+    try { await verifyBrandBoundary(context, brand, records[1 - index]); }
+    finally { await context.close(); }
+  }
+
   // Import each stopped brand store into a fresh shared pilot root.
   await stopApp();
   const migrated = await migratePilot(restored, brands.map(id => ({ id, source: join(source, 'saas-pilot', id) })));
-  assert.deepEqual(migrated.map(({ enquiries, assigned, viewings }) => [enquiries, assigned, viewings]),
-    [[1, 1, 1], [1, 1, 1]]);
+  assert.deepEqual(migrated.map(({ enquiries, assigned, viewings, crmAttempts }) => [enquiries, assigned, viewings, crmAttempts]),
+    [[1, 1, 1, 1], [1, 1, 1, 1]]);
   await startApp(appPort, config, restored);
   for (const [index, brand] of definitions.entries()) {
     const context = await browser.newContext({ ignoreHTTPSErrors: true, acceptDownloads: true });
@@ -240,8 +411,28 @@ try {
       await page.getByRole('button', { name: new RegExp(brand.label + ' Buyer') }).click();
       await page.getByText(records[index].bookingReference, { exact: true }).waitFor();
       await page.getByText(records[index].followUpReceipt, { exact: true }).waitFor();
+      await page.getByRole('button', { name: 'Sync or check CRM lead' }).click();
+      await page.getByText(records[index].crmLead, { exact: true }).waitFor();
+      const provider = crmProviders.get(brand.config.id);
+      assert.equal(provider.creates, 1);
+      if (brand.config.id === 'pearl') {
+        const lookupsBeforeOptOut = provider.lookups;
+        await page.getByRole('button', { name: 'Record contact opt-out' }).click();
+        await page.getByText('Current contact permission or assignment blocks follow-up.').waitFor();
+        await page.getByRole('button', { name: 'Sync or check CRM lead' }).click();
+        await page.getByText(/CRM sync requires an assigned website enquiry with current contact permission/).waitFor();
+        assert.equal(provider.lookups, lookupsBeforeOptOut);
+        assert.equal(provider.creates, 1);
+      }
     } finally { await context.close(); }
   }
+
+  for (const [index, brand] of definitions.entries()) {
+    const context = await browser.newContext({ ignoreHTTPSErrors: true });
+    try { await verifyUnassignedAgent(context, brand, records[index]); }
+    finally { await context.close(); }
+  }
+  console.log('Both brands rejected cross-brand sessions and record requests. Unassigned agents saw only their own playbook.');
 
   // Simulate withdrawal of the pilot route while retaining the former volume.
   await startApp(appPort, [], source);
@@ -264,10 +455,13 @@ try {
       assert.equal((await readExport(page, brand)).reference, records[index].reference);
     } finally { await rollback.close(); }
   }
+  console.log('Both CRM fixtures retained one lead after browser replay and migration. An opt-out blocked further CRM requests for Pearl.');
   console.log('Both brand imports reconciled counts, owners, consent, client links, follow-up receipts and bookings. Former sessions were rejected. Disabled pilot routes returned 404 and the original volume reopened with both source references.');
 } finally {
   await browser?.close();
   if (ingress) await new Promise(resolve => ingress.close(resolve));
+  await caddy?.stop();
   await stopApp();
+  await Promise.all([...crmProviders.values()].map(({ server }) => new Promise(resolve => server.close(resolve))));
   await rm(root, { recursive: true, force: true });
 }

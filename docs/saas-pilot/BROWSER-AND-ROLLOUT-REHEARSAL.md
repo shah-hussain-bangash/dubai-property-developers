@@ -15,7 +15,11 @@ The standalone Next.js build ran behind a loopback HTTPS proxy with two fictiona
 
 ## Repeat the browser check
 
-From `apps/dashboard`, install the dashboard dependencies and make Playwright with Chromium available. Build with `npm run build`, then run `node scripts/saas-pilot-browser.mjs`. The script also accepts `PILOT_PLAYWRIGHT_MODULE` and `PILOT_CHROMIUM_MODULE` for separately installed test dependencies. It requires Node.js and OpenSSL and uses a temporary loopback certificate and synthetic data. It stops its servers and removes its temporary test volume on exit.
+From `apps/dashboard`, install the dashboard dependencies and make Playwright with Chromium available. Run `npm run test:pilot-local` to build the dashboard, run the preflight and migration tests, rehearse both brands in Chromium, and run the dashboard regression suite.
+
+To include the staging ingress rules in the same run, install Caddy and set `PILOT_CADDY_BINARY` to its executable path. This mode runs the HTTPS preflight and the full browser journey through the repository's Caddy routing rules on loopback. The rehearsal uses a temporary TLS certificate and fictional data. Both brands passed this run, including CRM replay, access denial, migration and rollback.
+
+The browser script accepts `PILOT_PLAYWRIGHT_MODULE` and `PILOT_CHROMIUM_MODULE` for separately installed test dependencies. It requires Node.js and OpenSSL. It stops its servers and removes its temporary volumes on exit.
 
 The route suite can be run separately with `npm test -- SaasSharedDeployment SaasPilotPortal`. Existing website pages retain their established URLs and routes.
 
