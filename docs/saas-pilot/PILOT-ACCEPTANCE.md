@@ -1,6 +1,6 @@
 # SaaS pilot acceptance and measurements
 
-[Executive brief](EXECUTIVE-BRIEF.md) · [Transition and adoption](TRANSITION-AND-ADOPTION.md)
+[Executive brief](EXECUTIVE-BRIEF.md) · [Transition and adoption](TRANSITION-AND-ADOPTION.md) · [Hosted sign-off](PILOT-SIGNOFF.md) · [Scorecard worksheet](PILOT-SCORECARD.md)
 
 Use two fictional organizations with separate users in a disposable environment. Pin the application revision and record the active storage and provider modes. Start with local fixtures, then request access to a CRM and booking sandbox for the external integration checks. The [verified local run](../verification/website-operations-local-2026-11-24.md) provides the baseline for an enquiry through assignment and brief creation. [Integration setup and provider limits](../development/integrations.md)
 
