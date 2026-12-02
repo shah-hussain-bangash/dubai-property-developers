@@ -19,6 +19,8 @@ A pending outcome can also mean the provider never committed. Review the exact r
 
 The local route test used the real pilot sessions, two isolated organizations and a simulated EspoCRM HTTP transport. Cedar's simulated lead committed before the response was lost, and became visible on the next retry. Pearl received simultaneous requests. Each brand issued exactly one create and reconciled to its own lead ID. The test also rejected a cross-brand enquiry ID, an agent session, a closed enquiry, and multiple matching provider records.
 
+The local Chromium rehearsal also used two separate loopback HTTPS CRM fixtures. The Cedar fixture stored the lead, dropped the connection and delayed lookup visibility. The portal displayed a pending outcome, then recovered the original lead on retry. Both fixtures kept one lead after the pilot stores were migrated and the CRM action was replayed. An opt-out on the migrated Pearl enquiry blocked the next CRM action before any provider request.
+
 Live sandbox acceptance remains pending.
 
 [Back to pilot acceptance](PILOT-ACCEPTANCE.md)

@@ -19,6 +19,19 @@ From `apps/dashboard`, install the dashboard dependencies and make Playwright wi
 
 The route suite can be run separately with `npm test -- SaasSharedDeployment SaasPilotPortal`. Existing website pages retain their established URLs and routes.
 
+The browser script uses separate loopback HTTPS CRM fixtures to rehearse a lost response, CRM replay after migration and opt-out enforcement. [CRM reconciliation evidence](CRM-RECONCILIATION.md)
+
+## Browser access checks
+
+| Staff scenario | Result in each fictional brand |
+| --- | --- |
+| Owner session used on the other brand hostname | Workspace access returned HTTP 401. |
+| Signed-in owner requested the other brand's enquiry by reference | Follow-up, viewing and CRM routes returned HTTP 404. The CRM fixture received no request. |
+| Agent awaiting approval | The workspace returned no enquiries or client briefs. |
+| Approved agent with no assignment | The agent could read their own brand playbook. Enquiries and briefs were empty. Direct follow-up and viewing reads and writes returned HTTP 404. Owner-only CRM and export actions returned HTTP 403. |
+
+The rehearsal checked that denied responses were marked as non-cacheable and contained no values from the protected record.
+
 ## Remaining customer-pilot checks
 
 | Check | What is still needed |
