@@ -13,7 +13,7 @@ Use two fictional organizations with separate users in a disposable environment.
 | Viewing booking | A confirmed test viewing links back to the original enquiry and owner. A duplicate confirmation counts once. | Booking reference, linked enquiry and state history. |
 | Migration and rollback | Imports reconcile by count, owner and permission. Operators can return to the former route and account for pilot-period records. | Reconciliation, elapsed rollback time and accountable owner. |
 
-Record each outcome as passed, failed or pending with the tested revision and evidence link. Existing mock and local checks are supporting evidence. The [separate-store rehearsal](TWO-BRAND-REHEARSAL.md) passed. The [shared-deployment API rehearsal](SHARED-DEPLOYMENT-PILOT.md) passed for consented intake, staff access, assignment and client brief conversion. The wider isolation surfaces, hosted browser workflow and provider sandbox checks remain pending.
+Record each outcome as passed, failed or pending with the tested revision and evidence link. Existing mock and local checks are supporting evidence. The [separate-store rehearsal](TWO-BRAND-REHEARSAL.md) passed. The [shared-deployment API rehearsal](SHARED-DEPLOYMENT-PILOT.md) passed for consented intake, staff access, assignment and client brief conversion. The [two-brand browser rehearsal](BROWSER-AND-ROLLOUT-REHEARSAL.md) passed locally for the same journey, the staff playbook, the owner export and synthetic volume restore. Wider isolation surfaces, hosted ingress, customer migration and provider sandbox checks remain pending.
 
 ## Workplace scorecard
 

@@ -1,15 +1,37 @@
 import { POST as logIn } from '@/app/api/portal-auth/login/route';
 import { POST as logOut } from '@/app/api/portal-auth/logout/route';
 import { POST as signUp } from '@/app/api/portal-auth/signup/route';
-import { agentApi } from '@/lib/agentPortalApi';
+import { agentApi, portalActor } from '@/lib/agentPortalApi';
+import { adminEnquiryWorkspace, agentAccess, AgentError } from '@/lib/agentPropertyStore';
 import { enquiryApi, publicEnquiryApi } from '@/lib/enquiryApi';
 import { privateJson, sameLocalOrigin } from '@/lib/portalAuth';
-import { withPilotOrganization } from '@/lib/portalOrganization';
+import { pilotPlaybook, withPilotOrganization } from '@/lib/portalOrganization';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 type Context = { params: Promise<{ operation: string[] }> };
+
+async function staffResource(request: Request, resource: 'playbook' | 'export'): Promise<Response> {
+  try {
+    const actor = await portalActor(request);
+    if (resource === 'playbook') {
+      if (actor.kind !== 'admin' && await agentAccess(actor.id) !== 'approved') {
+        return privateJson({ error: 'Approved staff access is required.' }, 403);
+      }
+      return privateJson({ entries: pilotPlaybook() });
+    }
+    const { enquiries } = await adminEnquiryWorkspace(actor);
+    return Response.json({ enquiries }, { headers: {
+      'Cache-Control': 'no-store, private',
+      'Content-Disposition': 'attachment; filename="pilot-enquiries.json"',
+      'X-Content-Type-Options': 'nosniff',
+    } });
+  } catch (error) {
+    return privateJson({ error: error instanceof AgentError ? error.message : 'Staff resource unavailable.' },
+      error instanceof AgentError ? error.status : 503);
+  }
+}
 
 async function handle(request: Request, context: Context): Promise<Response> {
   return withPilotOrganization(request, async () => {
@@ -25,12 +47,16 @@ async function handle(request: Request, context: Context): Promise<Response> {
       if (area === 'login' && method === 'POST') return logIn(request);
       if (area === 'logout' && method === 'POST') return logOut(request);
       if (area === 'enquiries' && method === 'GET') return enquiryApi(request, 'admin');
+      if (area === 'playbook' && method === 'GET') return staffResource(request, 'playbook');
       if (area === 'workspace' && method === 'GET') return agentApi(request, 'workspace');
     }
     if (operation.length === 2 && area === 'agents') {
       if (id === 'admin' && method === 'GET') return agentApi(request, 'admin');
       if (id === 'access' && method === 'POST') return agentApi(request, 'request');
       if (id && method === 'PATCH') return agentApi(request, 'access', id);
+    }
+    if (operation.length === 2 && area === 'enquiries' && id === 'export' && method === 'GET') {
+      return staffResource(request, 'export');
     }
     if (operation.length === 2 && area === 'enquiries' && method === 'PATCH') {
       return enquiryApi(request, 'update', id);

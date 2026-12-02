@@ -4,7 +4,7 @@ The dashboard can run two fictional real estate brands in one Next.js process. E
 
 ## Configure a rehearsal
 
-Set `DUBAI_PORTAL_SAAS_PILOT` on the server as a JSON array. Each object needs a stable lowercase `id`, a dedicated canonical HTTPS `origin` such as `https://cedar.example`, an `adminEmail`, and an `adminPasswordHash`. Use the portal's existing scrypt format and generate a separate credential for each owner. Keep password hashes in the deployment's secret configuration. Use dedicated pilot hostnames distinct from the legacy portal host.
+Set `DUBAI_PORTAL_SAAS_PILOT` on the server as a JSON array. Each object needs a stable lowercase `id`, a dedicated canonical HTTPS `origin` such as `https://cedar.example`, an `adminEmail`, and an `adminPasswordHash`. Use the portal's existing scrypt format and generate a separate credential for each owner. Keep password hashes in the deployment's secret configuration. For a private staff playbook, each organization can also define up to 20 `playbook` entries with `title` and `text` fields. Use dedicated pilot hostnames distinct from the legacy portal host.
 
 Terminate TLS at trusted ingress, restrict accepted hostnames to the configured origins, preserve the validated `Host`, and keep the application origin private. The API uses the exact configured host to select the organization. Organization IDs in request data and forwarded host headers cannot select the workspace. Writes require the matching browser origin. The configured organization ID determines the storage namespace under `DUBAI_PORTAL_DATA_DIR/saas-pilot/`; authentication reads the session and membership from that same namespace. Session cookies are host-only, Secure and scoped to the pilot API path. Run the rehearsal on a single application instance with a writable volume.
 
@@ -22,4 +22,4 @@ Run `npm test -- SaasSharedDeployment SaasBrandStoreBoundary` from `apps/dashboa
 
 ## Remaining acceptance checks
 
-This slice covers the new API routes with synthetic data. Browser integration, hosted ingress, knowledge, exports, approvals beyond agent enrolment, production migration, CRM sync and viewing booking need separate evidence. The existing website and staff pages still use their established routes. [Full acceptance criteria](PILOT-ACCEPTANCE.md)
+The [browser and rollout rehearsal](BROWSER-AND-ROLLOUT-REHEARSAL.md) covers the pilot page, staff playbook, owner export and a synthetic volume restore. Hosted ingress, production migration, wider workflow approvals, CRM sync and confirmed viewing booking are tracked in the [acceptance criteria](PILOT-ACCEPTANCE.md).

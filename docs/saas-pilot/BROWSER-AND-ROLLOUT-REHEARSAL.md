@@ -1,0 +1,31 @@
+# Two-brand browser and rollout rehearsal
+
+The standalone Next.js build ran behind a loopback HTTPS proxy with two fictional hostnames. Each brand used the same deployed code, its own staff sessions and a separate data namespace. Open `/saas-pilot` on a configured hostname to use the enquiry form and staff portal. The pilot page and APIs are off by default.
+
+## Verified results
+
+| Check | Evidence |
+| --- | --- |
+| Customer enquiry | Cedar and Pearl each received a confirmation reference. The owner export showed one website enquiry with enquiry-only contact permission for each brand. |
+| Staff approval and assignment | Each test agent registered, requested access and was approved by their own owner. The owner assigned the corresponding enquiry and the agent created a client brief through the UI. |
+| Knowledge and downloads | Each approved agent saw their brand's configured playbook. The owner downloaded their brand's enquiry JSON. An agent requesting that export received HTTP 403. API tests also reject cross-brand owner and agent sessions. |
+| Synthetic restoration | The stopped pilot volume was copied to a fresh directory. Both owners signed in again. Both exports reconciled one record, its enquiry reference, assignment, contact permission and client link. |
+| Route withdrawal | Restarting with an empty pilot configuration returned HTTP 404 for intake on both hostnames. The original test volume was retained through the rehearsal. |
+| Provider foundations | The existing Python adapter and workflow suite passed locally. It covers mock CRM replay, calendar event creation, an EspoCRM HTTP test transport and approval-gated follow-up. Dashboard tests cover opt-out enforcement in the existing outreach flow. |
+
+## Repeat the browser check
+
+From `apps/dashboard`, install the dashboard dependencies and make Playwright with Chromium available. Build with `npm run build`, then run `node scripts/saas-pilot-browser.mjs`. The script also accepts `PILOT_PLAYWRIGHT_MODULE` and `PILOT_CHROMIUM_MODULE` for separately installed test dependencies. It requires Node.js and OpenSSL and uses a temporary loopback certificate and synthetic data. It stops its servers and removes its temporary test volume on exit.
+
+The route suite can be run separately with `npm test -- SaasSharedDeployment SaasPilotPortal`. Existing website pages retain their established URLs and routes.
+
+## Remaining customer-pilot checks
+
+| Check | What is still needed |
+| --- | --- |
+| Hosted browser rehearsal | Staging access and two dedicated HTTPS hostnames. Repeat the browser check through hosted ingress. |
+| CRM reconciliation | An authorized EspoCRM sandbox, one destination per brand and a mapped stable external enquiry reference. Connect the pilot to the adapter and verify the create and lost-response replay against the sandbox. The existing HTTP adapter sends an idempotency key. Sandbox behavior still needs evidence. |
+| Reviewed follow-up and confirmed viewing | An authorized messaging sandbox and booking provider. The pilot has no outbound sends or calendar confirmations. The current calendar client only supports mock events. Add the provider integration, verify opt-out at send time, and reconcile duplicate viewing confirmations against the original enquiry. |
+| Wider isolation and customer migration | The pilot covers its playbook, enquiry export and agent enrolment approvals. Additional knowledge, exports and workflow approvals need separate checks if enabled for customers. Rehearse the real data import and rollback against a staging copy with the agreed mapping and pilot-period reconciliation. |
+
+[Shared-deployment configuration](SHARED-DEPLOYMENT-PILOT.md) · [Acceptance criteria](PILOT-ACCEPTANCE.md)

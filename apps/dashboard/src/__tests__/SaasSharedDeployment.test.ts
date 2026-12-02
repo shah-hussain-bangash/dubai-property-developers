@@ -15,7 +15,8 @@ function brand(id: string) {
   return {
     password,
     config: { id, origin: `https://${id}.example`, adminEmail: `owner@${id}.example`,
-      adminPasswordHash: ['scrypt', 32768, 8, 3, salt.toString('hex'), key.toString('hex')].join('$') },
+      adminPasswordHash: ['scrypt', 32768, 8, 3, salt.toString('hex'), key.toString('hex')].join('$'),
+      playbook: [{ title: id + ' handbook', text: 'Only for this fictional team.' }] },
   };
 }
 
@@ -72,7 +73,11 @@ it('scopes two simultaneous brand journeys and denies access outside the selecte
       const { members } = await data(await api(origin, 'GET', 'agents/admin', { cookie: owner }));
       expect(members.map((member: {name: string}) => member.name)).toEqual([`${id} Agent`]);
       const [{ id: memberId }] = members;
+      await data(await api(origin, 'GET', 'playbook', { cookie: agent }), 403);
       await data(await api(origin, 'PATCH', `agents/${memberId}`, { cookie: owner, body: { status: 'approved' } }));
+      const playbook = await data(await api(origin, 'GET', 'playbook', { cookie: agent }));
+      expect(playbook.entries.map((entry: { title: string }) => entry.title)).toEqual([id + ' handbook']);
+      await data(await api(origin, 'GET', 'enquiries/export', { cookie: agent }), 403);
       const { ticket } = await data(await api(origin, 'GET', 'intake'));
       const name = `${id} Example`;
       const email = 'synthetic@example.com';
@@ -82,6 +87,9 @@ it('scopes two simultaneous brand journeys and denies access outside the selecte
       } }), 201);
       const { enquiries } = await data(await api(origin, 'GET', 'enquiries', { cookie: owner }));
       expect(enquiries).toHaveLength(1);
+      const download = await api(origin, 'GET', 'enquiries/export', { cookie: owner });
+      expect(download.headers.get('content-disposition')).toBe('attachment; filename="pilot-enquiries.json"');
+      expect((await data(download)).enquiries).toEqual(enquiries);
       const [enquiry] = enquiries;
       expect(enquiry).toMatchObject({ name, reference: receipt.reference, permission: 'enquiry' });
       const { enquiry: assigned } = await data(await api(origin, 'PATCH', `enquiries/${enquiry.id}`, {
@@ -99,6 +107,8 @@ it('scopes two simultaneous brand journeys and denies access outside the selecte
 
     const denied = await Promise.all([
       api(b.origin, 'GET', 'enquiries', { cookie: a.owner }),
+      api(b.origin, 'GET', 'enquiries/export', { cookie: a.owner }),
+      api(a.origin, 'GET', 'playbook', { cookie: b.agent }),
       api(a.origin, 'GET', 'workspace', { cookie: b.agent }),
       api(b.origin, 'POST', 'login', { body: {
         email: cedar.config.adminEmail, password: cedar.password, portal: 'admin',
@@ -112,7 +122,7 @@ it('scopes two simultaneous brand journeys and denies access outside the selecte
       api(b.origin, 'POST', 'logout', { cookie: b.owner, headers: { origin: a.origin } }),
       api('https://unlisted.example', 'GET', 'intake', { headers: { 'x-forwarded-host': 'pearl.example' } }),
     ]);
-    expect(denied.map(result => result.status)).toEqual([401, 401, 401, 404, 404, 404, 403, 404]);
+    expect(denied.map(result => result.status)).toEqual([401, 401, 401, 401, 401, 404, 404, 404, 403, 404]);
     const logout = await api(b.origin, 'POST', 'logout', { cookie: b.owner });
     await data(logout);
     expect(cookie(logout, SESSION_COOKIE)).toBe(SESSION_COOKIE + '=');
