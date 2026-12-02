@@ -25,7 +25,34 @@ function pilotRequest(path: string, method = 'GET', body?: unknown) {
   return enquiryRequest('saas-pilot/' + path, method, body);
 }
 
-function StaffWorkspace({ role, onSignOut }: { role: Role; onSignOut: () => void }) {
+function CrmReconciliation({ enquiryId }: { enquiryId: string }) {
+  const [busy, setBusy] = useState(false);
+  const [result, setResult] = useState('');
+  const [error, setError] = useState('');
+  async function reconcile() {
+    setBusy(true);
+    setError('');
+    setResult('');
+    try {
+      const lead = await pilotRequest('enquiries/' + enquiryId + '/crm', 'POST');
+      setResult('CRM lead linked · ' + lead.crmLeadId);
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+  return <section className={styles.panel}>
+    <h3>CRM reconciliation</h3>
+    <button type="button" disabled={busy} onClick={() => void reconcile()}>
+      {busy ? 'Checking CRM…' : 'Sync or check CRM lead'}
+    </button>
+    {result && <p role="status">{result}</p>}
+    {error && <p role="alert">{error}</p>}
+  </section>;
+}
+
+function StaffWorkspace({ role, onSignOut, crmEnabled }: { role: Role; onSignOut: () => void; crmEnabled: boolean }) {
   const [data, setData] = useState<StaffData | null>(null);
   const [error, setError] = useState('');
   const [playbook, setPlaybook] = useState<{ title: string; text: string }[] | null>(null);
@@ -102,7 +129,8 @@ function StaffWorkspace({ role, onSignOut }: { role: Role; onSignOut: () => void
         })}</ul>
       </section>
       <EnquiryInbox admin enquiries={data.team.enquiries} agents={data.team.agents}
-        request={pilotRequest} onReload={() => void reload()} />
+        request={pilotRequest} onReload={() => void reload()}
+        renderOwnerAction={crmEnabled ? enquiry => <CrmReconciliation enquiryId={enquiry.id} /> : undefined} />
     </>}
     {data?.role === 'agent' && (data.workspace.access === 'approved' ? <>
       <EnquiryInbox enquiries={data.workspace.enquiries} request={pilotRequest} onReload={() => void reload()} />
@@ -128,7 +156,7 @@ const views: { id: View; name: string }[] = [
   { id: 'agent', name: 'Agent sign-in' },
 ];
 
-export function PilotPortal() {
+export function PilotPortal({ crmEnabled = false }: { crmEnabled?: boolean } = {}) {
   const [view, setView] = useState<View>('enquiry');
   const [session, setSession] = useState<Role | null>(null);
   const role = view === 'owner' || view === 'agent' ? view : null;
@@ -145,7 +173,7 @@ export function PilotPortal() {
       <SignupForm initialRole="agent" onPilotSignup={() => { setSession('agent'); setView('agent'); }} />
     </section>}
     {role && (session === role
-      ? <StaffWorkspace key={role} role={role} onSignOut={() => setSession(null)} />
+      ? <StaffWorkspace key={role} role={role} crmEnabled={crmEnabled} onSignOut={() => setSession(null)} />
       : <section className={styles.auth}>
         <h2>{role === 'owner' ? 'Owner sign-in' : 'Agent sign-in'}</h2>
         <LoginForm key={role} portal={role === 'owner' ? 'admin' : 'agent'} onPilotSignIn={() => setSession(role)} />

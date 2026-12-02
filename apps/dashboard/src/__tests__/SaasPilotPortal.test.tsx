@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
+import type { PortalEnquiry } from '@/lib/enquiryWorkflow';
 import { PilotPortal } from '@/features/saas-pilot/PilotPortal';
 
 
@@ -32,11 +33,18 @@ it('uses the scoped enquiry route for the form and receipt', async () => {
   expect(screen.queryByRole('link', { name: /member account/i })).toBeNull();
 });
 
-it('keeps sign-in, approval and sign-out inside the brand portal', async () => {
+it('keeps sign-in, approval, CRM reconciliation and sign-out inside the brand portal', async () => {
   let approved = false;
+  const lead: PortalEnquiry = {
+    id: 'cedar-enquiry', name: 'Cedar Buyer', email: 'buyer@example.com', phone: '',
+    interest: 'Dubai Marina apartment', message: 'Fictional enquiry', purpose: 'Sale',
+    budgetMax: 900000, preference: 'Email', permission: 'enquiry', page: 'home', reference: 'ENQ-EXAMPLE',
+    source: 'website', sourceLabel: 'Website enquiry', assignedTo: 'cedar-agent', clientId: '',
+    status: 'Assigned', notes: '', version: 2, createdAt: 1000, updatedAt: 2000,
+  };
   const fetch = vi.fn().mockImplementation(async (url, options) => {
     if (url === '/api/saas-pilot/login') return Response.json({ destination: '/overview' });
-    if (url === '/api/saas-pilot/enquiries') return Response.json({ enquiries: [], agents: [] });
+    if (url === '/api/saas-pilot/enquiries') return Response.json({ enquiries: [lead], agents: [] });
     if (url === '/api/saas-pilot/agents/admin') return Response.json({
       members: [{ id: 'cedar-agent', role: 'agent', name: 'Cedar Agent' }],
       access: [{ memberId: 'cedar-agent', status: approved ? 'approved' : 'pending' }],
@@ -45,17 +53,23 @@ it('keeps sign-in, approval and sign-out inside the brand portal', async () => {
       approved = true;
       return Response.json({ access: 'approved' });
     }
+    if (url === '/api/saas-pilot/enquiries/cedar-enquiry/crm' && options.method === 'POST') {
+      return Response.json({ status: 'linked', crmLeadId: 'cedar-lead' });
+    }
     if (url === '/api/saas-pilot/logout') return Response.json({ signed_out: true });
     return Response.json({ error: 'Unexpected request' }, { status: 404 });
   });
   vi.stubGlobal('fetch', fetch);
-  render(<PilotPortal />);
+  render(<PilotPortal crmEnabled />);
   click('Owner sign-in');
   change('Email address', 'owner@cedar.example');
   change('Password', 'fictional password');
   click(/sign in as admin/i);
   fireEvent.click(await screen.findByRole('button', { name: 'Approve Cedar Agent' }));
   expect(await screen.findByText(/Cedar Agent · approved/)).toBeInTheDocument();
+  click(/Cedar Buyer/);
+  click('Sync or check CRM lead');
+  expect(await screen.findByText('CRM lead linked · cedar-lead')).toBeInTheDocument();
   const workspace = screen.getByRole('heading', { name: 'Owner workspace' }).closest('section')!;
   fireEvent.click(within(workspace).getByRole('button', { name: 'Sign out' }));
   await waitFor(() => expect(screen.queryByRole('heading', { name: 'Owner workspace' })).toBeNull());

@@ -4,6 +4,7 @@ import { POST as signUp } from '@/app/api/portal-auth/signup/route';
 import { agentApi, portalActor } from '@/lib/agentPortalApi';
 import { adminEnquiryWorkspace, agentAccess, AgentError } from '@/lib/agentPropertyStore';
 import { enquiryApi, publicEnquiryApi } from '@/lib/enquiryApi';
+import { reconcilePilotCrm } from '@/lib/pilotCrm';
 import { privateJson, sameLocalOrigin } from '@/lib/portalAuth';
 import { pilotPlaybook, withPilotOrganization } from '@/lib/portalOrganization';
 
@@ -60,6 +61,14 @@ async function handle(request: Request, context: Context): Promise<Response> {
     }
     if (operation.length === 2 && area === 'enquiries' && method === 'PATCH') {
       return enquiryApi(request, 'update', id);
+    }
+    if (operation.length === 3 && area === 'enquiries' && action === 'crm' && method === 'POST') {
+      try {
+        return privateJson(await reconcilePilotCrm(await portalActor(request), id));
+      } catch (error) {
+        return privateJson({ error: error instanceof AgentError ? error.message : 'CRM sync is temporarily unavailable.' },
+          error instanceof AgentError ? error.status : 503);
+      }
     }
     if (operation.length === 3 && area === 'enquiries' && action === 'convert' && method === 'POST') {
       return enquiryApi(request, 'convert', id);

@@ -12,6 +12,10 @@ type Organization = {
 };
 const currentOrganization = new AsyncLocalStorage<Organization>();
 
+export function pilotOrganizationId(): string | undefined {
+  return currentOrganization.getStore()?.id;
+}
+
 export function organizationOrigin(): string | undefined {
   return currentOrganization.getStore()?.origin;
 }

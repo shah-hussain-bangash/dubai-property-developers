@@ -123,6 +123,69 @@ it('scopes two simultaneous brand journeys and denies access outside the selecte
       api('https://unlisted.example', 'GET', 'intake', { headers: { 'x-forwarded-host': 'pearl.example' } }),
     ]);
     expect(denied.map(result => result.status)).toEqual([401, 401, 401, 401, 401, 404, 404, 404, 403, 404]);
+    vi.stubEnv('DUBAI_PORTAL_SAAS_CRM', JSON.stringify({
+      cedar: { origin: 'https://cedar-crm.example', apiKey: 'fictional-cedar-key' },
+      pearl: { origin: 'https://pearl-crm.example', apiKey: 'fictional-pearl-key' },
+    }));
+    const records = new Map<string, { id: string; cPilotEnquiryKey: string }>();
+    const creates: string[] = [];
+    let delayCedarVisibility = false;
+    let returnDuplicate = false;
+    const provider = vi.fn(async (input: string, options: RequestInit) => {
+      const url = new URL(input);
+      const brandId = url.hostname.split('-')[0];
+      expect(url.pathname).toBe('/api/v1/Lead');
+      expect(new Headers(options.headers).get('x-api-key')).toBe(`fictional-${brandId}-key`);
+      expect(options.redirect).toBe('error');
+      if (options.method === 'POST') {
+        const payload = JSON.parse(String(options.body));
+        expect(payload).toEqual({
+          lastName: `${brandId} Example`, emailAddress: 'synthetic@example.com',
+          cPilotEnquiryKey: expect.stringMatching(new RegExp(`^dpd-${brandId}-[a-f0-9]{32}$`)),
+        });
+        const row = { id: brandId + '-lead', cPilotEnquiryKey: payload.cPilotEnquiryKey };
+        creates.push(brandId);
+        records.set(url.origin, row);
+        if (brandId === 'cedar') {
+          delayCedarVisibility = true;
+          throw Error('Fictional response lost after commit');
+        }
+        return Response.json(row, { status: 201 });
+      }
+      expect(url.searchParams.get('where[0][attribute]')).toBe('cPilotEnquiryKey');
+      const row = records.get(url.origin);
+      if (brandId === 'cedar' && delayCedarVisibility) {
+        delayCedarVisibility = false;
+        return Response.json({ total: 0, list: [] });
+      }
+      const list = row && row.cPilotEnquiryKey === url.searchParams.get('where[0][value]') ? [row] : [];
+      if (row && returnDuplicate) list.push({ ...row, id: 'duplicate' });
+      return Response.json({ total: list.length, list });
+    });
+    vi.stubGlobal('fetch', provider);
+    const sync = (journey: typeof a, credentials = journey.owner, enquiryId = journey.enquiryId) =>
+      api(journey.origin, 'POST', `enquiries/${enquiryId}/crm`, { cookie: credentials });
+    await data(await sync(a, a.agent), 403);
+    await data(await sync(b, b.owner, a.enquiryId), 404);
+    expect(provider).not.toHaveBeenCalled();
+    expect((await data(await sync(a), 409)).error).toContain('pending');
+    expect((await data(await sync(a))).crmLeadId).toBe('cedar-lead');
+    const simultaneous = await Promise.all([sync(b), sync(b)]);
+    expect(simultaneous.some(response => response.status === 200)).toBe(true);
+    expect(simultaneous.every(response => [200, 409].includes(response.status))).toBe(true);
+    expect((await data(await sync(b))).crmLeadId).toBe('pearl-lead');
+    expect(creates.sort()).toEqual(['cedar', 'pearl']);
+    expect(await readdir(join(root, 'saas-pilot', 'cedar', 'crm-attempts'))).toEqual([a.enquiryId]);
+    returnDuplicate = true;
+    expect((await data(await sync(a), 409)).error).toContain('Multiple CRM leads');
+    expect(creates).toHaveLength(2);
+    const { enquiries: [current] } = await data(await api(a.origin, 'GET', 'enquiries', { cookie: a.owner }));
+    await data(await api(a.origin, 'PATCH', `enquiries/${a.enquiryId}`, { cookie: a.owner,
+      body: { version: current.version, enquiry: { assignedTo: a.memberId, status: 'Closed', notes: '' } },
+    }));
+    provider.mockClear();
+    expect((await data(await sync(a), 409)).error).toContain('assigned website enquiry');
+    expect(provider).not.toHaveBeenCalled();
     const logout = await api(b.origin, 'POST', 'logout', { cookie: b.owner });
     await data(logout);
     expect(cookie(logout, SESSION_COOKIE)).toBe(SESSION_COOKIE + '=');
@@ -131,6 +194,7 @@ it('scopes two simultaneous brand journeys and denies access outside the selecte
     expect((await readdir(root)).sort()).toEqual(['saas-pilot']);
     expect((await readdir(join(root, 'saas-pilot'))).sort()).toEqual(['cedar', 'pearl']);
   } finally {
+    vi.unstubAllGlobals();
     vi.unstubAllEnvs();
     await rm(root, { recursive: true, force: true });
   }

@@ -1,6 +1,7 @@
 import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { PilotPortal } from '@/features/saas-pilot/PilotPortal';
+import { pilotCrmAvailable } from '@/lib/pilotCrm';
 import { pilotWorkspaceId } from '@/lib/portalOrganization';
 import styles from './pilot.module.css';
 
@@ -18,6 +19,6 @@ export default async function PilotPage() {
       <h1>{brand} workspace</h1>
       <p>Submit a property enquiry or open your staff workspace.</p>
     </header>
-    <PilotPortal />
+    <PilotPortal crmEnabled={pilotCrmAvailable(workspaceId)} />
   </main>;
 }
