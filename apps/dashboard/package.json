@@ -13,7 +13,7 @@
     "test:pilot-local": "npm run build && node --test scripts/saas-pilot-preflight.test.mjs scripts/saas-pilot-migrate.test.mjs && node scripts/saas-pilot-browser.mjs && vitest run --maxWorkers=2"
   },
   "dependencies": {
-    "next": "15.5.29",
+    "next": "16.4.6",
     "react": "18.3.1",
     "react-dom": "18.3.1"
   },
