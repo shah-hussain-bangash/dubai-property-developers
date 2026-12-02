@@ -57,6 +57,18 @@ it('scopes two simultaneous brand journeys and denies access outside the selecte
     const pearl = brand('pearl');
     vi.stubEnv('DUBAI_PORTAL_DATA_DIR', root);
     vi.stubEnv('DUBAI_PORTAL_SAAS_PILOT', JSON.stringify([cedar.config, pearl.config]));
+    const revision = 'a'.repeat(40);
+    vi.stubEnv('DUBAI_PILOT_REVISION', revision);
+    for (const { config } of [cedar, pearl]) {
+      expect(await data(await api(config.origin, 'GET', 'ready'))).toEqual({
+        ready: true, revision, workspace: config.id,
+      });
+    }
+    expect(await readdir(root)).toEqual([]);
+    vi.stubEnv('DUBAI_PORTAL_DATA_DIR', join(root, 'missing-volume'));
+    expect(await data(await api(cedar.config.origin, 'GET', 'ready'), 503)).toEqual({ ready: false });
+    vi.stubEnv('DUBAI_PORTAL_DATA_DIR', root);
+
     const agentEmail = 'agent@example.com';
 
     const [a, b] = await Promise.all([cedar, pearl].map(async ({ config, password }) => {
@@ -275,6 +287,7 @@ it('fails closed with the pilot disabled or ambiguous organization IDs', async (
     const pearl = brand('pearl');
     vi.stubEnv('DUBAI_PORTAL_DATA_DIR', root);
     vi.stubEnv('DUBAI_PORTAL_SAAS_PILOT', '');
+    await data(await api(cedar.config.origin, 'GET', 'ready'), 404);
     await data(await api(cedar.config.origin, 'GET', 'intake'), 404);
     vi.stubEnv('DUBAI_PORTAL_SAAS_PILOT', JSON.stringify([cedar.config, { ...pearl.config, id: 'cedar' }]));
     await data(await api(cedar.config.origin, 'GET', 'intake'), 404);

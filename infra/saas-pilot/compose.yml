@@ -1,0 +1,56 @@
+name: dpd-saas-pilot-staging
+
+services:
+  dashboard:
+    build:
+      context: ../../apps/dashboard
+      args:
+        PILOT_REVISION: ${PILOT_REVISION:?Set PILOT_REVISION to the checked-out commit}
+    environment:
+      DUBAI_PORTAL_DATA_DIR: /app/portal-data
+      DUBAI_PORTAL_SAAS_PILOT: ${DUBAI_PORTAL_SAAS_PILOT:?Set the two staging brand configurations}
+      DUBAI_PORTAL_SAAS_CRM: ${DUBAI_PORTAL_SAAS_CRM:-}
+      PILOT_HOST_A: ${PILOT_HOST_A:?Set the first staging hostname}
+      PILOT_HOST_B: ${PILOT_HOST_B:?Set the second staging hostname}
+    volumes:
+      - pilot-data:/app/portal-data
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - >-
+          const hosts = [process.env.PILOT_HOST_A, process.env.PILOT_HOST_B];
+          if (new Set(hosts).size !== 2) process.exit(1);
+          Promise.all(hosts.map(async host => {
+            const response = await fetch('http://127.0.0.1:3000/api/saas-pilot/ready',
+              {headers: {host}, signal: AbortSignal.timeout(4000)});
+            if (!response.ok || (await response.json()).revision !== process.env.DUBAI_PILOT_REVISION) process.exitCode = 1;
+          })).catch(() => { process.exitCode = 1; })
+      interval: 15s
+      timeout: 5s
+      retries: 4
+      start_period: 20s
+    restart: unless-stopped
+
+  ingress:
+    image: caddy:2.11.9-alpine
+    environment:
+      PILOT_HOST_A: ${PILOT_HOST_A:?Set the first staging hostname}
+      PILOT_HOST_B: ${PILOT_HOST_B:?Set the second staging hostname}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ingress-data:/data
+      - ingress-config:/config
+    depends_on:
+      dashboard:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pilot-data:
+  ingress-data:
+  ingress-config:

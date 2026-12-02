@@ -1,3 +1,6 @@
+import { constants } from 'node:fs';
+import { access } from 'node:fs/promises';
+import { dirname } from 'node:path';
 import { POST as logIn } from '@/app/api/portal-auth/login/route';
 import { POST as logOut } from '@/app/api/portal-auth/logout/route';
 import { POST as signUp } from '@/app/api/portal-auth/signup/route';
@@ -6,7 +9,7 @@ import { adminEnquiryWorkspace, agentAccess, AgentError } from '@/lib/agentPrope
 import { enquiryApi, pilotFollowUpApi, pilotViewingApi, publicEnquiryApi } from '@/lib/enquiryApi';
 import { reconcilePilotCrm } from '@/lib/pilotCrm';
 import { privateJson, sameLocalOrigin } from '@/lib/portalAuth';
-import { pilotPlaybook, withPilotOrganization } from '@/lib/portalOrganization';
+import { pilotOrganizationId, pilotPlaybook, portalDataDirectory, withPilotOrganization } from '@/lib/portalOrganization';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -34,6 +37,26 @@ async function staffResource(request: Request, resource: 'playbook' | 'export'):
   }
 }
 
+async function readiness(): Promise<Response> {
+  const directory = portalDataDirectory();
+  try {
+    // The workspace directory is created on its first use. Check the nearest existing parent.
+    for (const path of [directory, dirname(directory), dirname(dirname(directory))]) {
+      try {
+        await access(path, constants.R_OK | constants.W_OK | constants.X_OK);
+        const revision = process.env.DUBAI_PILOT_REVISION;
+        return privateJson({ ready: true, workspace: pilotOrganizationId(),
+          revision: revision && /^[a-f0-9]{40}$/.test(revision) ? revision : null });
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+      }
+    }
+  } catch {
+    return privateJson({ ready: false }, 503);
+  }
+  return privateJson({ ready: false }, 503);
+}
+
 async function handle(request: Request, context: Context): Promise<Response> {
   return withPilotOrganization(request, async () => {
     const { operation } = await context.params;
@@ -43,6 +66,7 @@ async function handle(request: Request, context: Context): Promise<Response> {
       return privateJson({ error: 'Request origin is not allowed.' }, 403);
     }
     if (operation.length === 1) {
+      if (area === 'ready' && method === 'GET') return readiness();
       if (area === 'intake' && (method === 'GET' || method === 'POST')) return publicEnquiryApi(request);
       if (area === 'signup' && method === 'POST') return signUp(request);
       if (area === 'login' && method === 'POST') return logIn(request);
