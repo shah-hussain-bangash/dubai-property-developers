@@ -9,7 +9,7 @@ The standalone Next.js build ran behind a loopback HTTPS proxy with two fictiona
 | Customer enquiry | Cedar and Pearl each received a confirmation reference. The owner export showed one website enquiry with enquiry-only contact permission for each brand. |
 | Staff approval and assignment | Each test agent registered, requested access and was approved by their own owner. The owner assigned the corresponding enquiry and the agent created a client brief through the UI. |
 | Knowledge and downloads | Each approved agent saw their brand's configured playbook. The owner downloaded their brand's enquiry JSON. An agent requesting that export received HTTP 403. API tests also reject cross-brand owner and agent sessions. |
-| Synthetic restoration | The stopped pilot volume was copied to a fresh directory. Both owners signed in again. Both exports reconciled one record, its enquiry reference, assignment, contact permission and client link. |
+| Synthetic restoration | The stopped pilot volume was copied to a fresh directory. Both owners signed in again. Both exports reconciled one record, its enquiry reference, assignment, contact permission, client link and viewing reference. |
 | Route withdrawal | Restarting with an empty pilot configuration returned HTTP 404 for intake on both hostnames. The original test volume was retained through the rehearsal. |
 | Provider foundations | The existing Python adapter and workflow suite passed locally. It covers mock CRM replay, calendar event creation, an EspoCRM HTTP test transport and approval-gated follow-up. Dashboard tests cover opt-out enforcement in the existing outreach flow. |
 
@@ -25,7 +25,7 @@ The route suite can be run separately with `npm test -- SaasSharedDeployment Saa
 | --- | --- |
 | Hosted browser rehearsal | Staging access and two dedicated HTTPS hostnames. Repeat the browser check through hosted ingress. |
 | CRM reconciliation | The [owner sync and reconciliation flow](CRM-RECONCILIATION.md) passed with a simulated provider. Configure an authorized EspoCRM sandbox per brand, then verify the exact reference, record count and replay on staging. |
-| Reviewed follow-up and confirmed viewing | An authorized messaging sandbox and booking provider. The [reviewed email flow](REVIEWED-FOLLOW-UP.md) captures a local receipt and blocks capture after opt-out. Add outbound delivery, recheck permission at send time, and reconcile duplicate viewing confirmations against the original enquiry. The current calendar client supports mock events. |
+| Reviewed follow-up and confirmed viewing | An authorized messaging sandbox and booking provider. The [reviewed email flow](REVIEWED-FOLLOW-UP.md) captures a local receipt and blocks capture after opt-out. The [viewing flow](VIEWING-BOOKINGS.md) confirms a local 30-minute slot and reconciles retries against the original enquiry. Add outbound delivery, recheck permission at send time, and verify delivery and calendar receipts in the respective sandboxes. |
 | Wider isolation and customer migration | The pilot covers its playbook, enquiry export and agent enrolment approvals. Additional knowledge, exports and workflow approvals need separate checks if enabled for customers. Rehearse the real data import and rollback against a staging copy with the agreed mapping and pilot-period reconciliation. |
 
 [Shared-deployment configuration](SHARED-DEPLOYMENT-PILOT.md) · [Acceptance criteria](PILOT-ACCEPTANCE.md)

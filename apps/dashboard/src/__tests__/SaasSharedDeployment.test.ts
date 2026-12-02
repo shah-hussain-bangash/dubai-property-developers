@@ -179,6 +179,49 @@ it('scopes two simultaneous brand journeys and denies access outside the selecte
     returnDuplicate = true;
     expect((await data(await sync(a), 409)).error).toContain('Multiple CRM leads');
     expect(creates).toHaveLength(2);
+    const view = (journey: typeof a, actor: string, body?: object, id = journey.enquiryId) =>
+      api(journey.origin, body ? 'POST' : 'GET', `enquiries/${id}/viewings`, { cookie: actor, body });
+    const start = new Date(Date.now() + 28 * 3600_000).toISOString().slice(0, 16);
+    const proposal = { action: 'propose', start, location: 'Fictional Dubai Marina lobby' };
+    await data(await view(a, a.agent, { ...proposal, start: '2099-02-30T15:00' }), 400);
+    await data(await view(a, a.owner, proposal), 403);
+    await data(await view(b, b.owner, undefined, a.enquiryId), 404);
+    const bookings = await Promise.all([a, b].map(async journey => {
+      const result = await data(await view(journey, journey.agent, proposal));
+      const [booking] = result.viewings;
+      expect(booking).toMatchObject({ enquiryId: journey.enquiryId, agentId: journey.memberId,
+        startsAt: Date.parse(start + ':00+04:00'), status: 'proposed' });
+      expect((await data(await view(journey, journey.agent, proposal))).viewings).toEqual([booking]);
+      const confirmation = { action: 'confirm', bookingId: booking.id };
+      await data(await view(journey, journey.agent, confirmation), 403);
+      const [first, replay] = await Promise.all([1, 2].map(async () =>
+        data(await view(journey, journey.owner, confirmation))));
+      expect(first.viewings).toHaveLength(1);
+      expect(first.viewings[0]).toMatchObject({ id: booking.id, status: 'confirmed', confirmedAt: expect.any(Number) });
+      expect(replay.viewings).toEqual(first.viewings);
+      return first.viewings[0];
+    }));
+    expect(bookings[0].id).not.toBe(bookings[1].id);
+    await data(await view(b, b.owner, { action: 'confirm', bookingId: bookings[0].id }), 404);
+    await data(await view(b, b.owner, { action: 'cancel', bookingId: bookings[1].id }));
+    const { viewings: [replacement, cancelled] } = await data(await view(b, b.agent, proposal));
+    expect(replacement.id).not.toBe(bookings[1].id);
+    expect(cancelled).toMatchObject({ id: bookings[1].id, status: 'cancelled', confirmedAt: bookings[1].confirmedAt });
+
+    const { ticket: overlappingTicket } = await data(await api(a.origin, 'GET', 'intake'));
+    const overlap = await data(await api(a.origin, 'POST', 'intake', { body: {
+      ticket: overlappingTicket, consent: true, website: '', name: 'Second Cedar Buyer',
+      email: 'second@example.com', phone: '', interest: 'Fictional apartment', message: 'Synthetic enquiry.',
+      purpose: 'Sale', budgetMax: 900000, preference: 'Email', page: 'home',
+    } }), 201);
+    const getEnquiries = async () => (await data(await api(a.origin, 'GET', 'enquiries', { cookie: a.owner }))).enquiries;
+    const second = (await getEnquiries()).find((row: { reference: string }) => row.reference === overlap.reference);
+    await data(await api(a.origin, 'PATCH', `enquiries/${second.id}`, {
+      cookie: a.owner, body: { version: second.version, enquiry: { assignedTo: a.memberId, status: 'Assigned', notes: '' } },
+    }));
+    const { viewings: [secondBooking] } = await data(await view(a, a.agent, proposal, second.id));
+    expect((await data(await view(a, a.owner, { action: 'confirm', bookingId: secondBooking.id }, second.id), 409)).error)
+      .toContain('already has a confirmed viewing');
     const followUp = (journey: typeof a, actor: string, body?: object, id = journey.enquiryId) =>
       api(journey.origin, body ? 'POST' : 'GET', `enquiries/${id}/follow-up`, { cookie: actor, body });
     const message = 'Thank you for your enquiry. Would you like details about the apartment?';
@@ -194,6 +237,7 @@ it('scopes two simultaneous brand journeys and denies access outside the selecte
     await data(await followUp(b, b.owner, undefined, a.enquiryId), 404);
     await data(await followUp(b, a.owner), 401);
     await data(await followUp(b, b.owner, { action: 'opt-out' }));
+    await data(await view(b, b.owner, { action: 'confirm', bookingId: replacement.id }), 409);
     const blocked = await data(await followUp(b, b.owner, { action: 'capture', version: submitted[1].version }), 409);
     expect(blocked.error).toContain('current permission');
     expect((await data(await followUp(b, b.owner))).followUp.receipt).toBeNull();
@@ -203,7 +247,7 @@ it('scopes two simultaneous brand journeys and denies access outside the selecte
     expect(replays[0].followUp).toMatchObject({ status: 'captured', version: 3, receipt: expect.stringMatching(/^[a-f0-9]{32}$/) });
     expect(replays[1].followUp).toEqual(replays[0].followUp);
     expect((await data(await followUp(a, a.agent))).followUp).toEqual(replays[0].followUp);
-    const { enquiries: [current] } = await data(await api(a.origin, 'GET', 'enquiries', { cookie: a.owner }));
+    const current = (await getEnquiries()).find((row: { id: string }) => row.id === a.enquiryId);
     await data(await api(a.origin, 'PATCH', `enquiries/${a.enquiryId}`, { cookie: a.owner,
       body: { version: current.version, enquiry: { assignedTo: a.memberId, status: 'Closed', notes: '' } },
     }));

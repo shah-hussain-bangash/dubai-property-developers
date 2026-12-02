@@ -1,3 +1,4 @@
+import {parseDubaiViewingTime,validPilotViewings,viewingDurationMs,type PilotViewing,type ViewingAction} from './pilotViewing';
 import {validPilotFollowUp,type PilotFollowUp,type FollowUpAction} from './pilotFollowUp';
 import {portalDataDirectory} from './portalOrganization';
 import {metaId,metaStatus,metaSettings,assertReplyWindow,sendMetaText,type Delivery,type parseMetaMessages} from './metaMessaging';
@@ -15,7 +16,7 @@ export type PropertyPhoto={id:string;mime:string;size:number};
 export type SavedView={id:string;memberId:string;name:string;search:string;status:string;purpose:string;sort:string};
 type Access={memberId:string;status:Exclude<AccessStatus,'not_requested'>;updatedAt:number};
 export type Audit={id:string;actor:string;action:string;subject:string;at:number};
-type Store={pilotFollowUps?:PilotFollowUp[];outreach?:OutreachState;publications?:Publication[];schema:1;revision:number;access:Access[];properties:AgentProperty[];audit:Audit[];views?:SavedView[];clients?:AgentClient[];tasks?:AgentTask[];enquiries?:EnquiryRecord[];connectors?:ConnectorRecord[];tickets?:{digest:string;at:number}[];intake?:{at:number;source:string}[]};
+type Store={pilotViewings?:PilotViewing[];pilotFollowUps?:PilotFollowUp[];outreach?:OutreachState;publications?:Publication[];schema:1;revision:number;access:Access[];properties:AgentProperty[];audit:Audit[];views?:SavedView[];clients?:AgentClient[];tasks?:AgentTask[];enquiries?:EnquiryRecord[];connectors?:ConnectorRecord[];tickets?:{digest:string;at:number}[];intake?:{at:number;source:string}[]};
 export class AgentError extends Error{constructor(public code:string,public status:number){super(code);}}
 const fail=(code:string,status=400):never=>{throw new AgentError(code,status);};
 const idOk=(v:unknown):v is string=>typeof v==='string'&&/^[a-f0-9]{32}$/.test(v);
@@ -37,6 +38,7 @@ async function storage<T>(action:(s:Store)=>T|Promise<T>,write=false):Promise<T>
 
 function decodePortalStore(raw:string):Store{if(raw.length>6000000)throw Error();const s=JSON.parse(raw) as Store;
  if(s.outreach!==undefined)validateOutreach(s.outreach);
+ if(s.pilotViewings!==undefined&&!validPilotViewings(s.pilotViewings))throw Error();
  if(s.pilotFollowUps!==undefined&&(!Array.isArray(s.pilotFollowUps)||s.pilotFollowUps.length>1000||!s.pilotFollowUps.every(validPilotFollowUp)||new Set(s.pilotFollowUps.map(row=>row.enquiryId)).size!==s.pilotFollowUps.length))throw Error();
  if(s.schema!==1||!Number.isSafeInteger(s.revision)||s.revision<0||!Array.isArray(s.access)||s.access.length>200||!Array.isArray(s.properties)||s.properties.length>500||!Array.isArray(s.audit)||s.audit.length>1000)throw Error();
  if(!s.access.every(a=>idOk(a.memberId)&&['pending','approved','revoked'].includes(a.status)&&Number.isFinite(a.updatedAt))||new Set(s.access.map(a=>a.memberId)).size!==s.access.length)throw Error();
@@ -113,7 +115,7 @@ function storeEnquiry(s:Store,input:EnquiryInput,source:string,label:string,rece
 export async function submitWebsiteEnquiry(input:unknown,ticket:unknown,memberId='',context?:{listingId:unknown;listingVersion:unknown}){const values=enquiryInput(input);if(typeof ticket!=='string'||!/^[A-Za-z0-9_-]{43}$/.test(ticket))return fail('Refresh the enquiry form and try again.');return storage(s=>{const hash=digestKey(ticket),receipt=digestKey('website:'+ticket);if((s.enquiries||[]).some(e=>e.receipt===receipt))return storeEnquiry(s,values,'website','Website enquiry',receipt,memberId);const issued=(s.tickets||[]).find(t=>t.digest===hash&&t.at>Date.now()-20*60000);if(!issued)return fail('Your enquiry form expired. Refresh it and try again.',409);let listing:PortalEnquiry['listing'];if(context){const pub=(s.publications||[]).find(p=>p.propertyId===context.listingId&&visiblePublication(s,p)&&p.version===context.listingVersion);if(!pub)return fail('This website listing changed or is no longer available. Refresh the property page.',409);listing={id:pub.propertyId,reference:pub.reference,publicationVersion:pub.version,propertyVersion:pub.sourceVersion,title:pub.title,askingPrice:pub.price,purpose:pub.purpose};}const result=storeEnquiry(s,{...values,page:listing?'listing':values.page,permission:'enquiry'},'website','Website enquiry',receipt,memberId);if(listing)s.enquiries!.find(e=>e.receipt===receipt)!.listing=listing;s.tickets=(s.tickets||[]).filter(t=>t!==issued);return result;},true);}
 export async function adminEnquiryWorkspace(a:Actor){adminOnly(a);return storage(s=>({enquiries:(s.enquiries||[]).map(enquiryProfile).sort((a,b)=>b.createdAt-a.createdAt),connectors:(s.connectors||[]).map(({digest,...c})=>c),summary:{approvedAgents:s.access.filter(a=>a.status==='approved').length,pendingAgents:s.access.filter(a=>a.status==='pending').length,properties:s.properties.filter(p=>p.deletedAt===null).length,activeClients:(s.clients||[]).filter(c=>c.archivedAt===null).length,plannedTasks:(s.tasks||[]).filter(t=>t.status==='Planned').length,overdueTasks:(s.tasks||[]).filter(t=>t.status==='Planned'&&t.startAt<Date.now()).length},revision:s.revision}));}
 
-function followUpEnquiry(s: Store, actor: Actor, id: string): EnquiryRecord {
+function pilotStaffEnquiry(s: Store, actor: Actor, id: string): EnquiryRecord {
   if (!idOk(id)) return fail('Enquiry not found.', 404);
   if (actor.kind === 'member') approved(s, actor);
   const enquiry = (s.enquiries ?? []).find(row => row.id === id &&
@@ -122,17 +124,20 @@ function followUpEnquiry(s: Store, actor: Actor, id: string): EnquiryRecord {
   return enquiry;
 }
 
+function pilotEnquiryPermitted(s: Store, enquiry: EnquiryRecord): boolean {
+  return enquiry.source === 'website' && enquiry.permission === 'enquiry' &&
+    ['Assigned', 'In progress'].includes(enquiry.status) && status(s, enquiry.assignedTo) === 'approved' &&
+    !(enquiry.email && (s.enquiries ?? []).some(row => row.permission === 'opted_out' &&
+      row.email.toLowerCase() === enquiry.email.toLowerCase()));
+}
+
 function followUpPermitted(s: Store, enquiry: EnquiryRecord): boolean {
-  return enquiry.source === 'website' && enquiry.preference === 'Email' && Boolean(enquiry.email) &&
-    enquiry.permission === 'enquiry' && ['Assigned', 'In progress'].includes(enquiry.status) &&
-    status(s, enquiry.assignedTo) === 'approved' &&
-    !(s.enquiries ?? []).some(row => row.permission === 'opted_out' &&
-      row.email.toLowerCase() === enquiry.email.toLowerCase());
+  return enquiry.preference === 'Email' && Boolean(enquiry.email) && pilotEnquiryPermitted(s, enquiry);
 }
 
 export async function readPilotFollowUp(actor: Actor, id: string) {
   return storage(s => {
-    const enquiry = followUpEnquiry(s, actor, id);
+    const enquiry = pilotStaffEnquiry(s, actor, id);
     const followUp = s.pilotFollowUps?.find(row => row.enquiryId === id) ?? null;
     const awaitingAction = followUp?.status === 'pending' || followUp?.status === 'approved';
     return { followUp, permitted: followUpPermitted(s, enquiry) && (!awaitingAction ||
@@ -148,7 +153,7 @@ export async function changePilotFollowUp(actor: Actor, id: string, action: Foll
     adminOnly(actor);
   }
   return storage(s => {
-    const enquiry = followUpEnquiry(s, actor, id);
+    const enquiry = pilotStaffEnquiry(s, actor, id);
     const rows = s.pilotFollowUps ??= [];
     const index = rows.findIndex(row => row.enquiryId === id);
     const previous = rows[index];
@@ -200,6 +205,68 @@ export async function changePilotFollowUp(actor: Actor, id: string, action: Foll
     previous.version++;
     audit(s, actor, 'pilot_followup_' + previous.status, id);
     return { followUp: previous, permitted };
+  }, true);
+}
+
+
+export async function readPilotViewings(actor: Actor, enquiryId: string) {
+  return storage(s => {
+    const enquiry = pilotStaffEnquiry(s, actor, enquiryId);
+    return { viewings: (s.pilotViewings ?? []).filter(row => row.enquiryId === enquiryId),
+      permitted: pilotEnquiryPermitted(s, enquiry) };
+  });
+}
+
+export async function changePilotViewing(actor: Actor, enquiryId: string, action: ViewingAction,
+  input: Record<string, unknown>) {
+  if (action === 'propose') {
+    if (actor.kind !== 'member') return fail('The assigned agent proposes the viewing.', 403);
+  } else {
+    adminOnly(actor);
+  }
+  return storage(s => {
+    const enquiry = pilotStaffEnquiry(s, actor, enquiryId);
+    const rows = s.pilotViewings ??= [];
+    const history = () => ({ viewings: rows.filter(row => row.enquiryId === enquiryId),
+      permitted: pilotEnquiryPermitted(s, enquiry) });
+    if (action === 'propose') {
+      if (!pilotEnquiryPermitted(s, enquiry)) return fail('The current enquiry permission or assignment blocks booking.', 409);
+      const startsAt = parseDubaiViewingTime(input.start);
+      if (startsAt === null || startsAt <= Date.now()) return fail('Choose a future viewing time in Dubai.');
+      const location = text(input.location, 160, true);
+      const existing = rows.find(row => row.enquiryId === enquiryId && row.status !== 'cancelled');
+      if (existing) {
+        if (existing.agentId === actor.id && existing.startsAt === startsAt && existing.location === location) return history();
+        return fail('Cancel the current viewing before proposing a different time.', 409);
+      }
+      if (rows.length >= 1000) return fail('The local viewing capacity has been reached.', 409);
+      rows.unshift({ id: randomBytes(16).toString('hex'), enquiryId, agentId: actor.id, location, startsAt,
+        status: 'proposed', proposedAt: Date.now(), confirmedAt: null, cancelledAt: null });
+      audit(s, actor, 'pilot_viewing_proposed', enquiryId);
+      return history();
+    }
+    const booking = rows.find(row => row.id === input.bookingId && row.enquiryId === enquiryId);
+    if (!booking) return fail('Viewing not found.', 404);
+    if (action === 'cancel') {
+      if (booking.status !== 'cancelled') {
+        booking.status = 'cancelled';
+        booking.cancelledAt = Date.now();
+        audit(s, actor, 'pilot_viewing_cancelled', enquiryId);
+      }
+      return history();
+    }
+    if (booking.status === 'confirmed') return history();
+    if (booking.status !== 'proposed' || !pilotEnquiryPermitted(s, enquiry) ||
+        booking.agentId !== enquiry.assignedTo || booking.startsAt <= Date.now()) {
+      return fail('This viewing cannot be confirmed with the current time, permission or assignment.', 409);
+    }
+    const clashes = rows.some(row => row.status === 'confirmed' && row.agentId === booking.agentId &&
+      Math.abs(row.startsAt - booking.startsAt) < viewingDurationMs);
+    if (clashes) return fail('This agent already has a confirmed viewing in that time slot.', 409);
+    booking.status = 'confirmed';
+    booking.confirmedAt = Date.now();
+    audit(s, actor, 'pilot_viewing_confirmed', enquiryId);
+    return history();
   }, true);
 }
 

@@ -114,14 +114,22 @@ async function brandJourney(context, brand) {
   await page.getByLabel('Follow-up message').fill('Thank you for the enquiry. Would you like more property details?');
   await page.getByRole('button', { name: 'Submit for review' }).click();
   await page.getByText('Review status: pending').waitFor();
+  const viewingTime = new Date(Date.now() + 28 * 3600_000).toISOString().slice(0, 16);
+  await page.getByLabel('Viewing time (Dubai)').fill(viewingTime);
+  await page.getByLabel('Viewing location').fill('Fictional Dubai Marina lobby');
+  await page.getByRole('button', { name: 'Propose viewing' }).click();
+  await page.getByText(/Viewing proposed/).waitFor();
   await page.getByRole('button', { name: 'Sign out' }).click();
   await ownerSignIn(page, brand);
   await page.getByRole('button', { name: new RegExp(buyer) }).click();
   await page.getByRole('button', { name: 'Approve draft' }).click();
   await page.getByRole('button', { name: 'Capture approved follow-up' }).click();
   await page.getByText(/^Local receipt [a-f0-9]{32}$/).waitFor();
-  console.log(`${brand.label}: browser enquiry, owner approval, assignment, client brief, playbook, export and follow-up capture checks passed.`);
-  return record;
+  await page.getByRole('button', { name: 'Confirm pilot viewing' }).click();
+  await page.getByText(/Viewing confirmed/).waitFor();
+  const bookingReference = await page.getByText(/^DPD-V-[a-f0-9]{32}$/).textContent();
+  console.log(`${brand.label}: browser enquiry, assignment, client brief, playbook, export, follow-up and viewing passed.`);
+  return { ...record, bookingReference };
 }
 
 async function ownerSignIn(page, brand) {
@@ -221,6 +229,8 @@ try {
         assert.equal(restoredLead[field], records[index][field]);
       }
       assert.match(restoredLead.clientId, /^[a-f0-9]{32}$/);
+      await page.getByRole('button', { name: new RegExp(brand.label + ' Buyer') }).click();
+      await page.getByText(records[index].bookingReference, { exact: true }).waitFor();
     } finally { await context.close(); }
   }
 
@@ -235,7 +245,7 @@ try {
       await page.close();
     }
   } finally { await context.close(); }
-  console.log('Both snapshot restores reconciled counts, owners, consent and client links. Disabled pilot routes returned 404.');
+  console.log('Both snapshot restores reconciled counts, owners, consent, client links and booking references. Disabled pilot routes returned 404.');
 } finally {
   await browser?.close();
   if (ingress) await new Promise(resolve => ingress.close(resolve));

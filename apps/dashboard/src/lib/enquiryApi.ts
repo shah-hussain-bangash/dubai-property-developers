@@ -1,5 +1,5 @@
 import {enquiryTicketOriginAllowed} from './portalOrigin';
-import {sameLocalOrigin,privateJson} from './portalAuth';import {portalActor} from './agentPortalApi';import {memberSession,memberCookie,listMemberProfiles} from './portalMembers';import {AgentError,readPilotFollowUp,changePilotFollowUp,issueEnquiryTicket,submitWebsiteEnquiry,adminEnquiryWorkspace,memberEnquiryHistory,updatePortalEnquiry,convertPortalEnquiry,createIntakeConnector,disableIntakeConnector,receiveConnectorEnquiry,rotateIntakeConnector} from './agentPropertyStore';
+import {sameLocalOrigin,privateJson} from './portalAuth';import {portalActor} from './agentPortalApi';import {memberSession,memberCookie,listMemberProfiles} from './portalMembers';import {AgentError,readPilotViewings,changePilotViewing,readPilotFollowUp,changePilotFollowUp,issueEnquiryTicket,submitWebsiteEnquiry,adminEnquiryWorkspace,memberEnquiryHistory,updatePortalEnquiry,convertPortalEnquiry,createIntakeConnector,disableIntakeConnector,receiveConnectorEnquiry,rotateIntakeConnector} from './agentPropertyStore';
 async function jsonBody(r:Request,origin=true){if(origin&&!sameLocalOrigin(r))throw new AgentError('Request origin is not allowed.',403);if(!r.headers.get('content-type')?.startsWith('application/json'))throw new AgentError('Use a JSON request.',415);const reader=r.body?.getReader();if(!reader)throw new AgentError('Invalid request.',400);let size=0;const chunks:Uint8Array[]=[];while(true){const {value,done}=await reader.read();if(done)break;size+=value.length;if(size>12000){await reader.cancel();throw new AgentError('Request is too large.',413);}chunks.push(value);}let b;try{b=JSON.parse(Buffer.concat(chunks).toString('utf8'));}catch{throw new AgentError('Invalid JSON request.',400);}if(!b||typeof b!=='object'||Array.isArray(b))throw new AgentError('Invalid request.',400);return b as Record<string,unknown>;}
 function only(b:Record<string,unknown>,fields:string[]){if(Object.keys(b).some(k=>!fields.includes(k)))throw new AgentError('Unexpected request fields.',400);}
 const error=(e:unknown)=>privateJson({error:e instanceof AgentError?e.message:'Enquiry services are temporarily unavailable. Please try again.'},e instanceof AgentError?e.status:503);
@@ -18,5 +18,18 @@ export async function pilotFollowUpApi(request:Request,id:string){
     else if(action==='approve'||action==='decline'||action==='capture')only(body,['action','version']);
     else throw new AgentError('Choose a valid follow-up action.',400);
     return privateJson(await changePilotFollowUp(actor,id,action,version,message));
+  }catch(e){return error(e);}
+}
+
+export async function pilotViewingApi(request:Request,id:string){
+  try {
+    const actor=await portalActor(request);
+    if(request.method==='GET')return privateJson(await readPilotViewings(actor,id));
+    const body=await jsonBody(request);
+    const {action}=body;
+    if(action==='propose')only(body,['action','start','location']);
+    else if(action==='confirm'||action==='cancel')only(body,['action','bookingId']);
+    else throw new AgentError('Choose a valid viewing action.',400);
+    return privateJson(await changePilotViewing(actor,id,action,body));
   }catch(e){return error(e);}
 }
