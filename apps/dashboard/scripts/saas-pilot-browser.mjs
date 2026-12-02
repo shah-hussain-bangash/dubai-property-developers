@@ -1,3 +1,4 @@
+import { migratePilot } from './saas-pilot-migrate.mjs';
 import assert from 'node:assert/strict';
 import { spawn, execFileSync } from 'node:child_process';
 import { randomBytes, scryptSync } from 'node:crypto';
@@ -124,12 +125,15 @@ async function brandJourney(context, brand) {
   await page.getByRole('button', { name: new RegExp(buyer) }).click();
   await page.getByRole('button', { name: 'Approve draft' }).click();
   await page.getByRole('button', { name: 'Capture approved follow-up' }).click();
-  await page.getByText(/^Local receipt [a-f0-9]{32}$/).waitFor();
+  const followUpReceipt = await page.getByText(/^Local receipt [a-f0-9]{32}$/).textContent();
   await page.getByRole('button', { name: 'Confirm pilot viewing' }).click();
   await page.getByText(/Viewing confirmed/).waitFor();
   const bookingReference = await page.getByText(/^DPD-V-[a-f0-9]{32}$/).textContent();
   console.log(`${brand.label}: browser enquiry, assignment, client brief, playbook, export, follow-up and viewing passed.`);
-  return { ...record, bookingReference };
+  const ownerSession = (await context.cookies(brand.config.origin + '/api/saas-pilot/enquiries'))
+    .find(cookie => cookie.name === 'dubai_portal_session');
+  assert(ownerSession);
+  return { ...record, bookingReference, followUpReceipt, ownerSession };
 }
 
 async function ownerSignIn(page, brand) {
@@ -214,15 +218,19 @@ try {
     finally { await context.close(); }
   }
 
-  // Restore the stopped, synthetic pilot volume to a separate directory.
+  // Import each stopped brand store into a fresh shared pilot root.
   await stopApp();
-  await cp(source, restored, { recursive: true, errorOnExist: true });
+  const migrated = await migratePilot(restored, brands.map(id => ({ id, source: join(source, 'saas-pilot', id) })));
+  assert.deepEqual(migrated.map(({ enquiries, assigned, viewings }) => [enquiries, assigned, viewings]),
+    [[1, 1, 1], [1, 1, 1]]);
   await startApp(appPort, config, restored);
   for (const [index, brand] of definitions.entries()) {
     const context = await browser.newContext({ ignoreHTTPSErrors: true, acceptDownloads: true });
     try {
       const page = await context.newPage();
       await page.goto(brand.config.origin + '/saas-pilot');
+      await context.addCookies([records[index].ownerSession]);
+      assert.equal(await page.evaluate(async () => (await fetch('/api/saas-pilot/enquiries')).status), 401);
       await ownerSignIn(page, brand);
       const restoredLead = await readExport(page, brand);
       for (const field of ['id', 'reference', 'permission', 'assignedTo']) {
@@ -231,6 +239,7 @@ try {
       assert.match(restoredLead.clientId, /^[a-f0-9]{32}$/);
       await page.getByRole('button', { name: new RegExp(brand.label + ' Buyer') }).click();
       await page.getByText(records[index].bookingReference, { exact: true }).waitFor();
+      await page.getByText(records[index].followUpReceipt, { exact: true }).waitFor();
     } finally { await context.close(); }
   }
 
@@ -245,7 +254,17 @@ try {
       await page.close();
     }
   } finally { await context.close(); }
-  console.log('Both snapshot restores reconciled counts, owners, consent, client links and booking references. Disabled pilot routes returned 404.');
+  await startApp(appPort, config, source);
+  for (const [index, brand] of definitions.entries()) {
+    const rollback = await browser.newContext({ ignoreHTTPSErrors: true, acceptDownloads: true });
+    try {
+      const page = await rollback.newPage();
+      await page.goto(brand.config.origin + '/saas-pilot');
+      await ownerSignIn(page, brand);
+      assert.equal((await readExport(page, brand)).reference, records[index].reference);
+    } finally { await rollback.close(); }
+  }
+  console.log('Both brand imports reconciled counts, owners, consent, client links, follow-up receipts and bookings. Former sessions were rejected. Disabled pilot routes returned 404 and the original volume reopened with both source references.');
 } finally {
   await browser?.close();
   if (ingress) await new Promise(resolve => ingress.close(resolve));
