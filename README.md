@@ -18,6 +18,10 @@ A full-stack real estate website and operations portal with a Python API, a Next
 
 
 
+## Customer Experience SaaS pilot
+
+[Executive brief](docs/saas-pilot/EXECUTIVE-BRIEF.md) · [Transition and adoption](docs/saas-pilot/TRANSITION-AND-ADOPTION.md) · [Pilot acceptance and metrics](docs/saas-pilot/PILOT-ACCEPTANCE.md)
+
 ## Portfolio source
 
 
