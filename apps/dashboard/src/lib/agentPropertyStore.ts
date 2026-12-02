@@ -1,3 +1,4 @@
+import {validPilotFollowUp,type PilotFollowUp,type FollowUpAction} from './pilotFollowUp';
 import {portalDataDirectory} from './portalOrganization';
 import {metaId,metaStatus,metaSettings,assertReplyWindow,sendMetaText,type Delivery,type parseMetaMessages} from './metaMessaging';
 import {publicPhoto} from './publicPhoto';import type {Publication,PublicListing} from './propertyPublication';
@@ -14,7 +15,7 @@ export type PropertyPhoto={id:string;mime:string;size:number};
 export type SavedView={id:string;memberId:string;name:string;search:string;status:string;purpose:string;sort:string};
 type Access={memberId:string;status:Exclude<AccessStatus,'not_requested'>;updatedAt:number};
 export type Audit={id:string;actor:string;action:string;subject:string;at:number};
-type Store={outreach?:OutreachState;publications?:Publication[];schema:1;revision:number;access:Access[];properties:AgentProperty[];audit:Audit[];views?:SavedView[];clients?:AgentClient[];tasks?:AgentTask[];enquiries?:EnquiryRecord[];connectors?:ConnectorRecord[];tickets?:{digest:string;at:number}[];intake?:{at:number;source:string}[]};
+type Store={pilotFollowUps?:PilotFollowUp[];outreach?:OutreachState;publications?:Publication[];schema:1;revision:number;access:Access[];properties:AgentProperty[];audit:Audit[];views?:SavedView[];clients?:AgentClient[];tasks?:AgentTask[];enquiries?:EnquiryRecord[];connectors?:ConnectorRecord[];tickets?:{digest:string;at:number}[];intake?:{at:number;source:string}[]};
 export class AgentError extends Error{constructor(public code:string,public status:number){super(code);}}
 const fail=(code:string,status=400):never=>{throw new AgentError(code,status);};
 const idOk=(v:unknown):v is string=>typeof v==='string'&&/^[a-f0-9]{32}$/.test(v);
@@ -36,6 +37,7 @@ async function storage<T>(action:(s:Store)=>T|Promise<T>,write=false):Promise<T>
 
 function decodePortalStore(raw:string):Store{if(raw.length>6000000)throw Error();const s=JSON.parse(raw) as Store;
  if(s.outreach!==undefined)validateOutreach(s.outreach);
+ if(s.pilotFollowUps!==undefined&&(!Array.isArray(s.pilotFollowUps)||s.pilotFollowUps.length>1000||!s.pilotFollowUps.every(validPilotFollowUp)||new Set(s.pilotFollowUps.map(row=>row.enquiryId)).size!==s.pilotFollowUps.length))throw Error();
  if(s.schema!==1||!Number.isSafeInteger(s.revision)||s.revision<0||!Array.isArray(s.access)||s.access.length>200||!Array.isArray(s.properties)||s.properties.length>500||!Array.isArray(s.audit)||s.audit.length>1000)throw Error();
  if(!s.access.every(a=>idOk(a.memberId)&&['pending','approved','revoked'].includes(a.status)&&Number.isFinite(a.updatedAt))||new Set(s.access.map(a=>a.memberId)).size!==s.access.length)throw Error();
  if(s.publications!==undefined&&(!Array.isArray(s.publications)||s.publications.length>500||new Set(s.publications.map(p=>p.propertyId)).size!==s.publications.length||!s.publications.every(p=>validPublication(p))))throw Error();
@@ -110,6 +112,97 @@ export async function issueEnquiryTicket(){return storage(s=>{const now=Date.now
 function storeEnquiry(s:Store,input:EnquiryInput,source:string,label:string,receipt:string,memberId=''){s.enquiries=s.enquiries||[];const existing=s.enquiries.find(e=>e.receipt===receipt);if(existing)return {reference:existing.reference,duplicate:true};if(s.enquiries.length>=1000)return fail('The local enquiry capacity has been reached.',409);intakeRate(s,source,Date.now());const now=Date.now(),id=randomBytes(16).toString('hex'),e:EnquiryRecord={...input,id,reference:'DPD-E-'+id.slice(0,8).toUpperCase(),source,sourceLabel:label,assignedTo:'',clientId:'',status:'New',notes:'',version:1,createdAt:now,updatedAt:now,memberId,receipt};s.enquiries.push(e);return {reference:e.reference,duplicate:false};}
 export async function submitWebsiteEnquiry(input:unknown,ticket:unknown,memberId='',context?:{listingId:unknown;listingVersion:unknown}){const values=enquiryInput(input);if(typeof ticket!=='string'||!/^[A-Za-z0-9_-]{43}$/.test(ticket))return fail('Refresh the enquiry form and try again.');return storage(s=>{const hash=digestKey(ticket),receipt=digestKey('website:'+ticket);if((s.enquiries||[]).some(e=>e.receipt===receipt))return storeEnquiry(s,values,'website','Website enquiry',receipt,memberId);const issued=(s.tickets||[]).find(t=>t.digest===hash&&t.at>Date.now()-20*60000);if(!issued)return fail('Your enquiry form expired. Refresh it and try again.',409);let listing:PortalEnquiry['listing'];if(context){const pub=(s.publications||[]).find(p=>p.propertyId===context.listingId&&visiblePublication(s,p)&&p.version===context.listingVersion);if(!pub)return fail('This website listing changed or is no longer available. Refresh the property page.',409);listing={id:pub.propertyId,reference:pub.reference,publicationVersion:pub.version,propertyVersion:pub.sourceVersion,title:pub.title,askingPrice:pub.price,purpose:pub.purpose};}const result=storeEnquiry(s,{...values,page:listing?'listing':values.page,permission:'enquiry'},'website','Website enquiry',receipt,memberId);if(listing)s.enquiries!.find(e=>e.receipt===receipt)!.listing=listing;s.tickets=(s.tickets||[]).filter(t=>t!==issued);return result;},true);}
 export async function adminEnquiryWorkspace(a:Actor){adminOnly(a);return storage(s=>({enquiries:(s.enquiries||[]).map(enquiryProfile).sort((a,b)=>b.createdAt-a.createdAt),connectors:(s.connectors||[]).map(({digest,...c})=>c),summary:{approvedAgents:s.access.filter(a=>a.status==='approved').length,pendingAgents:s.access.filter(a=>a.status==='pending').length,properties:s.properties.filter(p=>p.deletedAt===null).length,activeClients:(s.clients||[]).filter(c=>c.archivedAt===null).length,plannedTasks:(s.tasks||[]).filter(t=>t.status==='Planned').length,overdueTasks:(s.tasks||[]).filter(t=>t.status==='Planned'&&t.startAt<Date.now()).length},revision:s.revision}));}
+
+function followUpEnquiry(s: Store, actor: Actor, id: string): EnquiryRecord {
+  if (!idOk(id)) return fail('Enquiry not found.', 404);
+  if (actor.kind === 'member') approved(s, actor);
+  const enquiry = (s.enquiries ?? []).find(row => row.id === id &&
+    (actor.kind === 'admin' || row.assignedTo === actor.id));
+  if (!enquiry) return fail('Enquiry not found.', 404);
+  return enquiry;
+}
+
+function followUpPermitted(s: Store, enquiry: EnquiryRecord): boolean {
+  return enquiry.source === 'website' && enquiry.preference === 'Email' && Boolean(enquiry.email) &&
+    enquiry.permission === 'enquiry' && ['Assigned', 'In progress'].includes(enquiry.status) &&
+    status(s, enquiry.assignedTo) === 'approved' &&
+    !(s.enquiries ?? []).some(row => row.permission === 'opted_out' &&
+      row.email.toLowerCase() === enquiry.email.toLowerCase());
+}
+
+export async function readPilotFollowUp(actor: Actor, id: string) {
+  return storage(s => {
+    const enquiry = followUpEnquiry(s, actor, id);
+    const followUp = s.pilotFollowUps?.find(row => row.enquiryId === id) ?? null;
+    const awaitingAction = followUp?.status === 'pending' || followUp?.status === 'approved';
+    return { followUp, permitted: followUpPermitted(s, enquiry) && (!awaitingAction ||
+      (enquiry.assignedTo === followUp.agentId && enquiry.email === followUp.recipient)) };
+  });
+}
+
+export async function changePilotFollowUp(actor: Actor, id: string, action: FollowUpAction,
+  version: unknown, message: unknown) {
+  if (action === 'draft') {
+    if (actor.kind !== 'member') return fail('The assigned agent must submit the draft.', 403);
+  } else {
+    adminOnly(actor);
+  }
+  return storage(s => {
+    const enquiry = followUpEnquiry(s, actor, id);
+    const rows = s.pilotFollowUps ??= [];
+    const index = rows.findIndex(row => row.enquiryId === id);
+    const previous = rows[index];
+
+    if (action === 'opt-out') {
+      if (enquiry.permission !== 'opted_out') {
+        enquiry.permission = 'opted_out';
+        enquiry.version++;
+        enquiry.updatedAt = Date.now();
+        audit(s, actor, 'pilot_followup_opt_out', id);
+      }
+      return { followUp: previous ?? null, permitted: false };
+    }
+    if (action === 'capture' && previous?.status === 'captured') {
+      return { followUp: previous, permitted: followUpPermitted(s, enquiry) };
+    }
+    if ((previous?.version ?? 0) !== version) return fail('Follow-up changed. Refresh and try again.', 409);
+    if (action === 'draft') {
+      if (!followUpPermitted(s, enquiry)) return fail('Email follow-up is blocked by the current permission or assignment.', 409);
+      if (previous && previous.status !== 'declined') return fail('This enquiry already has a follow-up under review or captured.', 409);
+      const draft: PilotFollowUp = {
+        enquiryId: id, agentId: actor.id, recipient: enquiry.email, message: text(message, 1200, true),
+        status: 'pending', version: (previous?.version ?? 0) + 1, draftedAt: Date.now(),
+        reviewedAt: null, capturedAt: null, receipt: null,
+      };
+      if (index < 0) rows.push(draft);
+      else rows[index] = draft;
+      audit(s, actor, 'pilot_followup_drafted', id);
+      return { followUp: draft, permitted: true };
+    }
+    if (!previous) return fail('Follow-up draft not found.', 404);
+    const permitted = followUpPermitted(s, enquiry) &&
+      enquiry.assignedTo === previous.agentId && enquiry.email === previous.recipient;
+    if (action !== 'decline' && !permitted) {
+      return fail('Email follow-up is blocked by the current permission or assignment.', 409);
+    }
+    if (action === 'capture') {
+      if (previous.status !== 'approved') return fail('Owner approval is required before capture.', 409);
+      previous.status = 'captured';
+      previous.capturedAt = Date.now();
+      previous.receipt = randomBytes(16).toString('hex');
+    } else {
+      if (previous.status !== 'pending' && !(action === 'decline' && previous.status === 'approved')) {
+        return fail('This draft is no longer available for review.', 409);
+      }
+      previous.status = action === 'approve' ? 'approved' : 'declined';
+      previous.reviewedAt = Date.now();
+    }
+    previous.version++;
+    audit(s, actor, 'pilot_followup_' + previous.status, id);
+    return { followUp: previous, permitted };
+  }, true);
+}
+
 export async function memberEnquiryHistory(id:string){if(!idOk(id))return fail('Sign in to your member account.',401);return storage(s=>(s.enquiries||[]).filter(e=>e.memberId===id).map(e=>({reference:e.reference,interest:e.interest,status:e.status,createdAt:e.createdAt})));}
 export async function updatePortalEnquiry(a:Actor,id:string,version:unknown,input:unknown){const b=plain(input,['assignedTo','status','notes']);return storage(s=>{if(a.kind!=='admin')approved(s,a);const e=(s.enquiries||[]).find(e=>e.id===id&&(a.kind==='admin'||e.assignedTo===a.id));if(!e)return fail('Enquiry not found.',404);if(e.version!==version||!Number.isSafeInteger(version))return fail('This enquiry changed. Refresh and try again.',409);const assigned=text(b.assignedTo,32),status=one(b.status,['New','Assigned','In progress','Closed','Spam']),notes=text(b.notes,1500);if(assigned&&!idOk(assigned))return fail('Choose an approved agent.');if(a.kind!=='admin'&&(assigned!==a.id||!['Assigned','In progress','Closed'].includes(status)))return fail('Admin manages assignment and spam review.',403);if(e.clientId&&assigned!==e.assignedTo)return fail('This enquiry is already linked to a client. Keep its current owner.',409);if(assigned&&!['Closed','Spam'].includes(status)&&s.access.find(x=>x.memberId===assigned)?.status!=='approved')return fail('The selected agent is not approved.',409);if(!assigned&&['Assigned','In progress'].includes(status))return fail('Assign an agent before using this status.');if(assigned&&status==='New')return fail('Use Assigned for an enquiry with an owner.');Object.assign(e,{assignedTo:assigned,status,notes,version:e.version+1,updatedAt:Date.now()});audit(s,a,'enquiry_updated',id);return enquiryProfile(e);},true);}
 export async function convertPortalEnquiry(a:Actor,id:string,version:unknown,input:unknown){const values=clientInput(input);return storage(s=>{workflowAgent(s,a);const e=(s.enquiries||[]).find(e=>e.id===id&&e.assignedTo===a.id);if(!e)return fail('Enquiry not found.',404);if(e.version!==version)return fail('This enquiry changed. Refresh and try again.',409);if(e.clientId)return fail('This enquiry already has a client record.',409);if(['Closed','Spam'].includes(e.status)||e.permission==='opted_out')return fail('Review this enquiry before creating a client record.',409);s.clients=s.clients||[];if(s.clients.length>=500)return fail('Local client capacity reached.',409);const now=Date.now(),c:AgentClient={...values,id:randomBytes(16).toString('hex'),agentId:a.id,version:1,createdAt:now,updatedAt:now,archivedAt:null,shortlist:[]};s.clients.push(c);e.clientId=c.id;e.status='In progress';e.version++;e.updatedAt=now;audit(s,a,'client_created',c.id);audit(s,a,'enquiry_converted',id);return {enquiry:enquiryProfile(e),client:c};},true);}

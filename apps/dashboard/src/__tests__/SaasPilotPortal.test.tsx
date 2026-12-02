@@ -53,6 +53,9 @@ it('keeps sign-in, approval, CRM reconciliation and sign-out inside the brand po
       approved = true;
       return Response.json({ access: 'approved' });
     }
+    if (url === '/api/saas-pilot/enquiries/cedar-enquiry/follow-up') {
+      return Response.json({ followUp: null, permitted: true });
+    }
     if (url === '/api/saas-pilot/enquiries/cedar-enquiry/crm' && options.method === 'POST') {
       return Response.json({ status: 'linked', crmLeadId: 'cedar-lead' });
     }

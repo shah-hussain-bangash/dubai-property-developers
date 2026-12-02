@@ -179,6 +179,30 @@ it('scopes two simultaneous brand journeys and denies access outside the selecte
     returnDuplicate = true;
     expect((await data(await sync(a), 409)).error).toContain('Multiple CRM leads');
     expect(creates).toHaveLength(2);
+    const followUp = (journey: typeof a, actor: string, body?: object, id = journey.enquiryId) =>
+      api(journey.origin, body ? 'POST' : 'GET', `enquiries/${id}/follow-up`, { cookie: actor, body });
+    const message = 'Thank you for your enquiry. Would you like details about the apartment?';
+    const submitted = await Promise.all([a, b].map(async journey => {
+      const draft = await data(await followUp(journey, journey.agent, { action: 'draft', version: 0, message }));
+      expect(draft.followUp).toMatchObject({ message, version: 1, status: 'pending', receipt: null });
+      await data(await followUp(journey, journey.agent, { action: 'approve', version: 1 }), 403);
+      await data(await followUp(journey, journey.owner, { action: 'capture', version: 1 }), 409);
+      const approval = await data(await followUp(journey, journey.owner, { action: 'approve', version: 1 }));
+      expect(approval.followUp).toMatchObject({ status: 'approved', version: 2 });
+      return approval.followUp;
+    }));
+    await data(await followUp(b, b.owner, undefined, a.enquiryId), 404);
+    await data(await followUp(b, a.owner), 401);
+    await data(await followUp(b, b.owner, { action: 'opt-out' }));
+    const blocked = await data(await followUp(b, b.owner, { action: 'capture', version: submitted[1].version }), 409);
+    expect(blocked.error).toContain('current permission');
+    expect((await data(await followUp(b, b.owner))).followUp.receipt).toBeNull();
+
+    const replays = await Promise.all([1, 2].map(async () =>
+      data(await followUp(a, a.owner, { action: 'capture', version: submitted[0].version }))));
+    expect(replays[0].followUp).toMatchObject({ status: 'captured', version: 3, receipt: expect.stringMatching(/^[a-f0-9]{32}$/) });
+    expect(replays[1].followUp).toEqual(replays[0].followUp);
+    expect((await data(await followUp(a, a.agent))).followUp).toEqual(replays[0].followUp);
     const { enquiries: [current] } = await data(await api(a.origin, 'GET', 'enquiries', { cookie: a.owner }));
     await data(await api(a.origin, 'PATCH', `enquiries/${a.enquiryId}`, { cookie: a.owner,
       body: { version: current.version, enquiry: { assignedTo: a.memberId, status: 'Closed', notes: '' } },

@@ -6,6 +6,7 @@ import { SignupForm } from '@/features/auth/SignupForm';
 import { EnquiryInbox, type ApprovedAgent } from '@/features/enquiries/EnquiryInbox';
 import { enquiryRequest } from '@/features/enquiries/enquiryClient';
 import { PublicEnquiryForm } from '@/features/enquiries/PublicEnquiryForm';
+import { PilotFollowUpPanel } from './PilotFollowUpPanel';
 import type { AgentClient } from '@/lib/agentWorkflow';
 import type { PortalEnquiry } from '@/lib/enquiryWorkflow';
 import styles from '@/app/saas-pilot/pilot.module.css';
@@ -130,10 +131,16 @@ function StaffWorkspace({ role, onSignOut, crmEnabled }: { role: Role; onSignOut
       </section>
       <EnquiryInbox admin enquiries={data.team.enquiries} agents={data.team.agents}
         request={pilotRequest} onReload={() => void reload()}
-        renderOwnerAction={crmEnabled ? enquiry => <CrmReconciliation enquiryId={enquiry.id} /> : undefined} />
+        renderEnquiryAction={enquiry => <>
+          {crmEnabled && <CrmReconciliation enquiryId={enquiry.id} />}
+          <PilotFollowUpPanel enquiryId={enquiry.id} owner optedOut={enquiry.permission === 'opted_out'}
+            onOptOut={() => void reload()} />
+        </>} />
     </>}
     {data?.role === 'agent' && (data.workspace.access === 'approved' ? <>
-      <EnquiryInbox enquiries={data.workspace.enquiries} request={pilotRequest} onReload={() => void reload()} />
+      <EnquiryInbox enquiries={data.workspace.enquiries} request={pilotRequest} onReload={() => void reload()}
+        renderEnquiryAction={enquiry => <PilotFollowUpPanel enquiryId={enquiry.id} owner={false}
+          optedOut={enquiry.permission === 'opted_out'} />} />
       <section className={styles.panel}>
         <h2>Client briefs</h2>
         {data.workspace.clients.length ? <ul>{data.workspace.clients.map(client =>

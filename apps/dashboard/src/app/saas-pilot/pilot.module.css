@@ -11,3 +11,6 @@
 .panel li { margin: .4rem 0; }
 .panel li button { margin-inline-start: .6rem; }
 .auth { max-width: 34rem; }
+.followUpForm { display: grid; justify-items: start; gap: .55rem; }
+.followUpForm label { display: grid; gap: .35rem; width: 100%; }
+.followUpForm textarea { width: 100%; padding: .65rem; border-radius: .55rem; border: 1px solid #b9ccc9; font: inherit; }

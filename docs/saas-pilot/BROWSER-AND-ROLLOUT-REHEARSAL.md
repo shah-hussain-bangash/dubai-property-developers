@@ -25,7 +25,7 @@ The route suite can be run separately with `npm test -- SaasSharedDeployment Saa
 | --- | --- |
 | Hosted browser rehearsal | Staging access and two dedicated HTTPS hostnames. Repeat the browser check through hosted ingress. |
 | CRM reconciliation | The [owner sync and reconciliation flow](CRM-RECONCILIATION.md) passed with a simulated provider. Configure an authorized EspoCRM sandbox per brand, then verify the exact reference, record count and replay on staging. |
-| Reviewed follow-up and confirmed viewing | An authorized messaging sandbox and booking provider. The pilot has no outbound sends or calendar confirmations. The current calendar client only supports mock events. Add the provider integration, verify opt-out at send time, and reconcile duplicate viewing confirmations against the original enquiry. |
+| Reviewed follow-up and confirmed viewing | An authorized messaging sandbox and booking provider. The [reviewed email flow](REVIEWED-FOLLOW-UP.md) captures a local receipt and blocks capture after opt-out. Add outbound delivery, recheck permission at send time, and reconcile duplicate viewing confirmations against the original enquiry. The current calendar client supports mock events. |
 | Wider isolation and customer migration | The pilot covers its playbook, enquiry export and agent enrolment approvals. Additional knowledge, exports and workflow approvals need separate checks if enabled for customers. Rehearse the real data import and rollback against a staging copy with the agreed mapping and pilot-period reconciliation. |
 
 [Shared-deployment configuration](SHARED-DEPLOYMENT-PILOT.md) · [Acceptance criteria](PILOT-ACCEPTANCE.md)

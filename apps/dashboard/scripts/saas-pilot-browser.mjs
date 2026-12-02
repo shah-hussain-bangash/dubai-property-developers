@@ -111,7 +111,16 @@ async function brandJourney(context, brand) {
   assert.equal(await page.getByRole('link', { name: /download enquiries/i }).count(), 0);
   const staffCookies = await context.cookies(brand.config.origin + '/api/saas-pilot/workspace');
   assert(staffCookies.some(cookie => cookie.secure && cookie.httpOnly && cookie.path === '/api/saas-pilot'));
-  console.log(`${brand.label}: browser enquiry, owner approval, assignment, client brief, playbook and export checks passed.`);
+  await page.getByLabel('Follow-up message').fill('Thank you for the enquiry. Would you like more property details?');
+  await page.getByRole('button', { name: 'Submit for review' }).click();
+  await page.getByText('Review status: pending').waitFor();
+  await page.getByRole('button', { name: 'Sign out' }).click();
+  await ownerSignIn(page, brand);
+  await page.getByRole('button', { name: new RegExp(buyer) }).click();
+  await page.getByRole('button', { name: 'Approve draft' }).click();
+  await page.getByRole('button', { name: 'Capture approved follow-up' }).click();
+  await page.getByText(/^Local receipt [a-f0-9]{32}$/).waitFor();
+  console.log(`${brand.label}: browser enquiry, owner approval, assignment, client brief, playbook, export and follow-up capture checks passed.`);
   return record;
 }
 

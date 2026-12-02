@@ -3,7 +3,7 @@ import { POST as logOut } from '@/app/api/portal-auth/logout/route';
 import { POST as signUp } from '@/app/api/portal-auth/signup/route';
 import { agentApi, portalActor } from '@/lib/agentPortalApi';
 import { adminEnquiryWorkspace, agentAccess, AgentError } from '@/lib/agentPropertyStore';
-import { enquiryApi, publicEnquiryApi } from '@/lib/enquiryApi';
+import { enquiryApi, pilotFollowUpApi, publicEnquiryApi } from '@/lib/enquiryApi';
 import { reconcilePilotCrm } from '@/lib/pilotCrm';
 import { privateJson, sameLocalOrigin } from '@/lib/portalAuth';
 import { pilotPlaybook, withPilotOrganization } from '@/lib/portalOrganization';
@@ -62,6 +62,8 @@ async function handle(request: Request, context: Context): Promise<Response> {
     if (operation.length === 2 && area === 'enquiries' && method === 'PATCH') {
       return enquiryApi(request, 'update', id);
     }
+    if (operation.length === 3 && area === 'enquiries' && action === 'follow-up' &&
+      (method === 'GET' || method === 'POST')) return pilotFollowUpApi(request, id);
     if (operation.length === 3 && area === 'enquiries' && action === 'crm' && method === 'POST') {
       try {
         return privateJson(await reconcilePilotCrm(await portalActor(request), id));
