@@ -190,6 +190,8 @@ class Settings(BaseSettings):
     followup_task_path: str | None = Field(default=None, min_length=1, max_length=1000)
     followup_scheduler_enabled: bool = False
     followup_scan_interval_seconds: int = Field(default=60, ge=5, le=3600)
+    action_store_path: str | None = Field(default=None, min_length=1, max_length=1000)
+    action_store_encryption_key: SecretStr | None = None
 
     # --- agents & governance ----------------------------------------------
     agent_default_timeout_seconds: float = 20.0
@@ -240,6 +242,11 @@ class Settings(BaseSettings):
                 "Scheduled follow-up preparation requires FOLLOWUP_TASK_PATH and AGENT_KNOWLEDGE_PATH."
             )
         return self
+
+    @field_validator("action_store_path", mode="before")
+    @classmethod
+    def optional_action_path(cls, value: object) -> object:
+        return None if value == "" else value
 
     @property
     def is_production(self) -> bool:

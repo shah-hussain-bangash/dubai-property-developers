@@ -20,7 +20,7 @@ RUN groupadd --system app && useradd --system --gid app --home /app app
 WORKDIR /app
 COPY --from=builder /wheels /wheels
 RUN pip install /wheels/*.whl && rm -rf /wheels
-RUN mkdir -p /app/agent-knowledge /app/agent-memory /app/followup-tasks && chown app:app /app/agent-knowledge /app/agent-memory /app/followup-tasks
-RUN chmod 700 /app/agent-memory /app/followup-tasks
+RUN mkdir -p /app/agent-knowledge /app/agent-memory /app/followup-tasks /app/agent-actions && chown app:app /app/agent-knowledge /app/agent-memory /app/followup-tasks /app/agent-actions
+RUN chmod 700 /app/agent-memory /app/followup-tasks /app/agent-actions
 USER app
 CMD ["python", "-m", "apps.worker.main"]

@@ -19,6 +19,8 @@ x-app-env: &app-env
   FOLLOWUP_TASK_PATH: /app/followup-tasks/tasks.sqlite3
   FOLLOWUP_SCHEDULER_ENABLED: ${FOLLOWUP_SCHEDULER_ENABLED:-false}
   FOLLOWUP_SCAN_INTERVAL_SECONDS: ${FOLLOWUP_SCAN_INTERVAL_SECONDS:-60}
+  ACTION_STORE_PATH: ${COMPOSE_ACTION_STORE_PATH:-}
+  ACTION_STORE_ENCRYPTION_KEY: ${ACTION_STORE_ENCRYPTION_KEY:-}
 
 services:
   postgres:
@@ -72,6 +74,7 @@ services:
       - agent-knowledge-data:/app/agent-knowledge
       - agent-memory-data:/app/agent-memory
       - followup-task-data:/app/followup-tasks
+      - agent-action-data:/app/agent-actions
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:
@@ -89,6 +92,7 @@ services:
       - agent-knowledge-data:/app/agent-knowledge
       - agent-memory-data:/app/agent-memory
       - followup-task-data:/app/followup-tasks
+      - agent-action-data:/app/agent-actions
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -108,6 +112,7 @@ services:
       - api
 
 volumes:
+  agent-action-data:
   followup-task-data:
   agent-memory-data:
   portal-data:

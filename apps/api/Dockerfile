@@ -23,8 +23,8 @@ RUN pip install /wheels/*.whl && rm -rf /wheels
 # Alembic needs the migration scripts and config on disk.
 COPY alembic.ini ./
 COPY database/migrations ./database/migrations
-RUN mkdir -p /app/agent-knowledge /app/agent-memory /app/followup-tasks && chown app:app /app/agent-knowledge /app/agent-memory /app/followup-tasks
-RUN chmod 700 /app/agent-memory /app/followup-tasks
+RUN mkdir -p /app/agent-knowledge /app/agent-memory /app/followup-tasks /app/agent-actions && chown app:app /app/agent-knowledge /app/agent-memory /app/followup-tasks /app/agent-actions
+RUN chmod 700 /app/agent-memory /app/followup-tasks /app/agent-actions
 USER app
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \

@@ -205,6 +205,20 @@ jobs:
           docker run --rm --network none \
             --mount "type=volume,source=$volume,target=/app/followup-tasks" \
             --entrypoint python dubai-worker-ci -c "import os, stat; from apps.worker.main import run_worker; from workflows.followup_tasks import FollowUpTasks; store = FollowUpTasks('/app/followup-tasks/tasks.sqlite3'); tasks = store.list_tasks('fictional-org'); assert len(tasks) == 1 and tasks[0]['state'] == 'scheduled'; assert store.list_tasks('foreign-org') == []; assert os.getuid() != 0; assert stat.S_IMODE(os.stat('/app/followup-tasks').st_mode) == 0o700; print('Scoped follow-up task survived API-to-worker container replacement')"
+      - name: Verify encrypted approvals across API and worker containers
+        run: |
+          volume=$(docker volume create)
+          trap 'docker volume rm "$volume"' EXIT
+          ACTION_STORE_ENCRYPTION_KEY=$(python -c 'import base64, os; print(base64.urlsafe_b64encode(os.urandom(32)).decode())')
+          export ACTION_STORE_ENCRYPTION_KEY
+          for mode in write read; do
+            image=dubai-api-ci
+            if [ "$mode" = read ]; then image=dubai-worker-ci; fi
+            docker run --rm --network none --env ACTION_STORE_ENCRYPTION_KEY \
+              --mount "type=volume,source=$volume,target=/app/agent-actions" \
+              --mount "type=bind,source=$PWD/scripts/maintenance/check_durable_actions.py,target=/check-actions.py,readonly" \
+              --entrypoint python "$image" /check-actions.py "$mode"
+          done
       - name: Verify container startup and health
         run: |
           docker run --detach --name api-smoke --network none --env ENVIRONMENT=test dubai-api-ci

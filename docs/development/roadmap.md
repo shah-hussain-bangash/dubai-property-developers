@@ -18,8 +18,27 @@
 
 ## Next phase (recommended order)
 
+### SaaS completion checkpoints — 4 December 2026
+
+The hosted application is not yet accepted as a complete SaaS release. Track each
+remaining condition independently; local tests are not hosted acceptance.
+
+| Checkpoint | Current evidence / remaining dependency |
+| --- | --- |
+| Durable approvals and action outcomes | Optional encrypted SQLite storage is implemented for mock integrations, including process restart, restored backup, tenant boundaries and API-to-worker container replacement. See [4 December local verification](../verification/durable-actions-local-2026-12-04.md). Interrupted attempts require review and are never automatically retried. This does not resolve the existing Redis/PostgreSQL recovery handoff gap or validate live provider delivery. |
+| Hosted enquiry-to-owned-client-brief journey | Local portal evidence exists; 36 companion regression tests passed again on 4 December. The previous staging health endpoint timed out during this session. A reachable staging release, confirmed revision and fictional administrator/operators are still required. |
+| Hosted account lifecycle and organization isolation | Local tests exist, but hosted signup/invitation, role changes and account recovery must be accepted on the selected release. Browser portal identity and backend token verification must be checked together. |
+| Hosted per-agent knowledge acceptance | Existing local 13-agent acceptance is historical evidence. Rerun imports, citations, approval withdrawal, source removal and cross-agent/organization refusals on the hosted release. |
+| Provider sandbox acceptance | Requires authorized provider sandbox identities and fictional contacts. Mock approval/outcome persistence does not validate CRM or message delivery, provider reconciliation or deduplication. |
+| Operational recovery and monitoring | Encrypted action backup restoration now has local process evidence. Full-system backup/restore, retention, health alerts and recovery drills remain release conditions. Preserve the private action key separately from its database backup. |
+| Paid SaaS lifecycle | Subscription, billing, cancellation and entitlement behavior require an agreed paid-product scope and sandbox provider configuration. They are not claimed as implemented by this milestone. |
+
+### Remaining implementation work
+
 1. **Persistence wiring:** DB-backed `LeadStore`, `ApprovalStore`, `AuditSink`, `WorkflowRunStore`,
    `ExecutionRecorder`. Redis idempotency and rate limiting in the runtime. `PgVectorStore.upsert`.
+   The optional mock-only encrypted approval/outcome store above is a limited local
+   persistence option, not completion of this production persistence work.
 2. **Authentication:** OIDC/JWT `TokenVerifier`, user and role management, dashboard login.
 3. **LLM provider adapter** + prompt templates + evaluation set for sales drafts (keep approval gating).
 4. **Real embedding provider** + retrieval evaluation thresholds.
