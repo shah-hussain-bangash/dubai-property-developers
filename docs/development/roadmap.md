@@ -20,10 +20,12 @@
 
 ### SaaS completion checkpoints — 4 December 2026
 
-The hosted application is not yet accepted as a complete SaaS release. Track each
-remaining condition independently; local tests are not hosted acceptance.
-The selected product scope is a **portfolio/demo SaaS**. Billing and real-provider
-certification are optional future business extensions, not demo exit conditions.
+The selected product scope is a **local-only portfolio/demo**, confirmed on
+4 December 2026. The [local demo guide](local-demo.md) records the completed local
+milestone, its verified revision and startup/reproduction instructions. Hosting,
+billing and real-provider certification are optional later phases; unavailable
+staging does not block the local handoff. Local evidence remains distinct from
+unverified hosted and production acceptance.
 
 | Checkpoint | Current evidence / remaining dependency |
 | --- | --- |
@@ -35,7 +37,7 @@ certification are optional future business extensions, not demo exit conditions.
 | Operational recovery and monitoring | Encrypted action backup restoration now has local process evidence. Full-system backup/restore, retention, health alerts and recovery drills remain release conditions. Preserve the private action key separately from its database backup. |
 | Paid SaaS lifecycle | Outside the selected portfolio/demo scope. Subscription, billing, cancellation and paid entitlements would require a later product decision and sandbox provider configuration. |
 
-### Remaining implementation work
+### Optional production and business implementation work
 
 1. **Persistence wiring:** DB-backed `LeadStore`, `ApprovalStore`, `AuditSink`, `WorkflowRunStore`,
    `ExecutionRecorder`. Redis idempotency and rate limiting in the runtime. `PgVectorStore.upsert`.

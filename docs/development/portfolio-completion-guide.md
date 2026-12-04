@@ -1,5 +1,25 @@
 # Dubai Property Developers completion guide
 
+## Current completion scope — local only, 4 December 2026
+
+The selected outcome is a **local-only portfolio/demo**, confirmed by the user.
+The [local demo guide](local-demo.md) is the current startup and reproduction
+handoff. The application baseline `b703add6713239e176d8fdb23387158aa6290cd3`
+passed all 12 CI checks. The [fresh HTTP journey](../verification/portfolio-demo-journey-local-2026-12-04.md)
+and [encrypted mock-action recovery](../verification/durable-actions-local-2026-12-04.md)
+provide the current executed local records.
+
+The local milestone is complete at those recorded scopes. Hosted acceptance,
+deployment, billing and real-provider certification are optional later phases;
+unavailable staging no longer blocks this local handoff. Production identity,
+distributed recovery and interface-only capabilities retain their documented
+limitations. This is not full production SaaS approval, a new browser run or a
+decision to merge the PR.
+
+The dated phases below preserve the development history and future release
+conditions. Their historical hosting dependencies do not override the selected
+local-only scope.
+
 Start with a reviewable portfolio release, then verify its demonstration. Live business
 integrations are a later phase. Use fictional records and mock providers throughout
 this plan. Merging and deployment require a separate release decision.

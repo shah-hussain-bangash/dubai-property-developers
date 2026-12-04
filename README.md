@@ -2,7 +2,7 @@
 
 **Portfolio demonstration:** [Capability guide and local walkthrough instructions](docs/case-study/PORTFOLIO_CAPABILITIES.md) · [Seven-step screenshot walkthrough](docs/case-study/portfolio-demo.html).
 
-**Latest candidate acceptance:** [Local browser journey on 26 November 2026](docs/verification/website-operations-local-2026-11-26.md) at revision `0d6f4c4`: one fictional enquiry through consent, assignment and an owned client brief, with cross-operator isolation. All 36 focused checks passed. Hosted staging acceptance remains unverified.
+**Current demo scope — local only:** [Start or reproduce the local portfolio demo](docs/development/local-demo.md). The [4 December HTTP journey](docs/verification/portfolio-demo-journey-local-2026-12-04.md) passed fictional intake, consent, assignment, an owned brief, operator isolation, restart and restored backup. [Earlier browser evidence](docs/verification/website-operations-local-2026-11-26.md) retains its own historical revision. Hosted verification is optional future work for this selected scope.
 
 
 
@@ -14,7 +14,7 @@ A full-stack real estate website and operations portal with a Python API, a Next
 
 
 
-**Live demo:** [Public portfolio website](https://dubai-property-test.duckdns.org/)
+**Demo access:** [Local startup and verification instructions](docs/development/local-demo.md). No current hosted demo or deployment is claimed.
 
 
 
@@ -317,4 +317,3 @@ ESLint 9 is a compatibility step for the current Next.js lint configuration and 
 - [docs/security/README.md](docs/security/README.md): security controls and UAE compliance notes
 
 - [docs/development/integrations.md](docs/development/integrations.md): integration setup
-
