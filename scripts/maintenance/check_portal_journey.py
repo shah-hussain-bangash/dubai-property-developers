@@ -276,7 +276,10 @@ def rehearse(dashboard: Path, check_accounts: bool = False) -> dict[str, Any]:
             assert len(final.get("connectors", [])) == 0 and len(final.get("tasks", [])) == 0
             account_results = None
             if check_accounts:
-                from portal_account_checks import verify_accounts
+                if __package__:
+                    from .portal_account_checks import verify_accounts
+                else:
+                    from portal_account_checks import verify_accounts
 
                 account_results = verify_accounts(
                     call,
