@@ -19,6 +19,8 @@ All **12 checks passed** at that revision in the
 | [Durable mock actions](../verification/durable-actions-local-2026-12-04.md) | 45 focused checks passed, including separate-process execution/replay, restored backup, encryption and blocked retry of unfinished attempts. Network-disabled API/worker replacement passed. |
 | Backend CI | Python 3.15 recorded 2,782 passed, 156 skipped and four existing xfails, with 84.26% coverage. Both Python versions and both database integration jobs succeeded. Skips and xfails are not passes. |
 | [Per-agent source acceptance](../verification/all-agent-knowledge-acceptance-local-2026-11-26.md) | Historical local 13-agent source-format, citation and abstention evidence; its date and tested revision remain explicit. Current CI does not turn that older browser record into a fresh browser run. |
+| [Supplied website checks](../verification/supplied-website-faq-ranking-local-2026-12-04.md) | A later local import exposed a FAQ ranking tie. The fix at `7e51daf30006e148d7e9c92583ab8b856284fcf2` passed 94 focused and 2,790 full local backend tests; actual browser checks confirmed the cited answer and source boundaries. |
+| [Supplied knowledge restore](../verification/supplied-knowledge-restore-local-2026-12-04.md) | A private backup restored the supplied Supervisor page and separate question set; 2/2 checks passed, the other 12 agents and another organization stayed excluded, and active records remained unchanged. This was scripted TestClient verification, not browser or full-system recovery. |
 
 This scope decision changes documentation only. It does not rerun the application,
 replace the recorded revisions, or certify every planned agent capability.
