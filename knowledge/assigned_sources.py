@@ -24,7 +24,7 @@ from core.exceptions.errors import (
     PolicyViolationError,
 )
 from knowledge.ingestion.chunking import chunk_text
-from knowledge.retrieval.source_terms import passage_terms, question_terms
+from knowledge.retrieval.source_terms import has_exact_faq_answer, passage_terms, question_terms
 from schemas.conversations.models import Citation
 
 MAX_SOURCE_CHARS = 200_000
@@ -383,13 +383,15 @@ class AssignedSources:
                 "AND (review_by IS NULL OR review_by>=?) AND (?=0 OR customer_safe=1) ORDER BY id",
                 (tenant, agent, date.today().isoformat(), int(customer)),
             ).fetchall()
-        return self.rank_rows([dict(row) for row in rows], terms)
+        return self.rank_rows([dict(row) for row in rows], terms, question=question)
 
     @staticmethod
-    def rank_rows(rows: list[dict[str, Any]], terms: set[str]) -> list[dict[str, Any]]:
+    def rank_rows(
+        rows: list[dict[str, Any]], terms: set[str], *, question: str = ""
+    ) -> list[dict[str, Any]]:
         if not terms:
             return []
-        ranked: list[dict[str, Any]] = []
+        ranked: list[tuple[bool, dict[str, Any]]] = []
         for row in rows:
             for page_number, page in enumerate(json.loads(row["pages"]), 1):
                 for index, passage in enumerate(chunk_text(page, chunk_size=700, overlap=80)):
@@ -398,21 +400,30 @@ class AssignedSources:
                     if matched < min(2, len(terms)) or score < 0.5:
                         continue
                     ranked.append(
-                        {
-                            "source_id": row["id"],
-                            "title": row["title"],
-                            "uri": row["uri"],
-                            "page": page_number if row["kind"] == "pdf" else None,
-                            "excerpt": passage,
-                            "score": score,
-                            "chunk": index,
-                        }
+                        (
+                            has_exact_faq_answer(passage, question),
+                            {
+                                "source_id": row["id"],
+                                "title": row["title"],
+                                "uri": row["uri"],
+                                "page": page_number if row["kind"] == "pdf" else None,
+                                "excerpt": passage,
+                                "score": score,
+                                "chunk": index,
+                            },
+                        )
                     )
         ranked.sort(
-            key=lambda hit: (-hit["score"], hit["source_id"], hit["page"] or 0, hit["chunk"])
+            key=lambda item: (
+                -item[1]["score"],
+                -item[0],
+                item[1]["source_id"],
+                item[1]["page"] or 0,
+                item[1]["chunk"],
+            )
         )
         selected: list[dict[str, Any]] = []
-        for hit in ranked:
+        for _, hit in ranked:
             if any(s["source_id"] == hit["source_id"] for s in selected):
                 continue
             selected.append(hit)
@@ -537,7 +548,7 @@ class CapturedSources(AssignedSources):
             if (row["review_by"] is None or row["review_by"] >= self.as_of)
             and (not customer or row["customer_safe"] == 1)
         ]
-        return self.rank_rows(eligible, question_terms(question))
+        return self.rank_rows(eligible, question_terms(question), question=question)
 
     def manifest(self) -> dict[str, Any]:
         sources = [
