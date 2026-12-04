@@ -35,7 +35,7 @@ export function TopBar({ navId, navOpen, onToggleNav, menuButtonRef }: TopBarPro
           <BrandMark />
         </span>
         <p className={styles.context}>
-          Admin operations console <span className={styles.region}>Â· Dubai, UAE (GST)</span>
+          Admin operations console <span className={styles.region}>· Dubai, UAE (GST)</span>
         </p>
       </div>
       <div className={styles.right}>

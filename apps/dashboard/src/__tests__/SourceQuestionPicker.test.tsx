@@ -17,7 +17,7 @@ it('browses only on request and choosing a question does not send an answer requ
  fireEvent.click(await screen.findByRole('button',{name:choice.question}));
  expect(onChoose).toHaveBeenCalledWith(choice.question);expect(request).toHaveBeenCalledTimes(1);
  expect(request).toHaveBeenCalledWith('/documents/source-questions?audience=staff',{},expect.any(AbortSignal));
- expect(screen.getByText('Own PDF Â· Page 2')).toBeVisible();
+ expect(screen.getByText('Own PDF · Page 2')).toBeVisible();
 });
 it('uses customer eligibility and rejects a staff response in customer mode',async()=>{
  render(<SourceQuestionPicker agent="documents" audience="customer" disabled={false} onChoose={vi.fn()}/>);

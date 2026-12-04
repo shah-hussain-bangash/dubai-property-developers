@@ -18,7 +18,7 @@
 
 ## Next phase (recommended order)
 
-### SaaS completion checkpoints â€” 4 December 2026
+### SaaS completion checkpoints — 4 December 2026
 
 The selected product scope is a **local-only portfolio/demo**, confirmed on
 4 December 2026. The [local demo guide](local-demo.md) records the completed local

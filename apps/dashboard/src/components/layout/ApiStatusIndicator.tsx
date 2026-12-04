@@ -7,10 +7,10 @@ import { StatusBadge } from '@/components/ui/StatusBadge';
 export function ApiStatusIndicator() {
   const { status, health, readiness } = useApiHealth();
 
-  let label = 'Checking APIâ€¦';
+  let label = 'Checking API…';
   let title = 'Checking the API connection and required services.';
   if (status === 'online' && health) {
-    label = `API online Â· v${health.version}`;
+    label = `API online · v${health.version}`;
     title = readiness?.status === 'ready' ? 'The API responds and required service checks passed.'
       : readiness?.status === 'degraded' ? 'The API responds. Service checks are not enabled for this workspace.'
       : readiness?.status === 'not_ready' ? 'The API responds, but a required service is unavailable.'

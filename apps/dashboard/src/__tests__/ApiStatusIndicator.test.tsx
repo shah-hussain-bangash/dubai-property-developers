@@ -17,7 +17,7 @@ it.each([
 ])('shows liveness separately from service checks (%s)',async(body,status,label,tone)=>{
   setup(body,Number(status));render(<ApiStatusIndicator/>);
   const badge=await screen.findByText(String(label));expect(badge).toHaveAttribute('data-tone',tone);
-  expect(screen.getByText('API online Â· v0.1.0')).toBeVisible();
+  expect(screen.getByText('API online · v0.1.0')).toBeVisible();
   expect(screen.getByRole('status')).toHaveAttribute('aria-atomic','true');
   expect(screen.queryByText(/private upstream failure/)).not.toBeInTheDocument();
 });

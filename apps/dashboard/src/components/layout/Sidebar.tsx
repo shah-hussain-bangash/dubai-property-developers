@@ -22,7 +22,7 @@ export function Sidebar({ id, pathname, open, onClose, panelRef, closeButtonRef,
   return (
     <aside ref={panelRef} id={id} className={cx(styles.sidebar, open && styles.open)} role={modal ? 'dialog' : undefined} aria-modal={modal ? true : undefined} aria-label={modal ? 'Main navigation menu' : 'Primary'}>
       <div className={styles.brandRow}>
-        <Link href="/overview" className={styles.brandLink} aria-label="Dubai Real Estate AI â€” Overview" onClick={onClose}>
+        <Link href="/overview" className={styles.brandLink} aria-label="Dubai Real Estate AI — Overview" onClick={onClose}>
           <BrandMark />
         </Link>
         <button ref={closeButtonRef} type="button" className={cx('btn btn-ghost', styles.closeButton)} onClick={onClose} aria-label="Close navigation">
@@ -42,7 +42,7 @@ export function Sidebar({ id, pathname, open, onClose, panelRef, closeButtonRef,
                 return (
                   <li key={item.href}>
                     {item.planned ? (
-                      <span className={cx(styles.link, styles.planned)} aria-disabled="true" title="Planned feature â€” development coming later">
+                      <span className={cx(styles.link, styles.planned)} aria-disabled="true" title="Planned feature — development coming later">
                         <NavIcon name={item.icon} />
                         <span className={styles.plannedLabel}>{item.label}</span>
                         <span className={styles.plannedBadge}>Planned</span>

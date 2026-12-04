@@ -25,7 +25,7 @@ All **12 checks passed** at that revision in the
 This scope decision changes documentation only. It does not rerun the application,
 replace the recorded revisions, or certify every planned agent capability.
 
-### Later local account acceptance â€” 4 December 2026
+### Later local account acceptance — 4 December 2026
 
 The [account lifecycle evidence](../verification/portal-accounts-local-2026-12-04.json)
 records a fresh disposable HTTP run of registration, pending access, Admin approval,
@@ -36,7 +36,7 @@ run or hosted identity acceptance. Email recovery returned the expected unconfig
 response; successful email delivery was tested only with mocked provider responses
 in the automated tests.
 
-### Knowledge recovery rehearsal â€” 4 December 2026
+### Knowledge recovery rehearsal — 4 December 2026
 
 The [knowledge recovery evidence](../verification/knowledge-database-restore-local-2026-12-04.json)
 records a disposable SQLite backup/restore across all 13 agents in two fictional

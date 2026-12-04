@@ -23,10 +23,10 @@ export function SourceQuestionPicker({agent,audience,disabled,onChoose,draft='',
   }catch(e){if(!controller.signal.aborted)setError((e as Error).message);}
   finally{clearTimeout(timeout);if(active.current===controller){active.current=null;setLoading(false);}}
  }
- return <section aria-label="Questions from assigned sources"><button type="button" className="btn" disabled={disabled||loading} onClick={()=>void load()}>{loading?'Loading source questionsâ€¦':'Browse source questions'}</button>
+ return <section aria-label="Questions from assigned sources"><button type="button" className="btn" disabled={disabled||loading} onClick={()=>void load()}>{loading?'Loading source questions…':'Browse source questions'}</button>
  {suggestionsEnabled&&audience==='staff'&&<button type="button" className="btn" disabled={disabled||loading||draft.trim().length<3} onClick={()=>void load(true)}>Find questions for this draft</button>}
  {error&&<p role="alert">{error}</p>}
  {questions&&<><p>Choose a question your sources cover. This replaces your draft; review it before asking. These choices do not answer your original question.</p>
- {!questions.length?<p>No explicit FAQ questions were found in this agentâ€™s eligible sources. Add relevant material or ask about its saved text.</p>:<ul>{questions.map(item=><li key={item.question}><button type="button" className="btn" disabled={disabled} onClick={()=>onChoose(item.question)}>{item.question}</button><p>{item.title}{item.page?' Â· Page '+item.page:''}</p></li>)}</ul>}</>}
+ {!questions.length?<p>No explicit FAQ questions were found in this agent’s eligible sources. Add relevant material or ask about its saved text.</p>:<ul>{questions.map(item=><li key={item.question}><button type="button" className="btn" disabled={disabled} onClick={()=>onChoose(item.question)}>{item.question}</button><p>{item.title}{item.page?' · Page '+item.page:''}</p></li>)}</ul>}</>}
  </section>;
 }
