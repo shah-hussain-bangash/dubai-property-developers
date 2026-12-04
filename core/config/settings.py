@@ -185,6 +185,11 @@ class Settings(BaseSettings):
     knowledge_stale_after_days: int = 180
     # Enables durable owner-supplied knowledge; None keeps explicit demo fixtures.
     agent_knowledge_path: str | None = Field(default=None, min_length=1, max_length=1000)
+    # Optional local-only FAQ ordering. This never answers a question or sends a reply.
+    local_faq_suggestions_python: str | None = Field(default=None, min_length=1, max_length=1000)
+    local_faq_suggestions_model_path: str | None = Field(
+        default=None, min_length=1, max_length=1000
+    )
     # None retains process-local conversation history/state; a path enables SQLite.
     agent_memory_path: str | None = Field(default=None, min_length=1, max_length=1000)
     followup_task_path: str | None = Field(default=None, min_length=1, max_length=1000)

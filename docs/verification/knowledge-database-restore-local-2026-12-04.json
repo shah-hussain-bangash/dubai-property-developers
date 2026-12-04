@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-04",
+  "scope": "local portfolio/demo only",
+  "change": "Added a reusable fictional knowledge database recovery rehearsal, three regression tests and reproduction instructions. No application runtime or current demo records changed.",
+  "revision": "Local snapshot without .git metadata; changed-file SHA256 values identify the reviewed files.",
+  "sha256": {
+    "scripts/maintenance/check_knowledge_restore.py": "6dbc0713efb9d4bb469e4c504245326fe1f3a9eb839f658b394d1197c5b0b23d",
+    "tests/security/test_knowledge_database_restore.py": "5cc03341d2d4433803bc91ac92e44f55e8c440845113ff2b8f3be445acade13c",
+    "docs/development/local-demo.md": "beff7b0fc5a1a70a69e197cc25980e354e81ce74aaafe89eaf29257c033796e1",
+    "docs/development/roadmap.md": "b866ad83abc8099f3a7d9c62f6e8c5c1701efe2078c40e318d59145f58d98dd8"
+  },
+  "rehearsal": {
+    "environment": "disposable-local; fictional extracted-page fixtures, not PDF parser acceptance",
+    "agents": 13,
+    "organizations": 2,
+    "scopes_checked": 26,
+    "source_rows_restored": 78,
+    "review_events_restored": 78,
+    "saved_question_sets_restored": 52,
+    "saved_evaluation_runs_restored": 52,
+    "evaluation_checks_rerun_passed": 104,
+    "snapshot_from_uncheckpointed_wal": "passed",
+    "sqlite_integrity": "passed",
+    "all_four_tables_restored_exactly": "passed",
+    "source_citations_and_pages": "passed",
+    "withdrawn_customer_access_stays_blocked": "passed",
+    "expired_and_deleted_sources_stay_unavailable": "passed",
+    "review_history_preserved": "passed",
+    "evaluation_data_not_retrieved_as_knowledge": "passed",
+    "cross_agent_and_organization_refusals": "passed",
+    "later_live_changes_excluded": "passed",
+    "backup_sha256": "0400e123f8f13134616ccceae925f68659f788fd017d67610d6fe817d80e601e",
+    "live_demo_modified": false,
+    "external_actions": 0,
+    "limits": [
+      "Only knowledge SQLite recovery was checked, not full-system or hosted recovery.",
+      "Restoration represents the backup cutoff. Later deletions or revocations are absent; reconcile these before using any restored database actively.",
+      "No live database or interactive demo was read or replaced."
+    ]
+  },
+  "focused_pytest": {
+    "tests": 134,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "new_regression_tests": 3,
+  "lint": "passed",
+  "format_check": "passed",
+  "type_check": "passed for the new helper",
+  "automated_checks": [
+    "All-agent backup/restore with committed WAL records, table equality and integrity checks",
+    "Source citations, withdrawal/expiry/deletion and cross-owner refusals after restore",
+    "Saved question/evaluation records preserved separately and 104 checks rerun",
+    "Refusal to reuse an existing work directory",
+    "Actual command-line subprocess exits successfully after removing its temporary databases",
+    "Existing saved-question, evaluation-history, source-review-history and source-bound-approval tests"
+  ],
+  "manual_checks": [],
+  "planned_checks": [
+    "Full-system recovery, hosted release recovery and live consent reconciliation remain outside this rehearsal."
+  ],
+  "commands": [
+    "python scripts/maintenance/check_knowledge_restore.py --temporary-parent <existing writable directory> --output <evidence.json>",
+    "python -m pytest tests/security/test_knowledge_database_restore.py tests/security/test_saved_question_library.py tests/security/test_saved_evaluation_runs.py tests/security/test_source_review_history.py tests/security/test_source_bound_approvals.py -q --basetemp=<new writable directory>",
+    "python -m ruff check scripts/maintenance/check_knowledge_restore.py tests/security/test_knowledge_database_restore.py",
+    "python -m mypy scripts/maintenance/check_knowledge_restore.py --follow-imports=silent"
+  ],
+  "development_findings": [
+    "Initial CLI cleanup failed on Windows because a fixture SQLite connection was not explicitly closed. Fixed with closing() and covered by a subprocess cleanup test.",
+    "After that fix, the fixture WAL assertion exposed that no final uncheckpointed write was guaranteed. The rehearsal now commits a final fixture update through its held connection before taking the snapshot. Final CLI and regression run passed."
+  ],
+  "warnings": [
+    "Existing Starlette TestClient/httpx deprecation warning."
+  ],
+  "github_updated": false,
+  "deployed": false,
+  "current_demo_modified": false,
+  "automatic_semantic_answers_enabled": false
+}

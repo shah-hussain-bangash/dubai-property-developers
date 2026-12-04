@@ -24,7 +24,14 @@ from core.exceptions.errors import (
     PolicyViolationError,
 )
 from knowledge.ingestion.chunking import chunk_text
-from knowledge.retrieval.source_terms import has_exact_faq_answer, passage_terms, question_terms
+from knowledge.retrieval.action_intents import has_requested_action_terms
+from knowledge.retrieval.faq_evidence import faq_evidence_sections
+from knowledge.retrieval.source_terms import (
+    has_exact_faq_answer,
+    passage_terms,
+    question_terms,
+    source_faq_questions,
+)
 from schemas.conversations.models import Citation
 
 MAX_SOURCE_CHARS = 200_000
@@ -385,6 +392,54 @@ class AssignedSources:
             ).fetchall()
         return self.rank_rows([dict(row) for row in rows], terms, question=question)
 
+    def source_questions(
+        self, tenant: str, agent: str, *, customer: bool = False
+    ) -> list[dict[str, Any]]:
+        """Browse explicit source questions under the same ownership/access rules.
+
+        No evaluation set, model, network search or question rewriting is used.
+        Round-robin sources so one long FAQ cannot hide another source's question.
+        """
+        with closing(self._connect()) as db:
+            rows = db.execute(
+                "SELECT id,title,kind,pages FROM agent_sources WHERE tenant=? AND agent=? "
+                "AND (review_by IS NULL OR review_by>=?) AND (?=0 OR customer_safe=1) ORDER BY id",
+                (tenant, agent, date.today().isoformat(), int(customer)),
+            ).fetchall()
+        candidates: list[list[dict[str, Any]]] = []
+        for row in rows:
+            questions = []
+            for page_number, page in enumerate(json.loads(row["pages"]), 1):
+                for question in source_faq_questions(page):
+                    questions.append(
+                        {
+                            "question": question,
+                            "source_id": row["id"],
+                            "title": row["title"],
+                            "page": page_number if row["kind"] == "pdf" else None,
+                        }
+                    )
+                    if len(questions) == 12:
+                        break
+                if len(questions) == 12:
+                    break
+            candidates.append(questions)
+        selected = []
+        seen = set()
+        for index in range(12):
+            for questions in candidates:
+                if index >= len(questions):
+                    continue
+                item = questions[index]
+                key = " ".join(item["question"].casefold().split())
+                if key in seen:
+                    continue
+                seen.add(key)
+                selected.append(item)
+                if len(selected) == 12:
+                    return selected
+        return selected
+
     @staticmethod
     def rank_rows(
         rows: list[dict[str, Any]], terms: set[str], *, question: str = ""
@@ -395,20 +450,32 @@ class AssignedSources:
         for row in rows:
             for page_number, page in enumerate(json.loads(row["pages"]), 1):
                 for index, passage in enumerate(chunk_text(page, chunk_size=700, overlap=80)):
-                    matched = len(terms & passage_terms(passage))
-                    score = matched / len(terms)
-                    if matched < min(2, len(terms)) or score < 0.5:
+                    best: tuple[float, bool] | None = None
+                    for section in faq_evidence_sections(passage):
+                        if not has_requested_action_terms(question, section.answer_text):
+                            continue
+                        matched = len(terms & passage_terms(section.text))
+                        score = matched / len(terms)
+                        if matched < min(2, len(terms)) or score < 0.5:
+                            continue
+                        exact = bool(section.question) and has_exact_faq_answer(
+                            f"{section.question}\n{section.answer_text}", question
+                        )
+                        candidate = (score, exact)
+                        if best is None or candidate > best:
+                            best = candidate
+                    if best is None:
                         continue
                     ranked.append(
                         (
-                            has_exact_faq_answer(passage, question),
+                            best[1],
                             {
                                 "source_id": row["id"],
                                 "title": row["title"],
                                 "uri": row["uri"],
                                 "page": page_number if row["kind"] == "pdf" else None,
                                 "excerpt": passage,
-                                "score": score,
+                                "score": best[0],
                                 "chunk": index,
                             },
                         )

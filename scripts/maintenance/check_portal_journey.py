@@ -23,7 +23,7 @@ from typing import Any
 import httpx
 
 
-def rehearse(dashboard: Path) -> dict[str, Any]:
+def rehearse(dashboard: Path, check_accounts: bool = False) -> dict[str, Any]:
     manifest = json.loads((dashboard / "package.json").read_text(encoding="utf-8"))
     if manifest.get("name") != "@dubai-real-estate-ai/dashboard":
         raise ValueError("Choose the Dubai dashboard checkout.")
@@ -161,6 +161,10 @@ def rehearse(dashboard: Path) -> dict[str, Any]:
                     status=201,
                 )
                 call(person, "POST", "/api/agent-portal/access", {})
+                if check_accounts:
+                    pending = call(person, "GET", "/api/agent-portal/workspace")
+                    assert pending["access"] == "pending"
+                    assert all(pending[key] == [] for key in ("enquiries", "clients", "properties"))
             members = call(admin, "GET", "/api/agent-portal/admin")["members"]
             ids = {member["name"]: member["id"] for member in members}
             for identity in ids.values():
@@ -270,6 +274,26 @@ def rehearse(dashboard: Path) -> dict[str, Any]:
             verify_visibility()
             final = json.loads((restored / "agent-portal.json").read_text(encoding="utf-8"))
             assert len(final.get("connectors", [])) == 0 and len(final.get("tasks", [])) == 0
+            account_results = None
+            if check_accounts:
+                from portal_account_checks import verify_accounts
+
+                account_results = verify_accounts(
+                    call,
+                    client,
+                    admin,
+                    alpha,
+                    beta,
+                    visitor,
+                    ids["Fictional Operator Alpha"],
+                    password,
+                )
+                verify_visibility()
+                stop()
+                start(restored)
+                verify_visibility()
+                account_results["rotated_session_and_owned_brief_after_restart"] = "passed"
+                account_results["pending_approval_exposes_no_workspace_records"] = "passed"
             return {
                 "environment": "disposable-local",
                 "method": "real Next.js HTTP routes; no browser automation",
@@ -288,6 +312,7 @@ def rehearse(dashboard: Path) -> dict[str, Any]:
                 "quiesced_backup_restore": "passed",
                 "external_actions": 0,
                 "backend_agent_integration_tested": False,
+                **({"account_lifecycle": account_results} if check_accounts else {}),
             }
         finally:
             stop()
@@ -300,8 +325,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dashboard", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--check-accounts", action="store_true")
     args = parser.parse_args()
-    evidence = rehearse(args.dashboard.resolve())
+    evidence = rehearse(args.dashboard.resolve(), check_accounts=args.check_accounts)
     args.output.write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
     print("Fictional local HTTP enquiry, ownership, restart and restore checks passed.")
 

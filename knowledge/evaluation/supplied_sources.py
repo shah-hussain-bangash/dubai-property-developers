@@ -44,7 +44,13 @@ def evaluate_sources(
         passed = (
             not answer["answered"]
             if case.expectation == "no_answer"
-            else any(case.expected_excerpt in source["excerpt"] for source in answer["sources"])
+            else case.expected_excerpt is not None
+            and any(
+                # PDF wrapping changes whitespace, not the cited words. Compare
+                # each excerpt independently and preserve its original text.
+                " ".join(case.expected_excerpt.split()) in " ".join(source["excerpt"].split())
+                for source in answer["sources"]
+            )
         )
         results.append({"id": case.id, "passed": passed, "answer": answer})
     passed_count = sum(result["passed"] for result in results)

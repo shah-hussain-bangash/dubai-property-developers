@@ -3,12 +3,13 @@ import {getApiBaseUrl,getApiCredentials} from '@/lib/config';
 const NO_SOURCE_ANSWER="I could not find an answer in this agent's supplied sources. Add a relevant source or ask a more specific question.";
 
 export type KnowledgeAgent={id:string;name:string;status:string};
-export type KnowledgeWorkspace={configured:boolean;agents:KnowledgeAgent[]};
+export type KnowledgeWorkspace={configured:boolean;agents:KnowledgeAgent[];suggestions_available?:boolean};
 export function parseKnowledgeWorkspace(value:unknown):KnowledgeWorkspace{
  const invalid=()=>Error('The knowledge workspace response could not be verified. Retry loading it.');
  if(!value||typeof value!=='object')throw invalid();
  const workspace=value as KnowledgeWorkspace;
  if(typeof workspace.configured!=='boolean'||!Array.isArray(workspace.agents))throw invalid();
+ if(workspace.suggestions_available!==undefined&&typeof workspace.suggestions_available!=='boolean')throw invalid();
  const ids=new Set<string>();
  for(const agent of workspace.agents){if(!agent||typeof agent.id!=='string'||!/^[A-Za-z0-9_-]{1,100}$/.test(agent.id)||ids.has(agent.id)||typeof agent.name!=='string'||!agent.name.trim()||agent.name.length>200)throw invalid();ids.add(agent.id);}
  return workspace;

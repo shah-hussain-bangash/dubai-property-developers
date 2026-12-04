@@ -1,0 +1,227 @@
+{
+  "date": "2026-12-04",
+  "environment": "local only, fictional evaluation data",
+  "change": "Rank existing source questions by the equal mean of draft-to-question and draft-to-question-plus-own-passage cosine similarity. Source passages remain isolated by FAQ, agent and tenant. Suggestions never generate or send answers.",
+  "selection_protocol": "Three predefined variants compared on 52 development queries. Equal weighting selected before reading the separate frozen 52-query holdout. No tuning after holdout. Same 52 fictional source passages used for both sets.",
+  "model": "Existing cached all-MiniLM-L6-v2 ONNX, pinned d13954661f83248295ba75c1ed411eef3b7b936e; no training or download.",
+  "offline_comparison": {
+    "development": {
+      "question_only": {
+        "first_choice": 46,
+        "top_three": 51,
+        "total": 52
+      },
+      "context_only": {
+        "first_choice": 49,
+        "top_three": 52,
+        "total": 52
+      },
+      "equal_question_context": {
+        "first_choice": 50,
+        "top_three": 52,
+        "total": 52
+      }
+    },
+    "holdout": {
+      "question_only": {
+        "first_choice": 48,
+        "top_three": 52,
+        "total": 52
+      },
+      "equal_question_context": {
+        "first_choice": 50,
+        "top_three": 52,
+        "total": 52
+      }
+    }
+  },
+  "actual_application_model_tests": {
+    "development": {
+      "total": 52,
+      "ranked_first": 50,
+      "ranked_top_three": 52,
+      "guided_answers_and_owner_checks_passed": 52,
+      "remaining_not_first": [
+        {
+          "case_id": "followup-4",
+          "agent": "followup",
+          "expected_rank": 2
+        },
+        {
+          "case_id": "documents-3",
+          "agent": "documents",
+          "expected_rank": 3
+        }
+      ]
+    },
+    "holdout": {
+      "total": 52,
+      "ranked_first": 50,
+      "ranked_top_three": 52,
+      "guided_answers_and_owner_checks_passed": 52,
+      "remaining_not_first": [
+        {
+          "case_id": "lead_intake-1-holdout",
+          "agent": "lead_intake",
+          "expected_rank": 2
+        },
+        {
+          "case_id": "property_recommendation-4-holdout",
+          "agent": "property_recommendation",
+          "expected_rank": 2
+        }
+      ]
+    }
+  },
+  "tests": {
+    "tests.xml": {
+      "tests": 134,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "worker-tests.xml": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "total_pytest_passed": 135,
+  "lint": "passed",
+  "type_check": "passed for both modified application modules",
+  "live_demo": {
+    "date": "2026-12-04",
+    "environment": "local only",
+    "sources_preserved": 14,
+    "customer_eligible": 0,
+    "guided_flows_passed": 13,
+    "original_checks_passed": 26,
+    "automatic_paraphrases_passed": 5,
+    "results": [
+      {
+        "agent": "supervisor",
+        "guided_flow_passed": true,
+        "original_checks_passed": 2,
+        "expected_source_question_rank": 1,
+        "automatic_paraphrase_passed": false
+      },
+      {
+        "agent": "lead_intake",
+        "guided_flow_passed": true,
+        "original_checks_passed": 2,
+        "expected_source_question_rank": 1,
+        "automatic_paraphrase_passed": false
+      },
+      {
+        "agent": "qualification",
+        "guided_flow_passed": true,
+        "original_checks_passed": 2,
+        "expected_source_question_rank": 1,
+        "automatic_paraphrase_passed": true
+      },
+      {
+        "agent": "property_recommendation",
+        "guided_flow_passed": true,
+        "original_checks_passed": 2,
+        "expected_source_question_rank": 1,
+        "automatic_paraphrase_passed": false
+      },
+      {
+        "agent": "sales_conversation",
+        "guided_flow_passed": true,
+        "original_checks_passed": 2,
+        "expected_source_question_rank": 1,
+        "automatic_paraphrase_passed": false
+      },
+      {
+        "agent": "followup",
+        "guided_flow_passed": true,
+        "original_checks_passed": 2,
+        "expected_source_question_rank": 1,
+        "automatic_paraphrase_passed": true
+      },
+      {
+        "agent": "crm",
+        "guided_flow_passed": true,
+        "original_checks_passed": 2,
+        "expected_source_question_rank": 1,
+        "automatic_paraphrase_passed": true
+      },
+      {
+        "agent": "email",
+        "guided_flow_passed": true,
+        "original_checks_passed": 2,
+        "expected_source_question_rank": 1,
+        "automatic_paraphrase_passed": true
+      },
+      {
+        "agent": "whatsapp",
+        "guided_flow_passed": true,
+        "original_checks_passed": 2,
+        "expected_source_question_rank": 1,
+        "automatic_paraphrase_passed": true
+      },
+      {
+        "agent": "voice",
+        "guided_flow_passed": true,
+        "original_checks_passed": 2,
+        "expected_source_question_rank": 1,
+        "automatic_paraphrase_passed": false
+      },
+      {
+        "agent": "marketing",
+        "guided_flow_passed": true,
+        "original_checks_passed": 2,
+        "expected_source_question_rank": 1,
+        "automatic_paraphrase_passed": false
+      },
+      {
+        "agent": "documents",
+        "guided_flow_passed": true,
+        "original_checks_passed": 2,
+        "expected_source_question_rank": 1,
+        "automatic_paraphrase_passed": false
+      },
+      {
+        "agent": "analytics",
+        "guided_flow_passed": true,
+        "original_checks_passed": 2,
+        "expected_source_question_rank": 1,
+        "automatic_paraphrase_passed": false
+      }
+    ]
+  },
+  "automatic_semantic_answers_enabled": false,
+  "github_updated": false,
+  "deployed": false,
+  "revision": "Local source snapshot without .git; exact changed-file SHA256 values below identify the reviewed state.",
+  "sha256": {
+    "knowledge/retrieval/question_suggestions.py": "65fa85a437340e7a87bdc6d3a587416be9e575f228ab68b46ae589187e0b4e99",
+    "knowledge/retrieval/question_similarity_worker.py": "0ad1df347e5ad072d8e4965f7c433428bb0482d9259327f801c2deafd66e7d6b",
+    "tests/unit/test_local_question_suggestions.py": "7bd9aee420d62dbb3ee00a1dc96eb074f150c37032eb7a9b2656f9e7ee92d991",
+    "tests/evaluations/test_question_suggestions_multichoice.py": "6eab5a502431eccbae5aca597c35b66d4cc4fdea97715c1588d42d93867dbedc",
+    "tests/evaluations/data/question_suggestions_holdout.json": "d9c65b5824748e6192b680adfd34de9041aea059abeb77e7ef66572cd1102008"
+  },
+  "limits": [
+    "Two intended questions in each 52-query set did not rank first. Manual source selection remains required.",
+    "These fixed fictional sets are limited ranking evidence, not production or multilingual accuracy. Unicode payload acceptance is a transport check only.",
+    "Automatic paraphrase matching remains 5/13 in the interactive demo.",
+    "Initial pytest attempt failed during temporary-folder setup; rerun with a unique workspace temporary folder passed.",
+    "One dependency deprecation warning remains from Starlette TestClient/httpx."
+  ],
+  "reproduction": {
+    "setup": "Use the existing optional local model environment and cached model. Do not ingest evaluation JSON as source knowledge.",
+    "focused_command": "python -m pytest tests/unit/test_local_question_suggestions.py tests/unit/test_source_question_picker.py tests/unit/test_faq_evidence_isolation.py tests/unit/test_supplied_action_intents.py tests/security/test_saved_question_library.py tests/evaluations/test_question_suggestions_multichoice.py -q --basetemp=<new writable temporary directory>",
+    "optional_environment": [
+      "LOCAL_FAQ_RANKING_TEST_PYTHON=<absolute optional-model-python path>",
+      "LOCAL_FAQ_RANKING_TEST_MODEL=<absolute cached-model directory>"
+    ],
+    "manual_steps": [
+      "Open http://localhost:3137/knowledge after admin sign-in.",
+      "Choose an agent, enter a draft question, and select Find questions for this draft.",
+      "Choose the appropriate existing source question; explicitly request an answer.",
+      "Check the cited source belongs to that agent. Suggestions alone must not answer or send anything."
+    ]
+  }
+}

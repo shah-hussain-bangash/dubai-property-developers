@@ -25,6 +25,35 @@ _FORMS = (
     "villa villas",
     "enquiry enquiries inquiry inquiries",
     "cancelled canceled",
+    # Explicit grammatical forms only. Unknown query terms still count toward
+    # the coverage threshold; no semantic synonyms or generated facts are added.
+    "agency agencies",
+    "agent agents",
+    "investor investors",
+    "project projects",
+    "venture ventures",
+    "owner owners",
+    "client clients",
+    "agreement agreements",
+    "reservation reservations",
+    "property properties",
+    "category categories",
+    "listing listings",
+    "channel channels",
+    "update updates",
+    "newsletter newsletters",
+    "calculator calculators",
+    "budget budgets",
+    "amount amounts",
+    "partner partners",
+    "opportunity opportunities",
+    "route routes",
+    "contact contacts",
+    "subscriber subscribers",
+    "describe describes described describing",
+    "introduce introduces introduced introducing",
+    "register registers registered registering",
+    "receive receives received receiving",
 )
 _CANONICAL = {word: group.split()[0] for group in _FORMS for word in group.split()}
 _QUESTION_PREFIXES = sorted(
@@ -60,7 +89,45 @@ def question_terms(text: str) -> set[str]:
         if tuple(words[: len(prefix)]) == prefix:
             words = words[len(prefix) :]
             break
+    # A leading interrogative must not help a different FAQ meet the match
+    # threshold (e.g. "how ... delete a photograph" vs "how ... delete a client").
+    if words and words[0] == "how":
+        words = words[1:]
     return {_CANONICAL.get(word, word) for word in words}
+
+
+def source_faq_questions(text: str) -> list[str]:
+    """Read up to 12 explicit English FAQ headings with following source text.
+
+    This is a browsing aid, not a question rewrite or relevance judgment. Join
+    a few physical PDF lines but never combine two separate question headings.
+    """
+    starts = re.compile(
+        r"^(what|which|who|why|when|where|how|can|could|does|do|is|are|will|would)\b", re.I
+    )
+    marks = ("?", "\uff1f", "\u061f")
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    found: list[str] = []
+    for index, line in enumerate(lines):
+        if not starts.match(line):
+            continue
+        pieces = []
+        for offset in range(index, min(index + 4, len(lines))):
+            part = lines[offset]
+            if offset != index and starts.match(part):
+                break
+            pieces.append(part)
+            question = " ".join(pieces)
+            if len(question) > 1000:
+                break
+            if part.endswith(marks):
+                following = lines[offset + 1] if offset + 1 < len(lines) else ""
+                if following and not following.endswith(marks) and not starts.match(following):
+                    found.append(question)
+                break
+        if len(found) == 12:
+            break
+    return found
 
 
 def has_exact_faq_answer(passage: str, question: str) -> bool:

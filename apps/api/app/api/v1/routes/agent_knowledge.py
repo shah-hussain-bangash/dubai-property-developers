@@ -21,6 +21,7 @@ from knowledge.evaluation.history import EvaluationRuns
 from knowledge.evaluation.saved_sets import SavedQuestionSets, SavedSetInput
 from knowledge.evaluation.supplied_sources import EvaluationSet, evaluate_sources
 from knowledge.ingestion.assigned_inputs import MAX_IMPORT_BYTES, extract_input, import_website
+from knowledge.retrieval.question_suggestions import suggest_source_questions, suggestions_available
 from workflows.runtime import PlatformRuntime
 
 
@@ -107,6 +108,7 @@ async def agent_sources_index(
 ) -> dict[str, Any]:
     return {
         "configured": runtime.assigned_sources is not None,
+        "suggestions_available": suggestions_available(runtime.settings),
         "agents": [
             {
                 "id": a,
@@ -139,6 +141,45 @@ async def list_sources(
     return {
         "agent_id": agent,
         "sources": await asyncio.to_thread(store.list_sources, principal.tenant_id, agent),
+    }
+
+
+@router.get("/{agent}/source-questions")
+async def browse_source_questions(
+    agent: str,
+    audience: Literal["staff", "customer"] = "staff",
+    runtime: PlatformRuntime = Depends(get_runtime),
+    principal: Principal = Depends(require_permission(Permission.KNOWLEDGE_READ)),
+) -> dict[str, Any]:
+    store = source_store(runtime, agent)
+    questions = await asyncio.to_thread(
+        store.source_questions, principal.tenant_id, agent, customer=audience == "customer"
+    )
+    return {"agent_id": agent, "audience": audience, "questions": questions}
+
+
+@router.post("/{agent}/source-question-suggestions")
+async def source_question_suggestions(
+    agent: str,
+    body: Question,
+    runtime: PlatformRuntime = Depends(get_runtime),
+    principal: Principal = Depends(require_permission(Permission.KNOWLEDGE_READ)),
+) -> dict[str, Any]:
+    store = source_store(runtime, agent)
+    if body.audience != "staff":
+        raise DomainValidationError(
+            "Question suggestions are available in staff preview only. Use Browse source questions for customer preview."
+        )
+    questions = await asyncio.to_thread(
+        suggest_source_questions, store, principal.tenant_id, agent, body.question, runtime.settings
+    )
+    return {
+        "agent_id": agent,
+        "audience": "staff",
+        "questions": questions,
+        "suggestions_only": True,
+        "sent": False,
+        "method": "local-question-ranking",
     }
 
 

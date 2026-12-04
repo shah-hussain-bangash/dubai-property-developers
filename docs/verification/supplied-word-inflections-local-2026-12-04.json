@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-04",
+  "environment": "local only",
+  "base_backend_revision": "7e51daf30006e148d7e9c92583ab8b856284fcf2",
+  "revision": "uncommitted local patch",
+  "change": "Explicit grammatical forms in supplied-source matching; unknown terms and original thresholds retained. No synonym/model fallback.",
+  "changed_files": [
+    "knowledge/retrieval/source_terms.py",
+    "tests/unit/test_supplied_word_inflections.py",
+    "knowledge/evaluation/supplied_sources.py",
+    "tests/unit/test_supplied_evaluation_whitespace.py"
+  ],
+  "before_new_regression_tests": {
+    "failed": 10,
+    "passed": 8
+  },
+  "focused_tests": {
+    "passed": 158,
+    "failed": 0,
+    "warning": "Existing Starlette/httpx deprecation warning."
+  },
+  "lint": "passed",
+  "original_pdf_checks": {
+    "passed": 26,
+    "total": 26
+  },
+  "customer_exclusion": {
+    "passed": 13,
+    "total": 13
+  },
+  "broader_before": {
+    "paraphrase": {
+      "passed": 4,
+      "total": 13
+    },
+    "missing_detail": {
+      "passed": 13,
+      "total": 13
+    },
+    "other_agent_question": {
+      "passed": 13,
+      "total": 13
+    }
+  },
+  "broader_after": {
+    "paraphrase": {
+      "passed": 5,
+      "total": 13
+    },
+    "missing_detail": {
+      "passed": 13,
+      "total": 13
+    },
+    "other_agent_question": {
+      "passed": 13,
+      "total": 13
+    }
+  },
+  "preserved_sources": 14,
+  "limitation": "8 of 13 broader paraphrases still fail to return the expected fact. This remains lexical passage matching, not semantic question answering.",
+  "publication": {
+    "github": false,
+    "production": false
+  },
+  "patch_sha256": "cc5a15ac46d53c2fc5dc0f7eba6c24e773e573ec05160c31227ee15354839613",
+  "before_evaluation_whitespace_regressions": {
+    "failed": 5,
+    "passed": 4
+  },
+  "evaluation_fix": "Collapse layout whitespace within each expected phrase and each cited excerpt for comparison only. Preserve case, punctuation, source boundaries and original citation text.",
+  "type_check": "passed for both changed source files"
+}

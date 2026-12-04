@@ -25,6 +25,39 @@ All **12 checks passed** at that revision in the
 This scope decision changes documentation only. It does not rerun the application,
 replace the recorded revisions, or certify every planned agent capability.
 
+### Later local account acceptance â€” 4 December 2026
+
+The [account lifecycle evidence](../verification/portal-accounts-local-2026-12-04.json)
+records a fresh disposable HTTP run of registration, pending access, Admin approval,
+password change, session revocation, suspension, reactivation and logout. The owned
+client brief remained accessible after restart. The focused account tests passed
+**90/90** across five files. This is local HTTP and automated evidence, not a browser
+run or hosted identity acceptance. Email recovery returned the expected unconfigured
+response; successful email delivery was tested only with mocked provider responses
+in the automated tests.
+
+### Knowledge recovery rehearsal â€” 4 December 2026
+
+The [knowledge recovery evidence](../verification/knowledge-database-restore-local-2026-12-04.json)
+records a disposable SQLite backup/restore across all 13 agents in two fictional
+organizations. Sources, customer permissions, expiry dates, review history, saved
+question sets and saved evaluation reports retain their backup-time state. The
+evaluation data stays separate from source retrieval. This checks stored extracted
+pages, not original PDF extraction, browser acceptance or full-system recovery.
+
+From the repository root, run:
+
+```powershell
+& .\.venv\Scripts\python.exe scripts/maintenance/check_knowledge_restore.py --temporary-parent .data --output .data/knowledge-restore.json
+```
+
+Create `.data` first if absent. The helper accepts no live database path: it creates
+and removes fictional fixtures and reports the results. It uses SQLite's backup
+API to include committed WAL records; copying a running database file alone is not
+equivalent. An older backup excludes later source deletions or consent withdrawals.
+Reconcile those changes before using a recovered database actively. Existing text
+exports remain useful copies, but do not contain review or evaluation history.
+
 ## Set up a separate local checkout
 
 Use a fresh checkout of the PR branch to preserve any existing work or data.
@@ -57,6 +90,18 @@ verifies the journey through restart and a restored copy, then stops its server
 and removes its temporary accounts/data. The JSON records that run's fictional
 IDs; passwords and cookies are excluded. The backend agent service is outside
 this portal-only rehearsal.
+
+To include the account lifecycle checks, use a separate built dashboard and add
+`--check-accounts` to the same helper command:
+
+```powershell
+& .\.venv\Scripts\python.exe scripts/maintenance/check_portal_journey.py --dashboard apps/dashboard --output .data/local-portal-accounts.json --check-accounts
+```
+
+The helper supplies disposable credentials and omits security-mail configuration.
+It checks that unavailable recovery reports an error without changing the account.
+It does not send email, change the interactive demo or validate a real identity
+provider.
 
 ## Open the interactive local application
 
@@ -97,6 +142,27 @@ This manual startup recipe is separate from the executed disposable HTTP
 rehearsal; no fresh interactive browser acceptance is claimed by these commands.
 Local portal sign-in and backend development authentication are separate
 boundaries. They do not establish a production identity integration.
+
+## Read the local connection indicators
+
+The Admin header checks API connectivity and service readiness separately every
+30 seconds, with a four-second limit per request. The
+[local verification](../verification/readiness-indicator-local-2026-12-04.json)
+records the tested display and failure cases.
+
+| Indicator | Meaning |
+| --- | --- |
+| API online | The API liveness request succeeded. |
+| Services checked | The configured readiness checks completed successfully. |
+| Checks skipped | Readiness reports that service checks are disabled. This is expected for the mock local setup. |
+| Service issue | Readiness identifies an unavailable required service. |
+| Checks unavailable | The readiness response failed or could not be validated. An earlier successful result is replaced. |
+| API offline | The health request failed. Some tools may be unavailable. |
+
+The portal's `/ready` forwarding route requires an Admin session. It retains the
+existing private backend credential and origin rules. These indicators are local
+service observations; provider delivery and background alerting remain separate
+checks.
 
 ## Stop, retain and describe the demo
 

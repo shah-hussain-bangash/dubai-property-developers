@@ -1,22 +1,24 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { describeError, getHealth } from '@/services/api';
-import type { HealthResponse } from '@/types/api';
+import { describeError, getHealth, getReadiness } from '@/services/api';
+import type { HealthResponse, ReadinessResponse } from '@/types/api';
 
 export type HealthStatus = 'checking' | 'online' | 'offline';
 
 export interface ApiHealthState {
   status: HealthStatus;
   health: HealthResponse | null;
+  readiness: ReadinessResponse | null;
+  readinessError: string | null;
   error: string | null;
 }
 
 const DEFAULT_POLL_MS = 30_000;
 
-/** Polls GET /health. Failures are reported politely, never thrown. */
+/** Poll both probes independently; liveness never implies service readiness. */
 export function useApiHealth(pollIntervalMs: number = DEFAULT_POLL_MS): ApiHealthState {
-  const [state, setState] = useState<ApiHealthState>({ status: 'checking', health: null, error: null });
+  const [state, setState] = useState<ApiHealthState>({ status: 'checking', health: null, readiness: null, readinessError: null, error: null });
 
   useEffect(() => {
     let active = true;
@@ -26,16 +28,17 @@ export function useApiHealth(pollIntervalMs: number = DEFAULT_POLL_MS): ApiHealt
       controller?.abort();
       const current = new AbortController();
       controller = current;
-      getHealth({ signal: current.signal, timeoutMs: 4000 }).then(
-        (health) => {
-          if (active && !current.signal.aborted) setState({ status: 'online', health, error: null });
-        },
-        (error: unknown) => {
-          if (active && !current.signal.aborted) {
-            setState({ status: 'offline', health: null, error: describeError(error) });
-          }
-        },
-      );
+      const options = {signal: current.signal, timeoutMs: 4000};
+      Promise.allSettled([getHealth(options), getReadiness(options)]).then(([health, readiness]) => {
+        if (!active || current.signal.aborted) return;
+        setState({
+          status: health.status === 'fulfilled' ? 'online' : 'offline',
+          health: health.status === 'fulfilled' ? health.value : null,
+          error: health.status === 'rejected' ? describeError(health.reason) : null,
+          readiness: readiness.status === 'fulfilled' ? readiness.value : null,
+          readinessError: readiness.status === 'rejected' ? describeError(readiness.reason) : null,
+        });
+      });
     };
 
     check();

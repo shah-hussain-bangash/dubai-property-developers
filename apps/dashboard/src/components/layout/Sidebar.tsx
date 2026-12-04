@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import type { RefObject } from 'react';
 import { cx } from '@/lib/cx';
 import { NAV_SECTIONS, isNavItemActive } from '@/lib/navigation';
 import { BrandMark } from './BrandMark';
@@ -12,16 +13,19 @@ export interface SidebarProps {
   pathname: string;
   open: boolean;
   onClose: () => void;
+  panelRef?: RefObject<HTMLElement>;
+  closeButtonRef?: RefObject<HTMLButtonElement>;
+  modal?: boolean;
 }
 
-export function Sidebar({ id, pathname, open, onClose }: SidebarProps) {
+export function Sidebar({ id, pathname, open, onClose, panelRef, closeButtonRef, modal = false }: SidebarProps) {
   return (
-    <aside id={id} className={cx(styles.sidebar, open && styles.open)} aria-label="Primary">
+    <aside ref={panelRef} id={id} className={cx(styles.sidebar, open && styles.open)} role={modal ? 'dialog' : undefined} aria-modal={modal ? true : undefined} aria-label={modal ? 'Main navigation menu' : 'Primary'}>
       <div className={styles.brandRow}>
-        <Link href="/overview" className={styles.brandLink} aria-label="Dubai Real Estate AI — Overview">
+        <Link href="/overview" className={styles.brandLink} aria-label="Dubai Real Estate AI â€” Overview" onClick={onClose}>
           <BrandMark />
         </Link>
-        <button type="button" className={cx('btn btn-ghost', styles.closeButton)} onClick={onClose} aria-label="Close navigation">
+        <button ref={closeButtonRef} type="button" className={cx('btn btn-ghost', styles.closeButton)} onClick={onClose} aria-label="Close navigation">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
             <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
           </svg>
@@ -38,7 +42,7 @@ export function Sidebar({ id, pathname, open, onClose }: SidebarProps) {
                 return (
                   <li key={item.href}>
                     {item.planned ? (
-                      <span className={cx(styles.link, styles.planned)} aria-disabled="true" title="Planned feature — development coming later">
+                      <span className={cx(styles.link, styles.planned)} aria-disabled="true" title="Planned feature â€” development coming later">
                         <NavIcon name={item.icon} />
                         <span className={styles.plannedLabel}>{item.label}</span>
                         <span className={styles.plannedBadge}>Planned</span>
@@ -48,6 +52,7 @@ export function Sidebar({ id, pathname, open, onClose }: SidebarProps) {
                       href={item.href}
                       className={cx(styles.link, active && styles.active)}
                       aria-current={active ? 'page' : undefined}
+                      onClick={onClose}
                     >
                       <NavIcon name={item.icon} />
                       <span>{item.label}</span>

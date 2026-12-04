@@ -1,6 +1,6 @@
 /**
  * Backend API contract types. These mirror the FastAPI response models
- * exactly — keep field names in snake_case to match the wire format.
+ * exactly â€” keep field names in snake_case to match the wire format.
  */
 
 export type ImplementationStatus = 'functional' | 'partial' | 'interface_only';
@@ -67,4 +67,10 @@ export interface HealthResponse {
   service: string;
   version: string;
   environment: string;
+}
+
+export interface ReadinessResponse {
+  status: 'ready' | 'not_ready' | 'degraded';
+  checks: {name: string; status: 'ok' | 'unavailable' | 'skipped'}[];
+  agents_registered: number;
 }

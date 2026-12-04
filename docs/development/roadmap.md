@@ -18,7 +18,7 @@
 
 ## Next phase (recommended order)
 
-### SaaS completion checkpoints — 4 December 2026
+### SaaS completion checkpoints â€” 4 December 2026
 
 The selected product scope is a **local-only portfolio/demo**, confirmed on
 4 December 2026. The [local demo guide](local-demo.md) records the completed local
@@ -31,10 +31,10 @@ unverified hosted and production acceptance.
 | --- | --- |
 | Durable approvals and action outcomes | Optional encrypted SQLite storage is implemented for mock integrations, including process restart, restored backup, tenant boundaries and API-to-worker container replacement. See [4 December local verification](../verification/durable-actions-local-2026-12-04.md). Interrupted attempts require review and are never automatically retried. This does not resolve the existing Redis/PostgreSQL recovery handoff gap or validate live provider delivery. |
 | Enquiry-to-owned-client-brief journey | Fresh 4 December local HTTP acceptance passed intake, consent, assignment, owned brief, duplicate intake, other-operator isolation, restart and restored backup; see [demo journey evidence](../verification/portfolio-demo-journey-local-2026-12-04.md). All 36 companion tests passed. The previous staging health endpoint timed out; hosted acceptance still needs a reachable release and synthetic accounts. |
-| Hosted account lifecycle and organization isolation | Local tests exist, but hosted signup/invitation, role changes and account recovery must be accepted on the selected release. Browser portal identity and backend token verification must be checked together. |
+| Hosted account lifecycle and organization isolation | [Fresh local account acceptance](../verification/portal-accounts-local-2026-12-04.json) passed registration, approval, password/session changes, suspension/reactivation, operator isolation and retained ownership after restart; 90 focused automated tests also passed. Local recovery email is unconfigured and reports that explicitly. Hosted signup/invitation, role changes, successful account recovery and organization isolation still require selected-release acceptance. Browser portal identity and backend token verification must be checked together. |
 | Hosted per-agent knowledge acceptance | Existing local 13-agent acceptance is historical evidence. Rerun imports, citations, approval withdrawal, source removal and cross-agent/organization refusals on the hosted release. |
 | Provider sandbox acceptance | Requires authorized provider sandbox identities and fictional contacts. Mock approval/outcome persistence does not validate CRM or message delivery, provider reconciliation or deduplication. |
-| Operational recovery and monitoring | Encrypted action backup restoration now has local process evidence. Full-system backup/restore, retention, health alerts and recovery drills remain release conditions. Preserve the private action key separately from its database backup. |
+| Operational recovery and monitoring | Encrypted action backup restoration has local process evidence. A [disposable knowledge recovery rehearsal](../verification/knowledge-database-restore-local-2026-12-04.json) also covers all 13 agents, permissions, review history and separate evaluations across two fictional organizations. Recovery retains backup-time state; later revocations must be reconciled. Full-system backup/restore, retention, health alerts and recovery drills remain release conditions. Preserve the private action key separately from its database backup. |
 | Paid SaaS lifecycle | Outside the selected portfolio/demo scope. Subscription, billing, cancellation and paid entitlements would require a later product decision and sandbox provider configuration. |
 
 ### Optional production and business implementation work
