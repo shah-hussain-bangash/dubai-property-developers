@@ -1,5 +1,12 @@
 # Dubai Property Developers
 
+**Latest verified local milestone:** application revision `d80df4a` passed
+[all 12 GitHub checks](https://github.com/shah-hussain-bangash/dubai-property-developers/actions/runs/47340818817).
+[Fresh-checkout enquiry, account and recovery evidence](docs/verification/fresh-checkout-acceptance-local-2026-12-04.json)
+and the [current completion guide](docs/development/portfolio-completion-guide.md)
+describe the local portfolio scope and remaining production extensions. The PR
+remains unmerged; no hosted update or deployment is claimed.
+
 **Portfolio demonstration:** [Capability guide and local walkthrough instructions](docs/case-study/PORTFOLIO_CAPABILITIES.md) · [Seven-step screenshot walkthrough](docs/case-study/portfolio-demo.html).
 
 **Current demo scope — local only:** [Start or reproduce the local portfolio demo](docs/development/local-demo.md). The [4 December HTTP journey](docs/verification/portfolio-demo-journey-local-2026-12-04.md) passed fictional intake, consent, assignment, an owned brief, operator isolation, restart and restored backup. [Earlier browser evidence](docs/verification/website-operations-local-2026-11-26.md) retains its own historical revision. Hosted verification is optional future work for this selected scope.

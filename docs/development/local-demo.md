@@ -7,10 +7,16 @@ local demonstration. The PR remains open for review; this is not merge approval.
 
 ## Verified baseline
 
-Application revision: `b703add6713239e176d8fdb23387158aa6290cd3` in
+Application revision: `d80df4a3d28758dc24c903aaa215d36b0900e744` in
 [PR #87](https://github.com/shah-hussain-bangash/dubai-property-developers/pull/87).
 All **12 checks passed** at that revision in the
-[reference CI run](https://github.com/shah-hussain-bangash/dubai-property-developers/actions/runs/47279917417).
+[reference CI run](https://github.com/shah-hussain-bangash/dubai-property-developers/actions/runs/47340818817).
+
+The [fresh-checkout acceptance](../verification/fresh-checkout-acceptance-local-2026-12-04.json)
+passed both helper entry points, account controls and 104 knowledge restore checks.
+It records its checkout and helper-fix reference explicitly. The individual runs
+below retain their own dates and source revisions; their test counts are historical
+results rather than counts for the latest CI run.
 
 | Evidence | Recorded scope and result |
 | --- | --- |

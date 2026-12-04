@@ -5,6 +5,14 @@ and separate supplied knowledge for 13 agent identities. The strongest evidence 
 the recorded local acceptance below. The separately hosted website may run a
 different revision and has not passed the complete hosted acceptance journey.
 
+Latest verified application revision: `d80df4a3d28758dc24c903aaa215d36b0900e744`.
+[All 12 GitHub checks passed](https://github.com/shah-hussain-bangash/dubai-property-developers/actions/runs/47340818817).
+The [fresh-checkout HTTP acceptance](../verification/fresh-checkout-acceptance-local-2026-12-04.json)
+reproduces fictional intake, consent, approved ownership, account controls and
+restart/restore. It is separate from the historical screenshot presentation below.
+Use the [current local startup guide](../development/local-demo.md) to reproduce
+the demo. The PR remains unmerged and no deployment is claimed.
+
 ## Open the guided demonstration
 
 The [seven-step walkthrough](portfolio-demo.html) presents original fictional test
@@ -44,6 +52,11 @@ measured business conversion improvements.
 
 | Area | Current demonstrated behavior | Evidence |
 | --- | --- | --- |
+| Current enquiry/account acceptance | Fresh disposable HTTP intake, owned brief, operator isolation, password/session changes, suspension/reactivation and restart/restore; both helper entry points pass | [Fresh-checkout evidence](../verification/fresh-checkout-acceptance-local-2026-12-04.json); email delivery deliberately unconfigured |
+| Guided source-question selection | Browse existing source FAQ questions or optionally rank them locally; choose one and explicitly request its cited answer | [Ranking evidence](../verification/question-context-ranking-local-2026-12-04.json); 50/52 ranked first in each fixed development/holdout set; no automatic semantic answers |
+| Knowledge database recovery | Sources, review events, permissions, saved questions and historical evaluations restored separately across 13 agents/two fictional organizations | [Recovery evidence](../verification/knowledge-database-restore-local-2026-12-04.json); 104 restored evaluation checks passed; later revocations require reconciliation |
+| Connection status | Separate API connectivity and checked/skipped/unavailable service indicators | [Readiness evidence](../verification/readiness-indicator-local-2026-12-04.json); no background notification delivery |
+| Mobile keyboard navigation | Modal menu focus, Tab wrapping, Escape and focus restoration | [Local browser and nine regression checks](../verification/mobile-navigation-local-2026-12-04.json); desktop browser at phone-sized viewport |
 | Website to operations | Anonymous enquiry, recorded consent/provenance, Admin assignment, owned brief and other-operator exclusion | [Local browser journey](../verification/website-operations-local-2026-11-26.md), revision `0d6f4c4`; 36 focused tests |
 | Agent knowledge | PDF, Markdown, one-page website snapshots and pasted text; exact excerpts/citations or explicit no-answer | [All-agent acceptance](../verification/all-agent-knowledge-acceptance-local-2026-11-26.md), revision `4477bec`; 52 sources and 91 browser questions |
 | Knowledge boundaries | Separate agent/organization ownership, customer approval, persistence and deletion | Same acceptance: 624 cross-agent and 52 cross-organization abstentions; removal survives app restart |
@@ -63,7 +76,7 @@ measured business conversion improvements.
 | Source review history | Authenticated reviewer, time and previous/new values recorded atomically; scoped pages of 20 records | [Review history](../verification/source-review-history-local-2026-11-26.md); 22 API/storage and 15 dashboard regressions, including rollback, concurrency and a local browser journey; deletion removes associated history |
 | Source review queue | Manual selected-agent check for overdue and seven-day due sources, with server-date counts and direct source review | [Queue verification](../verification/source-review-queue-local-2026-11-26.md); 14 API and 15 dashboard regressions plus a fictional before/after renewal journey; no scheduled notifications |
 | Customer knowledge preview | Staff-controlled question mode quotes only current, customer-approved own sources, with audience validation and explicit abstention | [Customer preview](../verification/customer-knowledge-preview-local-2026-11-26.md); 21 API and 10 dashboard regressions plus a fictional PDF/staff-only/approval-withdrawal journey; no customer delivery |
-| Automated validation | Backend/frontend tests, database integration, image builds, Windows setup and security/configuration checks | [PR 87 checks](https://github.com/shah-hussain-bangash/dubai-property-developers/pull/87/checks); 12 checks passed at evidence revision `8ea55a8` |
+| Automated validation | Backend/frontend tests, database integration, image builds, Windows setup and security/configuration checks | [Verified run](https://github.com/shah-hussain-bangash/dubai-property-developers/actions/runs/47340818817); 12 checks passed at `d80df4a` |
 
 Acceptance revisions identify the source used for each run. Later documentation
 commits do not establish a new deployed application revision. Local test counts
@@ -111,8 +124,10 @@ Keep source fixtures separate from evaluation questions and expected answers.
   actual hosted revision and eligible synthetic operator access.
 - Back up existing portal/source data and rehearse migration/rollback. A new
   volume does not automatically contain an old container's records.
-- Reconcile old action approvals/replay keys; default conversation memory,
-  consent, approvals and replay cache remain process-local.
+- Reconcile old action approvals/replay keys. Default stores remain process-local;
+  optional SQLite conversation memory and encrypted mock-only approvals/outcomes
+  require explicit private paths and keys. These options do not certify durable
+  live-provider delivery or contact-wide consent synchronization.
 - Verify the hosted identity configuration. Local development principals and
   fictional token verifiers do not certify production authentication.
 - Validate live providers in authorized sandbox accounts. Calendar and telephony

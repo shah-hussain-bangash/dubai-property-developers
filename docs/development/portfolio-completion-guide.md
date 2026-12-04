@@ -4,10 +4,29 @@
 
 The selected outcome is a **local-only portfolio/demo**, confirmed by the user.
 The [local demo guide](local-demo.md) is the current startup and reproduction
-handoff. The application baseline `b703add6713239e176d8fdb23387158aa6290cd3`
-passed all 12 CI checks. The [fresh HTTP journey](../verification/portfolio-demo-journey-local-2026-12-04.md)
-and [encrypted mock-action recovery](../verification/durable-actions-local-2026-12-04.md)
-provide the current executed local records.
+handoff. The latest verified application revision is
+`d80df4a3d28758dc24c903aaa215d36b0900e744`;
+[all 12 GitHub checks passed](https://github.com/shah-hussain-bangash/dubai-property-developers/actions/runs/47340818817).
+The [fresh-checkout acceptance](../verification/fresh-checkout-acceptance-local-2026-12-04.json)
+records fictional intake, consent, approved assignment, an owned brief, operator
+separation, account controls, restart and restoration through both command entry
+points. Its application checkout was `5827843`; the later helper import fix is
+identified in the record. Both application and helper are included in `d80df4a`.
+The [encrypted mock-action recovery](../verification/durable-actions-local-2026-12-04.md)
+remains separately dated evidence for that subsystem.
+
+Latest local increments also have independent records:
+
+- [Agent knowledge recovery](../verification/knowledge-database-restore-local-2026-12-04.json):
+  sources, permissions, review history and separate evaluations across 13 agents
+  and two fictional organizations; backup-cutoff reconciliation remains required.
+- [Source-question ranking](../verification/question-context-ranking-local-2026-12-04.json):
+  optional local staff-only question ordering, with explicit source choice and
+  answer request. Automatic semantic answers remain disabled.
+- [Readiness indicators](../verification/readiness-indicator-local-2026-12-04.json)
+  and [mobile menu controls](../verification/mobile-navigation-local-2026-12-04.json):
+  local browser checks and automated regressions. Background health alerts and
+  physical-device certification are not implied.
 
 The local milestone is complete at those recorded scopes. Hosted acceptance,
 deployment, billing and real-provider certification are optional later phases;
