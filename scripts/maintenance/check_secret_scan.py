@@ -17,6 +17,11 @@ def check(binary: Path, config: Path) -> None:
         root = parent / "source"
         fixture = root / "apps/dashboard/src/__tests__/PortalSecurityViews.test.tsx"
         catalogue = root / "database/project_knowledge/047_commit_registration_batch13.sql"
+        evidence_path = "docs/verification/readiness-indicator-local-2026-12-04.json"
+        evidence = root / evidence_path
+        evidence.parent.mkdir(parents=True)
+        reviewed = Path(__file__).resolve().parents[2] / evidence_path
+        evidence.write_text(reviewed.read_text(encoding="utf-8"), encoding="utf-8")
         fixture.parent.mkdir(parents=True)
         catalogue.parent.mkdir(parents=True)
         current = "Fictional" + "Current-647"
@@ -61,7 +66,7 @@ def check(binary: Path, config: Path) -> None:
         result, findings, _ = scan()
         if result.returncode != 0 or findings:
             raise AssertionError("Reviewed fictional values and checksums must be accepted")
-        for path in [fixture, catalogue, root / "unlisted-source.ts"]:
+        for path in [fixture, catalogue, evidence, root / "unlisted-source.ts"]:
             # Generated for this check only; never registered with any service.
             token = secrets.token_hex(32)
             original = path.read_text(encoding="utf-8") if path.exists() else ""
