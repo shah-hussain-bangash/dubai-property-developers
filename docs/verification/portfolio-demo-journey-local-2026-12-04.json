@@ -1,0 +1,43 @@
+{
+  "environment": "disposable-local",
+  "method": "real Next.js HTTP routes; no browser automation",
+  "receipt": "DPD-E-4CFA959A",
+  "enquiry_id": "4cfa959a9d4a19bde34f21881023c43e",
+  "client_id": "e1fc743c810b47159dc768e1380d3762",
+  "owner_id": "a01ad53e7aae5340545ddf567ba8e6f3",
+  "consent": "enquiry",
+  "source": "website",
+  "page": "home",
+  "source_and_ownership_retained": true,
+  "duplicate_intake_creates_no_extra_record": true,
+  "other_operator_enquiries": 0,
+  "other_operator_clients": 0,
+  "restart_visibility": "passed",
+  "quiesced_backup_restore": "passed",
+  "external_actions": 0,
+  "backend_agent_integration_tested": false,
+  "date": "2026-12-04",
+  "timezone": "Asia/Dubai",
+  "parent_revision": "5ed03de7fdd02343f5667da34785c9df25afe9c4",
+  "scope": "portfolio/demo SaaS",
+  "dashboard_tests": {
+    "passed": 1255,
+    "files": 117,
+    "seconds": 84.57
+  },
+  "dependency_audit": {
+    "known_vulnerabilities": 0,
+    "cross-spawn": {
+      "before": "7.0.6",
+      "after": "7.1.2"
+    },
+    "ws": {
+      "before": "8.22.0",
+      "after": "8.23.1"
+    }
+  },
+  "typecheck": "passed",
+  "lint": "passed with existing warnings",
+  "production_build": "passed",
+  "deployed": false
+}

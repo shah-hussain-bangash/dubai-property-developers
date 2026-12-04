@@ -70,8 +70,8 @@
     "provider sandbox identities",
     "production identity integration",
     "full-system recovery and monitoring",
-    "paid-plan lifecycle decision",
     "existing Redis/PostgreSQL recovery fencing expected failures"
   ],
-  "report": "durable-actions-local-2026-12-04.md"
+  "report": "durable-actions-local-2026-12-04.md",
+  "product_scope": "portfolio/demo SaaS; paid subscriptions optional"
 }

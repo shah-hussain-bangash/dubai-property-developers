@@ -110,8 +110,11 @@ timed out during a read-only check (8-second connection limit). No hosted revisi
 was confirmed. Only the local Windows device was listed by the connected device
 service. Hosted enquiry/account/knowledge acceptance still needs a reachable
 staging release and synthetic administrator/operator accounts. Provider sandbox
-access, production identity integration, complete-system recovery/monitoring and
-paid-plan lifecycle remain separate release conditions in the roadmap.
+access, production identity integration and complete-system recovery/monitoring
+remain separate production release conditions in the roadmap. The user selected
+portfolio/demo scope; paid subscriptions are outside its required scope. Fresh
+portal HTTP restart/restore evidence is recorded separately in
+[the 4 December demo journey](portfolio-demo-journey-local-2026-12-04.md).
 
 The existing unrelated local dataset changes and release-handoff draft were
 preserved and excluded from this milestone's published files.
