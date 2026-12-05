@@ -43,7 +43,7 @@ export function Sidebar({ id, pathname, open, onClose, panelRef, closeButtonRef,
                   <li key={item.href}>
                     {item.planned ? (
                       <span className={cx(styles.link, styles.planned)} aria-disabled="true" title="Planned feature — development coming later">
-                        <NavIcon name={item.icon} />
+                        <span className={styles.iconTile}><NavIcon name={item.icon} /></span>
                         <span className={styles.plannedLabel}>{item.label}</span>
                         <span className={styles.plannedBadge}>Planned</span>
                       </span>
@@ -54,7 +54,7 @@ export function Sidebar({ id, pathname, open, onClose, panelRef, closeButtonRef,
                       aria-current={active ? 'page' : undefined}
                       onClick={onClose}
                     >
-                      <NavIcon name={item.icon} />
+                      <span className={styles.iconTile}><NavIcon name={item.icon} /></span>
                       <span>{item.label}</span>
                     </Link>
                     )}

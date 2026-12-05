@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-05",
+  "scope": "Admin overview and shared left navigation",
+  "changes": [
+    "Dubai waterfront welcome image reused from the existing repository, with descriptive alternative text and responsive sizing",
+    "Direct enquiry-review and agent-management actions",
+    "Focus-for-today counts from saved operational records, never fabricated sample totals",
+    "More readable overview metric cards, tables and workspace actions",
+    "Prominent sidebar icon tiles; distinct icons for team, research, listing review, outreach, security, recovery and Demo Lab",
+    "Existing mobile menu focus and route/permission behavior preserved"
+  ],
+  "focused_tests_passed": 24,
+  "full_dashboard_tests_passed": 1310,
+  "failed": 0,
+  "skipped": 0,
+  "build": "passed compilation, type validation and route generation; existing Windows dependency-junction standalone-copy warning may remain",
+  "changed_file_lint": "passed",
+  "browser_verification": "Blocked: computer-use kernel could not start (Windows CreateProcessWithLogonW error 1920). No new screenshot or mobile/browser acceptance claimed.",
+  "image": "Existing /images/developers/dubai-waterfront-hero.webp; no remote image service or new download",
+  "data_or_backend_changes": false,
+  "deployed": false,
+  "sha256": {
+    "src/features/enquiries/LiveOperations.tsx": "61a14d453110faca420c46be7305f9b79e00e5c9af80617684fad0fe8f035b2d",
+    "src/features/enquiries/Enquiries.module.css": "9fa556562c36e281cb95e6ba640c65633dde7951d465d9512dbcc7fd91000068",
+    "src/features/enquiries/OperationsWelcome.tsx": "f9fd4d354a2203c4665e163e32d96a2873bc074661a16bcfd27094738bdf610e",
+    "src/features/enquiries/OperationsWelcome.module.css": "7914683bedd226b828b6d71dd55d89efaba36239e60f93ebe55d9ee1a73eb5fc",
+    "src/components/layout/NavIcon.tsx": "b4e6f1c8cdf4c7d72adb437b9e733a98b4f55a9d33c1e0980a26c74b5c79488e",
+    "src/components/layout/Sidebar.tsx": "fff16c513d03ce2e0e660f0f271619c62ba663cfedf11725a53dc56767906109",
+    "src/components/layout/Sidebar.module.css": "ca8982e2a2aca54d9c16f1f0c5adf550a9bfa4009ac8adccb21f2fbb909185a6",
+    "src/lib/navigation.ts": "0734b38efe1ff53d6e51167494a15e0e1aab5df666bd03f6d11cefd81e72cdc3"
+  }
+}
