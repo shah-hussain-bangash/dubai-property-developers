@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import type { RefObject } from 'react';
+import {useEffect,useState,type RefObject} from 'react';
 import { cx } from '@/lib/cx';
 import { NAV_SECTIONS, isNavItemActive } from '@/lib/navigation';
 import { BrandMark } from './BrandMark';
@@ -19,6 +19,11 @@ export interface SidebarProps {
 }
 
 export function Sidebar({ id, pathname, open, onClose, panelRef, closeButtonRef, modal = false }: SidebarProps) {
+  const [query,setQuery]=useState('');
+  useEffect(()=>setQuery(''),[pathname]);
+  const term=query.trim().toLocaleLowerCase();
+  const sections=NAV_SECTIONS.map(section=>({...section,items:section.items.filter(item=>(section.title+' '+item.label).toLocaleLowerCase().includes(term))})).filter(section=>section.items.length);
+  const count=sections.reduce((total,section)=>total+section.items.length,0);
   return (
     <aside ref={panelRef} id={id} className={cx(styles.sidebar, open && styles.open)} role={modal ? 'dialog' : undefined} aria-modal={modal ? true : undefined} aria-label={modal ? 'Main navigation menu' : 'Primary'}>
       <div className={styles.brandRow}>
@@ -32,8 +37,14 @@ export function Sidebar({ id, pathname, open, onClose, panelRef, closeButtonRef,
         </button>
       </div>
 
+      <div className={styles.search}>
+        <label htmlFor="navigation-search" className="visually-hidden">Find a workspace</label>
+        <input id="navigation-search" type="search" value={query} maxLength={80} onChange={event=>setQuery(event.target.value)} placeholder="Find a workspace…"/>
+        {query&&<button type="button" onClick={()=>setQuery('')} aria-label="Clear navigation search">Clear</button>}
+      </div>
+      {term&&<p role="status" className={styles.searchStatus}>{count ? `${count} workspaces found` : 'No matching workspaces. Try another name.'}</p>}
       <nav className={styles.nav} aria-label="Main navigation">
-        {NAV_SECTIONS.map((section) => (
+        {sections.map((section) => (
           <div key={section.title} className={styles.section}>
             <p className={styles.sectionTitle}>{section.title}</p>
             <ul className={styles.list}>

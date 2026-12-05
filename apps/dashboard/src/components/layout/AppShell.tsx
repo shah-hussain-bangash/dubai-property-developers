@@ -59,7 +59,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         setNavOpen(false);
       }
       if (event.key !== 'Tab' || !panel) return;
-      const items = Array.from(panel.querySelectorAll<HTMLElement>('a[href],button:not([disabled])'));
+      const items = Array.from(panel.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),input:not([disabled])'));
       const first = items[0], last = items[items.length - 1];
       if (!first || !last) return;
       if (!panel.contains(document.activeElement) || (event.shiftKey && document.activeElement === first)
