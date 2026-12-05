@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-05",
+  "scope": "Admin sidebar search and Knowledge workspace usability",
+  "changes": [
+    "Navigation search filters workspace names and section names, announces empty results and supports clearing",
+    "Search is included in the existing mobile focus containment; pathname changes reset the filter",
+    "Selected-agent context panel and source count distinguish loaded data from an unconfirmed list",
+    "Section shortcuts jump directly to import, question preview, saved sources and separate evaluation checks",
+    "Larger form labels, readable helper text, source cards and narrow-screen layouts"
+  ],
+  "tests_passed": 1312,
+  "failed": 0,
+  "new_navigation_search_tests": 2,
+  "build": "passed compilation, types and route generation; Windows dependency-junction standalone packaging warning may remain",
+  "changed_file_lint": "passed",
+  "browser_verification": "Unavailable: trusted browser process exited before page inspection. No new screenshots or mobile visual acceptance claimed.",
+  "data_changes": false,
+  "backend_changes": false,
+  "deployed": false,
+  "sha256": {
+    "src/features/knowledge/AgentKnowledgePanel.tsx": "48a46364784c54207272ea54f8a236f5316bbc71b32b65784c814fd9e699d8ac",
+    "src/features/knowledge/AgentKnowledgePanel.module.css": "2a29b4bdbcfe290d74120af0dc2c896e3d35f0aa8a270807b51c31af05088267",
+    "src/components/layout/Sidebar.tsx": "531c51f0d0d44ae4ac3b8b29b0862ad08636c31ada15384f7f7d8410041adef5",
+    "src/components/layout/Sidebar.module.css": "a7831413be79ecba51aeeb2f7e3678612a170a351f4853d5939ca8d88415cd89",
+    "src/components/layout/AppShell.tsx": "ecaf52853c01d8c511fadc64c7aa6def6750c1ef5263e5a6bc9b1374a4c7e52c",
+    "src/__tests__/NavigationSearch.test.tsx": "91415146510b170398ebdd50880d9635503d6d8b285a6bd7cc6a850b4cc1f574"
+  }
+}

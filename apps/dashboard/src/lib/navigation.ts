@@ -1,4 +1,5 @@
 export type NavIconName =
+  | 'team' | 'search' | 'shield' | 'recovery' | 'review' | 'lab' | 'outreach'
   | 'overview'
   | 'leads'
   | 'agents'
@@ -29,16 +30,17 @@ export const NAV_SECTIONS: NavSection[] = [
       { href: '/overview', label: 'Overview', icon: 'overview' },
       { href: '/enquiries', label: 'Leads & enquiries', icon: 'leads' },
       { href: '/agent-properties', label: 'Properties', icon: 'properties' },
-      { href: '/listing-review', label: 'Website listing review', icon: 'properties' },
-      { href: '/agent-management', label: 'Agent management', icon: 'properties' },
-      { href: '/prospect-research', label: 'Prospect Research', icon: 'leads' },
-      { href: '/prospect-research/outreach', label: 'Social outreach', icon: 'conversations' },
+      { href: '/listing-review', label: 'Website listing review', icon: 'review' },
+      { href: '/agent-management', label: 'Agent management', icon: 'team' },
+      { href: '/prospect-research', label: 'Prospect Research', icon: 'search' },
+      { href: '/prospect-research/outreach', label: 'Social outreach', icon: 'outreach' },
     ],
   },
   {
     title: 'AI tools & demos',
     items: [
-      { href: '/demo-lab', label: 'Demo Lab', icon: 'overview' },
+      { href: '/demo-guide', label: 'Demo walkthrough', icon: 'knowledge' },
+      { href: '/demo-lab', label: 'Demo Lab', icon: 'lab' },
       { href: '/leads', label: 'Lead qualification demo', icon: 'leads' },
       { href: '/conversations', label: 'Reply draft demo', icon: 'conversations' },
       { href: '/properties', label: 'Property AI demo', icon: 'properties' },
@@ -52,8 +54,8 @@ export const NAV_SECTIONS: NavSection[] = [
     items: [
       { href: '/integrations', label: 'Integrations', icon: 'integrations' },
       { href: '/analytics', label: 'Analytics demo', icon: 'analytics' },
-      { href: '/security', label: 'Account security', icon: 'settings' },
-      { href: '/recovery', label: 'Portal recovery', icon: 'settings' },
+      { href: '/security', label: 'Account security', icon: 'shield' },
+      { href: '/recovery', label: 'Portal recovery', icon: 'recovery' },
       { href: '/settings', label: 'Settings', icon: 'settings' },
     ],
   },

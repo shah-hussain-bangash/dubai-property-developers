@@ -169,3 +169,18 @@
   border-radius: var(--radius-sm);
   color: var(--color-text-muted);
 }
+
+/* Distinct, readable destinations without relying on color alone. */
+.sidebar{background:linear-gradient(180deg,#08212d,#071a24);padding:18px 12px;border-right-color:#2b4a57}
+.brandRow{padding-bottom:22px;margin-bottom:20px}
+.sectionTitle{font-size:11px;letter-spacing:.12em;color:#9ab0c4;margin-bottom:8px}
+.link{min-height:48px;padding:7px 10px;gap:11px;font-size:14px;border:1px solid transparent;transition:background 150ms ease,border-color 150ms ease,color 150ms ease}
+.iconTile{display:grid;place-items:center;width:32px;height:32px;flex:0 0 32px;border-radius:9px;background:#163b47;color:#a4d8d4}
+.link:hover{background:#163b47;border-color:#3f6770;color:#fff}
+.active{background:linear-gradient(90deg,#d9b47624,#143d45);border-color:#ad8a514f;color:#ffe1ac}
+.active .iconTile{background:#d6ad642b;color:#f5d397}
+.link:focus-visible,.brandLink:focus-visible,.closeButton:focus-visible{outline:3px solid #edc98d;outline-offset:2px}
+.footer{background:#d0ab6410}.footerText{font-size:12px}.footerTitle{font-size:13px}
+@media(prefers-reduced-motion:reduce){.link,.sidebar{transition:none}}
+.search{display:flex;gap:6px;align-items:center;margin:0 6px 20px;border:1px solid #456771;border-radius:9px;background:#0b2935;padding:4px 8px}.search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#e6f0fa;font:14px var(--font-sans);min-height:36px}.search input::placeholder{color:#9cb2c7}.search:focus-within{outline:2px solid #edc98d;outline-offset:2px}.search button{border:0;background:transparent;color:#f2cd91;cursor:pointer;font:13px var(--font-sans);min-height:36px}.searchStatus{font-size:13px;color:#c0cfde;margin:0 10px 16px;line-height:1.6}
+.link{font-size:15px;font-weight:550;line-height:1.5;color:#d8e4f1}.active{color:#ffe1ac}.sectionTitle{font-size:12px;font-weight:650;color:#c3d2e3}.footerText{font-size:13px;color:#c3d2e3}.search input{font-size:15px;font-weight:500}.search input::placeholder{color:#b8cbe0;opacity:1}.searchStatus{font-size:14px;color:#d2deec}

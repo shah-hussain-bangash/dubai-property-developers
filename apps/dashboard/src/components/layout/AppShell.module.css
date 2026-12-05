@@ -1,7 +1,37 @@
 .shell {
+  --color-bg: #071a24;
+  --color-bg-elevated: #0b2430;
+  --color-surface: #102e3a;
+  --color-surface-2: #163b47;
+  --color-surface-hover: #1e4b56;
+  --color-border: #2b4a57;
+  --color-border-strong: #527580;
+  --color-primary-soft: rgba(50, 190, 171, .16);
+  --color-gold: #e9c37a;
+  --color-gold-strong: #f3d79f;
+  --color-info: #85d8cd;
+  background: radial-gradient(ellipse at 80% 0%, #14514740, transparent 48%), #071a24;
+  --color-text: #f1f5fb;
+  --color-text-muted: #c3d2e3;
+  --color-text-subtle: #adc0d5;
+  --color-primary: #096a63;
+  --color-primary-strong: #07564f;
+  --text-base: 1rem;
+  --text-sm: .875rem;
+  --text-xs: .8125rem;
+  color: var(--color-text);
+  font-size: 1rem;
+  font-weight: 450;
+  line-height: 1.65;
   display: flex;
   min-height: 100vh;
 }
+
+.shell input::placeholder,.shell textarea::placeholder{color:#adc0d5;opacity:1}
+.shell input,.shell textarea,.shell select{font-size:1rem}
+.shell .content :global(.field-label){font-size:.875rem;letter-spacing:.02em;color:#d7e2ef}
+.shell .content :global(.panel-subtitle){font-size:.9375rem;line-height:1.7}
+.shell .content :global(.btn-primary){color:#fff;background:linear-gradient(180deg,#096a63,#07564f)}
 
 .main {
   display: flex;

@@ -2,6 +2,7 @@ import { getApiBaseUrl } from '@/lib/config';
 import type {
   AgentListResponse,
   HealthResponse,
+  ReadinessResponse,
   ListResponse,
   WorkflowListResponse,
 } from '@/types/api';
@@ -10,6 +11,7 @@ export const DEFAULT_TIMEOUT_MS = 5000;
 
 export const API_PATHS = {
   health: '/health',
+  readiness: '/ready',
   agents: '/api/v1/agents',
   workflows: '/api/v1/workflows',
 } as const;
@@ -50,7 +52,9 @@ export function buildApiUrl(path: string, baseUrl: string = getApiBaseUrl()): st
  * GETs JSON with a timeout (AbortController). Every failure is normalised to
  * an ApiError so callers can render a consistent message.
  */
-export async function fetchJson(path: string, options: RequestOptions = {}): Promise<unknown> {
+async function fetchJsonResult(
+  path: string, options: RequestOptions = {}, acceptUnavailable = false,
+): Promise<{body: unknown; status: number}> {
   const url = buildApiUrl(path, options.baseUrl);
   const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
   const controller = new AbortController();
@@ -90,12 +94,12 @@ export async function fetchJson(path: string, options: RequestOptions = {}): Pro
       throw new ApiError('Backend unreachable (network error)', 'network', url);
     }
 
-    if (!response.ok) {
+    if (!response.ok && !(acceptUnavailable && response.status === 503)) {
       throw new ApiError(`Backend responded with HTTP ${response.status}`, 'http', url, response.status);
     }
 
     try {
-      return (await response.json()) as unknown;
+      return {body: await response.json() as unknown, status: response.status};
     } catch {
       throw new ApiError('Backend returned a non-JSON response', 'invalid_response', url, response.status);
     }
@@ -103,6 +107,30 @@ export async function fetchJson(path: string, options: RequestOptions = {}): Pro
     clearTimeout(timer);
     externalSignal?.removeEventListener('abort', onExternalAbort);
   }
+}
+
+export async function fetchJson(path: string, options: RequestOptions = {}): Promise<unknown> {
+  return (await fetchJsonResult(path, options)).body;
+}
+
+export async function getReadiness(options: RequestOptions = {}): Promise<ReadinessResponse> {
+  const {body, status} = await fetchJsonResult(API_PATHS.readiness, options, true);
+  if (!isReadinessResponse(body) || (status === 503) !== (body.status === 'not_ready')) {
+    throw new ApiError('Unexpected readiness response shape', 'invalid_response', buildApiUrl(API_PATHS.readiness, options.baseUrl));
+  }
+  return body;
+}
+
+function isReadinessResponse(value: unknown): value is ReadinessResponse {
+  if (!isRecord(value) || !Array.isArray(value.checks) || !value.checks.length
+    || !Number.isInteger(value.agents_registered) || Number(value.agents_registered) < 0) return false;
+  if (!value.checks.every(c => isRecord(c) && typeof c.name === 'string' && c.name.length > 0
+    && c.name.length <= 100 && typeof c.status === 'string' && ['ok', 'unavailable', 'skipped'].includes(c.status))) return false;
+  const statuses = value.checks.map(c => c.status);
+  if (new Set(value.checks.map(c => c.name)).size !== value.checks.length) return false;
+  return value.status === 'ready' ? statuses.every(s => s === 'ok')
+    : value.status === 'degraded' ? statuses.includes('skipped') && !statuses.includes('unavailable')
+    : value.status === 'not_ready' && statuses.includes('unavailable');
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

@@ -1,0 +1,421 @@
+{
+  "notice": "Frozen before context-ranking selection. Evaluation data only; never ingest as knowledge.",
+  "cases": [
+    {
+      "id": "supervisor-1-holdout",
+      "source_case_id": "supervisor-1",
+      "agent": "supervisor",
+      "query": "Which team member receives an enquiry submitted through the website?",
+      "expected_question": "Which agent handles a new website enquiry?",
+      "expected_excerpt": "The fictional supervisor routes new website enquiries to Lead Intake."
+    },
+    {
+      "id": "supervisor-2-holdout",
+      "source_case_id": "supervisor-2",
+      "agent": "supervisor",
+      "query": "Where does an unresolved customer complaint go?",
+      "expected_question": "When should the supervisor escalate a complaint?",
+      "expected_excerpt": "The fictional supervisor escalates unresolved complaints to the duty manager."
+    },
+    {
+      "id": "supervisor-3-holdout",
+      "source_case_id": "supervisor-3",
+      "agent": "supervisor",
+      "query": "Who remains accountable for an assigned brief?",
+      "expected_question": "Who owns a client brief after assignment?",
+      "expected_excerpt": "The assigned fictional operator owns the client brief until an approved reassignment."
+    },
+    {
+      "id": "supervisor-4-holdout",
+      "source_case_id": "supervisor-4",
+      "agent": "supervisor",
+      "query": "What should the receiving operator know during a handover?",
+      "expected_question": "What information belongs in a handoff note?",
+      "expected_excerpt": "A fictional handoff includes the enquiry reference, consent status and current owner."
+    },
+    {
+      "id": "lead_intake-1-holdout",
+      "source_case_id": "lead_intake-1",
+      "agent": "lead_intake",
+      "query": "Which fields are requested from a person making an enquiry?",
+      "expected_question": "Which contact details are collected at intake?",
+      "expected_excerpt": "The fictional intake collects name, email address, telephone number and enquiry message."
+    },
+    {
+      "id": "lead_intake-2-holdout",
+      "source_case_id": "lead_intake-2",
+      "agent": "lead_intake",
+      "query": "What is compared to find duplicate submissions?",
+      "expected_question": "How are duplicate enquiries identified?",
+      "expected_excerpt": "The fictional intake compares normalized email and phone values to flag a duplicate."
+    },
+    {
+      "id": "lead_intake-3-holdout",
+      "source_case_id": "lead_intake-3",
+      "agent": "lead_intake",
+      "query": "May outreach begin if permission has not been recorded?",
+      "expected_question": "What happens when consent is missing?",
+      "expected_excerpt": "The fictional intake marks consent as missing and sends no outbound message."
+    },
+    {
+      "id": "lead_intake-4-holdout",
+      "source_case_id": "lead_intake-4",
+      "agent": "lead_intake",
+      "query": "What should be done with a badly formatted phone number?",
+      "expected_question": "What happens when a telephone number is malformed?",
+      "expected_excerpt": "The fictional intake requests a corrected telephone number before phone contact."
+    },
+    {
+      "id": "qualification-1-holdout",
+      "source_case_id": "qualification-1",
+      "agent": "qualification",
+      "query": "How do we establish the amount a buyer can afford?",
+      "expected_question": "How is the buyer budget checked?",
+      "expected_excerpt": "The fictional qualification asks for a budget range before evaluating affordability."
+    },
+    {
+      "id": "qualification-2-holdout",
+      "source_case_id": "qualification-2",
+      "agent": "qualification",
+      "query": "What records the month a buyer wants to purchase?",
+      "expected_question": "How is purchase timing recorded?",
+      "expected_excerpt": "The fictional qualification records the intended purchase month separately from budget."
+    },
+    {
+      "id": "qualification-3-holdout",
+      "source_case_id": "qualification-3",
+      "agent": "qualification",
+      "query": "Which completed details allow a lead to proceed to sales review?",
+      "expected_question": "When is a lead ready for sales review?",
+      "expected_excerpt": "The fictional lead reaches sales review after its budget, preferences and timing are complete."
+    },
+    {
+      "id": "qualification-4-holdout",
+      "source_case_id": "qualification-4",
+      "agent": "qualification",
+      "query": "Who should take over a question about mortgage finance?",
+      "expected_question": "When is a financing question escalated?",
+      "expected_excerpt": "The fictional qualification escalates financing questions to an approved human adviser."
+    },
+    {
+      "id": "property_recommendation-1-holdout",
+      "source_case_id": "property_recommendation-1",
+      "agent": "property_recommendation",
+      "query": "What buyer requirements are used when searching for suitable homes?",
+      "expected_question": "Which buyer preferences filter recommendations?",
+      "expected_excerpt": "Fictional recommendations use location, bedroom count, property type and maximum budget."
+    },
+    {
+      "id": "property_recommendation-2-holdout",
+      "source_case_id": "property_recommendation-2",
+      "agent": "property_recommendation",
+      "query": "How do we verify that an apartment is still available?",
+      "expected_question": "How is current unit availability checked?",
+      "expected_excerpt": "The fictional agent uses a dated inventory record to verify that a unit is available."
+    },
+    {
+      "id": "property_recommendation-3-holdout",
+      "source_case_id": "property_recommendation-3",
+      "agent": "property_recommendation",
+      "query": "Which evidence supports the service charges quoted for a property?",
+      "expected_question": "How are service fees verified?",
+      "expected_excerpt": "The fictional agent cites the approved service-fee sheet for the specific property."
+    },
+    {
+      "id": "property_recommendation-4-holdout",
+      "source_case_id": "property_recommendation-4",
+      "agent": "property_recommendation",
+      "query": "How is the order of suitable recommendations decided?",
+      "expected_question": "How are matching properties ordered?",
+      "expected_excerpt": "Fictional matching properties are ordered by recorded buyer preferences, with reasons retained."
+    },
+    {
+      "id": "sales_conversation-1-holdout",
+      "source_case_id": "sales_conversation-1",
+      "agent": "sales_conversation",
+      "query": "Which record supports a reply about whether a property is available?",
+      "expected_question": "How should a property availability question be answered?",
+      "expected_excerpt": "The fictional sales draft quotes the current approved unit inventory record."
+    },
+    {
+      "id": "sales_conversation-2-holdout",
+      "source_case_id": "sales_conversation-2",
+      "agent": "sales_conversation",
+      "query": "What source authorizes the asking price we tell a buyer?",
+      "expected_question": "Where does an approved asking price come from?",
+      "expected_excerpt": "The fictional sales draft uses the reviewed asking-price sheet and its review date."
+    },
+    {
+      "id": "sales_conversation-3-holdout",
+      "source_case_id": "sales_conversation-3",
+      "agent": "sales_conversation",
+      "query": "Who can authorize a requested price reduction?",
+      "expected_question": "Who approves a discount request?",
+      "expected_excerpt": "The fictional sales agent refers discount requests to the designated sales manager."
+    },
+    {
+      "id": "sales_conversation-4-holdout",
+      "source_case_id": "sales_conversation-4",
+      "agent": "sales_conversation",
+      "query": "When must a person handle a negotiation instead of the assistant?",
+      "expected_question": "When should a sales conversation be handed to a human?",
+      "expected_excerpt": "The fictional sales agent hands unresolved negotiations and binding commitments to an operator."
+    },
+    {
+      "id": "followup-1-holdout",
+      "source_case_id": "followup-1",
+      "agent": "followup",
+      "query": "What checks precede the first scheduled reminder?",
+      "expected_question": "How is an initial follow-up scheduled?",
+      "expected_excerpt": "The fictional operator schedules the first follow-up only after consent and ownership are checked."
+    },
+    {
+      "id": "followup-2-holdout",
+      "source_case_id": "followup-2",
+      "agent": "followup",
+      "query": "How is a pending reminder cancelled with a reason?",
+      "expected_question": "How is a follow-up cancelled?",
+      "expected_excerpt": "The fictional operator records a cancellation reason and cancels the pending follow-up task."
+    },
+    {
+      "id": "followup-3-holdout",
+      "source_case_id": "followup-3",
+      "agent": "followup",
+      "query": "What records a change to the date and time of an existing follow-up?",
+      "expected_question": "How is a follow-up rescheduled?",
+      "expected_excerpt": "The fictional operator reschedules a follow-up by recording a replacement date and time."
+    },
+    {
+      "id": "followup-4-holdout",
+      "source_case_id": "followup-4",
+      "agent": "followup",
+      "query": "What happens to future reminders after a contact withdraws consent?",
+      "expected_question": "What happens after a contact opts out?",
+      "expected_excerpt": "The fictional agent stops further outbound follow-ups after an opt-out is recorded."
+    },
+    {
+      "id": "crm-1-holdout",
+      "source_case_id": "crm-1",
+      "agent": "crm",
+      "query": "Which enquiry reference and owner belong in a newly created client entry?",
+      "expected_question": "How is a new client registered?",
+      "expected_excerpt": "The fictional CRM registers a client with the source enquiry reference and assigned owner."
+    },
+    {
+      "id": "crm-2-holdout",
+      "source_case_id": "crm-2",
+      "agent": "crm",
+      "query": "Must deletion of a client record be reviewed first?",
+      "expected_question": "How is a client record deleted?",
+      "expected_excerpt": "The fictional CRM requires a reviewed deletion request before deleting the client record."
+    },
+    {
+      "id": "crm-3-holdout",
+      "source_case_id": "crm-3",
+      "agent": "crm",
+      "query": "What is recorded when ownership changes to a replacement operator?",
+      "expected_question": "How is client ownership reassigned?",
+      "expected_excerpt": "The fictional CRM records the old and replacement owners when reassignment is approved."
+    },
+    {
+      "id": "crm-4-holdout",
+      "source_case_id": "crm-4",
+      "agent": "crm",
+      "query": "Where is the audit trail of edits to a customer record?",
+      "expected_question": "Where can client changes be reviewed?",
+      "expected_excerpt": "The fictional CRM keeps an audit history of recorded client changes."
+    },
+    {
+      "id": "email-1-holdout",
+      "source_case_id": "email-1",
+      "agent": "email",
+      "query": "Does sending a prepared email require human approval?",
+      "expected_question": "What is required before an email draft is sent?",
+      "expected_excerpt": "The fictional email draft needs human approval before sending."
+    },
+    {
+      "id": "email-2-holdout",
+      "source_case_id": "email-2",
+      "agent": "email",
+      "query": "What stops future marketing email after an unsubscribe?",
+      "expected_question": "How is an email unsubscribe handled?",
+      "expected_excerpt": "The fictional email agent records an unsubscribe and stops subsequent marketing emails."
+    },
+    {
+      "id": "email-3-holdout",
+      "source_case_id": "email-3",
+      "agent": "email",
+      "query": "What action follows a bounced message?",
+      "expected_question": "How is an email bounce handled?",
+      "expected_excerpt": "The fictional email agent records a bounce and requests review of the recipient address."
+    },
+    {
+      "id": "email-4-holdout",
+      "source_case_id": "email-4",
+      "agent": "email",
+      "query": "Which files are permitted as email attachments for a recipient?",
+      "expected_question": "Which attachments may accompany an email draft?",
+      "expected_excerpt": "The fictional email draft may include only reviewed attachments allowed for that recipient."
+    },
+    {
+      "id": "whatsapp-1-holdout",
+      "source_case_id": "whatsapp-1",
+      "agent": "whatsapp",
+      "query": "Which permission details prove the contact opted in?",
+      "expected_question": "What evidence is required for WhatsApp opt-in?",
+      "expected_excerpt": "The fictional agent records the contact permission, source and timestamp before messaging."
+    },
+    {
+      "id": "whatsapp-2-holdout",
+      "source_case_id": "whatsapp-2",
+      "agent": "whatsapp",
+      "query": "Which inbound-message timestamp is used to check whether a reply is within the permitted window?",
+      "expected_question": "How is the WhatsApp messaging window checked?",
+      "expected_excerpt": "The fictional agent checks the last inbound message time against the configured messaging policy."
+    },
+    {
+      "id": "whatsapp-3-holdout",
+      "source_case_id": "whatsapp-3",
+      "agent": "whatsapp",
+      "query": "Which approved identifier selects the WhatsApp template?",
+      "expected_question": "Which WhatsApp template may be used?",
+      "expected_excerpt": "The fictional agent uses only a currently approved template identifier."
+    },
+    {
+      "id": "whatsapp-4-holdout",
+      "source_case_id": "whatsapp-4",
+      "agent": "whatsapp",
+      "query": "What action follows a contact opting out of WhatsApp outreach?",
+      "expected_question": "What happens when a WhatsApp contact opts out?",
+      "expected_excerpt": "The fictional agent stops further WhatsApp outreach after the contact opts out."
+    },
+    {
+      "id": "voice-1-holdout",
+      "source_case_id": "voice-1",
+      "agent": "voice",
+      "query": "What details must be confirmed to book a callback?",
+      "expected_question": "How is a callback booked?",
+      "expected_excerpt": "The fictional operator books a callback after confirming the requested date and contact number."
+    },
+    {
+      "id": "voice-2-holdout",
+      "source_case_id": "voice-2",
+      "agent": "voice",
+      "query": "How does an operator cancel a callback and record why?",
+      "expected_question": "How is a callback cancelled?",
+      "expected_excerpt": "The fictional operator cancels the callback and records the cancellation reason."
+    },
+    {
+      "id": "voice-3-holdout",
+      "source_case_id": "voice-3",
+      "agent": "voice",
+      "query": "What changes when a callback is rescheduled to another date?",
+      "expected_question": "How is a callback rescheduled?",
+      "expected_excerpt": "The fictional operator reschedules a callback with a replacement date and time."
+    },
+    {
+      "id": "voice-4-holdout",
+      "source_case_id": "voice-4",
+      "agent": "voice",
+      "query": "What consent is obtained before recording a phone conversation?",
+      "expected_question": "What permission is required for call recording?",
+      "expected_excerpt": "The fictional operator obtains recording consent before recording a call."
+    },
+    {
+      "id": "marketing-1-holdout",
+      "source_case_id": "marketing-1",
+      "agent": "marketing",
+      "query": "What permission-based segment determines a campaign audience?",
+      "expected_question": "How is a marketing audience selected?",
+      "expected_excerpt": "The fictional campaign uses an approved audience segment with recorded contact permissions."
+    },
+    {
+      "id": "marketing-2-holdout",
+      "source_case_id": "marketing-2",
+      "agent": "marketing",
+      "query": "Who reviews promotional investment statements before they are used?",
+      "expected_question": "Who approves investment claims in campaign copy?",
+      "expected_excerpt": "The fictional campaign sends investment claims for human content approval before use."
+    },
+    {
+      "id": "marketing-3-holdout",
+      "source_case_id": "marketing-3",
+      "agent": "marketing",
+      "query": "What reviewed updates may appear in a newsletter?",
+      "expected_question": "What content belongs in the newsletter?",
+      "expected_excerpt": "The fictional newsletter contains reviewed property updates and approved market commentary."
+    },
+    {
+      "id": "marketing-4-holdout",
+      "source_case_id": "marketing-4",
+      "agent": "marketing",
+      "query": "Are unsubscribed contacts excluded from later marketing selections?",
+      "expected_question": "How are unsubscribed contacts removed from campaigns?",
+      "expected_excerpt": "The fictional campaign removes unsubscribed contacts from future marketing selections."
+    },
+    {
+      "id": "documents-1-holdout",
+      "source_case_id": "documents-1",
+      "agent": "documents",
+      "query": "What title and page information identifies the evidence for a PDF answer?",
+      "expected_question": "How are document answers cited?",
+      "expected_excerpt": "The fictional document answer includes a source title and the supporting page reference."
+    },
+    {
+      "id": "documents-2-holdout",
+      "source_case_id": "documents-2",
+      "agent": "documents",
+      "query": "May customers access a document reserved for authorized staff?",
+      "expected_question": "Who may read a restricted document?",
+      "expected_excerpt": "The fictional restricted document is available only to its authorized staff audience."
+    },
+    {
+      "id": "documents-3-holdout",
+      "source_case_id": "documents-3",
+      "agent": "documents",
+      "query": "What is the status of a source after its review date has expired?",
+      "expected_question": "What happens after a document review deadline?",
+      "expected_excerpt": "The fictional document is excluded from answers after its review deadline."
+    },
+    {
+      "id": "documents-4-holdout",
+      "source_case_id": "documents-4",
+      "agent": "documents",
+      "query": "What reply is appropriate when there is no evidence in the documents?",
+      "expected_question": "What happens when no supporting passage exists?",
+      "expected_excerpt": "The fictional document agent says it cannot find supporting material and does not invent an answer."
+    },
+    {
+      "id": "analytics-1-holdout",
+      "source_case_id": "analytics-1",
+      "agent": "analytics",
+      "query": "What submissions contribute to the enquiry total for a reporting interval?",
+      "expected_question": "What does the enquiry count measure?",
+      "expected_excerpt": "The fictional enquiry count measures recorded intake submissions in the selected reporting period."
+    },
+    {
+      "id": "analytics-2-holdout",
+      "source_case_id": "analytics-2",
+      "agent": "analytics",
+      "query": "How are closed sales compared with qualified prospects for conversion reporting?",
+      "expected_question": "How is the closed-deal conversion rate calculated?",
+      "expected_excerpt": "The fictional conversion rate compares closed deals with qualified leads in the same period."
+    },
+    {
+      "id": "analytics-3-holdout",
+      "source_case_id": "analytics-3",
+      "agent": "analytics",
+      "query": "Which start and end dates define a report?",
+      "expected_question": "How is the reporting period selected?",
+      "expected_excerpt": "The fictional report uses explicitly selected start and end dates."
+    },
+    {
+      "id": "analytics-4-holdout",
+      "source_case_id": "analytics-4",
+      "agent": "analytics",
+      "query": "How should an unverified metric be displayed when reliable figures are missing?",
+      "expected_question": "What happens when a metric has no verified data?",
+      "expected_excerpt": "The fictional report marks an unverified metric as unavailable instead of estimating it."
+    }
+  ]
+}

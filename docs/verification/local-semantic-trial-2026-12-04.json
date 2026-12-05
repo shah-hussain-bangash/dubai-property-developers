@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-04",
+  "project": "Dubai Property Developers",
+  "environment": "isolated local experiment; running app not modified",
+  "decision": "Do not enable automatic semantic fallback: none of these preset model policies passed every acceptance case.",
+  "automated_trial": {
+    "models": {
+      "MiniLM FAQ similarity": {
+        "paraphrase": {
+          "passed": 0,
+          "total": 13
+        },
+        "missing_detail": {
+          "passed": 13,
+          "total": 13
+        },
+        "new_near_miss": {
+          "passed": 13,
+          "total": 13
+        },
+        "controlled_intent_pairs": {
+          "passed": 5,
+          "total": 9
+        }
+      },
+      "qnli": {
+        "paraphrase": {
+          "passed": 7,
+          "total": 13
+        },
+        "missing_detail": {
+          "passed": 13,
+          "total": 13
+        },
+        "new_near_miss": {
+          "passed": 13,
+          "total": 13
+        },
+        "controlled_intent_pairs": {
+          "passed": 6,
+          "total": 9
+        }
+      },
+      "quora": {
+        "paraphrase": {
+          "passed": 0,
+          "total": 13
+        },
+        "missing_detail": {
+          "passed": 13,
+          "total": 13
+        },
+        "new_near_miss": {
+          "passed": 13,
+          "total": 13
+        },
+        "controlled_intent_pairs": {
+          "passed": 5,
+          "total": 9
+        }
+      }
+    },
+    "cases_per_model": 48,
+    "total_evaluated_cases": 144,
+    "sanity_checks": {
+      "qnli": {
+        "supported_or_identical": 0.9937214851379395,
+        "unsupported_or_unrelated": 0.001763933920301497,
+        "passed": true
+      },
+      "quora": {
+        "supported_or_identical": 0.9895752668380737,
+        "unsupported_or_unrelated": 0.0002439684176351875,
+        "passed": true
+      }
+    },
+    "note": "Three different local scoring approaches at documented preset thresholds; these are not app-suite test counts or general claims about the models."
+  },
+  "observed_blocker": {
+    "issue": "Similarity or classifier confidence does not consistently establish that a source answers the requested intent.",
+    "example": "The QNLI run accepted a final-payment refund question against a paragraph that stated only the payment due date.",
+    "score": 0.99488
+  },
+  "current_app": {
+    "unchanged": true,
+    "sources": 14,
+    "customer_eligible_sources": 0,
+    "guided_source_question_flow": "13/13 passed in the prior source-question-picker verification; not re-run in this experiment.",
+    "automatic_paraphrase_matching": "5/13 in the prior verification; this experiment was not connected to the answer path.",
+    "health": "passed",
+    "unauthenticated_knowledge_page": {
+      "status": 307,
+      "redirect": "/admin/login",
+      "result": "expected login protection"
+    }
+  },
+  "privacy": {
+    "model_files": "Downloaded from pinned public repositories before testing; files retained only in the local experiment folder.",
+    "knowledge": "No knowledge was added, replaced or sent to model-hosting services. Inputs were evaluated by local ONNX runtime.",
+    "inference_guard": "Python socket connections blocked during inference, local-file loading used, runtime telemetry disabled. This is not an operating-system network capture.",
+    "observed_python_network_attempts": 0
+  },
+  "planned_tests": [
+    "Independent held-out answerability tests before choosing or calibrating another policy.",
+    "Known policy gaps, booking/cancellation changes, refund/due-date changes, source deletion, expiry, tenant and customer-approval boundaries before any app integration."
+  ],
+  "publication": {
+    "github": false,
+    "deployment": false
+  },
+  "reproduction": "Exact workspace test scripts and recorded model hashes are included in the evidence archive. They require this existing workspace and its locally cached models; the archive is not a standalone application."
+}

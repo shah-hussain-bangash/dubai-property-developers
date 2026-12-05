@@ -7,6 +7,7 @@ from apps.api.app.api.v1.routes import (
     agents,
     approvals,
     conversation_demo,
+    followups,
     integrations,
     knowledge_demo,
     leads,
@@ -28,6 +29,7 @@ def build_v1_router(settings: Settings) -> APIRouter:
     router.include_router(approvals.router)
     router.include_router(integrations.router)
     router.include_router(agent_knowledge.router)
+    router.include_router(followups.router)
     if settings.enable_dev_routes and settings.is_dev_like:
         if settings.prospect_storage_enabled:
             router.include_router(prospect_research.router)

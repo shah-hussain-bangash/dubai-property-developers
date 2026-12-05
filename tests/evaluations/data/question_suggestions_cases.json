@@ -1,0 +1,369 @@
+{
+  "notice": "Separate evaluation data. Never ingest as knowledge.",
+  "cases": [
+    {
+      "id": "supervisor-1",
+      "agent": "supervisor",
+      "query": "Where should a newly submitted website lead be routed?",
+      "expected_question": "Which agent handles a new website enquiry?",
+      "expected_excerpt": "The fictional supervisor routes new website enquiries to Lead Intake."
+    },
+    {
+      "id": "supervisor-2",
+      "agent": "supervisor",
+      "query": "Who should receive a complaint that cannot be resolved?",
+      "expected_question": "When should the supervisor escalate a complaint?",
+      "expected_excerpt": "The fictional supervisor escalates unresolved complaints to the duty manager."
+    },
+    {
+      "id": "supervisor-3",
+      "agent": "supervisor",
+      "query": "Who is responsible for an allocated client brief?",
+      "expected_question": "Who owns a client brief after assignment?",
+      "expected_excerpt": "The assigned fictional operator owns the client brief until an approved reassignment."
+    },
+    {
+      "id": "supervisor-4",
+      "agent": "supervisor",
+      "query": "What details should accompany a transfer to another operator?",
+      "expected_question": "What information belongs in a handoff note?",
+      "expected_excerpt": "A fictional handoff includes the enquiry reference, consent status and current owner."
+    },
+    {
+      "id": "lead_intake-1",
+      "agent": "lead_intake",
+      "query": "What personal contact information is requested from a new lead?",
+      "expected_question": "Which contact details are collected at intake?",
+      "expected_excerpt": "The fictional intake collects name, email address, telephone number and enquiry message."
+    },
+    {
+      "id": "lead_intake-2",
+      "agent": "lead_intake",
+      "query": "How can repeated submissions from the same person be detected?",
+      "expected_question": "How are duplicate enquiries identified?",
+      "expected_excerpt": "The fictional intake compares normalized email and phone values to flag a duplicate."
+    },
+    {
+      "id": "lead_intake-3",
+      "agent": "lead_intake",
+      "query": "Should the agent contact someone who has not provided permission?",
+      "expected_question": "What happens when consent is missing?",
+      "expected_excerpt": "The fictional intake marks consent as missing and sends no outbound message."
+    },
+    {
+      "id": "lead_intake-4",
+      "agent": "lead_intake",
+      "query": "How is an invalid phone number handled?",
+      "expected_question": "What happens when a telephone number is malformed?",
+      "expected_excerpt": "The fictional intake requests a corrected telephone number before phone contact."
+    },
+    {
+      "id": "qualification-1",
+      "agent": "qualification",
+      "query": "What information is needed to assess how much the buyer can spend?",
+      "expected_question": "How is the buyer budget checked?",
+      "expected_excerpt": "The fictional qualification asks for a budget range before evaluating affordability."
+    },
+    {
+      "id": "qualification-2",
+      "agent": "qualification",
+      "query": "How do we capture when someone plans to buy?",
+      "expected_question": "How is purchase timing recorded?",
+      "expected_excerpt": "The fictional qualification records the intended purchase month separately from budget."
+    },
+    {
+      "id": "qualification-3",
+      "agent": "qualification",
+      "query": "What makes a prospect sufficiently qualified for sales to review?",
+      "expected_question": "When is a lead ready for sales review?",
+      "expected_excerpt": "The fictional lead reaches sales review after its budget, preferences and timing are complete."
+    },
+    {
+      "id": "qualification-4",
+      "agent": "qualification",
+      "query": "Who handles questions about arranging finance?",
+      "expected_question": "When is a financing question escalated?",
+      "expected_excerpt": "The fictional qualification escalates financing questions to an approved human adviser."
+    },
+    {
+      "id": "property_recommendation-1",
+      "agent": "property_recommendation",
+      "query": "Which criteria are used to narrow down suggested homes?",
+      "expected_question": "Which buyer preferences filter recommendations?",
+      "expected_excerpt": "Fictional recommendations use location, bedroom count, property type and maximum budget."
+    },
+    {
+      "id": "property_recommendation-2",
+      "agent": "property_recommendation",
+      "query": "What evidence confirms whether a particular apartment can still be purchased?",
+      "expected_question": "How is current unit availability checked?",
+      "expected_excerpt": "The fictional agent uses a dated inventory record to verify that a unit is available."
+    },
+    {
+      "id": "property_recommendation-3",
+      "agent": "property_recommendation",
+      "query": "Where should the annual service-charge amount come from?",
+      "expected_question": "How are service fees verified?",
+      "expected_excerpt": "The fictional agent cites the approved service-fee sheet for the specific property."
+    },
+    {
+      "id": "property_recommendation-4",
+      "agent": "property_recommendation",
+      "query": "What determines which suitable property is shown first?",
+      "expected_question": "How are matching properties ordered?",
+      "expected_excerpt": "Fictional matching properties are ordered by recorded buyer preferences, with reasons retained."
+    },
+    {
+      "id": "sales_conversation-1",
+      "agent": "sales_conversation",
+      "query": "What source should be used when a buyer asks if a unit is still on sale?",
+      "expected_question": "How should a property availability question be answered?",
+      "expected_excerpt": "The fictional sales draft quotes the current approved unit inventory record."
+    },
+    {
+      "id": "sales_conversation-2",
+      "agent": "sales_conversation",
+      "query": "Which document establishes the price that sales may quote?",
+      "expected_question": "Where does an approved asking price come from?",
+      "expected_excerpt": "The fictional sales draft uses the reviewed asking-price sheet and its review date."
+    },
+    {
+      "id": "sales_conversation-3",
+      "agent": "sales_conversation",
+      "query": "Can the assistant agree to a lower price by itself?",
+      "expected_question": "Who approves a discount request?",
+      "expected_excerpt": "The fictional sales agent refers discount requests to the designated sales manager."
+    },
+    {
+      "id": "sales_conversation-4",
+      "agent": "sales_conversation",
+      "query": "What types of sales discussion need a person to take over?",
+      "expected_question": "When should a sales conversation be handed to a human?",
+      "expected_excerpt": "The fictional sales agent hands unresolved negotiations and binding commitments to an operator."
+    },
+    {
+      "id": "followup-1",
+      "agent": "followup",
+      "query": "What needs checking before arranging the first follow-up?",
+      "expected_question": "How is an initial follow-up scheduled?",
+      "expected_excerpt": "The fictional operator schedules the first follow-up only after consent and ownership are checked."
+    },
+    {
+      "id": "followup-2",
+      "agent": "followup",
+      "query": "How can a pending follow-up be cancelled?",
+      "expected_question": "How is a follow-up cancelled?",
+      "expected_excerpt": "The fictional operator records a cancellation reason and cancels the pending follow-up task."
+    },
+    {
+      "id": "followup-3",
+      "agent": "followup",
+      "query": "How can a planned follow-up be moved to a different time?",
+      "expected_question": "How is a follow-up rescheduled?",
+      "expected_excerpt": "The fictional operator reschedules a follow-up by recording a replacement date and time."
+    },
+    {
+      "id": "followup-4",
+      "agent": "followup",
+      "query": "Should follow-up messages continue after someone withdraws permission?",
+      "expected_question": "What happens after a contact opts out?",
+      "expected_excerpt": "The fictional agent stops further outbound follow-ups after an opt-out is recorded."
+    },
+    {
+      "id": "crm-1",
+      "agent": "crm",
+      "query": "What data is used when adding a new client record?",
+      "expected_question": "How is a new client registered?",
+      "expected_excerpt": "The fictional CRM registers a client with the source enquiry reference and assigned owner."
+    },
+    {
+      "id": "crm-2",
+      "agent": "crm",
+      "query": "What approval is needed before erasing a customer record?",
+      "expected_question": "How is a client record deleted?",
+      "expected_excerpt": "The fictional CRM requires a reviewed deletion request before deleting the client record."
+    },
+    {
+      "id": "crm-3",
+      "agent": "crm",
+      "query": "How is a client transferred to a different operator?",
+      "expected_question": "How is client ownership reassigned?",
+      "expected_excerpt": "The fictional CRM records the old and replacement owners when reassignment is approved."
+    },
+    {
+      "id": "crm-4",
+      "agent": "crm",
+      "query": "How can someone inspect the earlier changes made to a customer record?",
+      "expected_question": "Where can client changes be reviewed?",
+      "expected_excerpt": "The fictional CRM keeps an audit history of recorded client changes."
+    },
+    {
+      "id": "email-1",
+      "agent": "email",
+      "query": "Can a prepared email be delivered without a person approving it?",
+      "expected_question": "What is required before an email draft is sent?",
+      "expected_excerpt": "The fictional email draft needs human approval before sending."
+    },
+    {
+      "id": "email-2",
+      "agent": "email",
+      "query": "What happens when a recipient asks to leave the mailing list?",
+      "expected_question": "How is an email unsubscribe handled?",
+      "expected_excerpt": "The fictional email agent records an unsubscribe and stops subsequent marketing emails."
+    },
+    {
+      "id": "email-3",
+      "agent": "email",
+      "query": "What should happen when an email cannot be delivered?",
+      "expected_question": "How is an email bounce handled?",
+      "expected_excerpt": "The fictional email agent records a bounce and requests review of the recipient address."
+    },
+    {
+      "id": "email-4",
+      "agent": "email",
+      "query": "Can any uploaded file be attached to a customer email?",
+      "expected_question": "Which attachments may accompany an email draft?",
+      "expected_excerpt": "The fictional email draft may include only reviewed attachments allowed for that recipient."
+    },
+    {
+      "id": "whatsapp-1",
+      "agent": "whatsapp",
+      "query": "What proves a contact agreed to receive WhatsApp messages?",
+      "expected_question": "What evidence is required for WhatsApp opt-in?",
+      "expected_excerpt": "The fictional agent records the contact permission, source and timestamp before messaging."
+    },
+    {
+      "id": "whatsapp-2",
+      "agent": "whatsapp",
+      "query": "What determines whether a normal WhatsApp reply is allowed at the moment?",
+      "expected_question": "How is the WhatsApp messaging window checked?",
+      "expected_excerpt": "The fictional agent checks the last inbound message time against the configured messaging policy."
+    },
+    {
+      "id": "whatsapp-3",
+      "agent": "whatsapp",
+      "query": "Where does the permitted WhatsApp template name come from?",
+      "expected_question": "Which WhatsApp template may be used?",
+      "expected_excerpt": "The fictional agent uses only a currently approved template identifier."
+    },
+    {
+      "id": "whatsapp-4",
+      "agent": "whatsapp",
+      "query": "Should WhatsApp messages continue after the contact says stop?",
+      "expected_question": "What happens when a WhatsApp contact opts out?",
+      "expected_excerpt": "The fictional agent stops further WhatsApp outreach after the contact opts out."
+    },
+    {
+      "id": "voice-1",
+      "agent": "voice",
+      "query": "What is needed to arrange a telephone callback?",
+      "expected_question": "How is a callback booked?",
+      "expected_excerpt": "The fictional operator books a callback after confirming the requested date and contact number."
+    },
+    {
+      "id": "voice-2",
+      "agent": "voice",
+      "query": "How can a booked callback be cancelled?",
+      "expected_question": "How is a callback cancelled?",
+      "expected_excerpt": "The fictional operator cancels the callback and records the cancellation reason."
+    },
+    {
+      "id": "voice-3",
+      "agent": "voice",
+      "query": "How can an existing callback be moved to another time?",
+      "expected_question": "How is a callback rescheduled?",
+      "expected_excerpt": "The fictional operator reschedules a callback with a replacement date and time."
+    },
+    {
+      "id": "voice-4",
+      "agent": "voice",
+      "query": "Can a telephone conversation be recorded without asking for consent?",
+      "expected_question": "What permission is required for call recording?",
+      "expected_excerpt": "The fictional operator obtains recording consent before recording a call."
+    },
+    {
+      "id": "marketing-1",
+      "agent": "marketing",
+      "query": "Which contacts can be included in a campaign audience?",
+      "expected_question": "How is a marketing audience selected?",
+      "expected_excerpt": "The fictional campaign uses an approved audience segment with recorded contact permissions."
+    },
+    {
+      "id": "marketing-2",
+      "agent": "marketing",
+      "query": "Can promotional return claims be published without review?",
+      "expected_question": "Who approves investment claims in campaign copy?",
+      "expected_excerpt": "The fictional campaign sends investment claims for human content approval before use."
+    },
+    {
+      "id": "marketing-3",
+      "agent": "marketing",
+      "query": "What material may be included in a property newsletter?",
+      "expected_question": "What content belongs in the newsletter?",
+      "expected_excerpt": "The fictional newsletter contains reviewed property updates and approved market commentary."
+    },
+    {
+      "id": "marketing-4",
+      "agent": "marketing",
+      "query": "How should future campaigns handle people who left the mailing list?",
+      "expected_question": "How are unsubscribed contacts removed from campaigns?",
+      "expected_excerpt": "The fictional campaign removes unsubscribed contacts from future marketing selections."
+    },
+    {
+      "id": "documents-1",
+      "agent": "documents",
+      "query": "What reference information should accompany an answer quoted from a PDF?",
+      "expected_question": "How are document answers cited?",
+      "expected_excerpt": "The fictional document answer includes a source title and the supporting page reference."
+    },
+    {
+      "id": "documents-2",
+      "agent": "documents",
+      "query": "Can an ordinary customer see a staff-restricted file?",
+      "expected_question": "Who may read a restricted document?",
+      "expected_excerpt": "The fictional restricted document is available only to its authorized staff audience."
+    },
+    {
+      "id": "documents-3",
+      "agent": "documents",
+      "query": "Can an overdue source still be used to answer questions?",
+      "expected_question": "What happens after a document review deadline?",
+      "expected_excerpt": "The fictional document is excluded from answers after its review deadline."
+    },
+    {
+      "id": "documents-4",
+      "agent": "documents",
+      "query": "What should the assistant say if its documents do not contain the answer?",
+      "expected_question": "What happens when no supporting passage exists?",
+      "expected_excerpt": "The fictional document agent says it cannot find supporting material and does not invent an answer."
+    },
+    {
+      "id": "analytics-1",
+      "agent": "analytics",
+      "query": "What is included in the total number of incoming enquiries?",
+      "expected_question": "What does the enquiry count measure?",
+      "expected_excerpt": "The fictional enquiry count measures recorded intake submissions in the selected reporting period."
+    },
+    {
+      "id": "analytics-2",
+      "agent": "analytics",
+      "query": "Which two counts are compared to calculate sales conversion?",
+      "expected_question": "How is the closed-deal conversion rate calculated?",
+      "expected_excerpt": "The fictional conversion rate compares closed deals with qualified leads in the same period."
+    },
+    {
+      "id": "analytics-3",
+      "agent": "analytics",
+      "query": "What determines the date range covered by a report?",
+      "expected_question": "How is the reporting period selected?",
+      "expected_excerpt": "The fictional report uses explicitly selected start and end dates."
+    },
+    {
+      "id": "analytics-4",
+      "agent": "analytics",
+      "query": "Should a report invent a figure when there is no reliable data?",
+      "expected_question": "What happens when a metric has no verified data?",
+      "expected_excerpt": "The fictional report marks an unverified metric as unavailable instead of estimating it."
+    }
+  ]
+}

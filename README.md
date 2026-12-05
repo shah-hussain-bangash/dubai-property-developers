@@ -1,5 +1,19 @@
 # Dubai Property Developers
 
+**Review candidate:** [0.1.0-demo.1 handoff and remaining acceptance](docs/deployment/portfolio-candidate-2026-12-05.json). The application includes a `/demo-guide` walkthrough and clearer Admin/Agent sign-in guidance. Visual acceptance remains pending; this is not a release tag or deployment.
+
+
+**Latest verified local milestone:** application revision `d80df4a` passed
+[all 12 GitHub checks](https://github.com/shah-hussain-bangash/dubai-property-developers/actions/runs/47340818817).
+[Fresh-checkout enquiry, account and recovery evidence](docs/verification/fresh-checkout-acceptance-local-2026-12-04.json)
+and the [current completion guide](docs/development/portfolio-completion-guide.md)
+describe the local portfolio scope and remaining production extensions. The PR
+remains unmerged; no hosted update or deployment is claimed.
+
+**Portfolio demonstration:** [Capability guide and local walkthrough instructions](docs/case-study/PORTFOLIO_CAPABILITIES.md) · [Seven-step screenshot walkthrough](docs/case-study/portfolio-demo.html).
+
+**Current demo scope — local only:** [Start or reproduce the local portfolio demo](docs/development/local-demo.md). The [4 December HTTP journey](docs/verification/portfolio-demo-journey-local-2026-12-04.md) passed fictional intake, consent, assignment, an owned brief, operator isolation, restart and restored backup. [Earlier browser evidence](docs/verification/website-operations-local-2026-11-26.md) retains its own historical revision. Hosted verification is optional future work for this selected scope.
+
 
 
 **Featured case study:** [Dubai Property Developers · From website enquiry to an owned client brief](docs/case-study/DUBAI_PROPERTY_DEVELOPERS_CASE_STUDY.md). A fictional property enquiry illustrates consent, assignment, and client conversion in the operations portal.
@@ -10,7 +24,7 @@ A full-stack real estate website and operations portal with a Python API, a Next
 
 
 
-**Live demo:** [Public portfolio website](https://dubai-property-test.duckdns.org/)
+**Demo access:** [Local startup and verification instructions](docs/development/local-demo.md). No current hosted demo or deployment is claimed.
 
 
 
@@ -184,7 +198,7 @@ docker compose up --build      # postgres+pgvector, redis, migrate, api, worker,
 
 
 
-The API works without PostgreSQL or Redis: the agent runtime uses in-memory stores, and `/ready` reports
+The API works without PostgreSQL or Redis: the default runtime uses in-memory stores with optional SQLite conversation memory, and `/ready` reports
 
 `degraded`. The database is needed for migrations, seeding and the integration tests.
 
@@ -276,7 +290,7 @@ docs/             architecture, api, agents, deployment, security, development
 
 | Embeddings | Offline hashing embedder (lexical, not semantic) |
 
-| Persistence | In-memory defaults; PostgreSQL lead and workflow stores are wired through runtime settings |
+| Persistence | PostgreSQL lead/workflow stores and optional SQLite scoped conversation memory; other runtime stores default to memory |
 
 | Auth | API dev principal + RBAC; token mode requires an explicitly registered verifier and fails closed without one. Browser account/OIDC components require separate configuration |
 
@@ -317,4 +331,3 @@ ESLint 9 is a compatibility step for the current Next.js lint configuration and 
 - [docs/security/README.md](docs/security/README.md): security controls and UAE compliance notes
 
 - [docs/development/integrations.md](docs/development/integrations.md): integration setup
-

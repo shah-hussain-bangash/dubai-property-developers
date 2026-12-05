@@ -179,10 +179,46 @@ jobs:
           persist-credentials: false
       - name: Build API image
         run: docker build --tag dubai-api-ci --file apps/api/Dockerfile .
+      - name: Build worker image
+        run: docker build --tag dubai-worker-ci --file apps/worker/Dockerfile .
       - name: Verify runtime, non-root user and dependencies
         run: |
           docker run --rm --network none --entrypoint python dubai-api-ci -c "import os, sys; assert sys.version_info[:2] == (3, 15); assert os.getuid() != 0"
           docker run --rm --network none --entrypoint python dubai-api-ci -m pip check
+      - name: Verify durable memory across API containers
+        run: |
+          volume=$(docker volume create)
+          trap 'docker volume rm "$volume"' EXIT
+          docker run --rm --network none \
+            --mount "type=volume,source=$volume,target=/app/agent-memory" \
+            --entrypoint python dubai-api-ci -c "import asyncio; from database.repositories.sqlite_conversation_memory import SqliteConversationMemory; asyncio.run(SqliteConversationMemory('/app/agent-memory/memory.sqlite3').scoped('fictional-org','whatsapp').update_state('fixture',{'opted_out':True}))"
+          docker run --rm --network none \
+            --mount "type=volume,source=$volume,target=/app/agent-memory" \
+            --entrypoint python dubai-api-ci -c "import asyncio, os, stat; from database.repositories.sqlite_conversation_memory import SqliteConversationMemory; state = asyncio.run(SqliteConversationMemory('/app/agent-memory/memory.sqlite3').scoped('fictional-org','whatsapp').get_state('fixture')); assert state == {'opted_out':True}; assert stat.S_IMODE(os.stat('/app/agent-memory/memory.sqlite3').st_mode) == 0o600; print('Durable scoped opt-out survived API container replacement')"
+      - name: Verify follow-up tasks across replacement containers
+        run: |
+          volume=$(docker volume create)
+          trap 'docker volume rm "$volume"' EXIT
+          docker run --rm --network none \
+            --mount "type=volume,source=$volume,target=/app/followup-tasks" \
+            --entrypoint python dubai-api-ci -c "from datetime import UTC, datetime; from schemas.conversations.models import Channel; from workflows.followup_tasks import FollowUpTasks, FollowUpScheduleInput; body = FollowUpScheduleInput(lead_id='fictional-lead',contact_first_name='Demo',channel=Channel.EMAIL,due_at=datetime(2030,1,1,tzinfo=UTC),knowledge_query='fictional gardens',email='fictional@example.test'); FollowUpTasks('/app/followup-tasks/tasks.sqlite3').create('fictional-org',body,'fixture-manager')"
+          docker run --rm --network none \
+            --mount "type=volume,source=$volume,target=/app/followup-tasks" \
+            --entrypoint python dubai-worker-ci -c "import os, stat; from apps.worker.main import run_worker; from workflows.followup_tasks import FollowUpTasks; store = FollowUpTasks('/app/followup-tasks/tasks.sqlite3'); tasks = store.list_tasks('fictional-org'); assert len(tasks) == 1 and tasks[0]['state'] == 'scheduled'; assert store.list_tasks('foreign-org') == []; assert os.getuid() != 0; assert stat.S_IMODE(os.stat('/app/followup-tasks').st_mode) == 0o700; print('Scoped follow-up task survived API-to-worker container replacement')"
+      - name: Verify encrypted approvals across API and worker containers
+        run: |
+          volume=$(docker volume create)
+          trap 'docker volume rm "$volume"' EXIT
+          ACTION_STORE_ENCRYPTION_KEY=$(python -c 'import base64, os; print(base64.urlsafe_b64encode(os.urandom(32)).decode())')
+          export ACTION_STORE_ENCRYPTION_KEY
+          for mode in write read; do
+            image=dubai-api-ci
+            if [ "$mode" = read ]; then image=dubai-worker-ci; fi
+            docker run --rm --network none --env ACTION_STORE_ENCRYPTION_KEY \
+              --mount "type=volume,source=$volume,target=/app/agent-actions" \
+              --mount "type=bind,source=$PWD/scripts/maintenance/check_durable_actions.py,target=/check-actions.py,readonly" \
+              --entrypoint python "$image" /check-actions.py "$mode"
+          done
       - name: Verify container startup and health
         run: |
           docker run --detach --name api-smoke --network none --env ENVIRONMENT=test dubai-api-ci
@@ -204,6 +240,26 @@ jobs:
       - name: Remove smoke-test container
         if: always()
         run: docker rm --force api-smoke || true
+
+  dashboard-container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Build dashboard image
+        run: docker build --tag dubai-dashboard-ci apps/dashboard
+      - name: Verify non-root storage and container replacement
+        run: |
+          volume=$(docker volume create)
+          trap 'docker volume rm "$volume"' EXIT
+          for mode in write read; do
+            docker run --rm --network none \
+              --mount "type=volume,source=$volume,target=/app/portal-data" \
+              --mount "type=bind,source=$PWD/scripts/maintenance/check_dashboard_storage.cjs,target=/check-storage.cjs,readonly" \
+              --entrypoint node dubai-dashboard-ci /check-storage.cjs "$mode"
+          done
 
   windows-setup:
     runs-on: windows-latest

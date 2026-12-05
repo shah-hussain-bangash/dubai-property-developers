@@ -18,3 +18,11 @@ condition = "AND"
 paths = ['''^database/project_knowledge/(044_test_registration_batch12|045_commit_registration_batch12|046_test_registration_batch13|047_commit_registration_batch13)\.sql$''']
 regexTarget = "secret"
 regexes = ['''^(b14200e767b2c0c5c41184f5e1df541d4d22245ac69b2184810552e04430d135|52d7806dd5275a56a6ca29fa4087af61cac36f2d521cfa5471fe4c73b40502e3)$''']
+
+[[allowlists]]
+description = "Five reviewed source-file SHA-256 checksums in the readiness evidence"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''^docs/verification/readiness-indicator-local-2026-12-04\.json$''']
+regexTarget = "secret"
+regexes = ['''^(e969e61c0d0dbcf83a08513980fef9baa78ef81332d7d328a29ee545f28b93cb|527f0f827efcf05e64d3dccc2f38a3fdb157da93a00f7ea5c7e236d8d51c7cff|9c05be4af561516db4c68f745ba27b8c960385c3c83d03e87886c355516e35e7|d2a6007fe9f92536db3decdd5dc4a27456f636007805b0922062c2339d906db3|2af568285f1c696aff48a2cca1a3a0bb60c2cc1a3ad44a1dc7b432d027fb0487)$''']

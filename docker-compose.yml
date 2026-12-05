@@ -15,6 +15,12 @@ x-app-env: &app-env
   INTEGRATIONS_MODE: ${INTEGRATIONS_MODE:-mock}
   LLM_PROVIDER: ${LLM_PROVIDER:-mock}
   AGENT_KNOWLEDGE_PATH: /app/agent-knowledge/sources.sqlite3
+  AGENT_MEMORY_PATH: /app/agent-memory/memory.sqlite3
+  FOLLOWUP_TASK_PATH: /app/followup-tasks/tasks.sqlite3
+  FOLLOWUP_SCHEDULER_ENABLED: ${FOLLOWUP_SCHEDULER_ENABLED:-false}
+  FOLLOWUP_SCAN_INTERVAL_SECONDS: ${FOLLOWUP_SCAN_INTERVAL_SECONDS:-60}
+  ACTION_STORE_PATH: ${COMPOSE_ACTION_STORE_PATH:-}
+  ACTION_STORE_ENCRYPTION_KEY: ${ACTION_STORE_ENCRYPTION_KEY:-}
 
 services:
   postgres:
@@ -66,6 +72,9 @@ services:
     environment: *app-env
     volumes:
       - agent-knowledge-data:/app/agent-knowledge
+      - agent-memory-data:/app/agent-memory
+      - followup-task-data:/app/followup-tasks
+      - agent-action-data:/app/agent-actions
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:
@@ -81,6 +90,9 @@ services:
     environment: *app-env
     volumes:
       - agent-knowledge-data:/app/agent-knowledge
+      - agent-memory-data:/app/agent-memory
+      - followup-task-data:/app/followup-tasks
+      - agent-action-data:/app/agent-actions
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -92,12 +104,18 @@ services:
       context: ./apps/dashboard
       args:
         NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:8000}
+    volumes:
+      - portal-data:/app/portal-data
     ports:
       - "127.0.0.1:3000:3000"
     depends_on:
       - api
 
 volumes:
+  agent-action-data:
+  followup-task-data:
+  agent-memory-data:
+  portal-data:
   agent-knowledge-data:
   postgres-data:
   redis-data:

@@ -17,7 +17,7 @@ from enum import StrEnum
 from functools import lru_cache
 from typing import Annotated, Literal
 
-from pydantic import Field, SecretStr, field_validator
+from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import (
     BaseSettings,
     NoDecode,
@@ -185,6 +185,18 @@ class Settings(BaseSettings):
     knowledge_stale_after_days: int = 180
     # Enables durable owner-supplied knowledge; None keeps explicit demo fixtures.
     agent_knowledge_path: str | None = Field(default=None, min_length=1, max_length=1000)
+    # Optional local-only FAQ ordering. This never answers a question or sends a reply.
+    local_faq_suggestions_python: str | None = Field(default=None, min_length=1, max_length=1000)
+    local_faq_suggestions_model_path: str | None = Field(
+        default=None, min_length=1, max_length=1000
+    )
+    # None retains process-local conversation history/state; a path enables SQLite.
+    agent_memory_path: str | None = Field(default=None, min_length=1, max_length=1000)
+    followup_task_path: str | None = Field(default=None, min_length=1, max_length=1000)
+    followup_scheduler_enabled: bool = False
+    followup_scan_interval_seconds: int = Field(default=60, ge=5, le=3600)
+    action_store_path: str | None = Field(default=None, min_length=1, max_length=1000)
+    action_store_encryption_key: SecretStr | None = None
 
     # --- agents & governance ----------------------------------------------
     agent_default_timeout_seconds: float = 20.0
@@ -225,6 +237,21 @@ class Settings(BaseSettings):
         "llm_fallback_models",
         mode="before",
     )(_split_csv)
+
+    @model_validator(mode="after")
+    def followup_configuration(self) -> Settings:
+        if self.followup_scheduler_enabled and (
+            not self.followup_task_path or not self.agent_knowledge_path
+        ):
+            raise ValueError(
+                "Scheduled follow-up preparation requires FOLLOWUP_TASK_PATH and AGENT_KNOWLEDGE_PATH."
+            )
+        return self
+
+    @field_validator("action_store_path", mode="before")
+    @classmethod
+    def optional_action_path(cls, value: object) -> object:
+        return None if value == "" else value
 
     @property
     def is_production(self) -> bool:

@@ -16,6 +16,7 @@ Workflow execution history is configurable:
 When either PostgreSQL backend is selected, the runtime creates
 one shared SQLAlchemy AsyncEngine and session factory.
 
+Conversation memory can use a separate SQLite file via AGENT_MEMORY_PATH.
 Other foundation stores remain in-memory until their persistent
 implementations are ready.
 """
@@ -38,12 +39,13 @@ from core.config.settings import (
 )
 from core.events.audit import InMemoryAuditSink
 from core.events.bus import InMemoryEventBus
+from core.exceptions.errors import ConfigurationError
 from core.llm.factory import build_model_router
 from core.memory.base import InMemoryConversationMemory
 from core.observability.logging import get_logger
 from core.observability.tracing import build_tracer
 from core.policies.actions import ApprovalPolicy
-from core.policies.approvals import InMemoryApprovalStore
+from core.policies.approvals import ApprovalStore, InMemoryApprovalStore
 from core.resilience.idempotency import InMemoryIdempotencyStore
 from database.repositories.postgres_lead_store import (
     PostgresLeadStore,
@@ -51,6 +53,8 @@ from database.repositories.postgres_lead_store import (
 from database.repositories.postgres_workflow_run_store import (
     PostgresWorkflowRunStore,
 )
+from database.repositories.sqlite_actions import ActionDatabase
+from database.repositories.sqlite_conversation_memory import SqliteConversationMemory
 from database.sessions.engine import (
     create_engine,
     create_session_factory,
@@ -102,6 +106,7 @@ from workflows.engine.core import (
     InMemoryWorkflowRunStore,
     WorkflowRunner,
 )
+from workflows.followup_tasks import FollowUpTasks
 
 logger = get_logger(__name__)
 
@@ -124,9 +129,11 @@ class PlatformRuntime:
     ingestion: IngestionPipeline
     retriever: Retriever
     audit: InMemoryAuditSink
-    approvals: InMemoryApprovalStore
+    approvals: ApprovalStore
     email_sender: MockEmailSender
     assigned_sources: AssignedSources | None = None
+    followup_tasks: FollowUpTasks | None = None
+    action_store: ActionDatabase | None = None
 
     # Shared runtime-owned PostgreSQL engine.
     # None when both storage backends use memory.
@@ -145,6 +152,9 @@ class PlatformRuntime:
 
         if self._initialized:
             return
+
+        if isinstance(self.deps.memory, SqliteConversationMemory):
+            await self.deps.memory.initialize()
 
         if self.settings.is_dev_like and self.assigned_sources is None:
             for doc in [
@@ -175,6 +185,20 @@ class PlatformRuntime:
 
 def build_runtime(settings: Settings) -> PlatformRuntime:
     """Build the application's tools, agents and workflow runtime."""
+
+    action_store = None
+    if settings.action_store_path:
+        if settings.integrations_mode != "mock":
+            raise ConfigurationError(
+                "Durable action tracking currently supports mock integrations only."
+            )
+        if settings.action_store_encryption_key is None:
+            raise ConfigurationError(
+                "Set a private ACTION_STORE_ENCRYPTION_KEY for durable actions."
+            )
+        action_store = ActionDatabase(
+            settings.action_store_path, settings.action_store_encryption_key.get_secret_value()
+        )
 
     # ---------------------------------------------------------------
     # 1. External integrations
@@ -255,16 +279,21 @@ def build_runtime(settings: Settings) -> PlatformRuntime:
     assigned_sources = (
         AssignedSources(settings.agent_knowledge_path) if settings.agent_knowledge_path else None
     )
+    memory = (
+        SqliteConversationMemory(settings.agent_memory_path)
+        if settings.agent_memory_path
+        else InMemoryConversationMemory()
+    )
 
     for tool in (
-        CRMFindLeadsTool(integrations.crm),
-        CRMCreateLeadTool(integrations.crm),
-        CRMUpdateLeadTool(integrations.crm),
-        CRMAddNoteTool(integrations.crm),
-        WhatsAppSendTool(integrations.whatsapp),
+        CRMFindLeadsTool(integrations.crm, tenant_id=settings.default_tenant_id),
+        CRMCreateLeadTool(integrations.crm, tenant_id=settings.default_tenant_id),
+        CRMUpdateLeadTool(integrations.crm, tenant_id=settings.default_tenant_id),
+        CRMAddNoteTool(integrations.crm, tenant_id=settings.default_tenant_id),
+        WhatsAppSendTool(integrations.whatsapp, assigned_sources, memory),
         EmailRenderTemplateTool(),
-        EmailSendTool(email_sender),
-        CalendarCreateEventTool(integrations.calendar),
+        EmailSendTool(email_sender, assigned_sources),
+        CalendarCreateEventTool(integrations.calendar, tenant_id=settings.default_tenant_id),
         PropertySearchTool(catalog),
         PropertyMatchTool(catalog),
         DocumentSearchTool(retriever, assigned_sources),
@@ -281,7 +310,7 @@ def build_runtime(settings: Settings) -> PlatformRuntime:
 
     audit = InMemoryAuditSink()
 
-    approvals = InMemoryApprovalStore()
+    approvals: ApprovalStore = action_store.approvals if action_store else InMemoryApprovalStore()
 
     tracer = build_tracer()
 
@@ -289,7 +318,8 @@ def build_runtime(settings: Settings) -> PlatformRuntime:
         tools,
         approval_policy=ApprovalPolicy.from_settings(settings),
         approvals=approvals,
-        idempotency=InMemoryIdempotencyStore(),
+        idempotency=action_store.executions if action_store else InMemoryIdempotencyStore(),
+        execution_tracker=action_store.executions if action_store else None,
         audit=audit,
         tracer=tracer,
     )
@@ -302,7 +332,7 @@ def build_runtime(settings: Settings) -> PlatformRuntime:
         supplied_knowledge_only=assigned_sources is not None,
         gateway=gateway,
         llm=build_model_router(settings),
-        memory=InMemoryConversationMemory(),
+        memory=memory,
         events=InMemoryEventBus(),
         tracer=tracer,
         executions=InMemoryExecutionRecorder(),
@@ -363,5 +393,9 @@ def build_runtime(settings: Settings) -> PlatformRuntime:
         approvals=approvals,
         email_sender=email_sender,
         assigned_sources=assigned_sources,
+        action_store=action_store,
+        followup_tasks=FollowUpTasks(settings.followup_task_path)
+        if settings.followup_task_path
+        else None,
         _db_engine=db_engine,
     )
