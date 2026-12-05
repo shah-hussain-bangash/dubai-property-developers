@@ -1,7 +1,25 @@
 .shell {
+  --color-text: #f1f5fb;
+  --color-text-muted: #c3d2e3;
+  --color-text-subtle: #adc0d5;
+  --color-primary: #2459b9;
+  --color-primary-strong: #194891;
+  --text-base: 1rem;
+  --text-sm: .875rem;
+  --text-xs: .8125rem;
+  color: var(--color-text);
+  font-size: 1rem;
+  font-weight: 450;
+  line-height: 1.65;
   display: flex;
   min-height: 100vh;
 }
+
+.shell input::placeholder,.shell textarea::placeholder{color:#adc0d5;opacity:1}
+.shell input,.shell textarea,.shell select{font-size:1rem}
+.shell .content :global(.field-label){font-size:.875rem;letter-spacing:.02em;color:#d7e2ef}
+.shell .content :global(.panel-subtitle){font-size:.9375rem;line-height:1.7}
+.shell .content :global(.btn-primary){color:#fff;background:linear-gradient(180deg,#2459b9,#194891)}
 
 .main {
   display: flex;
