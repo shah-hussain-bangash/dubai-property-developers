@@ -26,7 +26,7 @@
       ]
     },
     "ci": {
-      "status": "Latest prior head passed CI and dependency review; finishing commit requires its own checks",
+      "status": "Sign-in conflict resolved while preserving base-branch pilot support; final revision checks pending",
       "baseline": "f7b9a3"
     },
     "onboarding": {
@@ -56,21 +56,22 @@
     }
   },
   "local_verification": {
-    "focused_tests_passed": 22,
-    "dashboard_tests_passed": 1315,
+    "focused_tests_passed": 23,
+    "dashboard_tests_passed": 1316,
     "failures": 0,
     "skipped": 0,
     "build": "passed compilation, type checking and route generation; isolated Windows junction packaging warning may remain",
-    "changed_file_lint": "passed"
+    "changed_file_lint": "passed",
+    "pilot_sign_in": "Regression passed: pilot callback retains its dedicated endpoint and excludes normal portal guidance"
   },
   "sha256": {
     "src/app/demo-guide/page.tsx": "8e85841714d4a992a32000b93a18e00ad628a01ebd12a0e53846a4699c27f44c",
     "src/app/demo-guide/page.module.css": "0078458266a475e8abde08df1279f17ba9c0af1eab94b6c5fac1b7887d19d27b",
-    "src/features/auth/LoginForm.tsx": "79474dbb246e8f84b75a0bb0eb8f0ad980d8d9d520293eaab48a203c6f9688f0",
+    "src/features/auth/LoginForm.tsx": "aa4dab45ef672547b630848541302d0a9310e00229ec8c48579b62abeb3accb6",
     "src/features/auth/LoginForm.module.css": "905aa89dfb1ce81eae201d5ac95dac12440b854ce3bf8f560b59424c776837c6",
     "src/features/enquiries/LiveOperations.tsx": "f30bbabdc4d4a6860f217b8a1b0f979ae9bbba15db198d7f99c8adef4fbecfba",
     "src/lib/navigation.ts": "d93a9e73cb81c8b443f17d2425f005ec9f1ac470c772444d49d51577eee0fc79",
-    "src/__tests__/PortfolioFinish.test.tsx": "40dc447bbd016124d09b62f65620919f3320458dc38fe2164ec9ad42a9df8390"
+    "src/__tests__/PortfolioFinish.test.tsx": "a656c49c646cfcc9382edb1b60437f249f8d42108e4027f7298a6b1af3575bfd"
   },
   "remaining_outside_demo_scope": [
     "Production identity and hosted acceptance",
