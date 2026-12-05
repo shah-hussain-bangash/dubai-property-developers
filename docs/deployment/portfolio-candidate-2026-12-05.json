@@ -1,0 +1,83 @@
+{
+  "candidate_version": "0.1.0-demo.1",
+  "date": "2026-12-05",
+  "repository": "https://github.com/shah-hussain-bangash/dubai-property-developers",
+  "pull_request": "https://github.com/shah-hussain-bangash/dubai-property-developers/pull/87",
+  "release_state": "review candidate; unmerged, untagged and undeployed; visual acceptance pending",
+  "scope": "Local portfolio/demo with fictional data and mocked or disconnected external delivery",
+  "last_verified_ci_revision": "f7b9a392c0d0f3238e7dc20c565b638171e11212",
+  "last_verified_ci": "https://github.com/shah-hussain-bangash/dubai-property-developers/actions/runs/47491158659",
+  "current_change_revision": "Use the Git commit containing this manifest; later helper/evidence records do not change older run provenance.",
+  "review_items": {
+    "visual_qa": {
+      "status": "blocked",
+      "dependency": "Both browser and native Windows visual-testing helpers exit before starting: CreateProcessWithLogonW error 1920.",
+      "manual_acceptance": [
+        "At 1280px inspect the overview image, text contrast and navigation highlights.",
+        "At 768px and 390px check navigation, forms and horizontal overflow.",
+        "Open the mobile menu; Tab must remain inside; Escape must restore focus to the trigger.",
+        "Inspect Knowledge labels, placeholders, dropdown options, saved source cards and long-source wrapping.",
+        "Check the walkthrough and Admin/Agent sign-in guidance."
+      ],
+      "not_claimed": [
+        "New rendered browser screenshots",
+        "Physical-device certification",
+        "Full rendered WCAG conformance"
+      ]
+    },
+    "ci": {
+      "status": "Latest prior head passed CI and dependency review; finishing commit requires its own checks",
+      "baseline": "f7b9a3"
+    },
+    "onboarding": {
+      "status": "implemented",
+      "guide_route": "/demo-guide",
+      "admin_route": "/admin/login",
+      "agent_route": "/login",
+      "credentials": "Provided privately by workspace owner; never in public guide",
+      "synthetic_data": "Walkthrough supplies fictional enquiry instructions and a small invented staff-only knowledge example; no current records overwritten"
+    },
+    "error_and_empty_states": {
+      "status": "reviewed with focused and full dashboard tests",
+      "new_behavior": "Failed Admin enquiry reads expose Retry enquiries and a sign-in link; retry performs GET only",
+      "existing_covered_states": [
+        "No saved enquiries",
+        "Knowledge empty/loading/timeout states",
+        "API offline and readiness unavailable/skipped states",
+        "Invalid role and unconfigured email recovery",
+        "Uncertain write requires read refresh before repeat"
+      ]
+    },
+    "release_handoff": {
+      "status": "prepared for review",
+      "tag_created": false,
+      "merge_approved": false,
+      "deployed": false
+    }
+  },
+  "local_verification": {
+    "focused_tests_passed": 22,
+    "dashboard_tests_passed": 1315,
+    "failures": 0,
+    "skipped": 0,
+    "build": "passed compilation, type checking and route generation; isolated Windows junction packaging warning may remain",
+    "changed_file_lint": "passed"
+  },
+  "sha256": {
+    "src/app/demo-guide/page.tsx": "8e85841714d4a992a32000b93a18e00ad628a01ebd12a0e53846a4699c27f44c",
+    "src/app/demo-guide/page.module.css": "0078458266a475e8abde08df1279f17ba9c0af1eab94b6c5fac1b7887d19d27b",
+    "src/features/auth/LoginForm.tsx": "79474dbb246e8f84b75a0bb0eb8f0ad980d8d9d520293eaab48a203c6f9688f0",
+    "src/features/auth/LoginForm.module.css": "905aa89dfb1ce81eae201d5ac95dac12440b854ce3bf8f560b59424c776837c6",
+    "src/features/enquiries/LiveOperations.tsx": "f30bbabdc4d4a6860f217b8a1b0f979ae9bbba15db198d7f99c8adef4fbecfba",
+    "src/lib/navigation.ts": "d93a9e73cb81c8b443f17d2425f005ec9f1ac470c772444d49d51577eee0fc79",
+    "src/__tests__/PortfolioFinish.test.tsx": "40dc447bbd016124d09b62f65620919f3320458dc38fe2164ec9ad42a9df8390"
+  },
+  "remaining_outside_demo_scope": [
+    "Production identity and hosted acceptance",
+    "Live CRM/email/messaging provider validation",
+    "Full-system operational monitoring and recovery",
+    "Redis/PostgreSQL recovery/fencing expected-failure scenarios",
+    "Voice/telephony and authorized partner APIs",
+    "Paid subscriptions, if separately chosen"
+  ]
+}

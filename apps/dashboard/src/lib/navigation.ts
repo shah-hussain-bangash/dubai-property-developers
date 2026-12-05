@@ -39,6 +39,7 @@ export const NAV_SECTIONS: NavSection[] = [
   {
     title: 'AI tools & demos',
     items: [
+      { href: '/demo-guide', label: 'Demo walkthrough', icon: 'knowledge' },
       { href: '/demo-lab', label: 'Demo Lab', icon: 'lab' },
       { href: '/leads', label: 'Lead qualification demo', icon: 'leads' },
       { href: '/conversations', label: 'Reply draft demo', icon: 'conversations' },

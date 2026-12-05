@@ -1,5 +1,8 @@
 # Dubai Property Developers
 
+**Review candidate:** [0.1.0-demo.1 handoff and remaining acceptance](docs/deployment/portfolio-candidate-2026-12-05.json). The application includes a `/demo-guide` walkthrough and clearer Admin/Agent sign-in guidance. Visual acceptance remains pending; this is not a release tag or deployment.
+
+
 **Latest verified local milestone:** application revision `d80df4a` passed
 [all 12 GitHub checks](https://github.com/shah-hussain-bangash/dubai-property-developers/actions/runs/47340818817).
 [Fresh-checkout enquiry, account and recovery evidence](docs/verification/fresh-checkout-acceptance-local-2026-12-04.json)
