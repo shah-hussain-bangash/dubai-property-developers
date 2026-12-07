@@ -12,6 +12,7 @@ export function DemoQuickStart() {
   return <section className={'panel ' + styles.panel} aria-labelledby="demo-quick-start-title">
     <div className="panel-header"><h2 className="panel-title" id="demo-quick-start-title">Try the demo</h2><span className={styles.tag}>Fictional data only</span></div>
     <p className={styles.intro}>Start with a guided scenario or explore an individual demo. Forms run only after you submit them. Mock services send no live messages or bookings.</p>
+    <p className={styles.intro}><a className="btn" href="/demo-guide">Open the guided tour and resettable practice</a> Practice uses browser memory only and leaves saved workspace records unchanged.</p>
     <p className={styles.intro}><a className="btn" href="/local-demo-user-guide.txt" download="dubai-real-estate-ai-demo-guide.txt">Download demo guide</a></p>
     <p className={styles.intro}><a className="btn" href="/local-demo-checkpoint-step607.txt" download="dubai-real-estate-ai-checkpoint-step607.txt">Download verification summary</a> Step 607 evidence snapshot; this download does not check current service availability or live readiness.</p>
     <nav aria-label="Interactive fictional demos"><ul className={styles.links}>{demos.map(demo => <li key={demo.href}><a href={demo.href} className={styles.link}><strong>{demo.title}</strong><span>{demo.description}</span></a></li>)}</ul></nav>
