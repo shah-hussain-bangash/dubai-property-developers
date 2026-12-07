@@ -10,14 +10,14 @@ it('offers recovery instead of getting stuck when preparation returns no ticket'
   render(<PublicEnquiryForm/>);
   expect(await screen.findByRole('alert')).toHaveTextContent(/could not be prepared/);
   expect(screen.getByRole('button',{name:'Refresh form'})).toBeEnabled();
-  expect(screen.getByRole('button',{name:'Preparing form…'})).toBeDisabled();
+  expect(screen.getByRole('button',{name:'Form not ready'})).toBeDisabled();
 });
 
 it.each([null,[],{ticket:42},{ticket:''},{ticket:'t'.repeat(42)},{ticket:'t'.repeat(44)},{ticket:'+'.repeat(43)}])('rejects invalid preparation data %j without enabling submission',async data=>{
   const fetch=vi.fn().mockResolvedValue(response(data));vi.stubGlobal('fetch',fetch);
   render(<PublicEnquiryForm/>);
   expect(await screen.findByRole('alert')).toHaveTextContent('The enquiry form could not be prepared. Please try again.');
-  fireEvent.submit(screen.getByRole('button',{name:'Preparing form…'}).closest('form')!);
+  fireEvent.submit(screen.getByRole('button',{name:'Form not ready'}).closest('form')!);
   expect(fetch).toHaveBeenCalledTimes(1);
   expect(screen.queryByRole('button',{name:/Submit property enquiry/})).toBeNull();
 });
