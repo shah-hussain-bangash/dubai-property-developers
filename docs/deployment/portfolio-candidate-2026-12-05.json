@@ -5,8 +5,8 @@
   "pull_request": "https://github.com/shah-hussain-bangash/dubai-property-developers/pull/87",
   "release_state": "review candidate; unmerged, untagged and undeployed; local visual acceptance completed 2026-12-07",
   "scope": "Local portfolio/demo with fictional data and mocked or disconnected external delivery",
-  "last_verified_ci_revision": "8359deed1c1e771f6847ff42b0593a4a6575152b",
-  "last_verified_ci": "https://github.com/shah-hussain-bangash/dubai-property-developers/actions/runs/47494491301",
+  "last_verified_ci_revision": "9e2a37907b47e55c367af2cb8a1e8948f7403156",
+  "last_verified_ci": "https://github.com/shah-hussain-bangash/dubai-property-developers/actions/runs/47757304655",
   "current_change_revision": "Use the Git commit containing this manifest; later helper/evidence records do not change older run provenance.",
   "review_items": {
     "visual_qa": {
@@ -19,7 +19,7 @@
       ]
     },
     "ci": {
-      "status": "All 12 checks passed at 8359dee; subsequent CSS/evidence commit needs its own checks"
+      "status": "All 12 checks passed at 9e2a379; documentation-only acceptance publication has separate checks"
     },
     "onboarding": {
       "status": "implemented",
@@ -78,5 +78,12 @@
     "build": "passed",
     "visual_evidence": "docs/verification/visual-acceptance-local-2026-12-07.json",
     "source_count_preserved": 14
+  },
+  "final_acceptance_2026_12_07": {
+    "status": "passed",
+    "evidence": "../verification/final-acceptance-local-2026-12-07.json",
+    "receipt": "DPD-E-EAE3FAB1",
+    "knowledge_checks_passed": 104,
+    "build": "passed in fresh clone without dependency junction"
   }
 }
