@@ -103,10 +103,10 @@ it('does not apply the preparation deadline to a POST or automatically repeat it
   vi.useFakeTimers();const fetch=vi.fn().mockResolvedValueOnce(response({ticket})).mockReturnValueOnce(new Promise(()=>{}));vi.stubGlobal('fetch',fetch);
   await act(async()=>{render(<PublicEnquiryForm/>);});
   fireEvent.submit(screen.getByRole('button',{name:/Submit property enquiry/}).closest('form')!);
-  await act(async()=>{await vi.advanceTimersByTimeAsync(30000);});
+  await act(async()=>{await vi.advanceTimersByTimeAsync(15000);});
   expect(screen.getByRole('button',{name:'Saving your enquiry…'})).toBeDisabled();
   expect(fetch.mock.calls[1][1].method).toBe('POST');
-  expect(fetch.mock.calls[1][1].signal).toBeUndefined();
+  expect(fetch.mock.calls[1][1].signal.aborted).toBe(false);
   expect(fetch).toHaveBeenCalledTimes(2);
   expect(screen.queryByRole('alert')).toBeNull();
 });

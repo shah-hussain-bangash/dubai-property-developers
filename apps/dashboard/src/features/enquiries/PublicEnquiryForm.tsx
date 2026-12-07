@@ -1,7 +1,6 @@
 
-'use client';import {useCallback,useEffect,useRef,useState,type FormEvent} from 'react';import Link from 'next/link';import {readEnquiryPreparation} from '@/services/enquiryPreparationRead';import s from './Enquiries.module.css';
-type EnquirySubmission={endpoint:string;body:string};
-export function PublicEnquiryForm({interest='',page='enquire',listingId='',listingVersion=0,listingPurpose='Sale',pilot=false}:{interest?:string;page?:string;listingId?:string;listingVersion?:number;listingPurpose?:string;pilot?:boolean}){const [prepared,setPrepared]=useState({endpoint:'',ticket:''}),[preparing,setPreparing]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState(''),[reference,setReference]=useState(''),[pending,setPending]=useState<EnquirySubmission|null>(null);const endpoint=pilot?'/api/saas-pilot/intake':'/api/public/enquiries';const currentEndpoint=useRef(endpoint);currentEndpoint.current=endpoint;const activeSubmission=useRef(false);const uncertain=!!pending&&!busy;const ticket=prepared.endpoint===endpoint?prepared.ticket:'';const activePreparation=useRef<AbortController|null>(null);
+'use client';import {useCallback,useEffect,useRef,useState,type FormEvent} from 'react';import Link from 'next/link';import {readEnquiryPreparation} from '@/services/enquiryPreparationRead';import {sendEnquirySubmission,type EnquirySubmission} from '@/services/enquirySubmission';import s from './Enquiries.module.css';
+export function PublicEnquiryForm({interest='',page='enquire',listingId='',listingVersion=0,listingPurpose='Sale',pilot=false}:{interest?:string;page?:string;listingId?:string;listingVersion?:number;listingPurpose?:string;pilot?:boolean}){const [prepared,setPrepared]=useState({endpoint:'',ticket:''}),[preparing,setPreparing]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState(''),[reference,setReference]=useState(''),[pending,setPending]=useState<EnquirySubmission|null>(null);const endpoint=pilot?'/api/saas-pilot/intake':'/api/public/enquiries';const currentEndpoint=useRef(endpoint);currentEndpoint.current=endpoint;const activeSubmission=useRef<AbortController|null>(null);const uncertain=!!pending&&!busy;const ticket=prepared.endpoint===endpoint?prepared.ticket:'';const activePreparation=useRef<AbortController|null>(null);
 const prepare=useCallback(async()=>{
   activePreparation.current?.abort();
   const controller=new AbortController();activePreparation.current=controller;
@@ -22,25 +21,30 @@ const prepare=useCallback(async()=>{
     if(activePreparation.current===controller){activePreparation.current=null;setPreparing(false);}
   }
 },[endpoint]);
-useEffect(()=>{void prepare();return()=>{activePreparation.current?.abort();activePreparation.current=null;};},[prepare]);async function sendSubmission(snapshot:EnquirySubmission){
+useEffect(()=>{void prepare();return()=>{activePreparation.current?.abort();activePreparation.current=null;};},[prepare]);useEffect(()=>()=>{activeSubmission.current?.abort();activeSubmission.current=null;},[]);
+useEffect(()=>{if(pending&&pending.endpoint!==endpoint)activeSubmission.current?.abort();},[endpoint,pending]);
+async function sendSubmission(snapshot:EnquirySubmission){
   if(activeSubmission.current||snapshot.endpoint!==currentEndpoint.current)return;
-  activeSubmission.current=true;setPending(snapshot);setBusy(true);setError('');
+  const controller=new AbortController();activeSubmission.current=controller;
+  let timedOut=false;
+  const timeout=setTimeout(()=>{timedOut=true;controller.abort();},30000);
+  setPending(snapshot);setBusy(true);setError('');
   try{
-    const r=await fetch(snapshot.endpoint,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:snapshot.body,cache:'no-store',redirect:'error'});
-    const result=await r.json();
-    if(snapshot.endpoint!==currentEndpoint.current)return;
-    const message=typeof result?.error==='string'&&result.error.trim()?result.error:'';
-    if(r.ok&&typeof result?.reference==='string'&&/^DPD-E-[A-F0-9]{8}$/.test(result.reference)){
+    const {ok,status,result}=await sendEnquirySubmission(snapshot,controller.signal);
+    if(activeSubmission.current!==controller||controller.signal.aborted||snapshot.endpoint!==currentEndpoint.current)return;
+    const message=typeof result.error==='string'&&result.error.trim()?result.error:'';
+    if(ok&&typeof result.reference==='string'&&/^DPD-E-[A-F0-9]{8}$/.test(result.reference)){
       setReference(result.reference);setPending(null);
-    }else if(!r.ok&&r.status>=400&&r.status<500&&message){
+    }else if(!ok&&status>=400&&status<500&&message){
       setPending(null);setError(message);
     }else{
       setError(message||'The enquiry reference could not be confirmed.');
     }
   }catch{
-    setError('The enquiry response could not be confirmed.');
+    if(activeSubmission.current===controller)setError(timedOut?'The enquiry response took too long to confirm.':'The enquiry response could not be confirmed.');
   }finally{
-    activeSubmission.current=false;setBusy(false);
+    clearTimeout(timeout);
+    if(activeSubmission.current===controller){activeSubmission.current=null;setBusy(false);}
   }
 }
 async function submit(e:FormEvent<HTMLFormElement>){

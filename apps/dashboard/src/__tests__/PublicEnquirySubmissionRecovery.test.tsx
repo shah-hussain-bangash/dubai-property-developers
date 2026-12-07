@@ -92,6 +92,7 @@ it('does not acknowledge or retry a default submission through a different endpo
   const submit=await screen.findByRole('button',{name:/Submit property enquiry/});fill();fireEvent.submit(submit.closest('form')!);
   view.rerender(<PublicEnquiryForm interest="Fictional apartment" pilot/>);
   await act(async()=>{finish(Response.json({reference},{status:201}));});
+  expect(fetch.mock.calls[1][1]?.signal?.aborted).toBe(true);
   expect(screen.queryByText(reference)).toBeNull();
   expect(screen.getByRole('button',{name:'Retry original enquiry'})).toBeDisabled();
   expect(screen.getByRole('alert')).toHaveTextContent(/Return to the original form/);
