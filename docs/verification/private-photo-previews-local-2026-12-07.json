@@ -165,5 +165,12 @@
     "scripts/maintenance/check_portal_journey.py": "222d45606e82db27ac4b0f386915c89a144c4f943ee0b9714bc746c5b4ad7e5a"
   },
   "merge": false,
-  "deployment": false
+  "deployment": false,
+  "scanner_followup": {
+    "first_ci_revision": "8f1b2376c3bb6ed2ee691fb77739e87ea59ccee1",
+    "finding": "One generic-api-key match is the agentPortalApi.ts source SHA-256 recorded in this report; exact bytes verified against the source.",
+    "exception": "Only that exact checksum, this exact report path and generic-api-key rule; no rule or file is disabled.",
+    "regression": "Reviewed fixtures pass; freshly generated credentials in every exception path, including this report, remain detected and fully redacted.",
+    "application_changes_since_first_ci": "None; scanner configuration, regression and evidence only."
+  }
 }
