@@ -88,7 +88,7 @@ it('does not reuse a prepared default ticket if pilot preparation stalls',async(
 it('blocks a submission while an explicit preparation refresh is pending',async()=>{
   vi.useFakeTimers();let finish!:(value:unknown)=>void;
   const fetch=vi.fn().mockResolvedValueOnce(response({ticket}))
-    .mockResolvedValueOnce({ok:false,json:async()=>({error:'Check the required fields.'})})
+    .mockResolvedValueOnce({ok:false,status:400,json:async()=>({error:'Check the required fields.'})})
     .mockReturnValueOnce(new Promise(resolve=>{finish=resolve;}));
   vi.stubGlobal('fetch',fetch);await act(async()=>{render(<PublicEnquiryForm/>);});
   await act(async()=>{fireEvent.submit(screen.getByRole('button',{name:/Submit property enquiry/}).closest('form')!);});
