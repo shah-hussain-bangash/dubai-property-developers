@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-07",
+  "baseline_revision": "49752724734802ddd9e95b3815010816aebade2d",
+  "scope": "Local portfolio/demo enquiry inbox selection clarity",
+  "observed_failure": "A selected enquiry editor remained open after filters hid its row, without explaining the mismatch. The initial regression failed because no outside-filter status or recovery action existed.",
+  "changes": [
+    "Explain when the selected enquiry is outside the current filters.",
+    "Offer Show selected enquiry to clear search/source/status without refreshing, writing or recreating the selected editor.",
+    "Expose the selected row through aria-pressed. Preserve existing editor keys and server version/ownership checks."
+  ],
+  "automated": {
+    "command": "npm run test -- src/__tests__/EnquiryInboxSelection.test.tsx src/__tests__/MemberEnquiryHistoryRecovery.test.tsx src/__tests__/ConnectedEnquiryViews.test.tsx src/__tests__/ConnectedEnquiries.test.ts src/__tests__/PublicEnquirySubmissionTimeout.test.tsx src/__tests__/PublicEnquirySubmissionRecovery.test.tsx src/__tests__/PublicEnquiryPreparationTimeout.test.tsx src/__tests__/PublicEnquiryPreparation.test.tsx src/__tests__/PilotCrmDurability.test.ts src/__tests__/SaasSharedDeployment.test.ts src/__tests__/SaasBrandStoreBoundary.test.ts src/__tests__/SaasPilotPortal.test.tsx src/__tests__/PropertyPublication.test.ts src/__tests__/PropertyPublicationViews.test.tsx",
+    "passed": 159,
+    "failed": 0,
+    "new_cases": 6,
+    "coverage": [
+      "outside-filter notice",
+      "recovery from search/source/status filters with retained notes and zero requests/reloads",
+      "selection switching and removed-record refresh",
+      "new server version replaces the editor draft"
+    ],
+    "typecheck": {
+      "command": "npm run typecheck",
+      "result": "passed"
+    },
+    "changed_file_lint": {
+      "command": "npx eslint src/features/enquiries/EnquiryInbox.tsx src/__tests__/EnquiryInboxSelection.test.tsx",
+      "result": "passed"
+    },
+    "production_build": {
+      "result": "passed; 11 existing native-image warnings remain",
+      "command": "npm run build"
+    }
+  },
+  "manual_checks": "No new signed-in browser, screen-reader audio or hosted acceptance. These are fictional rendered-component and existing temporary-store tests; no actual enquiry was edited.",
+  "reproduction": [
+    "Run the focused test command from apps/dashboard.",
+    "In a disposable inbox, select an enquiry and type an unsaved internal note. Set search, source or status so its row is hidden. The editor stays open with an outside-filter explanation.",
+    "Choose Show selected enquiry. All three filters reset, the selected row returns, and the unsaved note remains. No refresh or save should occur.",
+    "Select another row or refresh with the selected record removed. The correct editor must replace or close the previous one. A changed server version retains the existing draft-reset behavior."
+  ],
+  "limitations": [
+    "Switching records or receiving a new server version still discards the old editor draft, as before. No persistent draft storage or conflict-resolution interface was added."
+  ],
+  "data_preservation": "No saved enquiries, accounts, images, knowledge or provider settings changed. No live CRM, email or production writes.",
+  "files": [
+    "apps/dashboard/src/features/enquiries/EnquiryInbox.tsx",
+    "apps/dashboard/src/__tests__/EnquiryInboxSelection.test.tsx"
+  ],
+  "pr_merged": false,
+  "deployed": false
+}
