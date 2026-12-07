@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-07",
+  "baseline_revision": "a62de59becd5b256c5cd62ee22f0779f1ecabe29",
+  "scope": "Local portfolio/demo public enquiry preparation-response recovery",
+  "observed_failure": {
+    "before": "The initial regression returned an HTTP-success preparation response with no ticket. It failed: no alert or retry appeared and submission remained stuck on Preparing form.",
+    "after": "Preparation accepts only the existing 43-character base64url ticket format. Missing or malformed tickets produce a readable alert and Refresh form recovery rather than silently leaving the form unprepared."
+  },
+  "changes": [
+    "Validate completed preparation replies before storing a ticket.",
+    "Use a readable fallback for invalid JSON, rejected network requests and non-string server errors.",
+    "Retain useful nonempty server error messages.",
+    "Keep preparation retries as GET requests and preserve entered values and contact consent."
+  ],
+  "automated": {
+    "command": "npm run test -- src/__tests__/PublicEnquiryPreparation.test.tsx src/__tests__/ConnectedEnquiryViews.test.tsx src/__tests__/ConnectedEnquiries.test.ts src/__tests__/PropertyPublicationViews.test.tsx src/__tests__/PropertyPublication.test.ts",
+    "passed": 86,
+    "failed": 0,
+    "new_cases": 13,
+    "new_coverage": ["missing ticket", "null/array replies", "numeric/empty/short/long/invalid-character tickets", "preparation retry retains details and consent then submits using the new valid ticket", "invalid JSON", "network rejection", "malformed error payload", "useful server error retained"],
+    "existing_coverage": "Includes public submission, explicit consent, assignment/owned brief, publication visibility, stale/withdrawn listing rejection without a new enquiry and original receipt replay after listing withdrawal.",
+    "typecheck": {"command": "npm run typecheck", "result": "passed"},
+    "changed_file_lint": "passed without errors or warnings in the changed files",
+    "production_build": {"command": "npm run build", "result": "passed; 11 existing native-image warnings remain"}
+  },
+  "manual_checks": "Not performed for this response-validation change. Fault injection and user interactions use fictional component-test fixtures; backend cases use temporary stores. The existing interactive demo was not seeded or submitted to.",
+  "reproduction": [
+    "Run the focused command above.",
+    "In a disposable local form, return {} or an invalid ticket from GET /api/public/enquiries. A readable preparation error and Refresh form button should appear; initial submission stays disabled.",
+    "Enter fictional details and consent, then return a valid ticket on Refresh form. Values and consent should remain. Submitting should use that validated ticket."
+  ],
+  "limitations": [
+    "This change validates completed preparation responses; it does not add a request deadline.",
+    "POST acknowledgement validation and recovery behavior are unchanged.",
+    "No new hosted, manual-browser, screen-reader audio or provider-delivery acceptance is claimed."
+  ],
+  "data_preservation": "Existing accounts, enquiries, property photos and knowledge data were not changed. No live CRM, email or production writes.",
+  "files": ["apps/dashboard/src/features/enquiries/PublicEnquiryForm.tsx", "apps/dashboard/src/__tests__/PublicEnquiryPreparation.test.tsx"],
+  "merged": false,
+  "deployed": false
+}
