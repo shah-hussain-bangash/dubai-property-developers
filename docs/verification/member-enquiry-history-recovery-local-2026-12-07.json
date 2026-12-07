@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-07",
+  "baseline_revision": "fd2cbb1f60cf2a7c99bba8661dae88057e95f777",
+  "scope": "Local portfolio/demo member enquiry history loading and recovery",
+  "observed_failure": {
+    "before": "The initial regression found No linked enquiries yet before the server read completed. There was no loading status, refresh recovery or response validation; malformed replies could reach rows.map unchecked.",
+    "after": "Loading, confirmed empty results and failed reads are distinct. A member can refresh history, stalled reads recover after 15 seconds and complete validated snapshots replace the display atomically."
+  },
+  "changes": [
+    "Separate the history reader/component while retaining the existing PublicEnquiryForm module export for compatibility.",
+    "Accept only bounded history arrays containing valid reference, interest, allowed status and representable timestamp values. Keep only those four DTO fields.",
+    "Use a 15-second read deadline covering fetch and JSON. Cancel on unmount and ignore late obsolete responses.",
+    "Preserve a previously loaded snapshot with an explicit stale-data notice after ordinary read errors. Never claim a fresh empty result on failure.",
+    "Clear displayed history on HTTP 401/403 before parsing any error body, and offer sign-in recovery.",
+    "Key the account-page history component by the authenticated member ID so a changed member identity remounts it and cannot inherit the previous view's records or pending read. The server still selects history from its own session."
+  ],
+  "automated": {
+    "command": "npm run test -- src/__tests__/MemberEnquiryHistoryRecovery.test.tsx src/__tests__/ConnectedEnquiryViews.test.tsx src/__tests__/ConnectedEnquiries.test.ts src/__tests__/PublicEnquirySubmissionTimeout.test.tsx src/__tests__/PublicEnquirySubmissionRecovery.test.tsx src/__tests__/PublicEnquiryPreparationTimeout.test.tsx src/__tests__/PublicEnquiryPreparation.test.tsx src/__tests__/PilotCrmDurability.test.ts src/__tests__/SaasSharedDeployment.test.ts src/__tests__/SaasBrandStoreBoundary.test.ts src/__tests__/SaasPilotPortal.test.tsx src/__tests__/PropertyPublication.test.ts src/__tests__/PropertyPublicationViews.test.tsx",
+    "passed": 153,
+    "failed": 0,
+    "new_cases": 27,
+    "coverage": ["honest loading and confirmed empty states", "network/HTTP/JSON failures and retry", "invalid refresh retains prior snapshot until valid empty refresh", "401/403 clears old records without parsing auth body", "stalled fetch/body recovery and ignored late results", "member-key remount cancels old refresh and clears old records", "completed-read deadline cleanup", "14 malformed DTO/boundary cases", "four-field projection and all allowed status values"],
+    "typecheck": {"command": "npm run typecheck", "result": "passed"},
+    "changed_file_lint": "passed without errors or warnings",
+    "production_build": {"command": "npm run build", "result": "passed; 11 existing native-image warnings remain"}
+  },
+  "manual_checks": "No new signed-in browser or hosted acceptance. Network faults, session errors and member remounts use fictional rendered-component fixtures. Existing backend session/member isolation tests use temporary stores. No real enquiry or account was created for this change.",
+  "reproduction": [
+    "Run the focused command above.",
+    "In a disposable member account, delay the history read. Loading your enquiries should appear, with no empty-history claim until a valid empty response is received.",
+    "Fail a refresh or return malformed data. The error should offer refresh; an existing snapshot must be labelled as potentially out of date, and partial new records must not appear.",
+    "Return HTTP 401/403. Existing records must disappear and sign-in recovery should appear. After a different member identity remounts the account view, a late response from the old view must not repopulate it."
+  ],
+  "limitations": [
+    "Ordinary network failures can leave explicitly labelled, previously loaded records visible. A current authenticated server read is required to confirm updates.",
+    "No persistent browser history cache was added. Navigation/remount starts a fresh read.",
+    "A suspended browser event loop can delay the nominal deadline.",
+    "No physical-device, screen-reader audio, live-provider or hosted certification is claimed."
+  ],
+  "data_preservation": "Existing accounts, enquiries, images, knowledge and provider settings were not changed. The history endpoint remains a session-scoped GET; no writes, live CRM or email delivery were added.",
+  "files": ["apps/dashboard/src/features/enquiries/MemberEnquiryHistory.tsx", "apps/dashboard/src/services/memberEnquiryHistory.ts", "apps/dashboard/src/features/enquiries/PublicEnquiryForm.tsx", "apps/dashboard/src/app/account/page.tsx", "apps/dashboard/src/__tests__/MemberEnquiryHistoryRecovery.test.tsx"],
+  "pr_merged": false,
+  "deployed": false
+}
