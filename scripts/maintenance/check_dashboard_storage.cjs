@@ -40,3 +40,18 @@ assert.equal(fs.statSync(file).uid, process.getuid());
 assert.equal(fs.statSync(file).mode & 0o777, 0o600);
 assert.equal(fs.statSync(directory).mode & 0o777, 0o700);
 console.log(`Dashboard storage ${mode} check passed as non-root`);
+
+// Exercise the packaged native decoder without networking or private image data.
+async function checkPhotoPreviewRuntime() {
+  const { createRequire } = require('node:module');
+  const sharp = createRequire('/app/package.json')('sharp');
+  const bytes = await sharp({ create: { width: 64, height: 32, channels: 3, background: '#234567' } })
+    .resize({ width: 32, height: 32, fit: 'inside', withoutEnlargement: true })
+    .webp({ quality: 75, effort: 2 }).timeout({ seconds: 3 }).toBuffer();
+  const metadata = await sharp(bytes).metadata();
+  assert.equal(metadata.format, 'webp');
+  assert.equal(metadata.width, 32);
+  assert.equal(metadata.height, 16);
+  console.log('Packaged private photo preview runtime passed as non-root without networking');
+}
+checkPhotoPreviewRuntime().catch(error => { console.error(error); process.exitCode = 1; });

@@ -18,12 +18,14 @@ import sys
 import tempfile
 import time
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import httpx
 
 
-def rehearse(dashboard: Path, check_accounts: bool = False) -> dict[str, Any]:
+def rehearse(
+    dashboard: Path, check_accounts: bool = False, check_photos: bool = False
+) -> dict[str, Any]:
     manifest = json.loads((dashboard / "package.json").read_text(encoding="utf-8"))
     if manifest.get("name") != "@dubai-real-estate-ai/dashboard":
         raise ValueError("Choose the Dubai dashboard checkout.")
@@ -246,6 +248,69 @@ def rehearse(dashboard: Path, check_accounts: bool = False) -> dict[str, Any]:
             )
             assert receipt["reference"] in owned["notes"] and message in owned["notes"]
 
+            photo_path: str | None = None
+            photo_bytes = b""
+            photo_results: dict[str, Any] = {}
+            if check_photos:
+                property_record = call(
+                    alpha,
+                    "POST",
+                    "/api/agent-portal/properties",
+                    {
+                        "title": "Fictional preview apartment",
+                        "location": "Dubai Marina",
+                        "type": "Apartment",
+                        "purpose": "Sale",
+                        "price": 2000000,
+                        "beds": 2,
+                        "baths": 2,
+                        "area": 1200,
+                        "description": "Fictional photo preview acceptance only.",
+                        "cover": "marina",
+                        "status": "Draft",
+                    },
+                    status=201,
+                )["property"]
+                photo_bytes = (dashboard / "public/images/developers/villa.webp").read_bytes()
+                upload = alpha.post(
+                    f"/api/agent-portal/properties/{property_record['id']}/photos",
+                    content=photo_bytes,
+                    headers={
+                        "Content-Type": "image/webp",
+                        "X-Property-Version": str(property_record["version"]),
+                    },
+                )
+                assert upload.status_code == 201
+                photo = upload.json()["property"]["photos"][0]
+                photo_path = (
+                    f"/api/agent-portal/properties/{property_record['id']}/photos/{photo['id']}"
+                )
+
+            def verify_photo_visibility() -> None:
+                if photo_path is None:
+                    return
+                response = alpha.get(photo_path + "?preview=640")
+                assert response.status_code == 200
+                assert response.headers["Content-Type"] == "image/webp"
+                assert response.headers["X-Photo-Variant"] == "preview-640"
+                assert response.headers["Cache-Control"] == "private, no-store"
+                assert len(response.content) < len(photo_bytes)
+                assert response.content[:4] == b"RIFF" and response.content[8:12] == b"WEBP"
+                assert admin.get(photo_path + "?preview=320").status_code == 200
+                assert beta.get(photo_path + "?preview=640").status_code == 404
+                assert visitor.get(photo_path + "?preview=640").status_code == 401
+                assert alpha.get(photo_path + "?preview=4096").status_code == 400
+                assert alpha.get(photo_path).content == photo_bytes
+                photo_results.update(
+                    original_bytes=len(photo_bytes),
+                    preview_bytes=len(response.content),
+                    owner_and_admin="passed",
+                    anonymous_and_other_operator="refused",
+                    invalid_width="refused",
+                    no_store="passed",
+                    original_unchanged=True,
+                )
+
             def verify_visibility() -> None:
                 a = call(alpha, "GET", "/api/agent-portal/workspace")
                 b = call(beta, "GET", "/api/agent-portal/workspace")
@@ -262,6 +327,7 @@ def rehearse(dashboard: Path, check_accounts: bool = False) -> dict[str, Any]:
                     {"version": assigned["version"], "client": brief},
                     status=404,
                 )
+                verify_photo_visibility()
 
             verify_visibility()
             stop()
@@ -276,7 +342,7 @@ def rehearse(dashboard: Path, check_accounts: bool = False) -> dict[str, Any]:
             assert len(final.get("connectors", [])) == 0 and len(final.get("tasks", [])) == 0
             account_results = None
             if check_accounts:
-                if __package__:
+                if TYPE_CHECKING or __package__:
                     from .portal_account_checks import verify_accounts
                 else:
                     from portal_account_checks import verify_accounts
@@ -316,6 +382,16 @@ def rehearse(dashboard: Path, check_accounts: bool = False) -> dict[str, Any]:
                 "external_actions": 0,
                 "backend_agent_integration_tested": False,
                 **({"account_lifecycle": account_results} if check_accounts else {}),
+                **(
+                    {
+                        "private_photo_previews": {
+                            **photo_results,
+                            "restart_and_restored_copy": "passed",
+                        }
+                    }
+                    if check_photos
+                    else {}
+                ),
             }
         finally:
             stop()
@@ -329,8 +405,11 @@ def main() -> None:
     parser.add_argument("--dashboard", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--check-accounts", action="store_true")
+    parser.add_argument("--check-photos", action="store_true")
     args = parser.parse_args()
-    evidence = rehearse(args.dashboard.resolve(), check_accounts=args.check_accounts)
+    evidence = rehearse(
+        args.dashboard.resolve(), check_accounts=args.check_accounts, check_photos=args.check_photos
+    )
     args.output.write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
     print("Fictional local HTTP enquiry, ownership, restart and restore checks passed.")
 
