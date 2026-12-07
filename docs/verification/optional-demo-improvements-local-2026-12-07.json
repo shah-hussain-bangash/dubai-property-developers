@@ -28,7 +28,8 @@
       "consent, approval and ownership prerequisites",
       "reset preserves storage and makes no fetch calls",
       "remount returns to initial sample"
-    ]
+    ],
+    "standalone_typecheck": "npm run typecheck passed, including test files"
   },
   "earlier_run": {
     "result": "failed",
@@ -85,7 +86,7 @@
     "apps/dashboard/src/app/demo-guide/page.tsx": "c780fafa5d652b787c062c370767fe2628a236adaeb15e8364b273220c55cda8",
     "apps/dashboard/src/features/overview/DemoQuickStart.tsx": "38be74654060b817993877028ebd67729b7602108a0e3cbf80de88e74219c0d9",
     "apps/dashboard/src/features/security/AccountSecurity.tsx": "95bf2c0dd28332b84a40da5b52e8013012d9e1d88082eae5747a8cc2b391179e",
-    "apps/dashboard/src/__tests__/DemoExperience.test.tsx": "688633d4b99efb59b359b7e9b055e20f955c711fc305719bcdb23488e2f16db3",
+    "apps/dashboard/src/__tests__/DemoExperience.test.tsx": "390dd4ec50c7f344911eaf473e1435f1badd7281198f8e2868e143fbfa5a8b84",
     "apps/dashboard/package-lock.json": "abeb963402a27c06dec0f2423a41a48c760dec4e2752d28e0d189c545ea1553e"
   },
   "data_preservation": "Existing interactive demo stores are unchanged. Only component memory was exercised.",
@@ -95,5 +96,11 @@
     "Existing image optimization/build warnings retained; deprecated dependency notices do not themselves establish a vulnerability."
   ],
   "merge": false,
-  "deployment": false
+  "deployment": false,
+  "ci_followup": {
+    "failed_revision": "9638088076d663d0d99b458fba0fb084784686e1",
+    "reason": "Testing Library getByRole does not accept the browser locator exact option. Next build excluded the test file; standalone CI typecheck caught it.",
+    "fix": "Removed the unsupported test-helper option; application behavior unchanged. Standalone typecheck and all 17 focused tests passed again.",
+    "full_suite_provenance": "1320-test local result precedes this test-helper-only type correction; current CI runs the corrected test helper."
+  }
 }

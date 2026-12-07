@@ -3,7 +3,7 @@ import {afterEach,expect,it,vi} from 'vitest';
 import {DemoExperience} from '@/features/overview/DemoExperience';
 
 afterEach(()=>{cleanup();vi.unstubAllGlobals();localStorage.clear();sessionStorage.clear();});
-const click=(name:string)=>fireEvent.click(screen.getByRole('button',{name,exact:true}));
+const click=(name:string)=>fireEvent.click(screen.getByRole('button',{name}));
 function capture(){fireEvent.click(screen.getByLabelText('I consent to this fictional enquiry practice.'));click('Capture practice enquiry');}
 function complete(){capture();click('Approve practice operator');click('Assign practice enquiry');click('Create practice brief');}
 
