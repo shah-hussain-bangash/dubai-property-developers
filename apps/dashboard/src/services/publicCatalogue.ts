@@ -25,3 +25,22 @@ export function readPublicCatalogue(value:unknown):PublicListing[]{
   })||new Set(rows.map(row=>row.id)).size!==rows.length)throw Error('Invalid catalogue response.');
   return rows as PublicListing[];
 }
+
+/** Race the complete read against cancellation, including a stalled JSON body. */
+export async function loadPublicCatalogue(signal:AbortSignal):Promise<PublicListing[]>{
+  if(signal.aborted)throw Error('Catalogue refresh cancelled.');
+  let cancel!:(reason:Error)=>void;
+  const cancelled=new Promise<never>((_resolve,reject)=>{cancel=reject;});
+  const onAbort=()=>cancel(Error('Catalogue refresh cancelled.'));
+  signal.addEventListener('abort',onAbort,{once:true});
+  try{
+    const read=async()=>{
+      const response=await fetch('/api/public/listings',{cache:'no-store',credentials:'omit',signal});
+      if(!response.ok)throw Error('Catalogue refresh failed.');
+      return readPublicCatalogue(await response.json());
+    };
+    return await Promise.race([read(),cancelled]);
+  }finally{
+    signal.removeEventListener('abort',onAbort);
+  }
+}

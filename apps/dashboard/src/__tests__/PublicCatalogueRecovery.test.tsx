@@ -67,5 +67,5 @@ it.each(['malformed','invalid-json','http-error','network-error'])('recovers fro
   expect(screen.queryByRole('alert')).toBeNull();
   expect(screen.queryByRole('heading',{name:listing.title})).toBeNull();
   expect(fetch).toHaveBeenCalledTimes(2);
-  expect(fetch).toHaveBeenLastCalledWith('/api/public/listings',{cache:'no-store',credentials:'omit'});
+  expect(fetch).toHaveBeenLastCalledWith('/api/public/listings',{cache:'no-store',credentials:'omit',signal:expect.any(AbortSignal)});
 });
