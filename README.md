@@ -1,6 +1,6 @@
 # Dubai Property Developers
 
-**Review candidate:** [0.1.0-demo.1 handoff and remaining acceptance](docs/deployment/portfolio-candidate-2026-12-05.json). The application includes a `/demo-guide` walkthrough and clearer Admin/Agent sign-in guidance. Visual acceptance remains pending; this is not a release tag or deployment.
+**Review candidate:** [0.1.0-demo.1 handoff and remaining acceptance](docs/deployment/portfolio-candidate-2026-12-05.json). The application includes a `/demo-guide` walkthrough and clearer Admin/Agent sign-in guidance. [Local visual acceptance passed on 7 December](docs/verification/visual-acceptance-local-2026-12-07.json); this is not a release tag or deployment.
 
 
 **Latest verified local milestone:** application revision `d80df4a` passed

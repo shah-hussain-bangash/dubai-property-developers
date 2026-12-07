@@ -3,31 +3,23 @@
   "date": "2026-12-05",
   "repository": "https://github.com/shah-hussain-bangash/dubai-property-developers",
   "pull_request": "https://github.com/shah-hussain-bangash/dubai-property-developers/pull/87",
-  "release_state": "review candidate; unmerged, untagged and undeployed; visual acceptance pending",
+  "release_state": "review candidate; unmerged, untagged and undeployed; local visual acceptance completed 2026-12-07",
   "scope": "Local portfolio/demo with fictional data and mocked or disconnected external delivery",
-  "last_verified_ci_revision": "f7b9a392c0d0f3238e7dc20c565b638171e11212",
-  "last_verified_ci": "https://github.com/shah-hussain-bangash/dubai-property-developers/actions/runs/47491158659",
+  "last_verified_ci_revision": "8359deed1c1e771f6847ff42b0593a4a6575152b",
+  "last_verified_ci": "https://github.com/shah-hussain-bangash/dubai-property-developers/actions/runs/47494491301",
   "current_change_revision": "Use the Git commit containing this manifest; later helper/evidence records do not change older run provenance.",
   "review_items": {
     "visual_qa": {
-      "status": "blocked",
-      "dependency": "Both browser and native Windows visual-testing helpers exit before starting: CreateProcessWithLogonW error 1920.",
-      "manual_acceptance": [
-        "At 1280px inspect the overview image, text contrast and navigation highlights.",
-        "At 768px and 390px check navigation, forms and horizontal overflow.",
-        "Open the mobile menu; Tab must remain inside; Escape must restore focus to the trigger.",
-        "Inspect Knowledge labels, placeholders, dropdown options, saved source cards and long-source wrapping.",
-        "Check the walkthrough and Admin/Agent sign-in guidance."
-      ],
-      "not_claimed": [
-        "New rendered browser screenshots",
-        "Physical-device certification",
-        "Full rendered WCAG conformance"
+      "status": "passed for recorded local viewports and pages",
+      "evidence": "../verification/visual-acceptance-local-2026-12-07.json",
+      "previous_blocker": "Browser helper startup issue no longer present on 2026-12-07",
+      "limits": [
+        "Viewport simulation, not physical-device or cross-browser certification",
+        "Visual readability review, not a full WCAG audit"
       ]
     },
     "ci": {
-      "status": "Sign-in conflict resolved while preserving base-branch pilot support; final revision checks pending",
-      "baseline": "f7b9a3"
+      "status": "All 12 checks passed at 8359dee; subsequent CSS/evidence commit needs its own checks"
     },
     "onboarding": {
       "status": "implemented",
@@ -80,5 +72,11 @@
     "Redis/PostgreSQL recovery/fencing expected-failure scenarios",
     "Voice/telephony and authorized partner APIs",
     "Paid subscriptions, if separately chosen"
-  ]
+  ],
+  "followup_verification_2026_12_07": {
+    "focused_tests_passed": 15,
+    "build": "passed",
+    "visual_evidence": "docs/verification/visual-acceptance-local-2026-12-07.json",
+    "source_count_preserved": 14
+  }
 }
