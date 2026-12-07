@@ -44,6 +44,7 @@ it('switches editors to the selected record and closes an editor removed by refr
   fireEvent.change(screen.getByLabelText('Internal review notes'),{target:{value:'First draft'}});
   fireEvent.change(screen.getByLabelText('Search enquiries'),{target:{value:'Villa'}});
   fireEvent.click(screen.getByRole('button',{name:/Fictional Villa Buyer/}));
+  fireEvent.click(screen.getByRole('button',{name:'Discard changes and switch'}));
   expect(screen.getByLabelText('Internal review notes')).toHaveValue('Other record notes');
   expect(screen.queryByText('The selected enquiry is outside the current filters.')).not.toBeInTheDocument();
   expect(screen.getByRole('button',{name:/Fictional Villa Buyer/})).toHaveAttribute('aria-pressed','true');
