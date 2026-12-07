@@ -13,6 +13,21 @@ An owner can open an assigned website enquiry in the pilot portal and select **S
 
 The stable reference is `dpd-<organization-id>-<enquiry-id>`. The portal looks up that exact reference first. It writes a durable attempt marker on the pilot volume before its one create request. If a transport error occurs or the response is inconclusive, it looks up the same reference again. Later requests for that enquiry only reconcile. Duplicate matches stop for operator review.
 
+The pilot volume must support synchronizing directories as well as files. Native
+Windows directory synchronization can return `EPERM`; CRM creation is not supported
+on that storage. The owner receives an explicit storage error before a CRM create
+request is sent. Run this optional integration on a supported Linux/container volume
+and verify its durability behavior before a provider rehearsal. Do not bypass the
+directory synchronization requirement to make a demo pass. A failed marker flush
+retains the attempt so a later retry cannot create another lead.
+
+Automated route checks probe the disposable test volume: supported storage runs
+the complete create/reconcile scenario, while unsupported storage must return the
+storage error with zero creates for both organizations. Both paths continue the
+ownership, viewing, follow-up and opt-out checks. Separate injected-failure tests
+exercise the durability refusal on every platform. A passing unsupported-storage
+check is evidence of safe refusal, not working Windows CRM synchronization.
+
 A pending outcome can also mean the provider never committed. Review the exact reference in the sandbox and investigate the original request before creating anything manually. Preserve the `crm-attempts` directory with the organization data during volume restores and rollback. If restoring a pre-sync snapshot, reconcile against the sandbox and restore the later attempt markers before re-enabling CRM. Retain the provider unique index across restores.
 
 ## Evidence
