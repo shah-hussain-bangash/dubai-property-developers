@@ -1,0 +1,16 @@
+{
+	admin off
+	servers {
+		strict_sni_host on
+	}
+}
+
+{$PILOT_HOST_A}, {$PILOT_HOST_B} {
+	@pilot path /saas-pilot /api/saas-pilot/* /_next/static/*
+	handle @pilot {
+		reverse_proxy dashboard:3000
+	}
+	handle {
+		respond 404
+	}
+}

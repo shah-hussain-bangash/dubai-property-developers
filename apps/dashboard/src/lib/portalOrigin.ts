@@ -1,3 +1,4 @@
+import {organizationOrigin} from './portalOrganization';
 // Exact browser-origin checks shared by sign-in, portal writes and enquiry tickets.
 // Forwarded headers are deliberately not trusted for choosing an allowed origin.
 function configuredOrigin(): URL | null {
@@ -13,6 +14,8 @@ function configuredOrigin(): URL | null {
 
 export function allowedPortalHost(request: Request): boolean {
   const host = request.headers.get('host') || new URL(request.url).host;
+  const scoped = organizationOrigin();
+  if (scoped) return new URL(scoped).host === host;
   return /^(localhost|127\.0\.0\.1|\[::1\])(?::\d{1,5})?$/.test(host) ||
     configuredOrigin()?.host === host;
 }
@@ -20,6 +23,8 @@ export function allowedPortalHost(request: Request): boolean {
 export function samePortalOrigin(request: Request): boolean {
   const host = request.headers.get('host') || new URL(request.url).host;
   const origin = request.headers.get('origin');
+  const scoped = organizationOrigin();
+  if (scoped) return new URL(scoped).host === host && scoped === origin;
   if (/^(localhost|127\.0\.0\.1|\[::1\])(?::\d{1,5})?$/.test(host)) {
     return origin === `http://${host}` || origin === `https://${host}`;
   }

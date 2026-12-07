@@ -1,0 +1,16 @@
+.portal { max-width: 1220px; margin: auto; padding: clamp(1rem, 4vw, 3rem); display: grid; gap: 1.5rem; }
+.portal > header { background: #102d32; color: #f2fcfa; border-radius: 1rem; padding: clamp(1.25rem, 5vw, 3rem); }
+.portal > header h1 { font-size: clamp(2rem, 6vw, 3.75rem); margin: .35rem 0; }
+.portal > header p { margin: 0; }
+.nav { display: flex; flex-wrap: wrap; gap: .6rem; }
+.nav button, .panel button { border: 1px solid #b9ccc9; background: #fff; color: #16383b; padding: .65rem .85rem; border-radius: .55rem; cursor: pointer; }
+.nav button[aria-pressed="true"] { background: #16383b; color: white; border-color: #16383b; }
+.panel { border: 1px solid #dce6e4; border-radius: 1rem; padding: 1rem; color: #16383b; background: #f6faf9; }
+.panel h2 { margin-top: 0; }
+.panel ul { padding-left: 1.25rem; }
+.panel li { margin: .4rem 0; }
+.panel li button { margin-inline-start: .6rem; }
+.auth { max-width: 34rem; }
+.followUpForm { display: grid; justify-items: start; gap: .55rem; }
+.followUpForm label { display: grid; gap: .35rem; width: 100%; }
+.followUpForm textarea { width: 100%; padding: .65rem; border-radius: .55rem; border: 1px solid #b9ccc9; font: inherit; }

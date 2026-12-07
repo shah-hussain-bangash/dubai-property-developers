@@ -1,3 +1,4 @@
+import {portalDataDirectory,portalAdminEmail,portalAdminPasswordHash} from './portalOrganization';
 /** Node-only local owner sessions. Never import into a client component. */
 import {randomBytes,scrypt as derive,timingSafeEqual,createHash} from 'node:crypto';
 import {mkdir,open,readFile,rename,stat,unlink} from 'node:fs/promises';
@@ -8,14 +9,14 @@ type Session={digest:string;expires:number;account:string};
 type Store={version:1;attempts:number[];sessions:Session[]};
 const hash=(value:string)=>createHash('sha256').update(value).digest('hex');
 function config(){
-  const email=(process.env.DUBAI_PORTAL_ADMIN_EMAIL||'').trim().toLowerCase();
-  const encoded=process.env.DUBAI_PORTAL_PASSWORD_HASH||'';
+  const email=portalAdminEmail();
+  const encoded=portalAdminPasswordHash();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>254||!/^scrypt\$32768\$8\$3\$[a-f0-9]{32}\$[a-f0-9]{128}$/.test(encoded))throw new Error('PORTAL_NOT_CONFIGURED');
   return {email,encoded,account:hash(email+'|'+encoded)};
 }
 const blank=():Store=>({version:1,attempts:[],sessions:[]});
 async function storage<T>(action:(store:Store)=>Promise<T>|T,write=true):Promise<T>{
-  const directory=process.env.DUBAI_PORTAL_DATA_DIR||'/app/portal-data';
+  const directory=portalDataDirectory();
   await mkdir(directory,{recursive:true,mode:0o700});
   const lock=path.join(directory,'sessions.lock');let handle;
   for(let attempt=0;attempt<80;attempt++){

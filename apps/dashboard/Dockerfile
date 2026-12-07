@@ -22,6 +22,8 @@ RUN npm run build
 # ---- runner: minimal runtime image, non-root ----
 FROM node:22-alpine AS runner
 WORKDIR /app
+ARG PILOT_REVISION
+ENV DUBAI_PILOT_REVISION=${PILOT_REVISION}
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV PORT=3000
@@ -29,7 +31,8 @@ ENV HOSTNAME=0.0.0.0
 ENV DUBAI_PORTAL_DATA_DIR=/app/portal-data
 
 RUN addgroup --system --gid 1001 nodejs \
-  && adduser --system --uid 1001 --ingroup nodejs nextjs
+  && adduser --system --uid 1001 --ingroup nodejs nextjs \
+  && install -d -m 0700 -o nextjs -g nodejs /app/portal-data
 
 COPY --from=builder --chown=nextjs:nodejs /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./

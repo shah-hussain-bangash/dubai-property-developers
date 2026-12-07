@@ -57,3 +57,14 @@ it('retains a useful server preparation error rather than replacing it with a ge
   render(<PublicEnquiryForm/>);
   expect(await screen.findByRole('alert')).toHaveTextContent('Please wait before preparing another enquiry.');
 });
+
+it.each([false,true])('uses validated preparation and recovery at the correct endpoint for pilot=%s',async pilot=>{
+  const fetch=vi.fn().mockResolvedValueOnce(response({ticket:'invalid'})).mockResolvedValueOnce(response({ticket:'t'.repeat(43)}));
+  vi.stubGlobal('fetch',fetch);render(<PublicEnquiryForm pilot={pilot}/>);
+  await screen.findByRole('alert');
+  fireEvent.click(screen.getByRole('button',{name:'Refresh form'}));
+  expect(await screen.findByRole('button',{name:/Submit property enquiry/})).toBeEnabled();
+  const endpoint=pilot?'/api/saas-pilot/intake':'/api/public/enquiries';
+  expect(fetch.mock.calls.map(call=>call[0])).toEqual([endpoint,endpoint]);
+  expect(fetch.mock.calls.every(call=>call[1].method===undefined)).toBe(true);
+});
