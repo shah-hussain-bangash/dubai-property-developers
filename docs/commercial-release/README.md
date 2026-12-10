@@ -13,6 +13,9 @@ Continue with isolated synthetic data and labelled mocks; retain external accept
 
 ## Bounded release
 
+M1 development has started with the [membership/invitation storage foundation](MEMBERSHIP-FOUNDATION.md).
+It is a staged repository/migration slice, not enabled onboarding, identity binding or automatic role migration.
+
 Serve agencies and developer sales teams with separately authorized organizations and brands.
 The release must complete one traceable journey in each of two organizations:
 
@@ -41,7 +44,7 @@ customer access, accountable ownership or approval. A row can have separate loca
 | Contact permission and assigned brief | V, local | Portal enquiry retains source, permission and owner; staff approval, optimistic versions and brief conversion have local tests. This is not a channel/purpose event ledger. |
 | Property draft/review/publish/archive/media | V, local; U, commercial | `PropertyManager`, publication store/tests; first-release decimal currency, bilingual fields, advert permits and shared-database migration remain unaccepted. |
 | Two brands in one portal process | V, local | `portalOrganization.ts`, `SaasSharedDeployment`, `SaasBrandStoreBoundary`; host selects a configured namespace and sessions are checked there. Requires trusted ingress, one instance and private files. |
-| Self-service organization lifecycle | M | Configuration-provisioned pilot brands are not organization creation, verified invitations, membership transfer, controlled deletion or suspension of all queued work. |
+| Self-service organization lifecycle | M for onboarding; U for staged storage | The M1a membership/invitation repository and additive migration are in review. Configuration-provisioned pilot brands are not self-service creation, verified identity redemption, controlled deletion or suspension of all queued work. |
 | Six-role commercial authorization | M | Portal has owner/member/operator access; Python has its own role vocabulary. They do not implement the complete commercial matrix. |
 | Production identity, privileged MFA and recovery | U/A | Google OIDC/account/session components and migrations exist; application mapping, provider configuration, MFA assurance and production acceptance are pending. Token mode rejects protected requests without a verifier. |
 | Durable Python lead and workflow history | V, repository tests; U, release | PostgreSQL repositories/migrations exist. M0 below closes unsafe configuration/startup; it does not make all other stores durable. |
@@ -96,6 +99,7 @@ Reuse [pilot acceptance](../saas-pilot/PILOT-ACCEPTANCE.md),
 [transition/adoption](../saas-pilot/TRANSITION-AND-ADOPTION.md); do not replace their pending customer values.
 Each milestone records exact tested revision, commands/results, failures/skips, evidence and next deliverable.
 
-Next deliverable: durable organization/membership/invitation contract and migration rehearsal,
-then trusted identity binding. External acceptance remains pending; implementation continues locally.
+Next deliverable after M1a: reviewed organization/first-owner provisioning and existing-account
+reconciliation, then trusted identity/MFA/session binding and scoped onboarding routes.
+External acceptance remains pending; implementation continues locally.
 See [provider, configuration and operational decisions](FOUNDATION-DECISIONS.md).

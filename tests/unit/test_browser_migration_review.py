@@ -25,10 +25,16 @@ class Tests(unittest.TestCase):
                 (VERSIONS / (revision + ".py")).read_bytes(), (ROOT / staged).read_bytes()
             )
 
-    def test_registered_graph_is_valid_and_has_authentication_storage_head(self):
+    def test_registered_graph_preserves_auth_storage_before_membership_head(self):
         result = readiness["inspect_migrations"](ROOT)
         self.assertTrue(result["required_migrations_registered"])
-        self.assertEqual(result["active_heads"], [STORAGE])
+        membership = "0011_organization_memberships"
+        self.assertEqual(result["active_heads"], [membership])
+        self.assertEqual(
+            readiness["_migration_metadata"](VERSIONS / (membership + ".py")),
+            (membership, STORAGE),
+        )
+        self.assertFalse(result["live_activation_ready"])
         self.assertFalse(result["database_schema_verified"])
 
     def test_all_offline_sql_checks_pass_without_claiming_database_acceptance(self):

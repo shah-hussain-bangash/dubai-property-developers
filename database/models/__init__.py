@@ -21,6 +21,7 @@ from database.models.knowledge import (
     KnowledgeChunk,
     KnowledgeDocument,
 )
+from database.models.organization_membership import OrganizationInvitation, OrganizationMembership
 from database.models.property import (
     PaymentPlan,
     Project,
@@ -48,6 +49,8 @@ __all__ = [
     "Message",
     "Opportunity",
     "Organization",
+    "OrganizationInvitation",
+    "OrganizationMembership",
     "PaymentPlan",
     "Project",
     "Property",
