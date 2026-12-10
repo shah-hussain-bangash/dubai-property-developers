@@ -142,7 +142,7 @@ class NonceConsumer(Protocol):
         """Atomically check browser/provider binding and expiry, then consume once.
 
         Return None for missing, expired, mismatched or already consumed state.
-        Persistent/shared production implementation is not supplied by this slice.
+        A staged PostgreSQL adapter exists; no production callback is enabled.
         """
         ...
 

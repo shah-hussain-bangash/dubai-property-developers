@@ -113,3 +113,5 @@ enrollment/recovery, trusted key refresh and actual provider/MFA acceptance. The
 sign-in/session cutover gate remains: do not add primary identity bindings until those routes and
 old credentials are gated/reconciled. No merge, deployment, primary migration, paid provisioning,
 live message or payment occurred.
+The subsequent [M1f PostgreSQL adapter](OIDC-LOGIN-ATTEMPTS.md) supplies staged durable nonce/
+PKCE attempt storage and exchange receipts; actual callback/provider transport remains disabled.
