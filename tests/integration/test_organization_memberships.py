@@ -334,6 +334,28 @@ async def test_audit_failure_rolls_back_redemption(case):
     assert (await case.store.redeem(case.recipient, invitation.token)).role == Role.AGENT
 
 
+async def test_expiry_during_authority_verification_leaves_no_grant(case):
+    invitation = await issue(case)
+    original = case.store._member
+
+    async def delayed_authority(*args, **kwargs):
+        result = await original(*args, **kwargs)
+        case.clock[0] = invitation.expires_at
+        return result
+
+    with (
+        patch.object(case.store, "_member", side_effect=delayed_authority),
+        pytest.raises(ConflictError, match="expired"),
+    ):
+        await case.store.redeem(case.recipient, invitation.token)
+    async with case.factory() as session:
+        assert (await session.get(Invite, invitation.id)).status == "pending"
+        assert (
+            await session.scalar(select(Member.id).where(Member.user_id == case.recipient.user_id))
+            is None
+        )
+
+
 async def test_duplicate_pending_invitation_is_not_overwritten(case):
     original = await issue(case)
     with pytest.raises(ConflictError):

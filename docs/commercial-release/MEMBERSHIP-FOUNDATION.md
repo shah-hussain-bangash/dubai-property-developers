@@ -41,6 +41,8 @@ service cannot leave the organization without an active owner.
 - Recheck organization/account activity, expiry, exact recipient/account address, current inviter
   owner role and the inviter's captured membership version. Suspension or a version change through
   this boundary invalidates an outstanding invitation, even if the inviter later regains the role.
+  Check expiry again immediately before constructing the grant, after account/authority reads
+  that may have waited for locks; an invitation expiring during verification must grant nothing.
 - A redeemed token is terminal, including retries. A lost response is recovered by reading current
   membership through authenticated composition, not by replaying the invitation as another grant.
 - An invitation cannot upgrade, unsuspend or overwrite an existing membership. Use an explicit
@@ -104,6 +106,9 @@ python -m pytest tests/integration/test_organization_memberships.py tests/integr
 Database cases cover two organizations reusing the same email, cross-tenant FK enforcement,
 single-use concurrent redemption, stale versions, owner races, inactive accounts/organizations,
 expiry/revocation, prevention of invitation-based privilege upgrades and transactional audit rollback.
+An expiry regression advances a controlled server clock during authority verification and checks
+that the database transaction leaves no membership and the invitation remains pending. A unit
+case models an account-lock wait; this is deterministic fault injection, not a timed browser test.
 Local skips remain skips; exact final-revision CI is recorded in PR #87 and the verification evidence.
 
 Next: reviewed first-owner/organization provisioning and existing-account reconciliation, then

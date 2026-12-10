@@ -13,22 +13,24 @@
   ],
   "initial_findings": [
     "The first full run had 2969 passes and one failure: an existing graph test assumed 0010 was the only head. The assertion now verifies 0011 follows 0010 and still reports live activation false.",
-    "Offline SQL review found naming-convention double prefixes on new checks. Fixed with Alembic op.f and added real-schema reflection assertions."
+    "Offline SQL review found naming-convention double prefixes on new checks. Fixed with Alembic op.f and added real-schema reflection assertions.",
+    "After publishing a9fdcafbe38029f4fcb335ff2540fde255c315a9, a new unit regression reproduced redemption after expiry during an account-lock wait. Rechecking the server clock immediately before constructing the membership prevents the grant; the regression then passed. Added a real-PostgreSQL transaction test with deterministic clock advancement during authority verification. This is fault injection, not a timed browser test."
   ],
   "local_automated": {
     "python": "3.14.8",
     "focused_command": "python -m pytest tests/unit/test_browser_migration_review.py tests/unit/test_organization_membership_contracts.py tests/integration/test_organization_memberships.py tests/integration/test_membership_migration_rehearsal.py -q --no-cov",
-    "focused": {"passed": 47, "passing_subtests": 9, "skipped": 22, "failed": 0, "new_unit_cases": 33},
-    "full_backend_command": "python -m pytest --cov --cov-report=term --cov-report=xml:../durable-actions-dec5/portfolio-finish/m1-membership-final-coverage-dec10.xml --junitxml=../durable-actions-dec5/portfolio-finish/m1-membership-final-backend-dec10.xml",
-    "full_backend": {"passed": 2970, "skipped": 183, "expected_failures": 4, "failed": 0, "warnings": 6, "seconds": 238.28, "line_coverage_percent": 83.69, "covered_lines": 10183, "valid_lines": 12167},
+    "focused": {"passed": 48, "passing_subtests": 9, "skipped": 23, "failed": 0, "new_unit_cases": 34},
+    "full_backend_command": "python -m pytest --cov --cov-report=term --cov-report=xml:../durable-actions-dec5/portfolio-finish/m1-membership-expiry-coverage-dec10.xml --junitxml=../durable-actions-dec5/portfolio-finish/m1-membership-expiry-backend-dec10.xml",
+    "full_backend": {"passed": 2971, "skipped": 184, "expected_failures": 4, "failed": 0, "warnings": 6, "seconds": 296.47, "line_coverage_percent": 83.93, "covered_lines": 10214, "valid_lines": 12170},
     "static_checks": ["python -m ruff check .: passed", "python -m ruff format --check .: passed, 781 files", "python -m mypy agents core tools integrations schemas database knowledge workflows apps/api apps/worker: passed, 353 source files"],
     "migration_sql": ["python -m alembic upgrade head --sql: passed", "python -m alembic downgrade 0011_organization_memberships:0010_account_auth_storage --sql: passed"],
     "documentation_links": "43 local links resolve across six documentation files",
     "credential_scan": "Reviewed changed-file staging scan with existing rules and full redaction: no leaks; no scanner exceptions changed. Full history scanning belongs to final CI."
   },
   "real_database_cases": {
-    "local": "22 skipped because PostgreSQL integration tests were disabled; local Docker was previously unavailable. Not counted as passes.",
+    "local": "23 skipped because PostgreSQL integration tests were disabled; local Docker was previously unavailable. Not counted as passes.",
     "ci": "Run in the existing disposable PostgreSQL integration jobs with RUN_INTEGRATION_TESTS=1. Final revision/results are recorded in the latest PR 87 section.",
+    "historical_ci": "All 12 checks passed for a9fdcafbe38029f4fcb335ff2540fde255c315a9 (CI 48526995293, dependency review 48526995220). Both PostgreSQL/Redis jobs ran the original 22 membership/migration cases; their entire integration suite had 200 passed and one existing xfail. These results predate the expiry-wait follow-up and are not its final-revision acceptance.",
     "coverage": ["hash-only token storage and scoped audit", "same email in separate tenants", "cross-tenant resource and FK refusal", "verified address cannot select another account", "expiry and revocation replay", "concurrent single-use redemption", "last-owner removal and competing demotions", "inactive owner handling", "suspend/reactivate and stale versions", "existing membership cannot be upgraded by invitation", "inviter version change", "inactive organization/inviter/recipient", "audit rollback", "duplicate pending invitation and expired replacement", "lifecycle database constraints", "isolated-schema migration, downgrade and clean re-upgrade"]
   },
   "manual_checks": "No new browser, UI, external identity, invitation delivery, provider sandbox or signed-in end-to-end acceptance. This is a persistence/service slice. Previous M0 frontend/HTTP evidence retains its own revision.",

@@ -266,6 +266,10 @@ class OrganizationMembershipStore:
             )
             if existing is not None:
                 raise ConflictError("Membership already exists; use reviewed membership changes")
+            # Account/authority locks may have waited beyond the earlier check.
+            now = self._now()
+            if row.expires_at <= now:
+                raise ConflictError("Invitation expired during verification")
             member = OrganizationMembership(
                 id=uuid4(),
                 organization_id=recipient.organization_id,

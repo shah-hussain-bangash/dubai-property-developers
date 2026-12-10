@@ -2,11 +2,12 @@
 
 import hashlib
 from datetime import UTC, datetime, timedelta
-from unittest.mock import MagicMock
+from unittest.mock import AsyncMock, MagicMock
 from uuid import UUID
 
 import pytest
 
+from core.exceptions.errors import ConflictError
 from core.security.organization_membership import (
     IssuedInvitation,
     MembershipActor,
@@ -16,6 +17,8 @@ from core.security.organization_membership import (
     invitation_digest,
     normalize_invitation_email,
 )
+from database.models.identity import User
+from database.models.organization_membership import OrganizationInvitation, OrganizationMembership
 from database.repositories.organization_memberships import OrganizationMembershipStore
 
 ORG, USER = UUID(int=1), UUID(int=2)
@@ -111,3 +114,49 @@ async def test_platform_role_and_invalid_status_cannot_enter_membership_changes(
     factory.assert_not_called()
     assert "platform_operator" not in {role.value for role in OrganizationRole}
     assert MembershipStatus.REVOKED != MembershipStatus.ACTIVE
+
+
+@pytest.mark.asyncio
+async def test_expiry_during_account_lock_wait_cannot_grant_membership():
+    now = datetime.now(UTC)
+    expires = now + timedelta(minutes=1)
+    clock = [now]
+    recipient_id = UUID(int=4)
+    invitation = OrganizationInvitation(
+        id=UUID(int=3),
+        organization_id=ORG,
+        email="person@example.com",
+        role="agent",
+        token_digest="a" * 64,
+        status="pending",
+        version=1,
+        created_by=USER,
+        inviter_version=1,
+        created_at=now,
+        expires_at=expires,
+    )
+    owner = OrganizationMembership(
+        organization_id=ORG, user_id=USER, role="owner", status="active", version=1
+    )
+    user = User(id=recipient_id, organization_id=ORG, email="person@example.com", is_active=True)
+    replies = iter([ORG, invitation, user, owner, None])
+
+    async def delayed_read(statement):
+        reply = next(replies)
+        if reply is user:
+            clock[0] = expires  # The account row became available after expiry.
+        return reply
+
+    session, transaction = MagicMock(), MagicMock()
+    session.__aenter__ = AsyncMock(return_value=session)
+    session.__aexit__ = AsyncMock(return_value=False)
+    transaction.__aenter__ = AsyncMock()
+    transaction.__aexit__ = AsyncMock(return_value=False)
+    session.begin.return_value = transaction
+    session.scalar = AsyncMock(side_effect=delayed_read)
+    store = OrganizationMembershipStore(lambda: session, clock=lambda: clock[0])
+    with pytest.raises(ConflictError, match="expired"):
+        await store.redeem(
+            VerifiedInvitationRecipient(ORG, recipient_id, user.email, True), "a" * 43
+        )
+    session.add.assert_not_called()
