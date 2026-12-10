@@ -4,6 +4,8 @@
 This is an additive, staged persistence/service slice. It does **not** complete M1 onboarding.
 No HTTP router, identity verifier, mail sender or runtime membership adapter is enabled by it.
 No primary database or current portal records were migrated.
+The subsequent [M1b setup service](ORGANIZATION-SETUP.md) adds reviewed organization/first-owner
+creation and exact approved-account selection; identity/session composition remains pending.
 
 ## Stored authority
 
