@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-10",
+  "baseline_revision": "8fe092611c54972d348b54de360f675aa846e5d1",
+  "scope": "Local portfolio/demo enquiry editor page-exit warning",
+  "observed_failure": "The initial regression confirmed that a cancelable beforeunload event was not prevented while review notes were unsaved. Reloading or closing the page could discard the component-memory draft without requesting a browser warning.",
+  "changes": [
+    "Register beforeunload only while enquiry review/client-brief edits are dirty or a save/conversion is pending.",
+    "Request the browser's built-in confirmation by preventing the event and setting its legacy returnValue.",
+    "Remove the listener after edits are reverted or acknowledged, or when the editor unmounts, switches or receives a new server version.",
+    "Reuse existing draft/busy state. No storage, request, assignment, consent or ownership behavior changed."
+  ],
+  "automated": {
+    "command": "npm run test -- src/__tests__/EnquiryInboxPageExit.test.tsx src/__tests__/EnquiryInboxDraftGuard.test.tsx src/__tests__/EnquiryInboxSelection.test.tsx src/__tests__/MemberEnquiryHistoryRecovery.test.tsx src/__tests__/ConnectedEnquiryViews.test.tsx src/__tests__/ConnectedEnquiries.test.ts src/__tests__/PublicEnquirySubmissionTimeout.test.tsx src/__tests__/PublicEnquirySubmissionRecovery.test.tsx src/__tests__/PublicEnquiryPreparationTimeout.test.tsx src/__tests__/PublicEnquiryPreparation.test.tsx src/__tests__/PilotCrmDurability.test.ts src/__tests__/SaasSharedDeployment.test.ts src/__tests__/SaasBrandStoreBoundary.test.ts src/__tests__/SaasPilotPortal.test.tsx src/__tests__/PropertyPublication.test.ts src/__tests__/PropertyPublicationViews.test.tsx",
+    "passed": 182,
+    "failed": 0,
+    "new_cases": 10,
+    "coverage": [
+      "clean versus edited/reverted review notes",
+      "status and assignment changes",
+      "retained cancelled brief draft",
+      "unchanged pending save",
+      "acknowledged save and further edits",
+      "failed save",
+      "pending/acknowledged brief conversion",
+      "unmount cleanup",
+      "confirmed record-switch cleanup",
+      "server revision/removal cleanup"
+    ],
+    "typecheck": {
+      "command": "npm run typecheck",
+      "result": "passed"
+    },
+    "changed_file_lint": {
+      "command": "npx eslint src/features/enquiries/EnquiryInbox.tsx src/__tests__/EnquiryInboxPageExit.test.tsx",
+      "result": "passed"
+    },
+    "production_build": {
+      "command": "npm run build",
+      "retry": "Set TEMP and TMP for this build process to the workspace build-temp-dec10 directory; npm run build",
+      "result": "passed on retry; 11 existing native-image warnings remain",
+      "initial_result": "failed: EPERM scanning D:\\UserTemp\\Gaming-PC\\WinGet"
+    }
+  },
+  "manual_checks": "No new signed-in browser, native browser-dialog, mobile-device or hosted acceptance. Automated tests dispatch cancelable DOM events against fictional rendered records and mock requests. They verify the warning request and listener cleanup, not whether a browser displays its native dialog.",
+  "reproduction": [
+    "Run the focused command from apps/dashboard.",
+    "In a disposable signed-in inbox, select a fictional enquiry. With no edits, reload should not request a warning from this editor.",
+    "Change review notes, status, assignment or a client-brief field. Attempt to reload or close the page after interacting with it. In a browser that supports the confirmation, cancel leaving to retain the page and its draft.",
+    "Revert or successfully save the edits. The editor should stop requesting confirmation. Pending save/conversion requests should continue requesting it until resolved."
+  ],
+  "limitations": [
+    "Browsers control whether and how the native confirmation appears; it is not guaranteed, including on mobile or forced process termination. The application cannot customize its text.",
+    "This is a warning, not persistent draft recovery. Choosing to leave still loses unsaved component-memory data and does not undo a server save already underway.",
+    "Client-side route navigation, idle inbox refresh and external server-version changes remain outside this page-exit warning. Existing enquiry-row switch protection remains separate."
+  ],
+  "data_preservation": "Existing saved enquiries, accounts, images, knowledge and provider settings were untouched. No live CRM, email or production writes.",
+  "files": [
+    "apps/dashboard/src/features/enquiries/EnquiryInbox.tsx",
+    "apps/dashboard/src/__tests__/EnquiryInboxPageExit.test.tsx"
+  ],
+  "pr_merged": false,
+  "deployed": false
+}
