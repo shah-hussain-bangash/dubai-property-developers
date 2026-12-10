@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-10",
+  "baseline_revision": "a7fcad24b1564ff72861d60a7ec49745a743de4c",
+  "scope": "M1d staged initial reviewed identity enrollment for approved accounts; no enabled sign-in, actual provider/MFA verification or primary identity writes",
+  "implemented": [
+    "Immutable server-held enrollment reviews pin canonical operator/organization/account IDs, membership version, exact Google issuer/subject and bounded review window; empty configuration refuses enrollment.",
+    "Require fresh trusted operator MFA and exact subject proof, active approved operator in separate platform organization, active approved target and active reviewed membership version. Privileged target MFA is independent of operator MFA.",
+    "Insert one existing-schema identity binding and a review-fingerprinted audit receipt atomically, after ordered organization/account/membership locks. Preserve existing account approval, credentials and membership role/version.",
+    "Same-review concurrent replay produces one binding and one receipt. Changed, unlinked or already-enrolled history cannot be reset or adopted, and an existing binding/another account's subject cannot be reassigned.",
+    "Review receipt lookup binds both target account and tenant-qualified review ID, preventing review reuse for another account in the same organization.",
+    "Recheck operator/review/subject/MFA freshness after awaited reads and identity insert. Audit failures and delayed expiry roll back the new binding/receipt; uniqueness errors are sanitized."
+  ],
+  "schema": "No new DDL migration. Existing 0009 approval, 0010 identity mapping, 0011 membership and 0012 session storage are used in disposable tests. Google-only issuer restriction and legacy primary helper's reviewed 0010 pin remain unchanged.",
+  "local_automated": {
+    "python": "3.14.8",
+    "focused_command": "python -m pytest tests/unit/test_identity_enrollment.py tests/unit/test_membership_sessions.py tests/integration/test_identity_enrollment.py -q --junitxml=../durable-actions-dec5/portfolio-finish/m1d-enrollment-focused-dec10.xml",
+    "focused": {
+      "passed": 59,
+      "skipped": 26,
+      "failed": 0,
+      "new_unit_cases": 27
+    },
+    "full_backend_command": "python -m pytest --cov --cov-report=term --cov-report=xml:../durable-actions-dec5/portfolio-finish/m1d-enrollment-coverage-dec10.xml --junitxml=../durable-actions-dec5/portfolio-finish/m1d-enrollment-backend-dec10.xml",
+    "full_backend": {
+      "passed": 3057,
+      "skipped": 261,
+      "expected_failures": 4,
+      "failed": 0,
+      "warnings": 6,
+      "seconds": 204.14,
+      "line_coverage_percent": 83.33,
+      "covered_lines": 10524,
+      "valid_lines": 12629
+    },
+    "documentation_links": "57 local links resolve across nine files",
+    "credential_scan": "Eight-file staging scan with existing rules and full redaction: no leaks. No scanner exceptions changed; full history scanning belongs to final CI.",
+    "static_checks": [
+      "python -m ruff check .: passed",
+      "python -m ruff format --check .: passed, 796 files",
+      "python -m mypy agents core tools integrations schemas database knowledge workflows apps/api apps/worker: passed, 359 source files"
+    ]
+  },
+  "database_acceptance": {
+    "local": "26 new PostgreSQL cases skipped locally because disposable PostgreSQL is unavailable. Skips are not passes.",
+    "ci": "Existing disposable PostgreSQL/Redis jobs run the new tests with RUN_INTEGRATION_TESTS=1 and reject unexpected skips. Actual final revision/results are recorded in PR 87.",
+    "coverage": [
+      "Two synthetic organizations: reviewed setup, identity enrollment, membership-bound session issuance/verification with the same provider subject; preserve account approval and distinct ownership.",
+      "Concurrent replay, stale membership version, privileged target MFA, inactive/unapproved accounts/organizations and tenant/platform boundaries.",
+      "Legacy/other-user identity conflict, changed/new/unlinked review history, review ID reuse for another account, audit rollback and review/subject expiry during insert."
+    ]
+  },
+  "manual_checks": "No browser, actual provider/MFA verification, real platform enrollment, email delivery or complete website-to-operations acceptance. Subject/MFA assertions and data are explicitly synthetic; the server-held review fingerprint is not a cryptographic approval signature.",
+  "remaining_gates": [
+    "No routes, CLI or runtime wiring enables enrollment. Actual trusted review configuration, operator identity mapping and signature/audience/nonce/state/MFA verification are not supplied by these assertion classes.",
+    "Existing Google sign-in shares the identity table. A real enrollment can make an account visible to legacy sign-in; this service does not revoke old tokens or stop legacy issuance. Disable/gate those paths and reconcile sessions before any primary enrollment.",
+    "Initial platform operator enrollment, identity replacement/recovery, account/source reconciliation and lifecycle-wide durable revocation remain pending.",
+    "Google-only schema is unchanged. This does not enable Keycloak or establish privileged MFA through the existing Google adapter.",
+    "Membership-pinned request/job/recovery composition, transport protections, scoped onboarding UI and signed-in two-organization acceptance remain pending.",
+    "Existing recovery publication/fencing xfails and external provider acceptance remain unresolved."
+  ],
+  "next_deliverable": "Actual provider-verification/MFA integration with signed-token fault cases and reviewed platform enrollment/recovery contracts, then legacy/session/request/job cutover.",
+  "preservation": "No primary schema/data writes, provider calls, paid provisioning, messages, payments, merge or deployment. Current credentials, saved sources, portal/Python records, running preview and unrelated work preserved; database tests use owned synthetic UUIDs only.",
+  "pr_merged": false,
+  "deployed": false,
+  "commercial_accepted": false
+}

@@ -102,3 +102,5 @@ old/new authorization behavior and restore under a reviewed plan rather than ena
 Next: reviewed identity linking/enrollment, a real provider verifier and privileged MFA assurance,
 membership-pinned request/job authority and recovery/revocation integration; then scoped onboarding
 routes/UI and signed-in two-organization acceptance. Provider test accounts remain pending.
+The subsequent [M1d enrollment slice](IDENTITY-ENROLLMENT.md) stages initial reviewed identity
+binding with synthetic proof tests. It does not enable a verifier or bypass legacy sign-in cutover.
