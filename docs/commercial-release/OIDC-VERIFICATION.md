@@ -83,6 +83,8 @@ not Google signature, privileged owner sign-in, hosted Keycloak or browser accep
 
 ```sh
 python -m pytest tests/unit/test_oidc_verification.py tests/unit/test_identity_enrollment.py -q
+# Safe local preflight without running database fixtures: both tests must list setup_case.
+python -m pytest tests/integration/test_oidc_enrollment.py --fixtures-per-test -q
 # Only with RUN_INTEGRATION_TESTS=1 and an approved disposable DATABASE_URL:
 python -m pytest tests/integration/test_oidc_enrollment.py -q
 python -m ruff check .
@@ -97,6 +99,10 @@ The disposable database flow verifies signed synthetic tokens → initial enroll
 agent sessions in two organizations, plus refusal before enrollment for an invalid signature.
 [Local evidence](../verification/oidc-verification-local-2026-12-10.json) and PR #87 distinguish
 actual passes, local database skips and final-revision CI.
+The initial CI run at `ca19f66fd8b21d9d4606d91f3895e0dc143ff8be` exposed a missing transitive
+`setup_case` fixture registration, so neither new database case ran. The integration module now
+registers it explicitly; the fixture preflight above lists the dependency for both cases. Final CI
+must execute the cases successfully before claiming the signed-token database journey passed.
 
 The existing `authlib>=1.9.1,<2.0` dependency is unchanged. Its JOSE module emits a deprecation
 warning recommending joserfc; keep it visible and migrate/retest before removing the 2.0 bound.

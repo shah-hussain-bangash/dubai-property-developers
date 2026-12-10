@@ -12,16 +12,18 @@
   ],
   "local_automated": {
     "python": "3.14.8",
-    "focused_command": "python -m pytest tests/unit/test_oidc_verification.py tests/unit/test_identity_enrollment.py tests/integration/test_oidc_enrollment.py -q --junitxml=../durable-actions-dec5/portfolio-finish/m1e-oidc-focused-dec10.xml",
+    "focused_command": "python -m pytest tests/unit/test_oidc_verification.py tests/unit/test_identity_enrollment.py tests/integration/test_oidc_enrollment.py -q --junitxml=../durable-actions-dec5/portfolio-finish/m1e-oidc-final-focused-dec10.xml",
     "focused": {
       "passed": 120,
       "skipped": 2,
       "failed": 0,
       "new_unit_cases": 93,
-      "seconds": 2.43
+      "seconds": 2.92
     },
     "full_backend_command": "python -m pytest --cov --cov-report=term --cov-report=xml:../durable-actions-dec5/portfolio-finish/m1e-oidc-coverage-dec10.xml --junitxml=../durable-actions-dec5/portfolio-finish/m1e-oidc-backend-dec10.xml",
     "full_backend": {
+      "tested_revision": "ca19f66fd8b21d9d4606d91f3895e0dc143ff8be",
+      "historical": "This local full run predates the integration fixture-registration import fix. Application/verifier source is unchanged; final focused checks and final-revision CI are recorded in the latest PR 87 section.",
       "passed": 3150,
       "skipped": 263,
       "expected_failures": 4,
@@ -36,12 +38,14 @@
     "credential_scan": "Eight-file staging scan with existing rules and full redaction: no leaks. No scanner exceptions changed; full history scanning belongs to final CI.",
     "static_checks": [
       "python -m ruff check .: passed",
-      "python -m ruff format --check .: passed, 801 files",
+      "python -m ruff format --check .: passed",
       "python -m mypy agents core tools integrations schemas database knowledge workflows apps/api apps/worker: passed, 360 source files"
     ],
     "known_warning": "Authlib's authlib.jose module emits a deprecation warning recommending joserfc. Existing authlib>=1.9.1,<2.0 dependency unchanged; migrate/retest before removing that bound. Warning is not suppressed."
   },
   "database_acceptance": {
+    "initial_ci_failure": "At ca19f66fd8b21d9d4606d91f3895e0dc143ff8be, both database jobs in CI 48548923599 finished with 278 passes, one existing xfail and two setup errors. The new integration module imported enrollment_case but did not register its setup_case dependency; the new database cases did not run. Added the explicit fixture import. No verifier/application behavior changed.",
+    "fixture_preflight": "python -m pytest tests/integration/test_oidc_enrollment.py --fixtures-per-test -q: before fix setup_case was absent; after fix both tests list tests/integration/test_organization_setup.py setup_case. No database fixture execution or primary connection is needed for this check.",
     "local": "Two signed-token/enrollment/session PostgreSQL cases skipped because disposable PostgreSQL is unavailable locally. Skips are not passes.",
     "ci": "Existing disposable PostgreSQL/Redis integration jobs run the new tests and reject unexpected skips. Actual final-revision results are recorded in PR 87.",
     "journey": "Two owned organizations with same provider subject: locally signed Google-shaped non-MFA ID tokens, consumed test nonce contexts, reviewed agent identity enrollment and distinct membership-bound agent sessions. Invalid signatures are refused before enrollment. Privileged operator assurance remains a synthetic setup fixture."

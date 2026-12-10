@@ -13,6 +13,7 @@ from database.models.organization_membership import OrganizationMembership as Me
 from database.repositories.account_registration import identities
 from database.repositories.membership_sessions import MembershipSessions
 from tests.integration.test_identity_enrollment import enrollment_case as enrollment_case
+from tests.integration.test_organization_setup import setup_case as setup_case
 from tests.oidc_test_support import MemoryNonceConsumer, sign, signing_key
 
 pytestmark = [
