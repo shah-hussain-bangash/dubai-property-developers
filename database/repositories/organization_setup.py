@@ -263,6 +263,9 @@ class OrganizationSetupStore:
                             approval_decided_at=now,
                         )
                     )
+                # The approval write is awaited too; no grant may follow an
+                # expired review/MFA window even if that write completed late.
+                self._authorize(actor, plan)
                 member = OrganizationMembership(
                     id=uuid4(),
                     organization_id=plan.organization_id,

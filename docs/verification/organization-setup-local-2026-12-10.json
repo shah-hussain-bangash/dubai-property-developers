@@ -8,21 +8,23 @@
     "NEW atomically creates organization/account, explicit approval attributed to operator, owner membership and review-linked audit. No password, external identity, session or legacy role created.",
     "EXISTING requires exact active organization snapshot and tenant-qualified active approved account; preserves approval/credentials and refuses membership/invitation history.",
     "PostgreSQL advisory locking handles absent targets; organization row locks use UUID order before account locks. Concurrent replay returns existing authority without extra grants/audit.",
-    "Recheck review/MFA time after authority reads and new inserts. Roll back on audit failure and sanitize uniqueness conflicts. Replay cannot restore changed/revoked/versioned authority."
+    "Recheck review/MFA time after authority reads, new inserts and the awaited approval write, immediately before constructing the grant. Roll back on audit failure and sanitize uniqueness conflicts. Replay cannot restore changed/revoked/versioned authority."
   ],
   "schema": "No new migration. Uses existing 0009 approval, 0010 tenant/account storage and 0011 membership tables. Legacy primary upgrade helpers remain pinned to their separately reviewed 0010 target.",
   "local_automated": {
     "python": "3.14.8",
-    "focused_command": "python -m pytest tests/unit/test_organization_setup_contracts.py tests/unit/test_organization_membership_contracts.py tests/integration/test_organization_setup.py tests/integration/test_organization_memberships.py -q --junitxml=../durable-actions-dec5/portfolio-finish/m1b-setup-focused-dec10.xml",
+    "focused_command": "python -m pytest tests/unit/test_organization_setup_contracts.py tests/unit/test_organization_membership_contracts.py tests/integration/test_organization_setup.py tests/integration/test_organization_memberships.py -q --junitxml=../durable-actions-dec5/portfolio-finish/m1b-setup-final-focused-dec10.xml",
     "focused": {
       "passed": 61,
-      "skipped": 48,
+      "skipped": 49,
       "failed": 0,
       "new_unit_cases": 27,
-      "new_database_cases_skipped": 26
+      "new_database_cases_skipped": 27
     },
     "full_backend_command": "python -m pytest --cov --cov-report=term --cov-report=xml:../durable-actions-dec5/portfolio-finish/m1b-setup-coverage-dec10.xml --junitxml=../durable-actions-dec5/portfolio-finish/m1b-setup-backend-dec10.xml",
     "full_backend": {
+      "tested_revision": "47eac45c72e82708b7f830707b2ce207654883e0",
+      "historical": "This local run predates the final approval-write expiry check and its database regression. Final-revision local/CI results are recorded in the latest PR 87 section.",
       "passed": 2998,
       "skipped": 210,
       "expected_failures": 4,
@@ -37,12 +39,12 @@
     "credential_scan": "Eight-file staging scan with existing gitleaks rules and full redaction: no leaks. No scanner exceptions changed; full history scan belongs to final CI.",
     "static_checks": [
       "python -m ruff check .: passed",
-      "python -m ruff format --check .: passed, 785 files",
+      "python -m ruff format --check .: passed",
       "python -m mypy agents core tools integrations schemas database knowledge workflows apps/api apps/worker: passed, 355 source files"
     ]
   },
   "database_acceptance": {
-    "local": "26 new PostgreSQL setup cases skipped locally; disposable PostgreSQL not available locally. Skips are not passes.",
+    "local": "27 new PostgreSQL setup cases skipped locally; disposable PostgreSQL not available locally. Skips are not passes.",
     "ci": "Existing GitHub disposable PostgreSQL/Redis integration jobs run new cases with RUN_INTEGRATION_TESTS=1 and reject unexpected skips. Final revision and actual results are recorded in PR 87."
   },
   "manual_checks": "No new browser/UI, real MFA/identity, email ownership, provider or signed-in end-to-end acceptance. No primary database or running preview changed.",

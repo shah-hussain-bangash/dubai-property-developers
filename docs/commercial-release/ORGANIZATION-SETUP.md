@@ -44,8 +44,9 @@ PostgreSQL transaction-scoped advisory locking serializes setup even when the ta
 does not yet exist. Advisory-key collisions only serialize unrelated operations. Existing organization
 rows lock in UUID order, followed by account rows, consistent with cooperating membership/account
 services' organization-before-account ordering. All records and the audit commit together; failure
-rolls everything back. Review/MFA time is rechecked after authority reads and new account inserts
-that may wait. Unique-ID/slug failures return a sanitized conflict. There is no memory fallback.
+rolls everything back. Review/MFA time is rechecked after authority reads, new account inserts
+and the awaited approval write, immediately before constructing the grant. Unique-ID/slug
+failures return a sanitized conflict. There is no memory fallback.
 
 The audit stores operator/review/owner IDs, mode and a plan fingerprint, without owner name/email.
 The review ID is not a credential. Keep the source review containing personal data restricted.

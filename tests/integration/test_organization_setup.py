@@ -11,6 +11,7 @@ from uuid import uuid4
 import pytest
 from sqlalchemy import delete, func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.sql.dml import Update
 
 from core.config.settings import Settings
 from core.exceptions.errors import AuthorizationError, ConflictError
@@ -429,3 +430,20 @@ async def test_platform_account_cannot_bootstrap_its_own_organization(setup_case
     plan = replace(c.existing, organization_id=c.platform)
     with pytest.raises(AuthorizationError, match="Separate"):
         await c.store(plan).execute(c.actor, plan.review_id)
+
+
+async def test_review_expiry_during_approval_write_rolls_back_the_grant(setup_case):
+    c = setup_case
+    original = AsyncSession.execute
+
+    async def delayed_approval(session, statement, *args, **kwargs):
+        result = await original(session, statement, *args, **kwargs)
+        if isinstance(statement, Update) and statement.table.name == "users":
+            c.clock[0] = c.new.expires_at
+        return result
+
+    with patch.object(AsyncSession, "execute", delayed_approval), pytest.raises(AuthorizationError):
+        await c.store(c.new).execute(c.actor, c.new.review_id)
+    async with c.factory() as session:
+        assert await session.get(Organization, c.new.organization_id) is None
+        assert await session.get(User, c.new.owner_id) is None
