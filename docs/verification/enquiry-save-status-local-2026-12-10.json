@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-10",
+  "baseline_revision": "7e025f9b5fc7a881a522e6479f33dfdf364e9905",
+  "scope": "Local portfolio/demo enquiry save-state clarity",
+  "observed_failure": "Initial regression saved review notes, edited them again and still found the previous Enquiry saved acknowledgement.",
+  "changes": [
+    "Show unsaved review details, client brief or both using existing comparison baselines.",
+    "Scope acknowledgements to review or brief; hide a stale acknowledgement when that area is edited, while busy or after an error.",
+    "Say Review details saved. No message sent. to distinguish review saves from separate brief creation. An accurate scoped acknowledgement can coexist with the other area’s unsaved notice.",
+    "Update acknowledgement text expectations and locate the outside-filter status specifically when multiple status notices coexist."
+  ],
+  "automated": {
+    "new_test_file": "apps/dashboard/src/__tests__/EnquiryInboxSaveStatus.test.tsx",
+    "focused_command": "npm run test -- src/__tests__/EnquiryInboxSaveStatus.test.tsx src/__tests__/EnquiryInboxRefreshGuard.test.tsx src/__tests__/EnquiryInboxPageExit.test.tsx src/__tests__/EnquiryInboxDraftGuard.test.tsx src/__tests__/EnquiryInboxSelection.test.tsx src/__tests__/MemberEnquiryHistoryRecovery.test.tsx src/__tests__/ConnectedEnquiryViews.test.tsx src/__tests__/ConnectedEnquiries.test.ts src/__tests__/PublicEnquirySubmissionTimeout.test.tsx src/__tests__/PublicEnquirySubmissionRecovery.test.tsx src/__tests__/PublicEnquiryPreparationTimeout.test.tsx src/__tests__/PublicEnquiryPreparation.test.tsx src/__tests__/PilotCrmDurability.test.ts src/__tests__/SaasSharedDeployment.test.ts src/__tests__/SaasBrandStoreBoundary.test.ts src/__tests__/SaasPilotPortal.test.tsx src/__tests__/PropertyPublication.test.ts src/__tests__/PropertyPublicationViews.test.tsx",
+    "passed": 201,
+    "failed": 0,
+    "new_cases": 10,
+    "coverage": [
+      "later edits hide old acknowledgement",
+      "clean/reverted editor",
+      "status and assignment changes",
+      "retained brief draft",
+      "review save leaves brief unsaved",
+      "conversion leaves review unsaved",
+      "failed save",
+      "pending/failed repeat save hides prior success",
+      "server-version replacement"
+    ],
+    "typecheck": "npm run typecheck: passed on final source",
+    "lint": "npx eslint src/features/enquiries/EnquiryInbox.tsx src/__tests__/EnquiryInboxSaveStatus.test.tsx src/__tests__/EnquiryInboxSelection.test.tsx src/__tests__/EnquiryInboxDraftGuard.test.tsx src/__tests__/EnquiryInboxPageExit.test.tsx: passed on final source",
+    "production_build": "Earlier candidate reached standalone packaging but failed with ENOSPC. Final source was not built locally because free space remained insufficient. Final-revision GitHub build verification is tracked separately in the PR."
+  },
+  "manual_checks": "Fictional rendered-component/mocked-request and existing temporary-store tests only. No new signed-in browser, hosted, device or screen-reader audio acceptance.",
+  "reproduction": [
+    "Run the focused command from apps/dashboard.",
+    "Edit and save review notes, then edit again: the acknowledgement must disappear and Unsaved review details must appear.",
+    "Edit review details and a brief. Save review details: the brief remains marked unsaved alongside the review acknowledgement.",
+    "Confirm a fictional brief while review details remain unsaved: show the brief acknowledgement and unsaved review notice separately.",
+    "Hold or reject a repeated save: its earlier success must stay hidden."
+  ],
+  "limitations": [
+    "No persistent draft recovery, conflict-resolution interface, navigation blocker or request deadline added.",
+    "A fresh server revision remains authoritative.",
+    "Local disk capacity blocked a final-source production build. Use the exact final-revision CI record."
+  ],
+  "cleanup": {
+    "generated_cache_bytes": 178016247,
+    "incomplete_standalone_bytes": 41938455,
+    "remaining_inactive_build_bytes": 9102305,
+    "scope": "Only generated output in this inactive acceptance checkout was removed; source, dependencies, running preview and saved records were preserved."
+  },
+  "data_preservation": "Saved enquiries, accounts, images, knowledge and provider settings untouched. No live CRM, email or production writes.",
+  "pr_merged": false,
+  "deployed": false
+}

@@ -38,7 +38,7 @@ it('warns during an unchanged review save and removes the warning after acknowle
   render(<EnquiryInbox enquiries={[lead]} admin onReload={vi.fn()} request={request}/>);
   select();fireEvent.submit(screen.getByRole('button',{name:'Save enquiry'}).closest('form')!);
   expect(pageExit()).toBe(true);resolve({});
-  await screen.findByText('Enquiry saved. No message sent.');
+  await screen.findByText('Review details saved. No message sent.');
   expect(pageExit()).toBe(false);
   edit();expect(pageExit()).toBe(true);
   expect(request).toHaveBeenCalledOnce();

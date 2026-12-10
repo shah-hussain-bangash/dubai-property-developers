@@ -10,7 +10,7 @@ it('explains why the selected editor remains open when its row is hidden by filt
   fireEvent.click(screen.getByRole('button',{name:/Fictional Marina Buyer/}));
   fireEvent.change(screen.getByLabelText('Internal review notes'),{target:{value:'Unsaved fictional review draft'}});
   fireEvent.change(screen.getByLabelText('Search enquiries'),{target:{value:'unmatched'}});
-  expect(screen.getByRole('status')).toHaveTextContent('The selected enquiry is outside the current filters.');
+  expect(screen.getByText('The selected enquiry is outside the current filters.')).toHaveAttribute('role','status');
   expect(screen.getByRole('button',{name:'Show selected enquiry'})).toBeEnabled();
   expect(screen.getByLabelText('Internal review notes')).toHaveValue('Unsaved fictional review draft');
 });

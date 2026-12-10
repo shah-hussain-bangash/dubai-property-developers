@@ -96,7 +96,7 @@ it('retains the guard after a rejected save',async()=>{
 it('protects edits made after an acknowledged save',async()=>{
   render(<EnquiryInbox enquiries={[first,second]} admin onReload={vi.fn()} request={vi.fn().mockResolvedValue({})}/>);
   selectFirst();editNotes();fireEvent.submit(screen.getByRole('button',{name:'Save enquiry'}).closest('form')!);
-  await screen.findByText('Enquiry saved. No message sent.');
+  await screen.findByText('Review details saved. No message sent.');
   fireEvent.change(screen.getByLabelText('Internal review notes'),{target:{value:'Later edit'}});selectSecond();
   expect(screen.getByRole('dialog',{name:'Unsaved enquiry changes'})).toBeVisible();
 });
