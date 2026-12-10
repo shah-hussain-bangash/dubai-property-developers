@@ -102,3 +102,5 @@ Next: real provider-verification/MFA integration with signed-token fault cases, 
 enrollment and replacement/recovery contracts, then legacy/session/request/job cutover and scoped
 onboarding UI. External acceptance still awaits approved provider test accounts; no paid services,
 messages, payments, primary-data migration, merge or deployment are part of this milestone.
+The subsequent [M1e verifier](OIDC-VERIFICATION.md) supplies staged signature/claim validation;
+actual provider assurance, durable callback state and legacy cutover remain required before activation.
