@@ -270,6 +270,15 @@ class Settings(BaseSettings):
         problems: list[str] = []
 
         if not self.is_dev_like:
+            if self.lead_store_backend != LeadStoreBackend.POSTGRES:
+                problems.append("LEAD_STORE_BACKEND must be postgres outside development/test")
+
+            if self.workflow_store_backend != WorkflowStoreBackend.POSTGRES:
+                problems.append("WORKFLOW_STORE_BACKEND must be postgres outside development/test")
+
+            if not self.readiness_checks_required:
+                problems.append("READINESS_CHECKS_REQUIRED must be true outside development/test")
+
             if self.auth_mode == AuthMode.DEV:
                 problems.append("AUTH_MODE=dev is not allowed outside development/test")
 

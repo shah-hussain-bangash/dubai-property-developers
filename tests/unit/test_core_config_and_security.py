@@ -36,6 +36,9 @@ def test_production_accepts_hardened_config() -> None:
         enable_dev_routes=False,
         secret_key="a-strong-unique-production-secret",
         cors_allowed_origins="https://dashboard.example.com",
+        lead_store_backend="postgres",
+        workflow_store_backend="postgres",
+        readiness_checks_required=True,
     )
     assert s.validate_for_runtime() == []
 

@@ -1,9 +1,11 @@
 # Dubai Property Developers
 
+**Commercial development target (10 December 2026):** [first-release scope, audited capability matrix and acceptance gates](docs/commercial-release/README.md) · [data authority and role contracts](docs/commercial-release/AUTHORITY-AND-PERMISSIONS.md) · [provider and operational decisions](docs/commercial-release/FOUNDATION-DECISIONS.md). Local demo evidence below remains historical; commercial readiness, provider acceptance and deployment are not implied. Approved external sandbox accounts are not yet available.
+
 **Review candidate:** [0.1.0-demo.1 handoff and remaining acceptance](docs/deployment/portfolio-candidate-2026-12-05.json). The application includes a `/demo-guide` walkthrough and clearer Admin/Agent sign-in guidance. [Local visual acceptance passed on 7 December](docs/verification/visual-acceptance-local-2026-12-07.json); this is not a release tag or deployment.
 
 
-**Latest verified local milestone:** application revision `d80df4a` passed
+**Historical local milestone (4 December):** application revision `d80df4a` passed
 [all 12 GitHub checks](https://github.com/shah-hussain-bangash/dubai-property-developers/actions/runs/47340818817).
 [Fresh-checkout enquiry, account and recovery evidence](docs/verification/fresh-checkout-acceptance-local-2026-12-04.json)
 and the [current completion guide](docs/development/portfolio-completion-guide.md)
@@ -12,7 +14,7 @@ remains unmerged; no hosted update or deployment is claimed.
 
 **Portfolio demonstration:** [Capability guide and local walkthrough instructions](docs/case-study/PORTFOLIO_CAPABILITIES.md) · [Seven-step screenshot walkthrough](docs/case-study/portfolio-demo.html).
 
-**Current demo scope — local only:** [Start or reproduce the local portfolio demo](docs/development/local-demo.md). The [4 December HTTP journey](docs/verification/portfolio-demo-journey-local-2026-12-04.md) passed fictional intake, consent, assignment, an owned brief, operator isolation, restart and restored backup. [Earlier browser evidence](docs/verification/website-operations-local-2026-11-26.md) retains its own historical revision. Hosted verification is optional future work for this selected scope.
+**Historical demo scope — local only:** [Start or reproduce the local portfolio demo](docs/development/local-demo.md). The [4 December HTTP journey](docs/verification/portfolio-demo-journey-local-2026-12-04.md) passed fictional intake, consent, assignment, an owned brief, operator isolation, restart and restored backup. [Earlier browser evidence](docs/verification/website-operations-local-2026-11-26.md) retains its own historical revision. Hosted verification was outside that portfolio scope; the commercial target above has its own release gates.
 
 
 

@@ -23,6 +23,8 @@ implementations are ready.
 
 from __future__ import annotations
 
+import asyncio
+from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
 
 from sqlalchemy.ext.asyncio import AsyncEngine
@@ -32,6 +34,7 @@ from agents.base.context import (
     InMemoryExecutionRecorder,
 )
 from agents.registry import AgentRegistry
+from core.cache.redis import ping_redis
 from core.config.settings import (
     LeadStoreBackend,
     Settings,
@@ -58,6 +61,7 @@ from database.repositories.sqlite_conversation_memory import SqliteConversationM
 from database.sessions.engine import (
     create_engine,
     create_session_factory,
+    ping_database,
 )
 from integrations.factory import (
     IntegrationSet,
@@ -153,6 +157,26 @@ class PlatformRuntime:
         if self._initialized:
             return
 
+        if not self.settings.is_dev_like:
+            # Engine creation is lazy. Refuse work before accepting traffic or
+            # reserving jobs when required services cannot be reached.
+            engine = self._db_engine
+            if engine is None:
+                raise ConfigurationError("Required PostgreSQL storage is not configured")
+            probes: tuple[tuple[str, Callable[[], Awaitable[bool]]], ...] = (
+                ("PostgreSQL", lambda: ping_database(engine)),
+                ("Redis", lambda: ping_redis(self.settings)),
+            )
+            for name, probe in probes:
+                try:
+                    healthy = await asyncio.wait_for(
+                        probe(), timeout=self.settings.readiness_probe_timeout_seconds
+                    )
+                except Exception:
+                    healthy = False
+                if not healthy:
+                    raise ConfigurationError(f"Required {name} dependency is unavailable") from None
+
         if isinstance(self.deps.memory, SqliteConversationMemory):
             await self.deps.memory.initialize()
 
@@ -185,6 +209,12 @@ class PlatformRuntime:
 
 def build_runtime(settings: Settings) -> PlatformRuntime:
     """Build the application's tools, agents and workflow runtime."""
+
+    # Applies equally to API, worker and direct composition callers. Validate
+    # before constructing adapters, private stores or connection pools.
+    problems = settings.validate_for_runtime()
+    if problems:
+        raise ConfigurationError("unsafe configuration: " + "; ".join(problems))
 
     action_store = None
     if settings.action_store_path:
