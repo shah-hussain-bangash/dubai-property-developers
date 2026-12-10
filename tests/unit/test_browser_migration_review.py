@@ -29,7 +29,12 @@ class Tests(unittest.TestCase):
         result = readiness["inspect_migrations"](ROOT)
         self.assertTrue(result["required_migrations_registered"])
         membership = "0011_organization_memberships"
-        self.assertEqual(result["active_heads"], [membership])
+        sessions = "0012_membership_sessions"
+        self.assertEqual(result["active_heads"], [sessions])
+        self.assertEqual(
+            readiness["_migration_metadata"](VERSIONS / (sessions + ".py")),
+            (sessions, membership),
+        )
         self.assertEqual(
             readiness["_migration_metadata"](VERSIONS / (membership + ".py")),
             (membership, STORAGE),

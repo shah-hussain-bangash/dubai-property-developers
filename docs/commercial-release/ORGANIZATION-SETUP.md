@@ -90,3 +90,5 @@ Next: trusted issuer/subject mapping, privileged MFA assurance, membership-pinne
 revocation, then scoped onboarding APIs/UI. Full legacy-account/source mapping, organization
 suspension/export/deletion and the complete two-organization customer journey remain release gates.
 External provider acceptance is pending approved test accounts; no paid services are provisioned.
+The subsequent [M1c session slice](MEMBERSHIP-SESSIONS.md) provides staged membership-version-bound
+tokens for existing identity links; real identity linking, provider/MFA verification and cutover remain pending.

@@ -17,6 +17,8 @@ M1 development has started with the [membership/invitation storage foundation](M
 It is a staged repository/migration slice, not enabled onboarding, identity binding or automatic role migration.
 The next slice adds [reviewed organization/first-owner setup](ORGANIZATION-SETUP.md), using
 explicit platform review and existing approval records; no onboarding endpoint is enabled.
+The [M1c session boundary](MEMBERSHIP-SESSIONS.md) pins verified identity mappings and membership
+versions, with privileged MFA freshness checks. Provider verification and legacy cutover remain pending.
 
 Serve agencies and developer sales teams with separately authorized organizations and brands.
 The release must complete one traceable journey in each of two organizations:
@@ -48,7 +50,7 @@ customer access, accountable ownership or approval. A row can have separate loca
 | Two brands in one portal process | V, local | `portalOrganization.ts`, `SaasSharedDeployment`, `SaasBrandStoreBoundary`; host selects a configured namespace and sessions are checked there. Requires trusted ingress, one instance and private files. |
 | Self-service organization lifecycle | M for self-service; U for staged setup | M1a membership/invitation storage and M1b reviewed organization/first-owner services are in review, with separate local/CI evidence. No onboarding route, production identity/MFA binding, full legacy-account import, controlled deletion or suspension of all queued work is enabled. |
 | Six-role commercial authorization | M | Portal has owner/member/operator access; Python has its own role vocabulary. They do not implement the complete commercial matrix. |
-| Production identity, privileged MFA and recovery | U/A | Google OIDC/account/session components and migrations exist; application mapping, provider configuration, MFA assurance and production acceptance are pending. Token mode rejects protected requests without a verifier. |
+| Production identity, privileged MFA and recovery | U/A | Existing Google OIDC/account components plus staged M1c membership-version sessions and MFA freshness checks. Actual provider/MFA verification, reviewed identity enrollment, request/job/recovery composition and production acceptance remain pending. Legacy sessions are not converted. |
 | Durable Python lead and workflow history | V, repository tests; U, release | PostgreSQL repositories/migrations exist. M0 below closes unsafe configuration/startup; it does not make all other stores durable. |
 | Durable portal production storage | M | Per-brand JSON stores and single-process locks remain a local reference. No shared transactional customer database is wired to these routes. |
 | CRM reconciliation | S/A | EspoCRM adapter and stable pilot source key/attempt marker have simulated lost-response/concurrency tests. Native Windows refuses unsupported directory durability. No approved provider acceptance. |
@@ -101,7 +103,8 @@ Reuse [pilot acceptance](../saas-pilot/PILOT-ACCEPTANCE.md),
 [transition/adoption](../saas-pilot/TRANSITION-AND-ADOPTION.md); do not replace their pending customer values.
 Each milestone records exact tested revision, commands/results, failures/skips, evidence and next deliverable.
 
-Next deliverable after staged M1b setup: trusted identity/MFA/session binding and scoped onboarding
-routes. Full existing-account/source reconciliation and lifecycle acceptance remain release gates.
+Next deliverable after staged M1c sessions: reviewed identity linking/enrollment, real provider/MFA
+verification and request/job/recovery composition, then scoped onboarding routes. Full existing-account/
+source reconciliation and lifecycle acceptance remain release gates.
 External acceptance remains pending; implementation continues locally.
 See [provider, configuration and operational decisions](FOUNDATION-DECISIONS.md).
