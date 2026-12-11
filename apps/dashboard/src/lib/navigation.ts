@@ -28,6 +28,7 @@ export const NAV_SECTIONS: NavSection[] = [
     title: 'Operations',
     items: [
       { href: '/overview', label: 'Overview', icon: 'overview' },
+      { href: '/facilities', label: 'Facilities · UI preview', icon: 'properties' },
       { href: '/enquiries', label: 'Leads & enquiries', icon: 'leads' },
       { href: '/agent-properties', label: 'Properties', icon: 'properties' },
       { href: '/listing-review', label: 'Website listing review', icon: 'review' },

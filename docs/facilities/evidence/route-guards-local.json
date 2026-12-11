@@ -1,0 +1,7 @@
+{
+  "scope": "Built application, owned loopback service, empty synthetic data directory; preview flag absent",
+  "passed": true,
+  "preview_disabled_status": 404,
+  "protected_facilities_status": 307,
+  "protected_facilities_location": "/admin/login"
+}

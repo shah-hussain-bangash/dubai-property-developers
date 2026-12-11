@@ -1,0 +1,20 @@
+{
+  "base_revision": "7ebc8c7b301609622e657384c294778d30f21cd9",
+  "normalization": "UTF-8 with LF; compare these files in the published commit",
+  "sha256": {
+    "apps/dashboard/src/__tests__/FacilitiesCalendar.test.tsx": "651056ca4afee8fda8acc4f7b8cc0b50de3df6047a1294aa8f287e1a89b9a68e",
+    "apps/dashboard/src/__tests__/FacilitiesDirectory.test.tsx": "c9251dd9319b07e4d6038104727055e3ea7646a504b2b41b55cd8f93ebab7376",
+    "apps/dashboard/src/__tests__/FacilitiesModel.test.ts": "90d2fc7141e8542efb9cfab05d4ac947d812fcc4f7454b4e1099b0c060004e95",
+    "apps/dashboard/src/__tests__/FacilitiesWorkspace.test.tsx": "d75cbf2c02b4fda5e12b7916d4fbc32984ff9cca6e96fcc05bf9367fdb0824b6",
+    "apps/dashboard/src/app/(dashboard)/facilities/page.tsx": "41ddd483d336348b65228306372ffff6ca220cf2b3673e09a3e4ee9d000d98e2",
+    "apps/dashboard/src/app/facilities-preview/page.tsx": "554301dab2b5fdac55675b220e8d9e0d3171a043d55b6c07f1d488e6c688855b",
+    "apps/dashboard/src/features/facilities/FacilitiesWorkspace.module.css": "96c995b8d66d2e5ae1019aa58018d559fe700052d9d680a82a45315166f5613c",
+    "apps/dashboard/src/features/facilities/FacilitiesWorkspace.tsx": "5d66136d2a7153cefe5ccdc115cf54d54f384032f009c5c63ae73c0eb125248d",
+    "apps/dashboard/src/features/facilities/IncidentIntake.tsx": "a3ff8fc12c80f2c43f1edac4e6a1b1132ca19b00c99bf721f3f09013c0983ecd",
+    "apps/dashboard/src/features/facilities/MaintenanceCalendar.tsx": "0292bc85b076e80e7cd1d3a07385370ce6b606cb644e3528f97103d387674cfb",
+    "apps/dashboard/src/features/facilities/previewCatalog.ts": "80f75d945e591a157353bbfada42937e27b5d0db98f6b39e38e09a5969c65a89",
+    "apps/dashboard/src/features/facilities/previewModel.ts": "b954a0610acce4f66b4cfade57f938f32e5e017bd35b4811ce8977a06d0fc3b0",
+    "apps/dashboard/src/lib/navigation.ts": "40700e5584b46b1475c7584bf8cce1e8547579ab1b1dc1153183bb2e1bead28e",
+    "scripts/maintenance/check_facilities_ui.py": "3a6cda512b037a837880756db7b6db2b1341f5de13dfdf1236532a5d6c5d2c09"
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "scope": "Actual local browser; synthetic UI fixtures, no backend integration or production acceptance",
+  "passed": true,
+  "checks": [
+    "Measured five representative rendered text/surface contrast pairs at 4.5:1 or higher; not an exhaustive accessibility certification",
+    "Actual UI journey: independent urgent acknowledgement, stale approval denial, lost-response reconciliation, repair rejection/rework, supervisor closure and resident reopening",
+    "Unsaved-draft confirmation traps keyboard focus and preserves text when editing continues",
+    "New building, unit and category-linked asset flow into incident intake; another resident preview scope cannot select or see that report",
+    "Directory create/edit, assigned maintenance occurrence/missed-task state and handover/warranty evidence editor operate on synthetic memory only",
+    "All seventeen workspace screens inspected in actual desktop Chromium without document horizontal overflow",
+    "Arabic RTL at tablet/320px mobile, English mobile and 200%-equivalent reflow checked; native zoom and real-device/screen-reader acceptance remain pending",
+    "Chrome accessibility tree has named buttons, links, textboxes and comboboxes in the inspected view; not a WCAG certification"
+  ],
+  "screenshots": [
+    "01-overview-desktop.png",
+    "02-uncertain-delivery-desktop.png",
+    "03-technician-mobile.png",
+    "04-resident-mobile.png",
+    "05-directory-desktop.png",
+    "06-maintenance-desktop.png",
+    "07-handover-desktop.png",
+    "screen-01.png",
+    "screen-02.png",
+    "screen-03.png",
+    "screen-04.png",
+    "screen-05.png",
+    "screen-06.png",
+    "screen-07.png",
+    "screen-08.png",
+    "screen-09.png",
+    "screen-10.png",
+    "screen-11.png",
+    "screen-12.png",
+    "screen-13.png",
+    "screen-14.png",
+    "screen-15.png",
+    "screen-16.png",
+    "screen-17.png",
+    "08-utilities-desktop.png",
+    "09-arabic-tablet.png",
+    "10-arabic-small-mobile.png",
+    "11-reflow-200-equivalent.png"
+  ],
+  "source_sha256_lf": {
+    "apps/dashboard/src/features/facilities/FacilitiesWorkspace.module.css": "96c995b8d66d2e5ae1019aa58018d559fe700052d9d680a82a45315166f5613c",
+    "apps/dashboard/src/features/facilities/FacilitiesWorkspace.tsx": "5d66136d2a7153cefe5ccdc115cf54d54f384032f009c5c63ae73c0eb125248d",
+    "apps/dashboard/src/features/facilities/IncidentIntake.tsx": "a3ff8fc12c80f2c43f1edac4e6a1b1132ca19b00c99bf721f3f09013c0983ecd",
+    "apps/dashboard/src/features/facilities/MaintenanceCalendar.tsx": "0292bc85b076e80e7cd1d3a07385370ce6b606cb644e3528f97103d387674cfb",
+    "apps/dashboard/src/features/facilities/previewCatalog.ts": "80f75d945e591a157353bbfada42937e27b5d0db98f6b39e38e09a5969c65a89",
+    "apps/dashboard/src/features/facilities/previewModel.ts": "b954a0610acce4f66b4cfade57f938f32e5e017bd35b4811ce8977a06d0fc3b0",
+    "apps/dashboard/src/app/facilities-preview/page.tsx": "554301dab2b5fdac55675b220e8d9e0d3171a043d55b6c07f1d488e6c688855b",
+    "apps/dashboard/src/app/(dashboard)/facilities/page.tsx": "41ddd483d336348b65228306372ffff6ca220cf2b3673e09a3e4ee9d000d98e2",
+    "apps/dashboard/src/lib/navigation.ts": "40700e5584b46b1475c7584bf8cce1e8547579ab1b1dc1153183bb2e1bead28e"
+  },
+  "contrast": [
+    {
+      "name": "body",
+      "foreground": "rgb(234, 241, 251)",
+      "background": "rgb(6, 15, 29)",
+      "ratio": 16.89
+    },
+    {
+      "name": "muted",
+      "foreground": "rgb(191, 208, 228)",
+      "background": "rgb(16, 42, 66)",
+      "ratio": 9.33
+    },
+    {
+      "name": "button",
+      "foreground": "rgb(255, 255, 255)",
+      "background": "rgb(24, 52, 86)",
+      "ratio": 12.62
+    },
+    {
+      "name": "input",
+      "foreground": "rgb(245, 248, 253)",
+      "background": "rgb(9, 26, 45)",
+      "ratio": 16.48
+    },
+    {
+      "name": "banner",
+      "foreground": "rgb(255, 224, 160)",
+      "background": "rgb(48, 39, 17)",
+      "ratio": 11.53
+    }
+  ],
+  "network": {
+    "api_requests": 0,
+    "scope": "Own preview assets/HMR only; UI actions do not send operations"
+  },
+  "browser": "Chrome/159.0.8154.6",
+  "seconds": 5.49,
+  "published_screenshots": [
+    "screenshots/01-overview-desktop.png",
+    "screenshots/02-uncertain-delivery-desktop.png",
+    "screenshots/03-technician-mobile.png",
+    "screenshots/06-maintenance-desktop.png",
+    "screenshots/09-arabic-tablet.png",
+    "screenshots/10-arabic-small-mobile.png"
+  ],
+  "capture_note": "28 captures retained in the owned local browser run; six relevant synthetic captures are published here. No customer data.",
+  "base_revision": "7ebc8c7b301609622e657384c294778d30f21cd9"
+}
