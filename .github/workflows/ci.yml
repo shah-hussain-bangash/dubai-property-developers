@@ -124,8 +124,8 @@ jobs:
           cases = root.findall(".//testcase")
           expected = {"test_browser_acceptance_requires_fresh_durable_owned_member_session[" + name + "]" for name in ("agent-organization", "auditor-organization")}
           expected |= {"test_durable_browser_enforces_revocation_suspension_and_interruption[" + name + "]" for name in ("revoked-invitation", "suspended-member", "interrupted-acceptance")}
-          expected.add("test_protected_operator_inspects_lost_acknowledgement_without_retry")
-          assert {case.attrib["name"] for case in cases} == expected and len(cases) == 6 and not root.findall(".//skipped"), "All six named durable browser cases must execute"
+          expected |= {"test_durable_operator_inspects_lost_acknowledgement_without_retry[" + name + "]" for name in ("revoked", "expired")}
+          assert {case.attrib["name"] for case in cases} == expected and len(cases) == 7 and not root.findall(".//skipped"), "All seven named durable browser cases must execute"
           PY
       - name: Upload durable browser evidence
         if: always() && matrix.python == '3.12'

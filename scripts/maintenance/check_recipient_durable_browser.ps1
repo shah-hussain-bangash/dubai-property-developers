@@ -47,7 +47,7 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Disposable database migration failed.' }
     & $pythonPath -m pytest tests/browser tests/integration/test_invitation_outcomes.py tests/integration/test_operator_sessions.py tests/integration/test_operator_session_migration.py -q -p no:cacheprovider "--basetemp=$outputPath/pytest-temp" "--junitxml=$outputPath/durable-browser-results.xml"
     if ($LASTEXITCODE -ne 0) { throw 'Durable browser journey failed; inspect the saved evidence.' }
-    Write-Host 'All six fictional browser/database cases and focused operator integration tests passed.'
+    Write-Host 'All seven fictional browser/database cases and focused operator integration tests passed.'
 }
 finally {
     try {

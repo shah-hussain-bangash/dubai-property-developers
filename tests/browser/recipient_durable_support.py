@@ -26,10 +26,10 @@ from database.repositories.membership_sessions import MembershipSessions
 from database.repositories.oidc_attempts import PostgreSQLOIDCAttempts
 from database.repositories.recipient_intents import PostgreSQLRecipientIntents
 from tests.oidc_test_support import sign, signing_key
-from tests.operator_review_support import install_operator_fixture
+from tests.operator_review_support import install_durable_operator_fixture, install_operator_fixture
 
 
-def durable_apps(c, origins):
+def durable_apps(c, origins, *, durable_operator=False):
     def clock():
         return c.d.c.e.c.clock[0]
 
@@ -223,7 +223,12 @@ def durable_apps(c, origins):
         app.include_router(pages)
         apps[org] = app
     state.apps, state.plans, state.providers, state.sessions = apps, plans, providers, sessions
-    state.outcome_review, state.operator_tokens = install_operator_fixture(
-        apps, recipient, plans, factory, origins, lambda: c.d.c.e.c.actor, clock
-    )
+    if durable_operator:
+        state.operator_compositions, state.operator_access = install_durable_operator_fixture(
+            apps, recipient, plans, factory, origins, c.d.c.e.c.actor, c.d.c.e.c.platform, clock
+        )
+    else:
+        state.outcome_review, state.operator_tokens = install_operator_fixture(
+            apps, recipient, plans, factory, origins, lambda: c.d.c.e.c.actor, clock
+        )
     return state

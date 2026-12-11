@@ -58,6 +58,9 @@ The real browser review now verifies denial and hidden results after session rev
 The [M1r durable operator-session foundation](OPERATOR-DURABLE-SESSIONS.md) adds reviewed,
 tenant-scoped PostgreSQL sessions with atomic issue/revoke audits and an empty staged migration.
 It is not selected by application startup or the existing browser fixtures.
+The [M1s durable operator review browser acceptance](OPERATOR-DURABLE-REVIEW-BROWSER.md) adds an
+explicit local installer and verifies the actual page with PostgreSQL operator sessions,
+cross-organization denial, revocation and exact expiry. Seven named browser cases are required in CI.
 
 Serve agencies and developer sales teams with separately authorized organizations and brands.
 The release must complete one traceable journey in each of two organizations:
@@ -142,8 +145,8 @@ Reuse [pilot acceptance](../saas-pilot/PILOT-ACCEPTANCE.md),
 [transition/adoption](../saas-pilot/TRANSITION-AND-ADOPTION.md); do not replace their pending customer values.
 Each milestone records exact tested revision, commands/results, failures/skips, evidence and next deliverable.
 
-Next deliverable after M1r durable operator storage: explicit local composition with the protected
-outcome page and browser acceptance, retaining synthetic identity/MFA.
+Next deliverable after M1s durable browser acceptance: reviewed local operator reauthentication/
+recovery controls, with external identity/MFA acceptance still pending.
 Provider/MFA acceptance, platform enrollment/recovery, legacy/session/request/job cutover, full reconciliation
 and organization lifecycle acceptance remain gates.
 External acceptance remains pending; implementation continues locally.
