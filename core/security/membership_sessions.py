@@ -5,11 +5,15 @@ from __future__ import annotations
 import hashlib
 import json
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import datetime, timedelta
 from urllib.parse import urlsplit
 from uuid import UUID
 
-from core.security.organization_membership import MembershipSnapshot
+from core.security.organization_membership import (
+    MembershipSnapshot,
+    normalize_invitation_email,
+    valid_id,
+)
 from core.security.organization_setup import aware
 
 
@@ -71,6 +75,31 @@ class IssuedMembershipSession:
     id: UUID
     expires_at: datetime
     token: str = field(repr=False)
+
+
+@dataclass(frozen=True, slots=True)
+class VerifiedInvitationIdentity:
+    """Internal verified signed claims, not a request/email-account lookup model."""
+
+    organization_id: UUID
+    client_id: str = field(repr=False)
+    identity: VerifiedOrganizationIdentity = field(repr=False)
+    email: str = field(repr=False)
+    expires_at: datetime
+
+    def __post_init__(self) -> None:
+        valid_id(self.organization_id)
+        identity_text(self.client_id)
+        if not isinstance(self.identity, VerifiedOrganizationIdentity):
+            raise ValueError("Verified provider identity required")
+        object.__setattr__(self, "email", normalize_invitation_email(self.email))
+        object.__setattr__(self, "expires_at", aware(self.expires_at))
+        if (
+            not timedelta(0)
+            < self.expires_at - self.identity.authenticated_at
+            <= timedelta(minutes=5)
+        ):
+            raise ValueError("Bounded fresh recipient proof required")
 
 
 @dataclass(frozen=True, slots=True)

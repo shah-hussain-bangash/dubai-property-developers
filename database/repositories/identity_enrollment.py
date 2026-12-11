@@ -126,132 +126,145 @@ class IdentityEnrollment:
         self._proof(plan, proof, OrganizationRole.AGENT, self._authorize(actor, plan))
         try:
             async with self._factory() as session, session.begin():
-                operator_org = await session.scalar(
-                    sa.select(User.organization_id).where(User.id == actor.user_id)
-                )
-                if operator_org is None or operator_org == plan.organization_id:
-                    raise AuthorizationError("Separate active platform account required")
-                orgs = (
-                    await session.scalars(
-                        sa.select(Organization)
-                        .where(Organization.id.in_([operator_org, plan.organization_id]))
-                        .order_by(Organization.id)
-                        .with_for_update()
-                    )
-                ).all()
-                if len(orgs) != 2 or not all(o.is_active for o in orgs):
-                    raise AuthorizationError("Active platform and target organizations required")
-                locked = (
-                    await session.scalars(
-                        sa.select(User)
-                        .where(
-                            sa.or_(
-                                sa.and_(
-                                    User.id == actor.user_id, User.organization_id == operator_org
-                                ),
-                                sa.and_(
-                                    User.id == plan.user_id,
-                                    User.organization_id == plan.organization_id,
-                                ),
-                            )
-                        )
-                        .order_by(User.id)
-                        .with_for_update()
-                    )
-                ).all()
-                if len(locked) != 2 or not all(u.is_active for u in locked):
-                    raise AuthorizationError("Exact active operator and target accounts required")
-                statuses = (
-                    await session.scalars(
-                        sa.select(approval_users.c.approval_status).where(
-                            approval_users.c.id.in_([u.id for u in locked])
-                        )
-                    )
-                ).all()
-                if len(statuses) != 2 or any(status != "approved" for status in statuses):
-                    raise AuthorizationError("Approved operator and target accounts required")
-                member = await session.scalar(
-                    sa.select(OrganizationMembership)
-                    .where(
-                        OrganizationMembership.organization_id == plan.organization_id,
-                        OrganizationMembership.user_id == plan.user_id,
-                    )
-                    .with_for_update()
-                )
-                if member is None or member.status != "active":
-                    raise AuthorizationError("Active reviewed target membership required")
-                if member.version != plan.membership_version:
-                    raise ConflictError("Membership changed; enrollment needs a new review")
-                role = OrganizationRole(member.role)
-                receipts = (
-                    await session.scalars(
-                        sa.select(AuditLog).where(
-                            AuditLog.organization_id == plan.organization_id,
-                            AuditLog.action == ACTION,
-                            sa.or_(
-                                AuditLog.details["user_id"].as_string() == str(plan.user_id),
-                                AuditLog.resource_id == str(plan.review_id),
-                            ),
-                        )
-                    )
-                ).all()
-                links = (
-                    (
-                        await session.execute(
-                            sa.select(identities)
-                            .where(
-                                identities.c.organization_id == plan.organization_id,
-                                sa.or_(
-                                    identities.c.user_id == plan.user_id,
-                                    sa.and_(
-                                        identities.c.issuer == plan.issuer,
-                                        identities.c.subject == plan.subject,
-                                    ),
-                                ),
-                            )
-                            .with_for_update()
-                        )
-                    )
-                    .mappings()
-                    .all()
-                )
-                self._proof(plan, proof, role, self._authorize(actor, plan))
-                if receipts:
-                    receipt = receipts[0]
-                    if (
-                        len(receipts) != 1
-                        or receipt.resource_id != str(plan.review_id)
-                        or receipt.details.get("fingerprint") != plan.fingerprint()
-                        or len(links) != 1
-                        or links[0]["user_id"] != plan.user_id
-                        or links[0]["issuer"] != plan.issuer
-                        or links[0]["subject"] != plan.subject
-                        or str(links[0]["id"]) != receipt.details.get("identity_id")
-                    ):
-                        raise ConflictError("Enrollment history changed; use reviewed recovery")
-                    result = EnrolledOrganizationIdentity(
-                        links[0]["id"], plan.organization_id, plan.user_id, member.version
-                    )
-                else:
-                    if links:
-                        raise ConflictError("Existing identity requires explicit reconciliation")
-                    identity_id = uuid4()
-                    await session.execute(
-                        sa.insert(identities).values(
-                            id=identity_id,
-                            organization_id=plan.organization_id,
-                            user_id=plan.user_id,
-                            issuer=plan.issuer,
-                            subject=plan.subject,
-                        )
-                    )
-                    # The insert may have waited; expire the whole transaction,
-                    # including the new binding, before recording enrollment.
-                    self._proof(plan, proof, role, self._authorize(actor, plan))
-                    self._audit(session, plan, identity_id)
-                    result = EnrolledOrganizationIdentity(
-                        identity_id, plan.organization_id, plan.user_id, member.version
-                    )
+                await self._lock_accounts(session, actor, plan)
+                result = await self._enroll_locked(session, actor, plan, proof)
             return result
         except IntegrityError:
             raise ConflictError("Identity enrollment conflicts with existing records") from None
+
+    async def _lock_accounts(
+        self, session: AsyncSession, actor: VerifiedSetupOperator, plan: ReviewedIdentityEnrollment
+    ) -> None:
+        operator_org = await session.scalar(
+            sa.select(User.organization_id).where(User.id == actor.user_id)
+        )
+        if operator_org is None or operator_org == plan.organization_id:
+            raise AuthorizationError("Separate active platform account required")
+        orgs = (
+            await session.scalars(
+                sa.select(Organization)
+                .where(Organization.id.in_([operator_org, plan.organization_id]))
+                .order_by(Organization.id)
+                .with_for_update()
+            )
+        ).all()
+        if len(orgs) != 2 or not all(o.is_active for o in orgs):
+            raise AuthorizationError("Active platform and target organizations required")
+        locked = (
+            await session.scalars(
+                sa.select(User)
+                .where(
+                    sa.or_(
+                        sa.and_(User.id == actor.user_id, User.organization_id == operator_org),
+                        sa.and_(
+                            User.id == plan.user_id,
+                            User.organization_id == plan.organization_id,
+                        ),
+                    )
+                )
+                .order_by(User.id)
+                .with_for_update()
+            )
+        ).all()
+        if len(locked) != 2 or not all(u.is_active for u in locked):
+            raise AuthorizationError("Exact active operator and target accounts required")
+        statuses = (
+            await session.scalars(
+                sa.select(approval_users.c.approval_status).where(
+                    approval_users.c.id.in_([u.id for u in locked])
+                )
+            )
+        ).all()
+        if len(statuses) != 2 or any(status != "approved" for status in statuses):
+            raise AuthorizationError("Approved operator and target accounts required")
+
+    async def _enroll_locked(
+        self,
+        session: AsyncSession,
+        actor: VerifiedSetupOperator,
+        plan: ReviewedIdentityEnrollment,
+        proof: VerifiedOrganizationIdentity,
+    ) -> EnrolledOrganizationIdentity:
+        member = await session.scalar(
+            sa.select(OrganizationMembership)
+            .where(
+                OrganizationMembership.organization_id == plan.organization_id,
+                OrganizationMembership.user_id == plan.user_id,
+            )
+            .with_for_update()
+        )
+        if member is None or member.status != "active":
+            raise AuthorizationError("Active reviewed target membership required")
+        if member.version != plan.membership_version:
+            raise ConflictError("Membership changed; enrollment needs a new review")
+        role = OrganizationRole(member.role)
+        receipts = (
+            await session.scalars(
+                sa.select(AuditLog).where(
+                    AuditLog.organization_id == plan.organization_id,
+                    AuditLog.action == ACTION,
+                    sa.or_(
+                        AuditLog.details["user_id"].as_string() == str(plan.user_id),
+                        AuditLog.resource_id == str(plan.review_id),
+                    ),
+                )
+            )
+        ).all()
+        links = (
+            (
+                await session.execute(
+                    sa.select(identities)
+                    .where(
+                        identities.c.organization_id == plan.organization_id,
+                        sa.or_(
+                            identities.c.user_id == plan.user_id,
+                            sa.and_(
+                                identities.c.issuer == plan.issuer,
+                                identities.c.subject == plan.subject,
+                            ),
+                        ),
+                    )
+                    .with_for_update()
+                )
+            )
+            .mappings()
+            .all()
+        )
+        self._proof(plan, proof, role, self._authorize(actor, plan))
+        if receipts:
+            receipt = receipts[0]
+            if (
+                len(receipts) != 1
+                or receipt.resource_id != str(plan.review_id)
+                or receipt.details.get("fingerprint") != plan.fingerprint()
+                or len(links) != 1
+                or links[0]["user_id"] != plan.user_id
+                or links[0]["issuer"] != plan.issuer
+                or links[0]["subject"] != plan.subject
+                or str(links[0]["id"]) != receipt.details.get("identity_id")
+            ):
+                raise ConflictError("Enrollment history changed; use reviewed recovery")
+            result = EnrolledOrganizationIdentity(
+                links[0]["id"], plan.organization_id, plan.user_id, member.version
+            )
+        else:
+            if links:
+                raise ConflictError("Existing identity requires explicit reconciliation")
+            identity_id = uuid4()
+            await session.execute(
+                sa.insert(identities).values(
+                    id=identity_id,
+                    organization_id=plan.organization_id,
+                    user_id=plan.user_id,
+                    issuer=plan.issuer,
+                    subject=plan.subject,
+                )
+            )
+            # The insert may have waited; expire the whole transaction,
+            # including the new binding, before recording enrollment.
+            self._proof(plan, proof, role, self._authorize(actor, plan))
+            self._audit(session, plan, identity_id)
+            result = EnrolledOrganizationIdentity(
+                identity_id, plan.organization_id, plan.user_id, member.version
+            )
+        return result

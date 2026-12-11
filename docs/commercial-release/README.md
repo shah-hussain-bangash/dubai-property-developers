@@ -33,7 +33,10 @@ The [M1i mock membership transport](MEMBERSHIP-MOCK-TRANSPORT.md) adds explicitl
 reads, session-bound CSRF, scoped revocation/logout and dependencies for future protected business routes.
 The [M1j mock staff-management surface](MEMBERSHIP-MOCK-MANAGEMENT.md) reuses current session policy
 inside membership transactions for owner-only invitations, roster and versioned role/status changes.
-Onboarding status is readable; recipient proof, redemption and public creation remain disabled.
+Onboarding status is readable; public recipient redemption and creation remain disabled.
+The [M1k controlled redemption rehearsal](INVITATION-CONTROLLED-REDEMPTION.md) adds signed recipient-email
+proof bound to server organization/client and one reviewed transaction for invitation, membership and
+identity enrollment. It has no public endpoint; current operator approval is required.
 
 Serve agencies and developer sales teams with separately authorized organizations and brands.
 The release must complete one traceable journey in each of two organizations:
@@ -65,7 +68,7 @@ customer access, accountable ownership or approval. A row can have separate loca
 | Two brands in one portal process | V, local | `portalOrganization.ts`, `SaasSharedDeployment`, `SaasBrandStoreBoundary`; host selects a configured namespace and sessions are checked there. Requires trusted ingress, one instance and private files. |
 | Self-service organization lifecycle | M for self-service; U for staged setup | M1a membership/invitation storage and M1b reviewed organization/first-owner services are in review, with separate local/CI evidence. No onboarding route, production identity/MFA binding, full legacy-account import, controlled deletion or suspension of all queued work is enabled. |
 | Six-role commercial authorization | M | Portal has owner/member/operator access; Python has its own role vocabulary. They do not implement the complete commercial matrix. |
-| Production identity, privileged MFA and recovery | U/A | Staged membership sessions, reviewed enrollment, signed-token verification, durable browser-bound PKCE/state and M1g opt-in mock-only callback routes with M1h mock key refresh/invalidation, a symmetric installer guard and M1i scoped session/CSRF/logout transport with M1j transaction-bound staff management. Hosted provider/MFA/key acceptance, platform enrollment/recovery and legacy/session/request/job cutover remain pending. Legacy sessions are not converted. |
+| Production identity, privileged MFA and recovery | U/A | Staged membership sessions, reviewed enrollment, signed-token verification, durable browser-bound PKCE/state and M1g opt-in mock-only callback routes with M1h mock key refresh/invalidation, a symmetric installer guard and M1i scoped session/CSRF/logout transport with M1j staff management and M1k server-only reviewed recipient redemption. Hosted provider/MFA/key acceptance, platform enrollment/recovery and legacy/session/request/job cutover remain pending. Legacy sessions are not converted. |
 | Durable Python lead and workflow history | V, repository tests; U, release | PostgreSQL repositories/migrations exist. M0 below closes unsafe configuration/startup; it does not make all other stores durable. |
 | Durable portal production storage | M | Per-brand JSON stores and single-process locks remain a local reference. No shared transactional customer database is wired to these routes. |
 | CRM reconciliation | S/A | EspoCRM adapter and stable pilot source key/attempt marker have simulated lost-response/concurrency tests. Native Windows refuses unsupported directory durability. No approved provider acceptance. |
@@ -118,8 +121,8 @@ Reuse [pilot acceptance](../saas-pilot/PILOT-ACCEPTANCE.md),
 [transition/adoption](../saas-pilot/TRANSITION-AND-ADOPTION.md); do not replace their pending customer values.
 Each milestone records exact tested revision, commands/results, failures/skips, evidence and next deliverable.
 
-Next deliverable after staged M1j staff management: trusted invitation-recipient proof and controlled
-redemption/onboarding contracts, then provider/MFA acceptance, platform enrollment/recovery and actual legacy/session/
+Next deliverable after staged M1k controlled redemption: purpose-bound durable recipient browser intent
+and protected acceptance transport, then provider/MFA acceptance, platform enrollment/recovery and actual legacy/session/
 request/job cutover. Full reconciliation, onboarding UI and lifecycle acceptance remain gates.
 External acceptance remains pending; implementation continues locally.
 See [provider, configuration and operational decisions](FOUNDATION-DECISIONS.md).

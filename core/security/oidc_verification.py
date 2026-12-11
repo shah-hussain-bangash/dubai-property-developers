@@ -19,16 +19,19 @@ from datetime import UTC, datetime, timedelta
 from types import MappingProxyType
 from typing import Any, Protocol
 from urllib.parse import urlsplit
+from uuid import UUID
 
 from authlib.jose import JsonWebToken
 from cryptography.hazmat.primitives.asymmetric.rsa import RSAPublicKey, RSAPublicNumbers
 
 from core.exceptions.errors import AuthenticationError
 from core.security.membership_sessions import (
+    VerifiedInvitationIdentity,
     VerifiedOrganizationIdentity,
     identity_text,
     valid_issuer,
 )
+from core.security.organization_membership import normalize_invitation_email, valid_id
 from core.security.organization_setup import aware
 
 
@@ -120,8 +123,11 @@ class OIDCLoginAttempt:
     nonce_hash: str = field(repr=False)
     created_at: datetime
     expires_at: datetime
+    organization_id: UUID | None = None
 
     def __post_init__(self) -> None:
+        if self.organization_id is not None:
+            valid_id(self.organization_id)
         valid_issuer(self.issuer)
         identity_text(self.client_id)
         if (
@@ -289,9 +295,9 @@ class OIDCIDTokenVerifier:
             raise ValueError("MFA event is not fresh")
         return result
 
-    async def verify(
-        self, id_token: str, *, attempt_id: str, browser_binding: str
-    ) -> VerifiedOrganizationIdentity:
+    async def _verified(
+        self, id_token: str, *, attempt_id: str, browser_binding: str, recipient: bool = False
+    ) -> tuple[VerifiedOrganizationIdentity, str | None, datetime, UUID | None]:
         try:
             nonce_digest(attempt_id)
             nonce_digest(browser_binding)
@@ -315,6 +321,14 @@ class OIDCIDTokenVerifier:
             claims.validate(now=math.floor(now.timestamp()), leeway=0)
             authenticated = self._claims(claims, now)
             self._mfa_time(claims, authenticated, now)
+            email = None
+            if recipient:
+                if claims.get("email_verified") is not True:
+                    raise ValueError("Verified signed email claim required")
+                raw_email = claims.get("email")
+                if not isinstance(raw_email, str):
+                    raise ValueError("Signed email required")
+                email = normalize_invitation_email(raw_email)
             async with asyncio.timeout(2):
                 attempt = await self._consumer.consume(
                     issuer=self._issuer,
@@ -334,11 +348,36 @@ class OIDCIDTokenVerifier:
                 or not hmac.compare_digest(attempt.nonce_hash, nonce_digest(claims["nonce"]))
             ):
                 raise ValueError("Login attempt unavailable")
-            return VerifiedOrganizationIdentity(
+            identity = VerifiedOrganizationIdentity(
                 self._issuer,
                 claims["sub"],
                 authenticated,
                 self._mfa_time(claims, authenticated, now),
             )
+            expires = min(
+                datetime.fromtimestamp(_number(claims["exp"]), UTC),
+                self._expires,
+                attempt.expires_at,
+                authenticated + timedelta(minutes=5),
+            )
+            return identity, email, expires, attempt.organization_id
         except Exception:
             raise AuthenticationError("Provider authentication could not be verified") from None
+
+    async def verify(
+        self, id_token: str, *, attempt_id: str, browser_binding: str
+    ) -> VerifiedOrganizationIdentity:
+        identity, _email, _expires, _org = await self._verified(
+            id_token, attempt_id=attempt_id, browser_binding=browser_binding
+        )
+        return identity
+
+    async def verify_recipient(
+        self, id_token: str, *, attempt_id: str, browser_binding: str
+    ) -> VerifiedInvitationIdentity:
+        identity, email, expires, org = await self._verified(
+            id_token, attempt_id=attempt_id, browser_binding=browser_binding, recipient=True
+        )
+        if email is None or org is None:
+            raise AuthenticationError("Recipient authentication could not be verified")
+        return VerifiedInvitationIdentity(org, self._client, identity, email, expires)

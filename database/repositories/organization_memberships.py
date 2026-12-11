@@ -304,75 +304,83 @@ class OrganizationMembershipStore:
     ) -> MembershipSnapshot:
         if not isinstance(recipient, VerifiedInvitationRecipient):
             raise ValueError("Verified invitation recipient required")
-        digest = invitation_digest(token)
+        invitation_digest(token)
         async with self._transaction(recipient.organization_id) as session:
-            row = await session.scalar(
-                select(OrganizationInvitation).where(
-                    OrganizationInvitation.organization_id == recipient.organization_id,
-                    OrganizationInvitation.token_digest == digest,
-                )
+            return await self._redeem_locked(session, recipient, token)
+
+    async def _redeem_locked(
+        self, session: AsyncSession, recipient: VerifiedInvitationRecipient, token: str
+    ) -> MembershipSnapshot:
+        if not isinstance(recipient, VerifiedInvitationRecipient):
+            raise ValueError("Verified invitation recipient required")
+        digest = invitation_digest(token)
+        row = await session.scalar(
+            select(OrganizationInvitation).where(
+                OrganizationInvitation.organization_id == recipient.organization_id,
+                OrganizationInvitation.token_digest == digest,
             )
-            if row is None:
-                raise NotFoundError("Invitation unavailable")
-            now = self._now()
-            if row.status != "pending" or row.expires_at <= now:
-                raise ConflictError("Invitation is expired or no longer pending")
-            user = await session.scalar(
-                select(User)
-                .where(
-                    User.id == recipient.user_id,
-                    User.organization_id == recipient.organization_id,
-                    User.is_active.is_(True),
-                )
-                .with_for_update()
+        )
+        if row is None:
+            raise NotFoundError("Invitation unavailable")
+        now = self._now()
+        if row.status != "pending" or row.expires_at <= now:
+            raise ConflictError("Invitation is expired or no longer pending")
+        user = await session.scalar(
+            select(User)
+            .where(
+                User.id == recipient.user_id,
+                User.organization_id == recipient.organization_id,
+                User.is_active.is_(True),
             )
-            if (
-                user is None
-                or row.email != recipient.email
-                or normalize_invitation_email(user.email) != recipient.email
-            ):
-                raise AuthorizationError("Invitation recipient does not match verified account")
-            await self._member(
-                session,
-                MembershipActor(row.organization_id, row.created_by, row.inviter_version),
-                owner=True,
-                lock=True,
+            .with_for_update()
+        )
+        if (
+            user is None
+            or row.email != recipient.email
+            or normalize_invitation_email(user.email) != recipient.email
+        ):
+            raise AuthorizationError("Invitation recipient does not match verified account")
+        await self._member(
+            session,
+            MembershipActor(row.organization_id, row.created_by, row.inviter_version),
+            owner=True,
+            lock=True,
+        )
+        existing = await session.scalar(
+            select(OrganizationMembership.id).where(
+                OrganizationMembership.organization_id == recipient.organization_id,
+                OrganizationMembership.user_id == recipient.user_id,
             )
-            existing = await session.scalar(
-                select(OrganizationMembership.id).where(
-                    OrganizationMembership.organization_id == recipient.organization_id,
-                    OrganizationMembership.user_id == recipient.user_id,
-                )
-            )
-            if existing is not None:
-                raise ConflictError("Membership already exists; use reviewed membership changes")
-            # Account/authority locks may have waited beyond the earlier check.
-            now = self._now()
-            if row.expires_at <= now:
-                raise ConflictError("Invitation expired during verification")
-            member = OrganizationMembership(
-                id=uuid4(),
-                organization_id=recipient.organization_id,
-                user_id=recipient.user_id,
-                role=row.role,
-                status=MembershipStatus.ACTIVE.value,
-                version=1,
-            )
-            session.add(member)
-            row.status, row.accepted_by, row.accepted_at, row.version = (
-                "accepted",
-                recipient.user_id,
-                now,
-                row.version + 1,
-            )
-            self._audit(
-                session,
-                MembershipActor(recipient.organization_id, recipient.user_id, 1),
-                "invitation_redeemed",
-                row.id,
-                {"role": row.role},
-            )
-            return snapshot(member)
+        )
+        if existing is not None:
+            raise ConflictError("Membership already exists; use reviewed membership changes")
+        # Account/authority locks may have waited beyond the earlier check.
+        now = self._now()
+        if row.expires_at <= now:
+            raise ConflictError("Invitation expired during verification")
+        member = OrganizationMembership(
+            id=uuid4(),
+            organization_id=recipient.organization_id,
+            user_id=recipient.user_id,
+            role=row.role,
+            status=MembershipStatus.ACTIVE.value,
+            version=1,
+        )
+        session.add(member)
+        row.status, row.accepted_by, row.accepted_at, row.version = (
+            "accepted",
+            recipient.user_id,
+            now,
+            row.version + 1,
+        )
+        self._audit(
+            session,
+            MembershipActor(recipient.organization_id, recipient.user_id, 1),
+            "invitation_redeemed",
+            row.id,
+            {"role": row.role},
+        )
+        return snapshot(member)
 
     async def change(
         self,

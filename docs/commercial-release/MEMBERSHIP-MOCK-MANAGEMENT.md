@@ -106,3 +106,7 @@ ASGI/TestClient is not actual browser acceptance. Local database skips remain sk
 Existing recovery/fencing expected failures and dependency/resource warnings remain visible.
 No primary schema/data migration, paid provisioning, real message/payment/provider call, merge or
 deployment occurred; credentials, knowledge sources, preview and unrelated work are preserved.
+
+Follow-up: [M1k controlled invitation redemption](INVITATION-CONTROLLED-REDEMPTION.md) now verifies
+signed recipient-email proof and atomically composes reviewed invitation, membership and identity
+enrollment as an unmounted server-only rehearsal. M1j evidence remains historical; public redemption is still disabled.
