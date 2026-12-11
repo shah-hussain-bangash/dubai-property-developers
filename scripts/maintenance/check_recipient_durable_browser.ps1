@@ -38,16 +38,16 @@ try {
     }
     $ready = $false
     for ($attempt = 0; $attempt -lt 40; $attempt++) {
-        & docker --config $dockerConfig exec $containerId pg_isready -U dpd_fixture -d dpd_recipient_browser *> $null
+        & docker --config $dockerConfig exec $containerId pg_isready -h 127.0.0.1 -U dpd_fixture -d dpd_recipient_browser *> $null
         if ($LASTEXITCODE -eq 0) { $ready = $true; break }
         Start-Sleep -Milliseconds 250
     }
     if (-not $ready) { throw 'Disposable PostgreSQL did not become ready.' }
     & $pythonPath -m alembic upgrade head
     if ($LASTEXITCODE -ne 0) { throw 'Disposable database migration failed.' }
-    & $pythonPath -m pytest tests/browser -q -p no:cacheprovider "--basetemp=$outputPath/pytest-temp" "--junitxml=$outputPath/durable-browser-results.xml"
+    & $pythonPath -m pytest tests/browser tests/integration/test_invitation_outcomes.py -q -p no:cacheprovider "--basetemp=$outputPath/pytest-temp" "--junitxml=$outputPath/durable-browser-results.xml"
     if ($LASTEXITCODE -ne 0) { throw 'Durable browser journey failed; inspect the saved evidence.' }
-    Write-Host 'All five fictional browser/database cases passed.'
+    Write-Host 'All six fictional browser/database cases and focused operator integration tests passed.'
 }
 finally {
     try {

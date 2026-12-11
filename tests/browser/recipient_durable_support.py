@@ -26,6 +26,7 @@ from database.repositories.membership_sessions import MembershipSessions
 from database.repositories.oidc_attempts import PostgreSQLOIDCAttempts
 from database.repositories.recipient_intents import PostgreSQLRecipientIntents
 from tests.oidc_test_support import sign, signing_key
+from tests.operator_review_support import install_operator_fixture
 
 
 def durable_apps(c, origins):
@@ -222,4 +223,7 @@ def durable_apps(c, origins):
         app.include_router(pages)
         apps[org] = app
     state.apps, state.plans, state.providers, state.sessions = apps, plans, providers, sessions
+    state.outcome_review, state.operator_tokens = install_operator_fixture(
+        apps, recipient, plans, factory, origins, lambda: c.d.c.e.c.actor, clock
+    )
     return state

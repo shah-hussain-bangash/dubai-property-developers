@@ -288,5 +288,6 @@ def install_mock_recipient_auth(
         app.include_router(page_router)
 
     app.include_router(router)
+    app.state.recipient_mock_flow = flow
     app.state.recipient_mock_installed = True
     return True

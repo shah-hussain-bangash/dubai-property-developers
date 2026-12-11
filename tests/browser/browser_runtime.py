@@ -79,11 +79,21 @@ def _launch_chromium(binary, root, profile_root):
             )
             port_file = profile / "DevToolsActivePort"
             deadline = time.monotonic() + 10
-            while not port_file.exists() and time.monotonic() < deadline:
+            while True:
                 if process.poll() is not None:
                     raise RuntimeError("Disposable browser exited during startup")
-                time.sleep(0.05)
-            port = int(port_file.read_text(encoding="utf-8").splitlines()[0])
+                try:
+                    port = int(port_file.read_text(encoding="utf-8").splitlines()[0])
+                    if not 1 <= port <= 65535:
+                        raise ValueError("Invalid disposable browser port")
+                    break
+                except (OSError, ValueError, IndexError):
+                    # Windows can observe this file before Chromium releases its write handle.
+                    if time.monotonic() >= deadline:
+                        raise RuntimeError(
+                            "Disposable browser port was not readable in time"
+                        ) from None
+                    time.sleep(0.05)
             with httpx.Client(trust_env=False, timeout=5) as client:
                 target = client.put(f"http://127.0.0.1:{port}/json/new?about:blank").json()
             cdp = CDP(target["webSocketDebuggerUrl"])

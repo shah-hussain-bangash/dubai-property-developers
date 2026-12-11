@@ -78,6 +78,7 @@ async def recipient_db_case(redemption_case):
         auth={},
         failure=None,
         clients={},
+        apps={},
         clock=clock,
         cipher=cipher,
         code_cipher=code_cipher,
@@ -169,6 +170,7 @@ async def recipient_db_case(redemption_case):
             review_page_enabled=True,
             clock=clock,
         )
+        r.apps[org] = app
         r.clients[org] = httpx.AsyncClient(
             transport=httpx.ASGITransport(app=app), base_url=d.origins[org], follow_redirects=False
         )

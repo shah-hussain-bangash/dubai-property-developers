@@ -78,6 +78,20 @@ class ControlledInvitationRedemption:
     ) -> None:
         self._enrollment._authorize(operator, plan.enrollment)
 
+    async def authorize_inspection(
+        self,
+        session: AsyncSession,
+        organization_id: UUID,
+        review_id: UUID,
+        operator: VerifiedSetupOperator,
+    ) -> ReviewedInvitationRedemption:
+        """Same reviewed/fresh operator and current account locks; grants no access."""
+        plan = self.review(organization_id, review_id)
+        self.authorize_operator(plan, operator)
+        await self._enrollment._lock_accounts(session, operator, plan.enrollment)
+        self.authorize_operator(plan, operator)
+        return plan
+
     def _proof(
         self,
         plan: ReviewedInvitationRedemption,
