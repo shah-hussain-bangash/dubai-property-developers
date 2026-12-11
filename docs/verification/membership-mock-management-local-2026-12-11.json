@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-11",
+  "baseline_revision": "2692566f7707218b01118e26ec464f143ccc8457",
+  "scope": "M1j separately opt-in development/test staff-management requests backed by current durable session policy and the existing membership repository; not mounted in main",
+  "implemented": [
+    "Internal SessionMembershipActor retains verified durable session ID, organization/user/version. HTTP payloads cannot select authority; bound stores refuse plain-actor downgrade and unbound stores refuse request actors.",
+    "MembershipSessions shares current verification with its request-bound membership store on the same factory/clock/issuer/MFA policy. Transactions recheck approval, identity fingerprint, session revocation/expiry, member status/version and MFA before and after command work.",
+    "Owner-only bounded member/invitation metadata, invitation create/revoke and versioned other-member role/status changes. Current members can read own onboarding status; self-change and platform role input are refused.",
+    "Strict bounded JSON, no query write selectors, duplicate/non-finite/extra authority rejection, CSRF via existing transport, private generic errors with relevant status, no automatic retry.",
+    "Invitation token returned once, digest-only persistence, metadata never re-exposes it; delivery explicitly not_sent. No public creation, registration, recipient proof, redemption or account auto-linking."
+  ],
+  "local_automated": {
+    "python": "3.14.8",
+    "focused_command": "python -m pytest tests/unit/test_membership_management.py tests/unit/test_membership_browser.py tests/unit/test_membership_sessions.py tests/unit/test_organization_membership_contracts.py tests/integration/test_membership_management.py tests/integration/test_oidc_callback.py -q --junitxml=../durable-actions-dec5/portfolio-finish/m1j-management-focused-dec11.xml",
+    "focused": {
+      "passed": 138,
+      "skipped": 22,
+      "failed": 0,
+      "warnings": 2,
+      "seconds": 4.45,
+      "new_management_cases": 30
+    },
+    "full_backend_command": "python -m pytest --cov --cov-report=term --cov-report=xml:../durable-actions-dec5/portfolio-finish/m1j-management-coverage-dec11.xml --junitxml=../durable-actions-dec5/portfolio-finish/m1j-management-backend-dec11.xml",
+    "full_backend": {
+      "passed": 3340,
+      "skipped": 313,
+      "expected_failures": 4,
+      "failed": 0,
+      "warnings": 7,
+      "seconds": 198.24,
+      "line_coverage_percent": 83.59,
+      "covered_lines": 11536,
+      "valid_lines": 13801
+    },
+    "static_checks": [
+      "python -m ruff check .: passed",
+      "python -m ruff format --check .: passed, 826 files",
+      "python -m mypy agents core tools integrations schemas database knowledge workflows apps/api apps/worker: passed, 369 source files"
+    ],
+    "fixture_preflight": "pytest tests/integration/test_membership_management.py --fixtures-per-test -q registers callback_db_case, attempt_case, enrollment_case and setup_case for all nine new cases; no database execution.",
+    "warnings": "Full suite reports seven visible warnings including Authlib JOSE/HTTPX and Starlette TestClient deprecations; no suppression added."
+  },
+  "database_acceptance": {
+    "local": "Nine new management cases and thirteen existing callback/session cases skipped locally with RUN_INTEGRATION_TESTS disabled; part of 313 full-suite skips, not passes.",
+    "ci": "Existing disposable PostgreSQL/Redis jobs on Python 3.12 and 3.15 run all integration cases and reject unexpected skips. Exact publication revision/job IDs/outcomes are recorded in PR #87 after execution.",
+    "new_cases": [
+      "Two owner organizations create independent same-email invitations; metadata hides token, duplicate create conflicts, foreign revocation fails and local revoke is idempotent.",
+      "Manager/agent/auditor HTTP staff management denied while own onboarding status remains readable (three cases).",
+      "Versioned scoped role/status change invalidates target session; stale change conflicts and foreign target is absent.",
+      "A request verified before session revocation cannot authorize invitation creation after revocation commits.",
+      "MFA or session expiry during command rolls back invitation and audit (two cases).",
+      "Bound request actor cannot be downgraded to plain actor or used with an unbound store."
+    ],
+    "mfa_provenance": "Owner/manager MFA is an explicitly supplied synthetic trusted assertion for disposable tests. Google callback does not establish MFA; these results are not real provider/MFA acceptance."
+  },
+  "manual_checks": {
+    "source_review": "Reviewed organization-first locking, shared verifier, pre/post transaction checks, actor type guard, scoped lists/commands and private token metadata.",
+    "browser": "Not run. ASGI/TestClient is not actual signed-in browser or complete commercial journey acceptance.",
+    "providers": "No real provider/MFA, messaging, independent restore/key recovery or deployment acceptance run."
+  },
+  "planned_tests": [
+    "Trusted verified recipient-email proof and controlled invitation redemption/onboarding; never accept email_verified/identity/role authority from a client body.",
+    "Actual provider/MFA, platform enrollment/recovery, frontend/ingress and shared-identity legacy/request/job cutover.",
+    "Complete paginated staff management/reconciliation, full commercial permission matrix, independent recovery and end-to-end customer journey acceptance."
+  ],
+  "remaining_gates": [
+    "Management is disabled by default, requires durable session transport and is unmounted in main. No new public account creation or redemption route.",
+    "Current bounded roster/invitation snapshots are not paginated exports; lost creation-token responses require authorized reconciliation/revocation/reissue, not automatic retry.",
+    "Four known local recovery/fencing xfails and the existing database publication-gap xfail remain release blockers.",
+    "Google-only identity/enrollment and actual privileged MFA/recipient proof, browser and full two-organization commercial journey remain pending."
+  ],
+  "next_deliverable": "Trusted invitation-recipient proof and controlled redemption/onboarding contracts, followed by actual provider/MFA and legacy/request/job cutover.",
+  "preservation": "No schema/primary-data migration, real provider call/message/payment, paid provisioning, merge or deployment; credentials, knowledge, preview and unrelated work preserved.",
+  "pull_request": "https://github.com/shah-hussain-bangash/dubai-property-developers/pull/87",
+  "pr_merged": false,
+  "deployed": false,
+  "commercial_accepted": false
+}

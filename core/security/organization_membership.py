@@ -72,6 +72,29 @@ class MembershipActor:
 
 
 @dataclass(frozen=True, slots=True)
+class SessionMembershipActor(MembershipActor):
+    """Internal request identity; never accepted from a client payload."""
+
+    session_id: UUID
+
+    def __post_init__(self) -> None:
+        MembershipActor.__post_init__(self)
+        valid_id(self.session_id)
+
+
+@dataclass(frozen=True, slots=True)
+class InvitationSnapshot:
+    id: UUID
+    organization_id: UUID
+    email: str = field(repr=False)
+    role: OrganizationRole
+    status: str
+    version: int
+    created_at: datetime
+    expires_at: datetime
+
+
+@dataclass(frozen=True, slots=True)
 class VerifiedInvitationRecipient:
     """Only an authenticated identity adapter may construct this assertion.
 

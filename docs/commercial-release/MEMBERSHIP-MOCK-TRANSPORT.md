@@ -116,3 +116,7 @@ dependency/resource warnings remain visible. Next: exercise membership-scoped bu
 and invitation/onboarding requests through these dependencies, while provider/MFA, platform recovery,
 frontend/ingress and actual legacy/request/job cutover remain pending. Nothing merged or deployed;
 no primary data, live provider/messages/payments, credentials, knowledge sources or unrelated work changed.
+
+Follow-up: [M1j mock staff management](MEMBERSHIP-MOCK-MANAGEMENT.md) retains the session ID in the
+internal actor and rechecks durable authority inside owner-only invitation/membership transactions.
+The M1i results above remain historical; real provider/browser and actual cutover acceptance remain pending.

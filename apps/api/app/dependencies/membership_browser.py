@@ -28,6 +28,7 @@ from core.security.organization_membership import (
     MembershipSnapshot,
     MembershipStatus,
     OrganizationRole,
+    SessionMembershipActor,
     valid_id,
     valid_version,
 )
@@ -176,7 +177,9 @@ def create_mock_membership_transport(
         checked: AuthenticatedMembershipSession = Depends(get_session),
     ) -> MembershipActor:
         member = checked.membership
-        return MembershipActor(member.organization_id, member.user_id, member.version)
+        return SessionMembershipActor(
+            member.organization_id, member.user_id, member.version, checked.session_id
+        )
 
     async def empty_request(request: Request) -> None:
         if request.query_params:

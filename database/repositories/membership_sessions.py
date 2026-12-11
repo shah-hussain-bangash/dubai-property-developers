@@ -30,6 +30,7 @@ from core.security.organization_membership import (
     MembershipSnapshot,
     MembershipStatus,
     OrganizationRole,
+    SessionMembershipActor,
     valid_id,
 )
 from core.security.organization_setup import aware
@@ -38,7 +39,7 @@ from database.models.identity import Organization
 from database.models.organization_membership import OrganizationMembership
 from database.repositories.account_registration import identities
 from database.repositories.account_sessions import table, token_digest, users
-from database.repositories.organization_memberships import snapshot
+from database.repositories.organization_memberships import OrganizationMembershipStore, snapshot
 
 sessions = table(
     "membership_sessions",
@@ -227,52 +228,81 @@ class MembershipSessions:
             org = await session.scalar(lookup)
             if org is None:
                 raise AuthenticationError("Membership session unavailable")
-            await self._organization(session, org, read=True)
-            query = (
-                sa.select(sessions, identities.c.issuer, identities.c.subject)
-                .select_from(
-                    sessions.join(
-                        identities,
-                        sa.and_(
-                            sessions.c.identity_id == identities.c.id,
-                            sessions.c.organization_id == identities.c.organization_id,
-                            sessions.c.user_id == identities.c.user_id,
-                        ),
-                    )
-                )
-                .where(
-                    sessions.c.token_digest == hashed,
-                    sessions.c.organization_id == org,
-                    sessions.c.revoked_at.is_(None),
-                )
-                .with_for_update(read=True)
-            )
-            row = (await session.execute(query)).mappings().first()
-            if row is None:
-                raise AuthenticationError("Membership session unavailable")
-            self._allowed(org, row["issuer"])
-            member = await self._member(session, org, row["user_id"])
-            now = self._now()
-            if (
-                row["membership_version"] != member.version
-                or row["identity_fingerprint"]
-                != identity_fingerprint(row["issuer"], row["subject"])
-                or not row["issued_at"] <= now < row["expires_at"]
-            ):
-                raise AuthenticationError("Membership session unavailable")
-            if member.role in PRIVILEGED and (
-                row["mfa_verified_at"] is None
-                or not timedelta(0) <= now - row["mfa_verified_at"] < self._mfa_age
-            ):
-                raise AuthenticationError("Privileged MFA renewal required")
-            result = AuthenticatedMembershipSession(
-                row["id"],
-                member,
-                row["expires_at"],
-                row["authenticated_at"],
-                row["mfa_verified_at"],
-            )
+            result = await self._verify_current(session, org, token_hash=hashed)
         return result
+
+    async def _verify_current(
+        self,
+        session: AsyncSession,
+        org: UUID,
+        *,
+        token_hash: str | None = None,
+        session_id: UUID | None = None,
+    ) -> AuthenticatedMembershipSession:
+        await self._organization(session, org, read=True)
+        query = (
+            sa.select(sessions, identities.c.issuer, identities.c.subject)
+            .select_from(
+                sessions.join(
+                    identities,
+                    sa.and_(
+                        sessions.c.identity_id == identities.c.id,
+                        sessions.c.organization_id == identities.c.organization_id,
+                        sessions.c.user_id == identities.c.user_id,
+                    ),
+                )
+            )
+            .where(
+                (sessions.c.token_digest == token_hash)
+                if token_hash is not None
+                else (sessions.c.id == session_id),
+                sessions.c.organization_id == org,
+                sessions.c.revoked_at.is_(None),
+            )
+            .with_for_update(read=True)
+        )
+        row = (await session.execute(query)).mappings().first()
+        if row is None:
+            raise AuthenticationError("Membership session unavailable")
+        self._allowed(org, row["issuer"])
+        member = await self._member(session, org, row["user_id"])
+        now = self._now()
+        if (
+            row["membership_version"] != member.version
+            or row["identity_fingerprint"] != identity_fingerprint(row["issuer"], row["subject"])
+            or not row["issued_at"] <= now < row["expires_at"]
+        ):
+            raise AuthenticationError("Membership session unavailable")
+        if member.role in PRIVILEGED and (
+            row["mfa_verified_at"] is None
+            or not timedelta(0) <= now - row["mfa_verified_at"] < self._mfa_age
+        ):
+            raise AuthenticationError("Privileged MFA renewal required")
+        result = AuthenticatedMembershipSession(
+            row["id"],
+            member,
+            row["expires_at"],
+            row["authenticated_at"],
+            row["mfa_verified_at"],
+        )
+        return result
+
+    async def require_request_actor(
+        self, session: AsyncSession, actor: SessionMembershipActor
+    ) -> None:
+        checked = await self._verify_current(
+            session, actor.organization_id, session_id=actor.session_id
+        )
+        if (
+            checked.membership.user_id != actor.user_id
+            or checked.membership.version != actor.membership_version
+        ):
+            raise AuthenticationError("Current scoped request authority required")
+
+    def membership_store(self) -> OrganizationMembershipStore:
+        return OrganizationMembershipStore(
+            self._factory, clock=self._clock, session_authority=self.require_request_actor
+        )
 
     async def revoke(self, token: str, *, organization_id: UUID | None = None) -> bool:
         if organization_id is not None:

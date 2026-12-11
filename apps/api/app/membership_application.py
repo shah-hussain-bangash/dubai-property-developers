@@ -19,11 +19,13 @@ from apps.api.app.dependencies.membership_browser import (
     create_mock_membership_transport,
 )
 from apps.api.app.membership_http import PrivateMockAuthRoute
+from apps.api.app.membership_management import create_mock_membership_management
 from core.security.account_contracts import Dependency
 from core.security.oidc_callback import MockOIDCCallbackFlow, trusted_endpoint
 from core.security.oidc_verification import nonce_digest
 from core.security.organization_membership import valid_id
 from core.security.organization_setup import aware
+from database.repositories.membership_sessions import MembershipSessions
 
 PREFIX = "/api/v1/membership-auth"
 
@@ -39,6 +41,7 @@ def install_mock_membership_auth(
     rate_guard: Dependency | None = None,
     post_login_path: str = "/",
     session_routes_enabled: bool = False,
+    membership_routes_enabled: bool = False,
     sessions: MembershipBrowserSessions | None = None,
     csrf_secret: bytes | None = None,
     clock: Callable[[], datetime] | None = None,
@@ -107,6 +110,15 @@ def install_mock_membership_auth(
         )
     elif sessions is not None or csrf_secret is not None:
         raise ValueError("Session services require explicit transport opt-in")
+    if type(membership_routes_enabled) is not bool:
+        raise ValueError("Explicit membership management setting required")
+    management = None
+    if membership_routes_enabled:
+        if transport is None or not isinstance(sessions, MembershipSessions):
+            raise ValueError("Management requires the durable session transport and store")
+        management = create_mock_membership_management(
+            store=sessions.membership_store(), get_actor=transport["get_actor"]
+        )
     allowed = MappingProxyType(origins)
     now = clock or (lambda: datetime.now(UTC))
     router = APIRouter(
@@ -198,6 +210,8 @@ def install_mock_membership_auth(
 
     if transport is not None:
         router.include_router(transport["router"])
+    if management is not None:
+        router.include_router(management)
     app.include_router(router)
     if transport is not None:
         app.state.membership_mock_session_transport = transport

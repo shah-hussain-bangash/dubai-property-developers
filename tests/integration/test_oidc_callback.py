@@ -145,6 +145,7 @@ async def callback_db_case(attempt_case):
             rate_guard=lambda: None,
             clock=lambda: c.e.c.clock[0],
             session_routes_enabled=True,
+            membership_routes_enabled=True,
             sessions=member_sessions,
             csrf_secret=csrf_secret,
         )

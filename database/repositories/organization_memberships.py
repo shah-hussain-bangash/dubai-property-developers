@@ -8,7 +8,7 @@ and an explicitly reviewed first-owner bootstrap are still required.
 from __future__ import annotations
 
 import secrets
-from collections.abc import AsyncIterator, Callable
+from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
 from datetime import UTC, datetime, timedelta
 from uuid import UUID, uuid4
@@ -20,11 +20,13 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from core.exceptions.errors import AuthorizationError, ConflictError, NotFoundError
 from core.security.account_contracts import SessionFactory
 from core.security.organization_membership import (
+    InvitationSnapshot,
     IssuedInvitation,
     MembershipActor,
     MembershipSnapshot,
     MembershipStatus,
     OrganizationRole,
+    SessionMembershipActor,
     VerifiedInvitationRecipient,
     invitation_digest,
     normalize_invitation_email,
@@ -47,9 +49,33 @@ def snapshot(row: OrganizationMembership) -> MembershipSnapshot:
 
 
 class OrganizationMembershipStore:
-    def __init__(self, factory: SessionFactory, *, clock: Callable[[], datetime] | None = None):
+    def __init__(
+        self,
+        factory: SessionFactory,
+        *,
+        clock: Callable[[], datetime] | None = None,
+        session_authority: Callable[[AsyncSession, SessionMembershipActor], Awaitable[None]]
+        | None = None,
+    ):
         self._factory = factory
         self._clock = clock or (lambda: datetime.now(UTC))
+        self._session_authority = session_authority
+
+    async def _request_authority(self, session: AsyncSession, actor: MembershipActor) -> None:
+        if self._session_authority is not None:
+            if not isinstance(actor, SessionMembershipActor):
+                raise AuthorizationError("Session-bound membership actor required")
+            await self._session_authority(session, actor)
+        elif isinstance(actor, SessionMembershipActor):
+            raise AuthorizationError("Request session policy is unavailable")
+
+    @asynccontextmanager
+    async def _actor_transaction(self, actor: MembershipActor) -> AsyncIterator[AsyncSession]:
+        async with self._transaction(actor.organization_id) as session:
+            await self._request_authority(session, actor)
+            yield session
+            # Recheck expiry/MFA/approval after any awaited command work, before commit.
+            await self._request_authority(session, actor)
 
     def _now(self) -> datetime:
         value = self._clock()
@@ -75,9 +101,13 @@ class OrganizationMembershipStore:
                 "Membership or invitation changed; reload before retrying"
             ) from None
 
-    @staticmethod
     async def _member(
-        session: AsyncSession, actor: MembershipActor, *, owner: bool = False, lock: bool = False
+        self,
+        session: AsyncSession,
+        actor: MembershipActor,
+        *,
+        owner: bool = False,
+        lock: bool = False,
     ) -> OrganizationMembership:
         if not isinstance(actor, MembershipActor):
             raise ValueError("Verified membership actor required")
@@ -105,6 +135,7 @@ class OrganizationMembershipStore:
         member = await session.scalar(query)
         if member is None or (owner and member.role != OrganizationRole.OWNER.value):
             raise AuthorizationError("Current membership does not permit this action")
+        await self._request_authority(session, actor)
         return member
 
     @staticmethod
@@ -133,8 +164,57 @@ class OrganizationMembershipStore:
 
     async def require_membership(self, actor: MembershipActor) -> MembershipSnapshot:
         """Recheck current active account/org/membership and its session version."""
-        async with self._factory() as session:
+        async with self._actor_transaction(actor) as session:
             return snapshot(await self._member(session, actor))
+
+    async def list_memberships(
+        self, actor: MembershipActor, *, limit: int = 50
+    ) -> list[MembershipSnapshot]:
+        if type(limit) is not int or not 1 <= limit <= 100:
+            raise ValueError("Bounded membership limit required")
+        async with self._actor_transaction(actor) as session:
+            await self._member(session, actor, owner=True, lock=True)
+            rows = (
+                await session.scalars(
+                    select(OrganizationMembership)
+                    .where(OrganizationMembership.organization_id == actor.organization_id)
+                    .order_by(OrganizationMembership.user_id)
+                    .limit(limit)
+                )
+            ).all()
+            return [snapshot(row) for row in rows]
+
+    async def list_invitations(
+        self, actor: MembershipActor, *, limit: int = 50
+    ) -> list[InvitationSnapshot]:
+        if type(limit) is not int or not 1 <= limit <= 100:
+            raise ValueError("Bounded invitation limit required")
+        async with self._actor_transaction(actor) as session:
+            await self._member(session, actor, owner=True, lock=True)
+            rows = (
+                await session.scalars(
+                    select(OrganizationInvitation)
+                    .where(OrganizationInvitation.organization_id == actor.organization_id)
+                    .order_by(
+                        OrganizationInvitation.created_at.desc(), OrganizationInvitation.id.desc()
+                    )
+                    .limit(limit)
+                )
+            ).all()
+            now = self._now()
+            return [
+                InvitationSnapshot(
+                    row.id,
+                    row.organization_id,
+                    row.email,
+                    OrganizationRole(row.role),
+                    "expired" if row.status == "pending" and row.expires_at <= now else row.status,
+                    row.version,
+                    row.created_at,
+                    row.expires_at,
+                )
+                for row in rows
+            ]
 
     async def invite(
         self,
@@ -151,7 +231,7 @@ class OrganizationMembershipStore:
             days=7
         ):
             raise ValueError("Invitation lifetime must be between one minute and seven days")
-        async with self._transaction(actor.organization_id) as session:
+        async with self._actor_transaction(actor) as session:
             await self._member(session, actor, owner=True, lock=True)
             now = self._now()
             old = await session.scalar(
@@ -201,7 +281,7 @@ class OrganizationMembershipStore:
     async def revoke(self, actor: MembershipActor, invitation_id: UUID, *, version: int) -> int:
         valid_id(invitation_id)
         valid_version(version)
-        async with self._transaction(actor.organization_id) as session:
+        async with self._actor_transaction(actor) as session:
             await self._member(session, actor, owner=True, lock=True)
             row = await session.scalar(
                 select(OrganizationInvitation).where(
@@ -307,7 +387,7 @@ class OrganizationMembershipStore:
         valid_version(version)
         if not isinstance(role, OrganizationRole) or not isinstance(status, MembershipStatus):
             raise ValueError("Known membership role and status required")
-        async with self._transaction(actor.organization_id) as session:
+        async with self._actor_transaction(actor) as session:
             await self._member(session, actor, owner=True, lock=True)
             target = await session.scalar(
                 select(OrganizationMembership).where(
