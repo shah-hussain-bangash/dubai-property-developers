@@ -106,6 +106,9 @@ def run(url, binary, output):
                 field("Action reason, details or related-report reference", value)
 
             screenshot("01-overview-desktop")
+            assert browser.evaluate(
+                "getComputedStyle([...document.querySelectorAll('label')].find(e=>e.textContent.startsWith('Facilities page'))).display==='none'"
+            ), "Desktop uses sidebar rather than a duplicate page selector"
             report["contrast"] = browser.evaluate("""(()=>{
                 const root=document.querySelector('[dir][lang]');
                 const rgb=value=>value.match(/[\\d.]+/g).slice(0,3).map(Number);
@@ -156,6 +159,9 @@ def run(url, binary, output):
                 dict(width=390, height=844, deviceScaleFactor=1, mobile=True),
             )
             screenshot("03-technician-mobile")
+            assert browser.evaluate(
+                "getComputedStyle([...document.querySelectorAll('label')].find(e=>e.textContent.startsWith('Facilities page'))).display!=='none'"
+            ), "Mobile page selector must be available"
             assert browser.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
             click("Submit repair for verification")
             role("supervisor")

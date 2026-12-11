@@ -4,6 +4,20 @@
 still in progress. This is not backend-connected, external-provider or production acceptance.
 The [delivery matrix](DELIVERY-MATRIX.json) preserves all ten capability areas and remaining gates.
 
+## Admin theme alignment
+
+The follow-up to initial UI revision `00e4b3d3a6cca71226bdfa2d30fc6d77e70d8303`
+replaces Facilities-specific brand colours with the existing admin portal's shared variables:
+navy surfaces, blue actions, gold navigation/focus accents, readable text and Manrope typography.
+The preview background now follows the same shared background token. Touch targets remain at
+least 44px. Semantic warning/error treatments remain distinct.
+
+This styling increment passed 17 focused tests, scoped ESLint and the eight local Chromium check
+groups, including rendered contrast, desktop/mobile/RTL inspection and the existing incident journey.
+The browser report, six selected captures and source manifest have been refreshed for this increment.
+The full-suite/build results in the initial milestone table below are historical to that UI delivery;
+new GitHub results must be checked at the new PR head.
+
 ## Implemented UI
 
 Seventeen workspaces cover intake, directory, evidence/procedures, supervisor decisions,
@@ -44,7 +58,8 @@ explain missing timestamps, periods and exclusions rather than manufacture opera
 The [browser report](evidence/browser-local.json) records the browser version, exact normalized
 UI file hashes, checks and measured contrast ratios. The [source manifest](evidence/source-manifest.json)
 also covers tests and the verification script. Compare these hashes against the published commit;
-the base revision is `7ebc8c7b301609622e657384c294778d30f21cd9`. GitHub checks for that base are
+the initial UI base revision was `7ebc8c7b301609622e657384c294778d30f21cd9` and the theme
+increment's base is `00e4b3d3a6cca71226bdfa2d30fc6d77e70d8303`. GitHub checks for the operator base are
 historical operator-work results, not Facilities results.
 
 ## UI acceptance checklist
