@@ -61,6 +61,9 @@ It is not selected by application startup or the existing browser fixtures.
 The [M1s durable operator review browser acceptance](OPERATOR-DURABLE-REVIEW-BROWSER.md) adds an
 explicit local installer and verifies the actual page with PostgreSQL operator sessions,
 cross-organization denial, revocation and exact expiry. Seven named browser cases are required in CI.
+The [M1t reviewed operator replacement controls](OPERATOR-REAUTHENTICATION-RECOVERY.md) add
+fresh-proof reauthentication and separately reviewed expired/revoked-session recovery, with
+one-use durable receipts and atomic audits. No public recovery or credential-issuance endpoint is enabled.
 
 Serve agencies and developer sales teams with separately authorized organizations and brands.
 The release must complete one traceable journey in each of two organizations:
@@ -145,8 +148,8 @@ Reuse [pilot acceptance](../saas-pilot/PILOT-ACCEPTANCE.md),
 [transition/adoption](../saas-pilot/TRANSITION-AND-ADOPTION.md); do not replace their pending customer values.
 Each milestone records exact tested revision, commands/results, failures/skips, evidence and next deliverable.
 
-Next deliverable after M1s durable browser acceptance: reviewed local operator reauthentication/
-recovery controls, with external identity/MFA acceptance still pending.
+Next deliverable after M1t replacement controls: actual local browser acceptance of reviewed
+replacement/recovery with fresh cookie and CSRF handling; external identity/MFA acceptance remains pending.
 Provider/MFA acceptance, platform enrollment/recovery, legacy/session/request/job cutover, full reconciliation
 and organization lifecycle acceptance remain gates.
 External acceptance remains pending; implementation continues locally.

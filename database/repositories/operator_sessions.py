@@ -68,6 +68,12 @@ class ReviewedOperatorSessions:
         self._clock = clock or (lambda: datetime.now(UTC))
         self._lifetime = lifetime
 
+    def review(self, review_id: UUID) -> ReviewedOperatorAccess:
+        plan = self._plans.get(review_id)
+        if plan is None:
+            raise AuthenticationError("Reviewed operator session unavailable")
+        return plan
+
     def _authorize(self, plan: ReviewedOperatorAccess, actor: VerifiedSetupOperator) -> datetime:
         now = aware(self._clock())
         if (
@@ -133,6 +139,28 @@ class ReviewedOperatorSessions:
             )
         )
 
+    def _new_row(
+        self, plan: ReviewedOperatorAccess, actor: VerifiedSetupOperator, token: str, now: datetime
+    ) -> dict[str, Any]:
+        return dict(
+            id=uuid4(),
+            organization_id=plan.organization_id,
+            platform_organization_id=plan.platform_organization_id,
+            operator_id=actor.user_id,
+            review_id=plan.review_id,
+            review_fingerprint=plan.fingerprint(),
+            purpose=PURPOSE,
+            token_digest=nonce_digest(token),
+            mfa_verified_at=actor.mfa_verified_at,
+            issued_at=now,
+            expires_at=min(
+                now + self._lifetime,
+                actor.mfa_verified_at + timedelta(minutes=5),
+                plan.expires_at,
+            ),
+            revoked_at=None,
+        )
+
     async def issue(self, actor: VerifiedSetupOperator, review_id: UUID) -> IssuedOperatorSession:
         plan = self._plans.get(review_id)
         if plan is None:
@@ -143,24 +171,7 @@ class ReviewedOperatorSessions:
             async with asyncio.timeout(3), self._factory() as session, session.begin():
                 await self._authority(session, plan)
                 now = self._authorize(plan, actor)
-                row: dict[str, Any] = dict(
-                    id=uuid4(),
-                    organization_id=plan.organization_id,
-                    platform_organization_id=plan.platform_organization_id,
-                    operator_id=actor.user_id,
-                    review_id=review_id,
-                    review_fingerprint=plan.fingerprint(),
-                    purpose=PURPOSE,
-                    token_digest=nonce_digest(token),
-                    mfa_verified_at=actor.mfa_verified_at,
-                    issued_at=now,
-                    expires_at=min(
-                        now + self._lifetime,
-                        actor.mfa_verified_at + timedelta(minutes=5),
-                        plan.expires_at,
-                    ),
-                    revoked_at=None,
-                )
+                row = self._new_row(plan, actor, token, now)
                 await session.execute(sessions.insert().values(**row))
                 self._audit(session, dict(row), "operator_session.issued")
                 await session.flush()

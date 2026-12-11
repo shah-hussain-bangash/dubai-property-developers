@@ -23,6 +23,7 @@ from core.security.organization_setup import VerifiedSetupOperator
 from database.models.governance import AuditLog
 from database.models.identity import Organization
 from database.repositories.account_registration import users
+from database.repositories.operator_session_recovery import receipts
 from database.repositories.operator_sessions import ReviewedOperatorSessions, sessions
 from tests.integration.test_organization_setup import setup_case as setup_case
 
@@ -56,6 +57,7 @@ async def operator_db_case(setup_case):
         yield r
     finally:
         async with c.factory() as session, session.begin():
+            await session.execute(receipts.delete().where(receipts.c.organization_id.in_(c.orgs)))
             await session.execute(sessions.delete().where(sessions.c.organization_id.in_(c.orgs)))
 
 
