@@ -52,6 +52,9 @@ exact browser cases are now required in CI; operator reconciliation remains test
 The [M1p protected operator review](INVITATION-OUTCOME-REVIEW.md) adds an allowlisted,
 fresh-authenticated and audited outcome inspection API/page for local mocks. Six exact browser
 cases are now required in CI. It never retries acceptance or issues a member session.
+The [M1q local operator authentication contract](OPERATOR-LOCAL-AUTHENTICATION.md) replaces
+static test-cookie authentication with bounded, expiring and revocable synthetic sessions.
+The real browser review now verifies denial and hidden results after session revocation.
 
 Serve agencies and developer sales teams with separately authorized organizations and brands.
 The release must complete one traceable journey in each of two organizations:
@@ -136,8 +139,8 @@ Reuse [pilot acceptance](../saas-pilot/PILOT-ACCEPTANCE.md),
 [transition/adoption](../saas-pilot/TRANSITION-AND-ADOPTION.md); do not replace their pending customer values.
 Each milestone records exact tested revision, commands/results, failures/skips, evidence and next deliverable.
 
-Next deliverable after M1p protected outcome inspection: an explicit local platform-operator
-authentication contract with expiry/revocation tests before externally authenticated activation.
+Next deliverable after M1q local operator authentication: a reviewed durable operator-session
+storage and audit contract before externally authenticated activation.
 Provider/MFA acceptance, platform enrollment/recovery, legacy/session/request/job cutover, full reconciliation
 and organization lifecycle acceptance remain gates.
 External acceptance remains pending; implementation continues locally.

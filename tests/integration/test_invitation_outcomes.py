@@ -162,12 +162,12 @@ async def test_authority_is_rechecked_after_page_load_before_data_or_audit(inspe
     r, org = inspection_case, inspection_case.d.c.orgs[0]
     headers = await inspection_headers(r, org)
     if denial in {"stale", "future"}:
-        r.operator = replace(
-            r.operator,
-            mfa_verified_at=r.clock() + timedelta(minutes=1 if denial == "future" else -6),
-        )
+        r.d.c.e.c.clock[0] += timedelta(minutes=-1 if denial == "future" else 6)
     elif denial == "wrong_operator":
-        r.operator = replace(r.operator, user_id=uuid4())
+        token = r.apps[org].state.operator_mock_authentication.seed(
+            org, replace(r.operator, user_id=uuid4())
+        )
+        r.operators[org].cookies.set("__Host-dpd_operator_" + org.hex, token)
     else:
         async with r.d.c.e.c.factory() as session, session.begin():
             await session.execute(
@@ -238,3 +238,22 @@ async def test_nonallowlisted_org_or_review_rejected_before_storage(inspection_c
         with pytest.raises(AuthorizationError):
             await r.review.inspect(organization, review, r.operator)
     assert not await audits(r, org)
+
+
+@pytest.mark.parametrize("change", ["revoked", "expired"])
+async def test_existing_page_cannot_inspect_after_operator_session_ends(inspection_case, change):
+    r, org = inspection_case, inspection_case.d.c.orgs[0]
+    headers = await inspection_headers(r, org)
+    if change == "revoked":
+        await r.apps[org].state.operator_mock_authentication.revoke(
+            r.operator_tokens[org], organization_id=org
+        )
+    else:
+        r.d.c.e.c.clock[0] += timedelta(minutes=5)
+    response = await inspect(r, org, headers)
+    assert response.status_code == 401 and "outcome" not in response.json()
+    assert not await audits(r, org) and await counts(r.c, org) == (0, 0, "pending", 0)
+    page = await r.operators[org].get(
+        PAGE.replace("{review_id}", str(r.plans[org].enrollment.review_id))
+    )
+    assert page.status_code == 401 and "review-csrf" not in page.text

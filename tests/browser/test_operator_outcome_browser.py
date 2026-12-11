@@ -114,6 +114,17 @@ def journey(state, org, binary, root, output, loop):
                 + json.dumps(first)
             )
             audit_ids = call(recorded(state, org, 2))
+            call(
+                state.apps[org].state.operator_mock_authentication.revoke(
+                    state.operator_tokens[org], organization_id=org
+                )
+            )
+            operator.evaluate("document.getElementById('inspect').click()")
+            operator.wait(
+                "document.getElementById('result').hidden && document.getElementById('status').textContent.includes('Outcome review unavailable')"
+            )
+            assert set(call(recorded(state, org, 2))) == set(audit_ids)
+            operator.screenshot(output / "operator-revoked-no-outcome.png")
             assert state.calls == [(org, "recipient")]
             assert not any(
                 "member_" in cookie["name"] or "rb_" in cookie["name"]
@@ -135,6 +146,7 @@ def journey(state, org, binary, root, output, loop):
             "Missing synthetic operator cookie denied before any inspection audit",
             "Separate operator profile inspected committed acceptance after interrupted acknowledgement",
             "Refresh appended a second inspection audit without redemption, exchange or member session",
+            "Revoked operator session cannot refresh; the page hides its earlier result and no inspection audit is added",
             "Recipient required fresh normal sign-in and logout; profiles did not share authority",
         ],
         limits="Local disposable SQL and Chromium; operator authentication/MFA and identity provider are synthetic",
