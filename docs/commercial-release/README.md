@@ -39,7 +39,10 @@ proof bound to server organization/client and one reviewed transaction for invit
 identity enrollment. It has no public endpoint; current operator approval is required.
 The [M1l protected recipient transport](RECIPIENT-MOCK-ACCEPTANCE.md) adds durable purpose-bound
 intent and explicit same-origin acceptance for development/test mocks only. The callback grants no
-access; success requires fresh normal member sign-in. Public activation and an actual browser review UI remain pending.
+access; success requires fresh normal member sign-in. Public activation remains pending.
+The [M1m local review page](RECIPIENT-REVIEW-UI.md) adds an explicit opt-in HTML confirmation UI
+with actual Chromium desktop/mobile checks using labelled memory/fake persistence. A combined durable
+database/browser/member-sign-in journey remains pending.
 
 Serve agencies and developer sales teams with separately authorized organizations and brands.
 The release must complete one traceable journey in each of two organizations:
@@ -124,8 +127,9 @@ Reuse [pilot acceptance](../saas-pilot/PILOT-ACCEPTANCE.md),
 [transition/adoption](../saas-pilot/TRANSITION-AND-ADOPTION.md); do not replace their pending customer values.
 Each milestone records exact tested revision, commands/results, failures/skips, evidence and next deliverable.
 
-Next deliverable after staged M1k controlled redemption: purpose-bound durable recipient browser intent
-and protected acceptance transport, then provider/MFA acceptance, platform enrollment/recovery and actual legacy/session/
-request/job cutover. Full reconciliation, onboarding UI and lifecycle acceptance remain gates.
+Next deliverable after M1m local review UI: one local browser journey through durable recipient
+acceptance and fresh normal member sign-in, retaining explicit operator review and separate client profiles.
+Provider/MFA acceptance, platform enrollment/recovery, legacy/session/request/job cutover, full reconciliation
+and organization lifecycle acceptance remain gates.
 External acceptance remains pending; implementation continues locally.
 See [provider, configuration and operational decisions](FOUNDATION-DECISIONS.md).

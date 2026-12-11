@@ -1,0 +1,30 @@
+{
+  "scope": "Local actual Chromium UI + HTTPS ASGI; memory intent/fake redemption, not PostgreSQL or provider acceptance",
+  "scenarios": [
+    "No intent: page denies acceptance without starting or exchanging anything",
+    "Ready state: callback grants no access; secure HttpOnly cookies, masked required token, focused field, desktop/mobile layout",
+    "Double submission: one signed mock exchange/redemption, cleared token/cookies, no session or browser storage",
+    "Uncertain provider response: no automatic retry, no redemption/session, operator reconciliation shown",
+    "Client expiry: acceptance disabled and token cleared without exchange",
+    "No external tab requests, script exceptions, invitation tokens in URLs, local storage or session storage"
+  ],
+  "external_requests": [],
+  "session_issued": false,
+  "passed": true,
+  "browser": "Chrome/159.0.8154.6",
+  "date": "2026-12-11",
+  "screenshots": [
+    {
+      "path": "docs/verification/screenshots/recipient-review-dec11/recipient-ready-desktop.png",
+      "sha256": "fda858d81e2c78c411231d983a3d8adde27a55e613f85a2af1151470de507eab"
+    },
+    {
+      "path": "docs/verification/screenshots/recipient-review-dec11/recipient-ready-mobile.png",
+      "sha256": "335bf91b3c85022325a53bb3fbb137c2fdbab37b4c3a7bb69a8ca01ece8c1b30"
+    },
+    {
+      "path": "docs/verification/screenshots/recipient-review-dec11/recipient-accepted-desktop.png",
+      "sha256": "330626465d3816699268d9908ee82b9bfd54122a73f87e0506c1ed7562af1bc7"
+    }
+  ]
+}

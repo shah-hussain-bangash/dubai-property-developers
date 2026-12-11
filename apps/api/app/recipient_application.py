@@ -15,6 +15,7 @@ from fastapi.responses import JSONResponse, RedirectResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from apps.api.app.membership_http import PrivateMockAuthRoute, parse_mock_json
+from apps.api.app.recipient_review import review_response
 from core.security.account_contracts import Dependency
 from core.security.oidc_verification import nonce_digest
 from core.security.organization_membership import valid_id
@@ -47,8 +48,11 @@ def install_mock_recipient_auth(
     rate_guard: Dependency | None = None,
     csrf_secret: bytes | None = None,
     landing_path: str = "/recipient-review",
+    review_page_enabled: bool = False,
     clock: Callable[[], datetime] | None = None,
 ) -> bool:
+    if type(review_page_enabled) is not bool or (review_page_enabled and not enabled):
+        raise ValueError("Review page requires explicit enabled mock transport")
     if type(enabled) is not bool:
         raise ValueError("Explicit recipient transport setting required")
     if not enabled:
@@ -85,6 +89,12 @@ def install_mock_recipient_auth(
         )
     ):
         raise ValueError("Fixed local recipient landing path required")
+    if review_page_enabled and (
+        landing_path == "/"
+        or landing_path.startswith("/api/")
+        or any(getattr(route, "path", None) == landing_path for route in app.routes)
+    ):
+        raise ValueError("Separate unoccupied local review page path required")
     origins = dict(trusted_origins or {})
     if set(origins) != set(flow.exchanges):
         raise ValueError("Every recipient organization requires an exact origin")
@@ -262,6 +272,20 @@ def install_mock_recipient_auth(
         for name in names(org):
             response.delete_cookie(name, path="/", secure=True, httponly=True, samesite="lax")
         return response
+
+    if review_page_enabled:
+        page_router = APIRouter(
+            route_class=PrivateMockAuthRoute, dependencies=[Depends(rate_guard)]
+        )
+
+        @page_router.get(landing_path, include_in_schema=False)
+        async def review_page(request: Request, org: UUID = Depends(get_organization)) -> Response:
+            context(request, org)
+            if request.query_params:
+                raise HTTPException(400)
+            return review_response()
+
+        app.include_router(page_router)
 
     app.include_router(router)
     app.state.recipient_mock_installed = True

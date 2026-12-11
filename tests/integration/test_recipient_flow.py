@@ -166,6 +166,7 @@ async def recipient_db_case(redemption_case):
             get_operator=lambda: d.c.e.c.actor,
             rate_guard=lambda: None,
             csrf_secret=secrets.token_bytes(32),
+            review_page_enabled=True,
             clock=clock,
         )
         r.clients[org] = httpx.AsyncClient(
@@ -403,3 +404,21 @@ async def test_invalid_start_rolls_back_attempt_and_pruning_cascades_intent(reci
             )
             == 0
         )
+
+
+async def test_local_review_page_reads_durable_intent_without_accepting_it(recipient_db_case):
+    r, org = recipient_db_case, recipient_db_case.d.c.orgs[0]
+    params, headers = await ready(r, org)
+    response = await r.clients[org].get("/recipient-review")
+    assert response.status_code == 200 and "Local mock only" in response.text
+    assert response.headers["cache-control"] == "no-store"
+    assert "frame-ancestors 'none'" in response.headers["content-security-policy"]
+    assert r.c.tokens[org] not in response.text and params["state"] not in response.text
+    assert (await row(r, org))["status"] == "ready" and not r.calls
+    assert await counts(r.c, org) == (0, 0, "pending", 0)
+    accepted = await r.clients[org].post(
+        PREFIX + "/accept", headers=headers, json={"token": r.c.tokens[org]}
+    )
+    assert accepted.status_code == 200 and await counts(r.c, org) == (1, 1, "accepted", 1)
+    assert (await r.clients[org].get(PREFIX + "/intent")).status_code == 401
+    assert not any("member_" in name for name in r.clients[org].cookies)
