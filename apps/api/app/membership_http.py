@@ -1,11 +1,14 @@
 """Private responses shared by explicitly installed mock membership HTTP routes."""
 
+import asyncio
+import json
 from collections.abc import Callable, Coroutine
 from typing import Any
 
 from fastapi import HTTPException, Request, Response
 from fastapi.responses import JSONResponse
 from fastapi.routing import APIRoute
+from pydantic import BaseModel, ValidationError
 
 
 def private(response: Response) -> Response:
@@ -39,3 +42,37 @@ class PrivateMockAuthRoute(APIRoute):
             return private(response)
 
         return handle
+
+
+def _object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("Duplicate JSON member")
+        result[key] = value
+    return result
+
+
+def _constant(value: str) -> None:
+    raise ValueError("Non-finite JSON value")
+
+
+async def parse_mock_json[B: BaseModel](request: Request, model: type[B]) -> B:
+    if (
+        request.query_params
+        or request.headers.getlist("content-type") != ["application/json"]
+        or request.headers.get("content-encoding", "identity") != "identity"
+    ):
+        raise HTTPException(400)
+    try:
+        raw = bytearray()
+        async with asyncio.timeout(2):
+            async for chunk in request.stream():
+                raw.extend(chunk)
+                if len(raw) > 4096:
+                    raise ValueError("Bounded request required")
+        return model.model_validate(
+            json.loads(raw.decode("utf-8"), object_pairs_hook=_object, parse_constant=_constant)
+        )
+    except (ValueError, ValidationError, TimeoutError):
+        raise HTTPException(422) from None

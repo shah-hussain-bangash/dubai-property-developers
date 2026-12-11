@@ -215,5 +215,6 @@ def install_mock_membership_auth(
     app.include_router(router)
     if transport is not None:
         app.state.membership_mock_session_transport = transport
+    app.state.membership_mock_flow = flow
     app.state.membership_mock_auth_installed = True
     return True

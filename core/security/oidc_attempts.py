@@ -19,7 +19,7 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 from core.exceptions.errors import AuthenticationError
 from core.security.membership_sessions import identity_text, valid_issuer
-from core.security.oidc_verification import nonce_digest
+from core.security.oidc_verification import decode_segment, nonce_digest
 from core.security.organization_membership import valid_id
 
 
@@ -116,9 +116,9 @@ class PKCECipher:
         self.active_key_id = active_key_id
 
     @staticmethod
-    def _aad(context: Mapping[str, str], key_id: str) -> bytes:
+    def _aad(context: Mapping[str, str], key_id: str, purpose: str = "oidc-pkce-v1") -> bytes:
         return json.dumps(
-            {"purpose": "oidc-pkce-v1", "key_id": key_id, "context": dict(context)},
+            {"purpose": purpose, "key_id": key_id, "context": dict(context)},
             sort_keys=True,
             separators=(",", ":"),
         ).encode()
@@ -149,3 +149,43 @@ class PKCECipher:
             return raw
         except (ValueError, InvalidTag, UnicodeError):
             raise AuthenticationError("Login attempt unavailable") from None
+
+    @staticmethod
+    def _code(code: str) -> None:
+        if (
+            not isinstance(code, str)
+            or not 1 <= len(code) <= 2048
+            or any(not 33 <= ord(c) <= 126 for c in code)
+        ):
+            raise ValueError("Bounded provider code required")
+
+    def seal_code(self, code: str, context: Mapping[str, str]) -> str:
+        """Purpose-separated short-lived recipient code cookie, not PKCE wire format."""
+        self._code(code)
+        key_id, nonce = self.active_key_id, os.urandom(12)
+        encrypted = AESGCM(self._keys[key_id]).encrypt(
+            nonce, code.encode("ascii"), self._aad(context, key_id, "oidc-recipient-code-v1")
+        )
+        return (
+            key_id
+            + "."
+            + base64.urlsafe_b64encode(b"RCB1" + nonce + encrypted).decode().rstrip("=")
+        )
+
+    def open_code(self, value: str, context: Mapping[str, str]) -> str:
+        try:
+            if not isinstance(value, str) or len(value) > 3000 or value.count(".") != 1:
+                raise ValueError("Code cookie unavailable")
+            key_id, encoded = value.split(".")
+            raw = decode_segment(encoded, 2080)
+            if key_id not in self._keys or not raw.startswith(b"RCB1") or len(raw) < 33:
+                raise ValueError("Code cookie unavailable")
+            code = (
+                AESGCM(self._keys[key_id])
+                .decrypt(raw[4:16], raw[16:], self._aad(context, key_id, "oidc-recipient-code-v1"))
+                .decode("ascii")
+            )
+            self._code(code)
+            return code
+        except (ValueError, InvalidTag, UnicodeError):
+            raise AuthenticationError("Recipient code unavailable") from None

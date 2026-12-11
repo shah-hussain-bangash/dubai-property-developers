@@ -1,17 +1,17 @@
 """Explicit mock staff-management requests; no recipient proof or public registration."""
 
 import asyncio
-import json
 from collections.abc import Awaitable
 from datetime import timedelta
-from typing import Any, Literal, Protocol
+from typing import Literal, Protocol
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from pydantic import BaseModel, ConfigDict, Field
 
 from apps.api.app.membership_http import PrivateMockAuthRoute
+from apps.api.app.membership_http import parse_mock_json as _body
 from core.exceptions.errors import PlatformError
 from core.security.account_contracts import Dependency
 from core.security.organization_membership import (
@@ -71,40 +71,6 @@ class RevokeBody(_Body):
 class ChangeBody(RevokeBody):
     role: Literal["owner", "manager", "agent", "auditor"]
     status: Literal["active", "suspended", "revoked"]
-
-
-def _object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
-    result = {}
-    for key, value in pairs:
-        if key in result:
-            raise ValueError("Duplicate JSON member")
-        result[key] = value
-    return result
-
-
-def _constant(value: str) -> None:
-    raise ValueError("Non-finite JSON value")
-
-
-async def _body[B: _Body](request: Request, model: type[B]) -> B:
-    if (
-        request.query_params
-        or request.headers.getlist("content-type") != ["application/json"]
-        or request.headers.get("content-encoding", "identity") != "identity"
-    ):
-        raise HTTPException(400)
-    try:
-        raw = bytearray()
-        async with asyncio.timeout(2):
-            async for chunk in request.stream():
-                raw.extend(chunk)
-                if len(raw) > 4096:
-                    raise ValueError("Bounded request required")
-        return model.model_validate(
-            json.loads(raw.decode("utf-8"), object_pairs_hook=_object, parse_constant=_constant)
-        )
-    except (ValueError, ValidationError, TimeoutError):
-        raise HTTPException(422) from None
 
 
 async def _call[T](operation: Awaitable[T]) -> T:

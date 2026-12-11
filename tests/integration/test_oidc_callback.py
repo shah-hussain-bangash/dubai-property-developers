@@ -131,6 +131,7 @@ async def callback_db_case(attempt_case):
         verifier_factory=registry.bind(providers),
         clock=lambda: c.e.c.clock[0],
     )
+    state.member_flow = flow
     clients = {}
     csrf_secret = secrets.token_bytes(32)
     for org in c.orgs:

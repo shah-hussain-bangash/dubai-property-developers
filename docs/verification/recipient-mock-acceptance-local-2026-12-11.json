@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-11",
+  "baseline_revision": "a8b3b745edb31dd8f840b83a2d8aafc7ade845a7",
+  "scope": "M1l opt-in mock recipient transport and durable purpose-bound intent; no public activation or browser UI",
+  "implemented": [
+    "Atomic attempt/intent creation, tenant/browser/state/provider/review/invitation pins and five-minute maximum lifetime.",
+    "Exact separate recipient client/redirect; callback records digest and sets encrypted HttpOnly code cookie, without exchange or access grants.",
+    "Explicit same-origin CSRF acceptance with raw invitation token and fresh reviewed operator; one-shot signed recipient proof and existing atomic redemption.",
+    "No automatic member session; fresh normal sign-in required. Failed/uncertain outcomes do not retry.",
+    "Empty 0014 migration with scoped FKs, lifecycle/hash/time checks and parent-pruning cascade. Primary migration helper unchanged."
+  ],
+  "local_automated": {
+    "python": "3.14.8",
+    "focused_command": "python -m pytest tests/unit/test_recipient_flow.py tests/unit/test_oidc_attempts.py tests/unit/test_browser_migration_review.py tests/unit/test_membership_management.py tests/unit/test_membership_browser.py tests/integration/test_recipient_flow.py tests/integration/test_recipient_migration.py -q",
+    "focused": {
+      "passed": 148,
+      "skipped": 11,
+      "failed": 0,
+      "warnings": 2,
+      "new_unit_cases": 35
+    },
+    "full_backend_command": "python -m pytest --cov --cov-report=term --cov-report=xml:../durable-actions-dec5/portfolio-finish/m1l-recipient-coverage-dec11.xml --junitxml=../durable-actions-dec5/portfolio-finish/m1l-recipient-backend-dec11.xml",
+    "full_backend": {
+      "passed": 3400,
+      "skipped": 340,
+      "expected_failures": 4,
+      "failed": 0,
+      "warnings": 7,
+      "seconds": 202.28,
+      "line_coverage_percent": 83.3,
+      "covered_lines": 11923,
+      "valid_lines": 14314
+    },
+    "static_checks": [
+      "Ruff check passed",
+      "Ruff format check passed: 838 files",
+      "Mypy passed: 374 source files"
+    ],
+    "offline_sql": "Alembic upgrade head --sql and downgrade 0014_recipient_intents:0013_oidc_login_attempts --sql passed; no database connection or migration applied.",
+    "observed_blocker": "Refactoring attempt creation initially moved validation inside transaction entry. Existing regression tests caught storage access for invalid browser/provider; restored pre-storage checks and reran focused/full suites.",
+    "fixture_preflight": "All ten recipient journey cases and the isolated migration case register their existing fixture dependencies; not database execution."
+  },
+  "database_acceptance": {
+    "local": "Eleven new database cases skipped; included in 340 full-suite skips. PostgreSQL execution remains pending until CI evidence is recorded.",
+    "ci": "PR #87 disposable PostgreSQL/Redis jobs on Python 3.12 and 3.15 execute integration tests and reject unexpected skips; see PR for exact revision/results.",
+    "cases": [
+      "Two organizations: protected start/callback/accept, hashes only, atomic owned membership/identity/audit, no member session and no replay.",
+      "Timeout, unsigned email, audit rollback and lost outcome acknowledgement; committed-but-unacknowledged case explicitly retained.",
+      "Concurrent acceptance exchanges and redeems once; wrong organization/browser/normal-login state refused before exchange.",
+      "Fresh store with retained keys resumes intent; changed provider/review refuses; invalid start rolls back both inserts and parent deletion cascades intent.",
+      "Isolated 0014 schema upgrade/downgrade/re-upgrade, FK scope, lifecycle, hash/time validation and legacy-session preservation."
+    ],
+    "provenance": "All accounts, data, RSA signatures and mock exchanges synthetic. Platform/operator MFA assertions are trusted test fixtures, not provider acceptance."
+  },
+  "manual_checks": {
+    "source_review": "Compared explicit existing paths with baseline; reviewed state/claim ordering, purpose-separated ciphertext, locks, callback denial, scope and uncertain commit boundary.",
+    "browser": "Not run. Default /recipient-review is a future UI integration point; no review page mounted. ASGI transport assertions are not browser acceptance.",
+    "external": "No real provider, email/MFA, hosted ingress, independent key recovery or legacy cutover acceptance."
+  },
+  "planned_tests": [
+    "Labelled local recipient review UI and actual browser workflow using synthetic composition.",
+    "Approved provider email/MFA, key custody and independent recovery; callback access-log redaction; trusted ingress/rate/operator policy.",
+    "Legacy shared-identity/session/request/job cutover and full customer journey acceptance."
+  ],
+  "remaining_gates": [
+    "Installer dev/test only and disabled by default; main does not mount it; public recipient/onboarding flags remain false.",
+    "Uncertain acceptance requires audit reconciliation and fresh normal sign-in, never automatic second exchange/session issuance.",
+    "Four local recovery/fencing xfails and existing database publication-gap xfail remain release blockers."
+  ],
+  "pull_request": "https://github.com/shah-hussain-bangash/dubai-property-developers/pull/87",
+  "preservation": "No primary schema/data migration, real provider/message/payment, paid provisioning, merge or deployment. Credentials, knowledge, preview and unrelated work preserved.",
+  "pr_merged": false,
+  "deployed": false,
+  "commercial_accepted": false,
+  "next_deliverable": "Labelled local recipient review UI and actual browser acceptance; external activation remains pending."
+}

@@ -65,6 +65,19 @@ class ControlledInvitationRedemption:
         self._membership = OrganizationMembershipStore(factory, clock=self._clock)
         self._plans = MappingProxyType({p.enrollment.review_id: p for p in plans})
 
+    def review(self, organization_id: UUID, review_id: UUID) -> ReviewedInvitationRedemption:
+        valid_id(organization_id)
+        valid_id(review_id)
+        plan = self._plans.get(review_id)
+        if plan is None or plan.enrollment.organization_id != organization_id:
+            raise AuthorizationError("Reviewed invitation unavailable")
+        return plan
+
+    def authorize_operator(
+        self, plan: ReviewedInvitationRedemption, operator: VerifiedSetupOperator
+    ) -> None:
+        self._enrollment._authorize(operator, plan.enrollment)
+
     def _proof(
         self,
         plan: ReviewedInvitationRedemption,

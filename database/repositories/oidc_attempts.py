@@ -144,50 +144,59 @@ class PostgreSQLOIDCAttempts:
 
     async def start(self, organization_id: UUID, browser_binding: str) -> StartedOIDCAttempt:
         valid_id(organization_id)
+        nonce_digest(browser_binding)
+        if self._provider(organization_id) is None:
+            raise AuthenticationError("Login provider unavailable")
+        async with self._transaction() as session:
+            return await self._start_locked(session, organization_id, browser_binding)
+
+    async def _start_locked(
+        self, session: AsyncSession, organization_id: UUID, browser_binding: str
+    ) -> StartedOIDCAttempt:
+        valid_id(organization_id)
         browser_hash = nonce_digest(browser_binding)
         provider = self._provider(organization_id)
         if provider is None:
             raise AuthenticationError("Login provider unavailable")
         state, nonce, verifier = (secrets.token_urlsafe(32) for _ in range(3))
-        async with self._transaction() as session:
-            if not await self._organization(session, organization_id, exclusive=True):
-                raise AuthenticationError("Login organization unavailable")
-            now = self._now()
-            count = await session.scalar(
-                sa.select(sa.func.count())
-                .select_from(attempts)
-                .where(
-                    attempts.c.organization_id == organization_id,
-                    attempts.c.browser_hash == browser_hash,
-                    attempts.c.expires_at > now,
-                    attempts.c.status.in_(["pending", "exchanging"]),
-                )
+        if not await self._organization(session, organization_id, exclusive=True):
+            raise AuthenticationError("Login organization unavailable")
+        now = self._now()
+        count = await session.scalar(
+            sa.select(sa.func.count())
+            .select_from(attempts)
+            .where(
+                attempts.c.organization_id == organization_id,
+                attempts.c.browser_hash == browser_hash,
+                attempts.c.expires_at > now,
+                attempts.c.status.in_(["pending", "exchanging"]),
             )
-            if count is None or count >= self._cap:
-                raise AuthenticationError("Active login attempt limit reached")
-            row: dict[str, Any] = {
-                "id": uuid4(),
-                "organization_id": organization_id,
-                "issuer": provider.issuer,
-                "client_id": provider.client_id,
-                "redirect_uri": provider.redirect_uri,
-                "provider_fingerprint": provider.fingerprint(),
-                "state_hash": nonce_digest(state),
-                "browser_hash": browser_hash,
-                "nonce_hash": nonce_digest(nonce),
-                "pkce_challenge": pkce_challenge(verifier),
-                "created_at": now,
-                "expires_at": now + timedelta(minutes=5),
-                "status": "pending",
-                "receipt_hash": None,
-                "claimed_at": None,
-                "finished_at": None,
-            }
-            row["pkce_ciphertext"], row["pkce_key_id"] = self._cipher.encrypt(
-                verifier, self._context(row)
-            )
-            await session.execute(sa.insert(attempts).values(**row))
-            self._live(row)
+        )
+        if count is None or count >= self._cap:
+            raise AuthenticationError("Active login attempt limit reached")
+        row: dict[str, Any] = {
+            "id": uuid4(),
+            "organization_id": organization_id,
+            "issuer": provider.issuer,
+            "client_id": provider.client_id,
+            "redirect_uri": provider.redirect_uri,
+            "provider_fingerprint": provider.fingerprint(),
+            "state_hash": nonce_digest(state),
+            "browser_hash": browser_hash,
+            "nonce_hash": nonce_digest(nonce),
+            "pkce_challenge": pkce_challenge(verifier),
+            "created_at": now,
+            "expires_at": now + timedelta(minutes=5),
+            "status": "pending",
+            "receipt_hash": None,
+            "claimed_at": None,
+            "finished_at": None,
+        }
+        row["pkce_ciphertext"], row["pkce_key_id"] = self._cipher.encrypt(
+            verifier, self._context(row)
+        )
+        await session.execute(sa.insert(attempts).values(**row))
+        self._live(row)
         return StartedOIDCAttempt(
             organization_id, provider, state, nonce, row["pkce_challenge"], row["expires_at"]
         )

@@ -37,6 +37,9 @@ Onboarding status is readable; public recipient redemption and creation remain d
 The [M1k controlled redemption rehearsal](INVITATION-CONTROLLED-REDEMPTION.md) adds signed recipient-email
 proof bound to server organization/client and one reviewed transaction for invitation, membership and
 identity enrollment. It has no public endpoint; current operator approval is required.
+The [M1l protected recipient transport](RECIPIENT-MOCK-ACCEPTANCE.md) adds durable purpose-bound
+intent and explicit same-origin acceptance for development/test mocks only. The callback grants no
+access; success requires fresh normal member sign-in. Public activation and an actual browser review UI remain pending.
 
 Serve agencies and developer sales teams with separately authorized organizations and brands.
 The release must complete one traceable journey in each of two organizations:
