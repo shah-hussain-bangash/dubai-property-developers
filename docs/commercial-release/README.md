@@ -55,6 +55,9 @@ cases are now required in CI. It never retries acceptance or issues a member ses
 The [M1q local operator authentication contract](OPERATOR-LOCAL-AUTHENTICATION.md) replaces
 static test-cookie authentication with bounded, expiring and revocable synthetic sessions.
 The real browser review now verifies denial and hidden results after session revocation.
+The [M1r durable operator-session foundation](OPERATOR-DURABLE-SESSIONS.md) adds reviewed,
+tenant-scoped PostgreSQL sessions with atomic issue/revoke audits and an empty staged migration.
+It is not selected by application startup or the existing browser fixtures.
 
 Serve agencies and developer sales teams with separately authorized organizations and brands.
 The release must complete one traceable journey in each of two organizations:
@@ -139,8 +142,8 @@ Reuse [pilot acceptance](../saas-pilot/PILOT-ACCEPTANCE.md),
 [transition/adoption](../saas-pilot/TRANSITION-AND-ADOPTION.md); do not replace their pending customer values.
 Each milestone records exact tested revision, commands/results, failures/skips, evidence and next deliverable.
 
-Next deliverable after M1q local operator authentication: a reviewed durable operator-session
-storage and audit contract before externally authenticated activation.
+Next deliverable after M1r durable operator storage: explicit local composition with the protected
+outcome page and browser acceptance, retaining synthetic identity/MFA.
 Provider/MFA acceptance, platform enrollment/recovery, legacy/session/request/job cutover, full reconciliation
 and organization lifecycle acceptance remain gates.
 External acceptance remains pending; implementation continues locally.

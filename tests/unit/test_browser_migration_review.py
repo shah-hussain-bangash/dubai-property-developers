@@ -32,7 +32,11 @@ class Tests(unittest.TestCase):
         sessions = "0012_membership_sessions"
         attempts = "0013_oidc_login_attempts"
         recipient = "0014_recipient_intents"
-        self.assertEqual(result["active_heads"], [recipient])
+        operator = "0015_operator_sessions"
+        self.assertEqual(result["active_heads"], [operator])
+        self.assertEqual(
+            readiness["_migration_metadata"](VERSIONS / (operator + ".py")), (operator, recipient)
+        )
         self.assertEqual(
             readiness["_migration_metadata"](VERSIONS / (recipient + ".py")), (recipient, attempts)
         )
