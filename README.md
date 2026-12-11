@@ -1,6 +1,6 @@
 # Dubai Property Developers
 
-**Commercial development target (10 December 2026):** [first-release scope, audited capability matrix and acceptance gates](docs/commercial-release/README.md) · [data authority and role contracts](docs/commercial-release/AUTHORITY-AND-PERMISSIONS.md) · [provider and operational decisions](docs/commercial-release/FOUNDATION-DECISIONS.md). Local demo evidence below remains historical; commercial readiness, provider acceptance and deployment are not implied. Approved external sandbox accounts are not yet available.
+**Commercial development target (11 December 2026):** [first-release scope, audited capability matrix and acceptance gates](docs/commercial-release/README.md) · [data authority and role contracts](docs/commercial-release/AUTHORITY-AND-PERMISSIONS.md) · [provider and operational decisions](docs/commercial-release/FOUNDATION-DECISIONS.md). Local demo evidence below remains historical; commercial readiness, provider acceptance and deployment are not implied. Approved external sandbox accounts are not yet available.
 
 **Review candidate:** [0.1.0-demo.1 handoff and remaining acceptance](docs/deployment/portfolio-candidate-2026-12-05.json). The application includes a `/demo-guide` walkthrough and clearer Admin/Agent sign-in guidance. [Local visual acceptance passed on 7 December](docs/verification/visual-acceptance-local-2026-12-07.json); this is not a release tag or deployment.
 

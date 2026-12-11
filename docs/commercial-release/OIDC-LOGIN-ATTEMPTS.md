@@ -103,3 +103,7 @@ Next: callback transport with exact authorization-response issuer checks, truste
 exchange, protected browser cookies/CSRF/PKCE request parameters and key management; then actual
 provider/MFA acceptance and legacy sign-in/session cutover. No primary schema/data writes, real
 provider calls, paid provisioning, outreach, payments, merge or deployment occurred.
+
+Follow-up: [M1g mock-only callback transport](OIDC-MOCK-CALLBACK.md) now composes these attempts
+through a single mock code exchange and real signed-token verification to existing sessions.
+This is separate evidence; the M1f results above remain historical. Real sign-in is disabled.

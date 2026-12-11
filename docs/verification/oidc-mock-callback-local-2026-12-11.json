@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-11",
+  "baseline_revision": "34b2d6ed736ae122a624ef4ee4c3b19c35835f33",
+  "scope": "M1g explicitly installed development/test mock HTTP callback and one-shot mock code exchange; not mounted in main or live sign-in",
+  "implemented": [
+    "Pinned mock authorization/token endpoints and exact issuer/client/redirect; only HTTPX MockTransport accepted, no network transport, redirect following, environment proxies or retries.",
+    "Protected same-origin empty POST login start, per-organization Secure HttpOnly host cookies, bounded callback query and exact response issuer/state/browser binding before claim/exchange.",
+    "Receipt-scoped durable nonce consumption, real RS256 verification and existing membership-session issuance; no email matching, registration or automatic enrollment.",
+    "Opaque session cookie plus fixed landing redirect, private/cache-disabled responses including failures, generic error redaction and bounded failure cleanup."
+  ],
+  "local_automated": {
+    "python": "3.14.8",
+    "focused_command": "python -m pytest tests/test_oidc_callback.py -q",
+    "focused": {
+      "passed": 49,
+      "failed": 0,
+      "warnings": 2,
+      "seconds": 1.01
+    },
+    "full_backend_command": "python -m pytest --cov --cov-report=term --cov-report=xml:../durable-actions-dec5/portfolio-finish/m1g-callback-coverage-dec11.xml --junitxml=../durable-actions-dec5/portfolio-finish/m1g-callback-backend-dec11.xml",
+    "full_backend": {
+      "passed": 3226,
+      "skipped": 296,
+      "expected_failures": 4,
+      "failed": 0,
+      "warnings": 7,
+      "seconds": 232.43,
+      "line_coverage_percent": 83.39,
+      "covered_lines": 11088,
+      "valid_lines": 13297
+    },
+    "static_checks": [
+      "python -m ruff check .: passed",
+      "python -m ruff format --check .: passed, 813 files",
+      "python -m mypy agents core tools integrations schemas database knowledge workflows apps/api apps/worker: passed, 364 source files"
+    ],
+    "fixture_preflight": "pytest tests/integration/test_oidc_callback.py --fixtures-per-test -q registers attempt_case, enrollment_case and setup_case; no database execution.",
+    "warnings": "Authlib JOSE and Starlette TestClient deprecations remain visible. Seven warnings in full suite; no warning suppression added."
+  },
+  "database_acceptance": {
+    "local": "Five new callback cases skipped because disposable PostgreSQL is unavailable locally. Included in the full suite's 296 skips; not passes.",
+    "ci": "Existing Python 3.12 and 3.15 disposable PostgreSQL/Redis integration jobs run the five new cases and reject unexpected skips. Actual publication revision, job IDs and outcomes are recorded in PR #87 after execution.",
+    "cases": [
+      "Two synthetic organizations with pre-enrolled issuer/subject mappings: ASGI start/callback, provider PKCE form validation, real signed non-MFA ID tokens, distinct durable owned agent sessions and replay rejection.",
+      "Uncertain exchange timeout: one provider call, failed attempt with erased PKCE, no session, no retry.",
+      "Bad signature: failed attempt, no session and no retry.",
+      "Unlinked subject: consumed nonce but no session or automatic enrollment; no retry.",
+      "Wrong response issuer or missing browser cookie: no claim, exchange or session; durable attempt stays pending."
+    ]
+  },
+  "manual_checks": {
+    "source_review": "Reviewed explicit opt-in boundaries, fixed redirects, cookies, redaction and no automatic enrollment; main/runtime and preview unchanged.",
+    "browser": "Not run. ASGI/TestClient assertions do not prove real browser cookie enforcement or a full signed-in customer journey.",
+    "external_providers": "Not run. No approved provider accounts or real network requests."
+  },
+  "planned_tests": [
+    "Real provider response-issuer/PKCE/JWKS and privileged MFA policy acceptance.",
+    "Actual browser and trusted-ingress acceptance, cookie/CSRF/CORS/logging limits, member-session request/job integration and legacy cutover.",
+    "Key custody/rotation, backup/key recovery, database crash/failover, cleanup retention/abuse controls."
+  ],
+  "remaining_gates": [
+    "No real authentication enabled; mock installer remains unmounted. Current Google-only schema and MFA restrictions remain.",
+    "Existing four local recovery/fencing expected failures and one database publication-gap expected failure remain release gates.",
+    "External provider accounts, platform enrollment/recovery, complete two-organization commercial browser journey and deployment acceptance remain pending."
+  ],
+  "next_deliverable": "Provider/key lifecycle composition and legacy authentication cutover planning with tests, followed by approved provider/MFA acceptance.",
+  "preservation": "No primary schema/data migrations, real messages/payments/provider calls, paid provisioning, merge or deployment; credentials, knowledge sources, preview and unrelated work preserved.",
+  "pull_request": "https://github.com/shah-hussain-bangash/dubai-property-developers/pull/87",
+  "pr_merged": false,
+  "deployed": false,
+  "commercial_accepted": false,
+  "references": [
+    "https://www.rfc-editor.org/rfc/rfc9207.html",
+    "https://www.rfc-editor.org/rfc/rfc9700.html",
+    "https://www.python-httpx.org/advanced/transports/"
+  ]
+}

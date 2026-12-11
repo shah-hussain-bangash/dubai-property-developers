@@ -24,7 +24,9 @@ fresh subject proof. It remains unregistered; the shared legacy sign-in paths mu
 The [M1e ID-token verifier](OIDC-VERIFICATION.md) checks real signatures using local signed fixtures
 and a mandatory one-time-state contract. No real provider, browser callback or MFA policy is enabled.
 The [M1f login-attempt store](OIDC-LOGIN-ATTEMPTS.md) adds durable tenant/browser/provider-bound
-state, encrypted PKCE and one-shot exchange/consume. Callback transport and actual exchange remain unwired.
+state, encrypted PKCE and one-shot exchange/consume.
+The [M1g mock callback](OIDC-MOCK-CALLBACK.md) adds opt-in development/test HTTP routes and a one-shot
+mock code exchange through signed-token verification to existing membership sessions. Real sign-in remains disabled.
 
 Serve agencies and developer sales teams with separately authorized organizations and brands.
 The release must complete one traceable journey in each of two organizations:
@@ -56,7 +58,7 @@ customer access, accountable ownership or approval. A row can have separate loca
 | Two brands in one portal process | V, local | `portalOrganization.ts`, `SaasSharedDeployment`, `SaasBrandStoreBoundary`; host selects a configured namespace and sessions are checked there. Requires trusted ingress, one instance and private files. |
 | Self-service organization lifecycle | M for self-service; U for staged setup | M1a membership/invitation storage and M1b reviewed organization/first-owner services are in review, with separate local/CI evidence. No onboarding route, production identity/MFA binding, full legacy-account import, controlled deletion or suspension of all queued work is enabled. |
 | Six-role commercial authorization | M | Portal has owner/member/operator access; Python has its own role vocabulary. They do not implement the complete commercial matrix. |
-| Production identity, privileged MFA and recovery | U/A | Staged membership sessions, reviewed enrollment, signed-token verification and M1f durable browser-bound PKCE/state. Protected callback transport, hosted provider/MFA/key acceptance, platform enrollment/recovery and legacy/session/request/job cutover remain pending. Legacy sessions are not converted. |
+| Production identity, privileged MFA and recovery | U/A | Staged membership sessions, reviewed enrollment, signed-token verification, durable browser-bound PKCE/state and M1g opt-in mock-only callback routes. Hosted provider/MFA/key acceptance, platform enrollment/recovery and legacy/session/request/job cutover remain pending. Legacy sessions are not converted. |
 | Durable Python lead and workflow history | V, repository tests; U, release | PostgreSQL repositories/migrations exist. M0 below closes unsafe configuration/startup; it does not make all other stores durable. |
 | Durable portal production storage | M | Per-brand JSON stores and single-process locks remain a local reference. No shared transactional customer database is wired to these routes. |
 | CRM reconciliation | S/A | EspoCRM adapter and stable pilot source key/attempt marker have simulated lost-response/concurrency tests. Native Windows refuses unsupported directory durability. No approved provider acceptance. |
@@ -109,8 +111,8 @@ Reuse [pilot acceptance](../saas-pilot/PILOT-ACCEPTANCE.md),
 [transition/adoption](../saas-pilot/TRANSITION-AND-ADOPTION.md); do not replace their pending customer values.
 Each milestone records exact tested revision, commands/results, failures/skips, evidence and next deliverable.
 
-Next deliverable after staged M1f attempts: protected callback/browser transport and trusted code
-exchange/key management, then provider/MFA acceptance, platform enrollment/recovery and legacy/session/
+Next deliverable after staged M1g mock callback: provider/key lifecycle composition and legacy
+authentication cutover planning, then provider/MFA acceptance, platform enrollment/recovery and session/
 request/job cutover. Full reconciliation, onboarding UI and lifecycle acceptance remain gates.
 External acceptance remains pending; implementation continues locally.
 See [provider, configuration and operational decisions](FOUNDATION-DECISIONS.md).
