@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-11",
+  "baseline_revision": "8ae54dfabc50173aa55f3ab41a344c2047596fa6",
+  "scope": "M1o actual durable browser invitation revocation, membership suspension/reactivation and truncated acknowledgement after real commit; real PostgreSQL, mocked provider/direct synthetic owner MFA",
+  "application_code_changed": false,
+  "implemented": [
+    "Three new real-browser/database cases extend the two retained happy paths; five exact named cases required in CI with no skips/duplicates.",
+    "Owner revocation after ready state prevents target membership/identity/redemption audit/session and records revocation audit; UI and forced direct retry remain terminal.",
+    "Suspension immediately denies old session; reactivation advances membership version and does not resurrect the old token. Fresh signed normal login required, then CSRF logout; fresh engine denies both stale/logged-out tokens.",
+    "Test-only ASGI fault truncates HTTP success body after real redemption/intent commit. Actual page reports uncertainty, clears token and does not resubmit or grant a member session.",
+    "Independent test-side audit inspection finds one accepted review-linked commit; fresh normal sign-in recovers owned access with no repeated redemption. No operator UI/decision endpoint added.",
+    "Local wrapper and CI execute all five browser cases; existing disposable environment/ownership guards and artifact retention are preserved."
+  ],
+  "local_automated": {
+    "python": "3.14.8",
+    "focused_command": "python -m pytest tests/unit/test_recipient_durable_browser_guard.py tests/browser -q",
+    "focused": {
+      "passed": 7,
+      "skipped": 5,
+      "failed": 0,
+      "warnings": 2,
+      "seconds": 0.4
+    },
+    "actual_browser_command": "./scripts/maintenance/check_recipient_durable_browser.ps1 -PythonExecutable /path/to/python.exe -BrowserExecutable /path/to/chrome.exe -OutputDirectory /new/evidence/directory",
+    "actual_browser": {
+      "passed": 5,
+      "skipped": 0,
+      "failed": 0,
+      "warnings": 2,
+      "seconds": 14.99,
+      "new_cases": 3,
+      "browser": "Chrome/159.0.8154.6",
+      "named_case_guard": "Local XML matched all five exact expected case names without skips.",
+      "provenance": "Actual Chromium/HTTPS/real disposable cached-image PostgreSQL migrated through 0014. Provider exchange is MockTransport with generated real RSA signatures; owner/platform MFA is a directly trusted synthetic fixture.",
+      "cleanup": "Wrapper reported all five cases passed and removed only its own labelled temporary database. Browser/server processes closed; existing containers and primary data preserved."
+    },
+    "full_backend_command": "python -m pytest --cov --cov-report=term --cov-report=xml:../durable-actions-dec5/portfolio-finish/m1o-access-coverage-dec11.xml --junitxml=../durable-actions-dec5/portfolio-finish/m1o-access-backend-dec11.xml",
+    "full_backend": {
+      "passed": 3419,
+      "skipped": 346,
+      "expected_failures": 4,
+      "failed": 0,
+      "warnings": 7,
+      "seconds": 217.98,
+      "coverage_percent": 83.32,
+      "covered_lines": 11947,
+      "valid_lines": 14338
+    },
+    "skip_scope": "General backend opt-ins are disabled; five browser skips are not passes. Actual execution is the separate five-case run.",
+    "static_checks": [
+      "Ruff check and format passed: 850 files",
+      "Mypy passed: 375 unchanged application source files",
+      "PowerShell wrapper syntax passed",
+      "Workflow YAML parsed; exact five-case XML guard verified locally. Exact actionlint/shellcheck results tracked in PR."
+    ]
+  },
+  "manual_checks": {
+    "visual": "Inspected revoked-invitation, suspended-member and interrupted-acknowledgement screenshots. The member landing remains a labelled fixture shell, not customer dashboard acceptance.",
+    "source": "Reviewed real owner HTTP mutations and CSRF, current version checks, no broad role mutation fixture, test-only fault after committed response preparation, no raw credentials in reports and ownership-checked container cleanup."
+  },
+  "scenario_traces": "recipient-durable-access-scenarios-local-2026-12-11.json",
+  "behavior_limits": [
+    "A revoked ready invitation can perform one signed mock exchange before authoritative redemption rejects it. No claim of zero provider exchange after revocation.",
+    "The interruption models a truncated acknowledgement after commit, not process/power-loss, complete crash recovery or independent backup acceptance.",
+    "Reconciliation is test-side record inspection; no new product operator UI/API or automatic recovery grants."
+  ],
+  "ci": "Existing Python 3.12 disposable database job runs all five named browser cases and rejects skips; Python 3.15 retains normal database suite. PR #87 records exact revision, executed cases and artifact links after execution.",
+  "planned_tests": [
+    "Reviewed operator outcome inspection/reconciliation surface with explicit authority and no automatic re-exchange/session issuance.",
+    "Real provider/email/MFA, ingress/log/rate policy, independent key/platform recovery, legacy identity/session/request/job cutover and complete organization lifecycle."
+  ],
+  "remaining_gates": [
+    "Public/runtime mounting stays off; no production provider, MFA or full dashboard integration acceptance claimed.",
+    "Four existing local recovery/fencing xfails and database publication-gap xfail remain release blockers."
+  ],
+  "pull_request": "https://github.com/shah-hussain-bangash/dubai-property-developers/pull/87",
+  "merged": false,
+  "deployed": false,
+  "primary_data_changed": false,
+  "real_provider_calls": false,
+  "paid_provisioning": false,
+  "preservation": "Existing containers/images, preview, credentials, knowledge and unrelated work preserved. No real CRM/email/messages/payments, primary schema migration, merge or deployment."
+}

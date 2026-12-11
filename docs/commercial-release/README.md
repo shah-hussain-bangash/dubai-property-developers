@@ -46,6 +46,9 @@ database/browser/member-sign-in acceptance is recorded separately below.
 The [M1n durable browser journey](RECIPIENT-DURABLE-BROWSER.md) joins actual Chromium, disposable
 PostgreSQL, controlled recipient redemption and fresh owned member sessions for two organizations.
 Its provider and operator MFA remain synthetic; public activation and real provider acceptance remain pending.
+The [M1o durable access cases](RECIPIENT-DURABLE-ACCESS.md) verify owner invitation revocation,
+membership suspension/reactivation and interrupted HTTP acknowledgement after real commit. Five
+exact browser cases are now required in CI; operator reconciliation remains test-side inspection.
 
 Serve agencies and developer sales teams with separately authorized organizations and brands.
 The release must complete one traceable journey in each of two organizations:
@@ -130,8 +133,8 @@ Reuse [pilot acceptance](../saas-pilot/PILOT-ACCEPTANCE.md),
 [transition/adoption](../saas-pilot/TRANSITION-AND-ADOPTION.md); do not replace their pending customer values.
 Each milestone records exact tested revision, commands/results, failures/skips, evidence and next deliverable.
 
-Next deliverable after M1n durable browser acceptance: interruption, revocation and suspension in
-the same disposable browser/database composition, with operator reconciliation and no automatic retry.
+Next deliverable after M1o durable access checks: reviewed operator outcome inspection and
+reconciliation for uncertain invitation results, with explicit authority and no automatic retry or session issuance.
 Provider/MFA acceptance, platform enrollment/recovery, legacy/session/request/job cutover, full reconciliation
 and organization lifecycle acceptance remain gates.
 External acceptance remains pending; implementation continues locally.

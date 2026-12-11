@@ -45,9 +45,9 @@ try {
     if (-not $ready) { throw 'Disposable PostgreSQL did not become ready.' }
     & $pythonPath -m alembic upgrade head
     if ($LASTEXITCODE -ne 0) { throw 'Disposable database migration failed.' }
-    & $pythonPath -m pytest tests/browser/test_recipient_durable_browser.py -q -p no:cacheprovider "--basetemp=$outputPath/pytest-temp" "--junitxml=$outputPath/durable-browser-results.xml"
+    & $pythonPath -m pytest tests/browser -q -p no:cacheprovider "--basetemp=$outputPath/pytest-temp" "--junitxml=$outputPath/durable-browser-results.xml"
     if ($LASTEXITCODE -ne 0) { throw 'Durable browser journey failed; inspect the saved evidence.' }
-    Write-Host 'Both fictional browser/database journeys passed.'
+    Write-Host 'All five fictional browser/database cases passed.'
 }
 finally {
     try {

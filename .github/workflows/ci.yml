@@ -117,12 +117,14 @@ jobs:
         run: |
           RECIPIENT_BROWSER_EXECUTABLE="$(command -v google-chrome)"
           export RECIPIENT_BROWSER_EXECUTABLE
-          python -m pytest tests/browser/test_recipient_durable_browser.py -q --junitxml=recipient-browser-results.xml
+          python -m pytest tests/browser -q --junitxml=recipient-browser-results.xml
           python - <<'PY'
           import xml.etree.ElementTree as ET
           root = ET.parse("recipient-browser-results.xml")
           cases = root.findall(".//testcase")
-          assert len(cases) == 2 and not root.findall(".//skipped"), "Both durable browser journeys must execute"
+          expected = {"test_browser_acceptance_requires_fresh_durable_owned_member_session[" + name + "]" for name in ("agent-organization", "auditor-organization")}
+          expected |= {"test_durable_browser_enforces_revocation_suspension_and_interruption[" + name + "]" for name in ("revoked-invitation", "suspended-member", "interrupted-acceptance")}
+          assert {case.attrib["name"] for case in cases} == expected and len(cases) == 5 and not root.findall(".//skipped"), "All five named durable browser cases must execute"
           PY
       - name: Upload durable browser evidence
         if: always() && matrix.python == '3.12'

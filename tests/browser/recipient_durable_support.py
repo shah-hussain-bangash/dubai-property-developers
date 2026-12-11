@@ -34,7 +34,14 @@ def durable_apps(c, origins):
 
     factory = c.d.c.e.c.factory
     key, jwk = signing_key()
-    state = SimpleNamespace(authorization={}, calls=[], origins=origins, c=c)
+    state = SimpleNamespace(
+        authorization={},
+        calls=[],
+        origins=origins,
+        c=c,
+        truncate_acceptance=False,
+        truncated_responses=0,
+    )
     providers = {}
     for profile, prefix in [("member", MEMBER_PREFIX), ("recipient", PREFIX)]:
         providers[profile] = {
@@ -152,9 +159,37 @@ def durable_apps(c, origins):
             },
         )
 
+    class LostAcceptanceAcknowledgement:
+        """Test-only transport fault after the real transaction and response preparation."""
+
+        def __init__(self, app):
+            self.app = app
+
+        async def __call__(self, scope, receive, send):
+            truncate = False
+
+            async def intercept(message):
+                nonlocal truncate
+                if (
+                    scope.get("path") == PREFIX + "/accept"
+                    and message["type"] == "http.response.start"
+                    and message["status"] == 200
+                    and state.truncate_acceptance
+                ):
+                    truncate = True
+                    state.truncate_acceptance = False
+                if truncate and message["type"] == "http.response.body":
+                    state.truncated_responses += 1
+                    await send({"type": "http.response.body", "body": b"{", "more_body": True})
+                    raise ConnectionResetError("Injected fictional acknowledgement interruption")
+                await send(message)
+
+            await self.app(scope, receive, intercept)
+
     apps = {}
     for org in origins:
         app = FastAPI()
+        app.add_middleware(LostAcceptanceAcknowledgement)
         install_mock_membership_auth(
             app,
             enabled=True,
