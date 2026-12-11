@@ -7,19 +7,20 @@
       "scope": "Actual local Chromium/HTTPS/PostgreSQL with synthetic provider and operator MFA; interruption injected only in test ASGI transport after real commit",
       "scenario": "revoked-invitation",
       "passed": true,
-      "organization_id": "50758356-88c7-48dd-9361-ca981ca4d059",
-      "user_id": "b6d8d1e5-59f0-44a9-be82-c09e830a9249",
+      "organization_id": "2dcb57d7-a9d6-4e4e-ab50-94ca433e6e07",
+      "user_id": "e4e06f9a-beda-4b7f-a11b-1d3a6a8ea474",
       "checks": [
         "Owner revocation after ready state denies membership/identity/session; browser and direct replay cannot repeat exchange",
         "No external browser requests, script exceptions, token-bearing URLs or local/session storage",
         "Independent SQL and fresh session store confirm current authority, single redemption/audit, invalid old tokens and unchanged other-tenant recipient"
       ],
       "browser": "Chrome/159.0.8154.6",
-      "revocation_audit_id": "7a2ce41a-6a4a-4338-a974-357e133897fe",
+      "acceptance_http_requests": 2,
+      "revocation_audit_id": "c83dd9d0-3f9e-4d2c-9363-88f58d522040",
       "records": {
-        "review_id": "a52d0449-5ee6-4d22-9695-a81e682c9016",
-        "invitation_id": "7b3ad197-1448-4778-a790-bff7d8b25fb0",
-        "intent_id": "73225ee1-8edc-4259-b634-61c3ef88188f",
+        "review_id": "6003b205-5fdf-47d3-9d1b-2522c9a4d6d2",
+        "invitation_id": "c2c39de6-16d6-428d-a5a4-8d774d1cbc0c",
+        "intent_id": "e758ace6-10f6-47f1-a480-5850d5086b7a",
         "intent_status": "failed",
         "invitation_status": "revoked",
         "membership_version": null,
@@ -30,8 +31,8 @@
       "scope": "Actual local Chromium/HTTPS/PostgreSQL with synthetic provider and operator MFA; interruption injected only in test ASGI transport after real commit",
       "scenario": "suspended-member",
       "passed": true,
-      "organization_id": "933735d7-9c57-438b-8c87-11ad2a6a33a2",
-      "user_id": "8c39e278-d8ac-428e-9c39-33085c9c541e",
+      "organization_id": "eeb9d631-64b7-4add-b3f2-752039bef39c",
+      "user_id": "06284d1a-ce69-4af9-b543-585384cde62d",
       "checks": [
         "Suspension immediately denies the version-1 session; reactivation at version 3 does not resurrect it; fresh signed sign-in required and then logged out",
         "No external browser requests, script exceptions, token-bearing URLs or local/session storage",
@@ -39,13 +40,14 @@
       ],
       "browser": "Chrome/159.0.8154.6",
       "session_ids": [
-        "a21e4470-b98c-481f-9350-87f908589d0d",
-        "92eec883-2b05-4837-91e0-7701676247ba"
+        "074eec26-452c-4c1d-9d41-e8843278c0b0",
+        "1d877654-f0de-4508-a018-7fb037c7b1c2"
       ],
+      "acceptance_http_requests": 1,
       "records": {
-        "review_id": "134af657-bafc-4ea8-acf1-e06f6863f21c",
-        "invitation_id": "122d8924-9224-4375-974f-8479b64e7e9c",
-        "intent_id": "3214e406-bfd1-482f-90fd-50cb23a39fbb",
+        "review_id": "9f54fe86-4335-452b-a066-5ebb48468f8a",
+        "invitation_id": "61080630-e031-4546-bb80-0f0eccd74894",
+        "intent_id": "1c9d533d-7737-4514-aa95-9d084aec8734",
         "intent_status": "accepted",
         "invitation_status": "accepted",
         "membership_version": 3,
@@ -56,8 +58,8 @@
       "scope": "Actual local Chromium/HTTPS/PostgreSQL with synthetic provider and operator MFA; interruption injected only in test ASGI transport after real commit",
       "scenario": "interrupted-acceptance",
       "passed": true,
-      "organization_id": "22b7964d-4245-4e3a-a6a2-4af70cd8990d",
-      "user_id": "7bd11b47-15e8-47c8-8535-41b33189d73c",
+      "organization_id": "3d1d367a-31bd-414f-ab09-ff0136f2aa2c",
+      "user_id": "ad7a4bd4-1fcf-4172-af53-817ac01cb84d",
       "checks": [
         "Truncated HTTP success acknowledgement follows real commit; UI fails closed without retry/session, independent audit reconciliation finds one commit, and only fresh normal sign-in recovers access",
         "No external browser requests, script exceptions, token-bearing URLs or local/session storage",
@@ -65,17 +67,18 @@
       ],
       "browser": "Chrome/159.0.8154.6",
       "reconciliation": {
-        "intent_id": "b1ff8afa-35ce-4884-9f76-ed4ac19e8e67",
-        "redemption_audit_id": "4958c282-89b6-4eea-bd69-a692efa5fb1c",
+        "intent_id": "8421a202-2ef1-45ac-96ac-2850f04d8cba",
+        "redemption_audit_id": "abae032f-95ad-4919-a2f3-950f645b096a",
         "decision": "Committed accepted invitation; require fresh normal member sign-in, never repeat redemption"
       },
       "session_ids": [
-        "cd013427-8005-4efc-8533-ef17bce4a6f2"
+        "1a7774e2-37bd-4414-886b-081faafdcfc3"
       ],
+      "acceptance_http_requests": 1,
       "records": {
-        "review_id": "640021a4-9e93-4737-8c43-86d693104a4d",
-        "invitation_id": "a3a71378-0206-49eb-b552-e2050fef11f3",
-        "intent_id": "b1ff8afa-35ce-4884-9f76-ed4ac19e8e67",
+        "review_id": "035d3dea-6111-4429-8939-3a75567299ad",
+        "invitation_id": "b07776a5-a790-472f-ae80-01e3dc90ac44",
+        "intent_id": "8421a202-2ef1-45ac-96ac-2850f04d8cba",
         "intent_status": "accepted",
         "invitation_status": "accepted",
         "membership_version": 1,
@@ -103,6 +106,6 @@
     "failures": "0",
     "errors": "0",
     "skipped": "0",
-    "time": "14.993"
+    "time": "13.097"
   }
 }

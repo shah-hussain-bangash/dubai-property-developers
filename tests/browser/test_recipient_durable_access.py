@@ -283,6 +283,10 @@ def run_scenario(state, org, scenario, binary, root, output, loop):
             for url in browser.urls
         )
         assert browser.evaluate("localStorage.length===0 && sessionStorage.length===0")
+        accepted_requests = browser.urls.count(state.origins[org] + RECIPIENT + "/accept")
+        # Revocation deliberately includes one forced direct replay after the UI locks.
+        assert accepted_requests == (2 if scenario == "revoked-invitation" else 1)
+        result["acceptance_http_requests"] = accepted_requests
         result["checks"].append(
             "No external browser requests, script exceptions, token-bearing URLs or local/session storage"
         )

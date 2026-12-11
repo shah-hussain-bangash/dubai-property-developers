@@ -27,12 +27,18 @@
       "skipped": 0,
       "failed": 0,
       "warnings": 2,
-      "seconds": 14.99,
+      "seconds": 13.09,
       "new_cases": 3,
       "browser": "Chrome/159.0.8154.6",
       "named_case_guard": "Local XML matched all five exact expected case names without skips.",
       "provenance": "Actual Chromium/HTTPS/real disposable cached-image PostgreSQL migrated through 0014. Provider exchange is MockTransport with generated real RSA signatures; owner/platform MFA is a directly trusted synthetic fixture.",
-      "cleanup": "Wrapper reported all five cases passed and removed only its own labelled temporary database. Browser/server processes closed; existing containers and primary data preserved."
+      "cleanup": "Wrapper reported all five cases passed and removed only its own labelled temporary database. Browser/server processes closed; existing containers and primary data preserved.",
+      "acceptance_http_requests": {
+        "revoked-invitation": 2,
+        "suspended-member": 1,
+        "interrupted-acceptance": 1,
+        "note": "Revocation includes one deliberate direct replay; no extra UI requests in any case."
+      }
     },
     "full_backend_command": "python -m pytest --cov --cov-report=term --cov-report=xml:../durable-actions-dec5/portfolio-finish/m1o-access-coverage-dec11.xml --junitxml=../durable-actions-dec5/portfolio-finish/m1o-access-backend-dec11.xml",
     "full_backend": {
@@ -52,7 +58,16 @@
       "Mypy passed: 375 unchanged application source files",
       "PowerShell wrapper syntax passed",
       "Workflow YAML parsed; exact five-case XML guard verified locally. Exact actionlint/shellcheck results tracked in PR."
-    ]
+    ],
+    "initial_browser_run": {
+      "passed": 5,
+      "skipped": 0,
+      "failed": 0,
+      "warnings": 2,
+      "seconds": 14.99,
+      "scope": "Before adding explicit HTTP acceptance request-count assertions; application source unchanged."
+    },
+    "full_backend_scope": "Application source unchanged by subsequent request-count assertions in opt-in browser tests. Exact final revision runs the full suite again in CI."
   },
   "manual_checks": {
     "visual": "Inspected revoked-invitation, suspended-member and interrupted-acknowledgement screenshots. The member landing remains a labelled fixture shell, not customer dashboard acceptance.",

@@ -71,6 +71,10 @@ Screenshots: [revoked invitation](../verification/screenshots/recipient-durable-
 [uncertain acknowledgement](../verification/screenshots/recipient-durable-access-dec11/interrupted-unknown-outcome.png).
 Raw invitation/session tokens, OAuth codes and signing keys are excluded from these reports.
 
+Explicit browser network counts require one acceptance POST for suspension/interruption; the
+revocation case allows exactly two only because it deliberately forces one direct replay.
+Backend deduplication cannot mask an accidental UI retry.
+
 No application blocker was observed that required an authentication-policy fix. Current
 revocation, membership versions, explicit confirmation and uncertain-outcome behavior passed
 the real browser/database checks. Public activation, real provider/email/MFA, ingress/log policy,
