@@ -108,3 +108,7 @@ ingress abuse limits, cleanup/retention scheduling and callback-log redaction re
 The Google-only identity schema and privileged MFA restrictions remain. Existing recovery/fencing
 expected failures and Authlib JOSE deprecation are unchanged. No live provider calls, primary
 schema/data changes, merge or deployment occurred; credentials, sources and preview are preserved.
+
+Follow-up: [M1h mock key lifecycle and cutover guard](OIDC-MOCK-KEYS-AND-CUTOVER.md) binds explicit
+public-key refresh/expiry/invalidation to the callback verifier and rejects the reverse legacy
+installer order. The M1g evidence above remains historical; real sign-in remains disabled.

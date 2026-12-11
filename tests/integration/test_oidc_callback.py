@@ -15,7 +15,7 @@ from fastapi import FastAPI
 from apps.api.app.membership_application import PREFIX, install_mock_membership_auth
 from core.security.oidc_attempts import pkce_challenge
 from core.security.oidc_callback import MockOIDCCallbackFlow, MockOIDCCodeExchange, MockOIDCProvider
-from core.security.oidc_verification import OIDCIDTokenVerifier
+from core.security.oidc_key_registry import MockOIDCKeyRegistry, MockOIDCKeySource
 from database.models.organization_membership import OrganizationMembership as Member
 from database.repositories.membership_sessions import MembershipSessions, sessions
 from database.repositories.oidc_attempts import attempts
@@ -63,6 +63,9 @@ async def callback_db_case(attempt_case):
         origins=origins,
         providers=providers,
         member_sessions=member_sessions,
+        key_calls=[],
+        signer=private,
+        jwk=jwk,
     )
 
     def transport(org, request):
@@ -85,21 +88,27 @@ async def callback_db_case(attempt_case):
             "auth_time": int(now.timestamp()),
             "nonce": auth["nonce"][0],
         }
-        token = sign(private, jwk, claims)
+        token = sign(state.signer, state.jwk, claims)
         if state.failure == "bad_signature":
             token = token[:-10] + "A" * 10
         return httpx.Response(200, json={"id_token": token})
 
-    def verifier(org, consumer):
-        return OIDCIDTokenVerifier(
-            issuer=providers[org].issuer,
-            client_id=providers[org].client_id,
-            jwks={"keys": [jwk]},
-            keys_fetched_at=c.e.c.clock[0],
-            keys_expires_at=c.e.c.clock[0] + timedelta(minutes=30),
-            nonce_consumer=consumer,
-            clock=lambda: c.e.c.clock[0],
-        )
+    def key_transport(request):
+        state.key_calls.append(request)
+        assert request.method == "GET"
+        return httpx.Response(200, json={"keys": [state.jwk]})
+
+    registry = MockOIDCKeyRegistry(
+        {
+            org: MockOIDCKeySource(provider, "https://mock.example.com/keys/" + org.hex)
+            for org, provider in providers.items()
+        },
+        transport=httpx.MockTransport(key_transport),
+        clock=lambda: c.e.c.clock[0],
+    )
+    for org in c.orgs:
+        await registry.refresh(org, expected_generation=0)
+    state.registry = registry
 
     exchanges = {}
     for org in c.orgs:
@@ -113,7 +122,7 @@ async def callback_db_case(attempt_case):
         attempts=attempt_store,
         sessions=member_sessions,
         exchanges=exchanges,
-        verifier_factory=verifier,
+        verifier_factory=registry.bind(providers),
         clock=lambda: c.e.c.clock[0],
     )
     clients = {}
@@ -231,3 +240,60 @@ async def test_mock_http_wrong_issuer_or_browser_does_not_claim_durable_attempt(
             .one()
         )
         assert row["status"] == "pending" and row["pkce_ciphertext"] is not None
+
+
+async def test_rotated_signing_key_requires_explicit_refresh_before_new_durable_session(
+    callback_db_case,
+):
+    d, org = callback_db_case, callback_db_case.c.orgs[0]
+    first = await begin(d, org)
+    assert (await d.clients[org].get(PREFIX + "/callback", params=first)).status_code == 303
+    original = d.clients[org].cookies.get("__Host-dpd_member_" + org.hex)
+    d.signer, d.jwk = signing_key("fictional-rotated-key")
+    second = await begin(d, org)
+    response = await d.clients[org].get(PREFIX + "/callback", params=second)
+    assert response.status_code == 401 and "set-cookie" not in response.headers
+    assert len(d.key_calls) == 2  # Unknown kid cannot trigger a key request.
+    assert (await d.member_sessions.verify(original)).membership.organization_id == org
+    async with d.c.e.c.factory() as session:
+        assert (
+            await session.scalar(
+                sa.select(sa.func.count())
+                .select_from(sessions)
+                .where(sessions.c.organization_id == org)
+            )
+            == 1
+        )
+    await d.registry.refresh(org, expected_generation=d.registry.status(org).generation)
+    third = await begin(d, org)
+    assert (await d.clients[org].get(PREFIX + "/callback", params=third)).status_code == 303
+    current = d.clients[org].cookies.get("__Host-dpd_member_" + org.hex)
+    assert current != original
+    assert (await d.member_sessions.verify(current)).membership.user_id == d.c.e.reviews[0].user_id
+    assert len(d.key_calls) == 3
+
+
+async def test_invalidating_one_organizations_keys_keeps_other_owned_callback_available(
+    callback_db_case,
+):
+    d = callback_db_case
+    one, two = d.c.orgs
+    d.registry.invalidate(one)
+    for org, expected in ((one, 401), (two, 303)):
+        params = await begin(d, org)
+        assert (
+            await d.clients[org].get(PREFIX + "/callback", params=params)
+        ).status_code == expected
+    assert len(d.key_calls) == 2
+    async with d.c.e.c.factory() as session:
+        rows = (
+            (
+                await session.execute(
+                    sa.select(sessions).where(sessions.c.organization_id.in_(d.c.orgs))
+                )
+            )
+            .mappings()
+            .all()
+        )
+        assert len(rows) == 1 and rows[0]["organization_id"] == two
+        assert rows[0]["user_id"] == d.c.e.reviews[1].user_id

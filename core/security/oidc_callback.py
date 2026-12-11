@@ -6,13 +6,12 @@ Explicit opt-in API mounting is separate. Enrollment is never automatic.
 from __future__ import annotations
 
 import asyncio
-import json
 import logging
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from types import MappingProxyType
-from typing import Any, Protocol
+from typing import Protocol
 from urllib.parse import quote_plus, urlencode, urlsplit
 from uuid import UUID
 
@@ -21,6 +20,7 @@ import httpx
 from core.exceptions.errors import AuthenticationError
 from core.security.membership_sessions import IssuedMembershipSession, VerifiedOrganizationIdentity
 from core.security.oidc_attempts import ClaimedOIDCAttempt, OIDCProviderConfig, StartedOIDCAttempt
+from core.security.oidc_mock_http import read_mock_oidc_json
 from core.security.oidc_verification import NonceConsumer, OIDCIDTokenVerifier, nonce_digest
 from core.security.organization_membership import valid_id
 from core.security.organization_setup import aware
@@ -67,19 +67,6 @@ class MockOIDCProvider:
             or any(ord(c) < 32 or ord(c) == 127 for c in self.client_secret)
         ):
             raise ValueError("Private client secret required")
-
-
-def _unique_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
-    result = {}
-    for key, value in pairs:
-        if key in result:
-            raise ValueError("Duplicate token response member")
-        result[key] = value
-    return result
-
-
-def _invalid_number(value: str) -> None:
-    raise ValueError("Non-finite token response")
 
 
 class MockOIDCCodeExchange:
@@ -129,24 +116,7 @@ class MockOIDCCodeExchange:
                     headers={"Accept": "application/json", "Accept-Encoding": "identity"},
                 ) as response,
             ):
-                if (
-                    response.status_code != 200
-                    or response.headers.get("content-type", "").split(";", 1)[0].strip().lower()
-                    != "application/json"
-                    or response.headers.get("content-encoding", "identity").lower() != "identity"
-                ):
-                    raise ValueError("Token endpoint refused")
-                length = response.headers.get("content-length")
-                if length is not None and not 0 <= int(length) <= 32768:
-                    raise ValueError("Oversized token response")
-                raw = bytearray()
-                async for chunk in response.aiter_bytes(4096):
-                    raw.extend(chunk)
-                    if len(raw) > 32768:
-                        raise ValueError("Oversized token response")
-            body = json.loads(
-                bytes(raw), object_pairs_hook=_unique_object, parse_constant=_invalid_number
-            )
+                body = await read_mock_oidc_json(response)
             if (
                 not isinstance(body, dict)
                 or "error" in body

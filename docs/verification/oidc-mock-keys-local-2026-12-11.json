@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-11",
+  "baseline_revision": "6779300ec887980c5d979e0c6cbfe0012c3c8cc8",
+  "scope": "M1h mock-only public-key refresh/expiry/invalidation, callback composition, and symmetric legacy/membership installer exclusion; no authentication activation",
+  "implemented": [
+    "Immutable per-organization provider/key source configuration and exact full callback-provider binding; no token-selected key endpoint, automatic unknown-kid refresh or enrollment.",
+    "Explicit single-fetch mock JWKS refresh with expected-generation checks, five-second deadline and no redirects/retries/proxies. No real transport accepted.",
+    "Generation fencing prevents late refresh resurrection; failure/cancellation clears prior authority and frees the in-flight reservation. UTC plus monotonic TTL begins before fetching.",
+    "Public-only narrow JWKS schema validated by existing RS256 verifier; immutable serialized snapshots, private metadata refusal and fixed redacted errors. Shared bounded 32 KiB JSON reader preserves prior callback contract.",
+    "Constructed verifiers guard current generation/expiry before and after durable nonce consumption; interrupted consumption cannot return identity proof.",
+    "Legacy installer now rejects membership marker/reserved routes before mutation, complementing existing membership-first rejection of legacy routes. Both orders are regression-tested."
+  ],
+  "local_automated": {
+    "python": "3.14.8",
+    "focused_command": "python -m pytest tests/unit/test_oidc_key_registry.py tests/unit/test_auth_mode_cutover.py tests/unit/test_browser_application.py tests/test_oidc_callback.py tests/integration/test_oidc_callback.py -q --junitxml=../durable-actions-dec5/portfolio-finish/m1h-keys-focused-dec11.xml",
+    "focused": {
+      "passed": 104,
+      "passing_subtests": 9,
+      "skipped": 7,
+      "failed": 0,
+      "warnings": 3,
+      "seconds": 3.95,
+      "new_key_registry_cases": 38,
+      "new_composition_cases": 4
+    },
+    "full_backend_command": "python -m pytest --cov --cov-report=term --cov-report=xml:../durable-actions-dec5/portfolio-finish/m1h-keys-coverage-dec11.xml --junitxml=../durable-actions-dec5/portfolio-finish/m1h-keys-backend-dec11.xml",
+    "full_backend": {
+      "passed": 3268,
+      "skipped": 298,
+      "expected_failures": 4,
+      "failed": 0,
+      "warnings": 7,
+      "seconds": 255.98,
+      "line_coverage_percent": 83.55,
+      "covered_lines": 11236,
+      "valid_lines": 13449
+    },
+    "static_checks": [
+      "python -m ruff check .: passed",
+      "python -m ruff format --check .: passed, 818 files",
+      "python -m mypy agents core tools integrations schemas database knowledge workflows apps/api apps/worker: passed, 366 source files"
+    ],
+    "fixture_preflight": "pytest tests/integration/test_oidc_callback.py --fixtures-per-test -q lists attempt_case, enrollment_case and setup_case for all seven cases; no database execution.",
+    "warnings": "Authlib JOSE/HTTPX and Starlette TestClient deprecations remain visible; the full suite reports seven warnings. No suppression added."
+  },
+  "database_acceptance": {
+    "local": "Seven callback cases skipped because disposable PostgreSQL is unavailable locally; part of 298 full-suite skips, not passes.",
+    "ci": "Existing disposable PostgreSQL/Redis jobs on Python 3.12 and 3.15 run the integration directory and reject unexpected skips. Exact publication revision, job IDs and observed outcomes are recorded in PR #87 after execution.",
+    "cases": [
+      "Five existing HTTP callback cases now preload and bind the actual mock key registry: two-organization durable owned sessions, timeout, bad signature, unlinked subject, and wrong issuer/missing cookie.",
+      "New: unknown rotated key cannot fetch or issue another durable session automatically; explicit refresh admits the new key, retains correct ownership and preserves the prior app session.",
+      "New: invalidating one organization's key snapshot blocks its callback while the other organization issues its own correctly owned durable session."
+    ]
+  },
+  "manual_checks": {
+    "source_review": "Reviewed exact provider binding, shared parser compatibility, generation/deadline boundaries, cancellation cleanup, nonce guards and both installer orders; no runtime mounting.",
+    "browser": "Not run. TestClient/ASGI response assertions do not establish actual browser acceptance.",
+    "providers_and_recovery": "Not run. No real provider, secret custody, privileged MFA, restore/key recovery, cluster-wide invalidation or deployment acceptance."
+  },
+  "planned_tests": [
+    "Protected membership-session request reader, CSRF, logout and current membership-version authorization across requests/jobs.",
+    "Approved provider discovery/JWKS/rotation interoperability and real privileged MFA, platform enrollment/recovery, full legacy cutover/browser/ingress acceptance.",
+    "Durable multi-instance policy/session revocation including in-progress issuance; key/secret custody, backup/key recovery and operational refresh/retention scheduling."
+  ],
+  "limitations": [
+    "Registry is a volatile single-event-loop mock verification cache, not a durable cluster-wide revocation authority. Restart requires explicit preload; no runtime/readiness/scheduler is enabled.",
+    "Invalidation does not revoke existing app sessions or proof already returned; incident response must separately gate issuance/requests/jobs and revoke affected durable sessions across instances.",
+    "Narrow public RSA key profile and manual refresh deliberately do not claim real-provider interoperability. Google-only identity/enrollment and privileged MFA restrictions remain.",
+    "Four known local recovery/fencing xfails and one database publication-gap xfail remain release gates. No complete commercial browser/customer journey accepted."
+  ],
+  "next_deliverable": "Protected membership-session requests, CSRF and logout using these staged contracts; approved provider/MFA and actual legacy cutover remain pending.",
+  "preservation": "No primary schema/data migration, external network/provider call, paid provisioning, live message/payment, merge or deployment. Credentials, knowledge sources, preview and unrelated work preserved.",
+  "pull_request": "https://github.com/shah-hussain-bangash/dubai-property-developers/pull/87",
+  "pr_merged": false,
+  "deployed": false,
+  "commercial_accepted": false,
+  "references": [
+    "https://openid.net/specs/openid-connect-core-1_0.html#RotateSigKeys",
+    "https://www.python-httpx.org/advanced/transports/"
+  ]
+}
