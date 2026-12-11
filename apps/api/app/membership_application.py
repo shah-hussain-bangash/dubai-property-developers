@@ -5,17 +5,20 @@ from __future__ import annotations
 import asyncio
 import math
 import secrets
-from collections.abc import Callable, Coroutine, Mapping
+from collections.abc import Callable, Mapping
 from datetime import UTC, datetime
 from types import MappingProxyType
-from typing import Any
 from urllib.parse import urlsplit
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request, Response
 from fastapi.responses import JSONResponse, RedirectResponse
-from fastapi.routing import APIRoute
 
+from apps.api.app.dependencies.membership_browser import (
+    MembershipBrowserSessions,
+    create_mock_membership_transport,
+)
+from apps.api.app.membership_http import PrivateMockAuthRoute
 from core.security.account_contracts import Dependency
 from core.security.oidc_callback import MockOIDCCallbackFlow, trusted_endpoint
 from core.security.oidc_verification import nonce_digest
@@ -23,38 +26,6 @@ from core.security.organization_membership import valid_id
 from core.security.organization_setup import aware
 
 PREFIX = "/api/v1/membership-auth"
-
-
-def _private(response: Response) -> Response:
-    response.headers.update(
-        {
-            "Cache-Control": "no-store",
-            "Pragma": "no-cache",
-            "Referrer-Policy": "no-referrer",
-            "X-DPD-Auth-Mode": "mock",
-        }
-    )
-    return response
-
-
-class PrivateMockAuthRoute(APIRoute):
-    def get_route_handler(self) -> Callable[[Request], Coroutine[Any, Any, Response]]:
-        original = super().get_route_handler()
-
-        async def handle(request: Request) -> Response:
-            try:
-                response = await original(request)
-            except HTTPException as error:
-                response = JSONResponse(
-                    {"detail": "Mock membership sign-in unavailable"}, status_code=error.status_code
-                )
-            except Exception:
-                response = JSONResponse(
-                    {"detail": "Mock membership sign-in unavailable"}, status_code=401
-                )
-            return _private(response)
-
-        return handle
 
 
 def install_mock_membership_auth(
@@ -67,6 +38,9 @@ def install_mock_membership_auth(
     get_organization: Dependency | None = None,
     rate_guard: Dependency | None = None,
     post_login_path: str = "/",
+    session_routes_enabled: bool = False,
+    sessions: MembershipBrowserSessions | None = None,
+    csrf_secret: bytes | None = None,
     clock: Callable[[], datetime] | None = None,
 ) -> bool:
     if type(enabled) is not bool:
@@ -117,6 +91,22 @@ def install_mock_membership_auth(
         origins[org] = origin
     if not origins or set(origins) != set(flow.exchanges):
         raise ValueError("Every mock organization requires an exact origin")
+    if type(session_routes_enabled) is not bool:
+        raise ValueError("Explicit membership session setting required")
+    transport = None
+    if session_routes_enabled:
+        if sessions is None or csrf_secret is None or flow.session_issuer is not sessions:
+            raise ValueError("Use the callback issuer for membership session services")
+        transport = create_mock_membership_transport(
+            sessions=sessions,
+            trusted_origins=origins,
+            csrf_secret=csrf_secret,
+            get_organization=get_organization,
+            rate_guard=rate_guard,
+            clock=clock,
+        )
+    elif sessions is not None or csrf_secret is not None:
+        raise ValueError("Session services require explicit transport opt-in")
     allowed = MappingProxyType(origins)
     now = clock or (lambda: datetime.now(UTC))
     router = APIRouter(
@@ -206,6 +196,10 @@ def install_mock_membership_auth(
         )
         return response
 
+    if transport is not None:
+        router.include_router(transport["router"])
     app.include_router(router)
+    if transport is not None:
+        app.state.membership_mock_session_transport = transport
     app.state.membership_mock_auth_installed = True
     return True

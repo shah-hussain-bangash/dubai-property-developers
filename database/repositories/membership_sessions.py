@@ -214,12 +214,17 @@ class MembershipSessions:
             self._audit(session, row, "membership.session.issued")
         return IssuedMembershipSession(row["id"], row["expires_at"], token)
 
-    async def verify(self, token: str) -> AuthenticatedMembershipSession:
+    async def verify(
+        self, token: str, *, organization_id: UUID | None = None
+    ) -> AuthenticatedMembershipSession:
+        if organization_id is not None:
+            valid_id(organization_id)
         hashed = digest(token)
         async with self._factory() as session, session.begin():
-            org = await session.scalar(
-                sa.select(sessions.c.organization_id).where(sessions.c.token_digest == hashed)
-            )
+            lookup = sa.select(sessions.c.organization_id).where(sessions.c.token_digest == hashed)
+            if organization_id is not None:
+                lookup = lookup.where(sessions.c.organization_id == organization_id)
+            org = await session.scalar(lookup)
             if org is None:
                 raise AuthenticationError("Membership session unavailable")
             await self._organization(session, org, read=True)
@@ -235,7 +240,11 @@ class MembershipSessions:
                         ),
                     )
                 )
-                .where(sessions.c.token_digest == hashed, sessions.c.revoked_at.is_(None))
+                .where(
+                    sessions.c.token_digest == hashed,
+                    sessions.c.organization_id == org,
+                    sessions.c.revoked_at.is_(None),
+                )
                 .with_for_update(read=True)
             )
             row = (await session.execute(query)).mappings().first()
@@ -265,12 +274,15 @@ class MembershipSessions:
             )
         return result
 
-    async def revoke(self, token: str) -> bool:
+    async def revoke(self, token: str, *, organization_id: UUID | None = None) -> bool:
+        if organization_id is not None:
+            valid_id(organization_id)
         hashed = digest(token)
         async with self._factory() as session, session.begin():
-            org = await session.scalar(
-                sa.select(sessions.c.organization_id).where(sessions.c.token_digest == hashed)
-            )
+            lookup = sa.select(sessions.c.organization_id).where(sessions.c.token_digest == hashed)
+            if organization_id is not None:
+                lookup = lookup.where(sessions.c.organization_id == organization_id)
+            org = await session.scalar(lookup)
             if org is None:
                 return False
             await self._organization(session, org, active=False)
@@ -278,7 +290,11 @@ class MembershipSessions:
                 (
                     await session.execute(
                         sa.update(sessions)
-                        .where(sessions.c.token_digest == hashed, sessions.c.revoked_at.is_(None))
+                        .where(
+                            sessions.c.token_digest == hashed,
+                            sessions.c.organization_id == org,
+                            sessions.c.revoked_at.is_(None),
+                        )
                         .values(revoked_at=sa.func.greatest(self._now(), sessions.c.issued_at))
                         .returning(sessions)
                     )

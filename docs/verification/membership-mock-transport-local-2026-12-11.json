@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-11",
+  "baseline_revision": "d329f2acbdca96428bec1524a737617f604c4a09",
+  "scope": "M1i opt-in development/test mock membership-session request boundary, CSRF and scoped durable logout; not mounted in the running application",
+  "implemented": [
+    "Session routes are separately opt-in and require the exact callback issuer/service instance, trusted organization/origin mapping, rate guard and dedicated externally supplied 32-64 byte CSRF secret. No default secret, new store or legacy-role conversion.",
+    "Per-request scoped canonical host-cookie transport rejects duplicate/ambiguous cookies, bearer headers, known legacy cookies, cross-site Origin/Fetch Metadata and untrusted organization/host context.",
+    "Current durable verify derives membership actor and me response; organization/user/version cannot be chosen by request body. Business permission checks remain transaction responsibilities.",
+    "Session/origin/organization-bound domain-separated HMAC CSRF header protects unsafe requests; explicit same-origin checks, constant-time comparison and duplicate-header rejection.",
+    "Scoped idempotent logout is available with cached valid CSRF after business authority expires/is suspended. A completed durable acknowledgment precedes deletion of only that organization's membership/binding cookies; failures preserve cookies and remain safely retryable.",
+    "Repository verify/revoke accept an optional expected organization; HTTP always supplies it, and token lookup/read/update are scoped. Privacy response handling is shared by callback and session routes."
+  ],
+  "local_automated": {
+    "python": "3.14.8",
+    "focused_command": "python -m pytest tests/unit/test_membership_browser.py tests/test_oidc_callback.py tests/unit/test_auth_mode_cutover.py tests/unit/test_membership_sessions.py tests/integration/test_oidc_callback.py -q --junitxml=../durable-actions-dec5/portfolio-finish/m1i-session-focused-dec11.xml",
+    "focused": {
+      "passed": 127,
+      "skipped": 13,
+      "failed": 0,
+      "warnings": 3,
+      "seconds": 4.82,
+      "new_transport_cases": 42
+    },
+    "full_backend_command": "python -m pytest --cov --cov-report=term --cov-report=xml:../durable-actions-dec5/portfolio-finish/m1i-session-coverage-dec11.xml --junitxml=../durable-actions-dec5/portfolio-finish/m1i-session-backend-dec11.xml",
+    "full_backend": {
+      "passed": 3310,
+      "skipped": 304,
+      "expected_failures": 4,
+      "failed": 0,
+      "warnings": 7,
+      "seconds": 233.5,
+      "line_coverage_percent": 83.66,
+      "covered_lines": 11393,
+      "valid_lines": 13619
+    },
+    "static_checks": [
+      "python -m ruff check .: passed",
+      "python -m ruff format --check .: passed, 822 files",
+      "python -m mypy agents core tools integrations schemas database knowledge workflows apps/api apps/worker: passed, 368 source files"
+    ],
+    "fixture_preflight": "pytest tests/integration/test_oidc_callback.py --fixtures-per-test -q registers setup_case, enrollment_case and attempt_case for all thirteen cases; no database execution.",
+    "warnings": "Seven full-suite warnings remain visible, including Authlib JOSE/HTTPX and Starlette TestClient deprecations. No suppression added."
+  },
+  "database_acceptance": {
+    "local": "All thirteen callback/session cases skipped without disposable PostgreSQL; included in 304 full-suite skips, not passes.",
+    "ci": "Existing disposable PostgreSQL/Redis jobs on Python 3.12 and 3.15 run all thirteen and reject unexpected skips. Actual final publication revision/job IDs/results are recorded in PR #87 after execution.",
+    "new_cases": [
+      "Two owned organizations: callback through current-member read, CSRF, synthetic protected actor and idempotent durable logout; one revocation audit per organization.",
+      "Wrong-organization token cannot obtain me/CSRF or revoke the other tenant; original session remains valid.",
+      "Version change denies current-member requests while scoped logout remains available.",
+      "Membership suspension denies current-member requests while scoped logout remains available.",
+      "Inactive organization denies current-member requests while scoped logout remains available.",
+      "Session expiry denies current-member requests while scoped logout remains available."
+    ]
+  },
+  "manual_checks": {
+    "source_review": "Reviewed service identity pin, HMAC/namespace binding, ambiguity handling, current DTO checks, scoped SQL and acknowledgment-before-cookie-deletion.",
+    "browser": "Not run. ASGI/TestClient do not prove real cookie enforcement, frontend sign-in or complete customer journey.",
+    "external": "No approved provider/MFA, ingress/logging, independent restore/key recovery or deployment acceptance run."
+  },
+  "planned_tests": [
+    "Role/version/resource authorization inside membership-scoped business and invitation/onboarding commands; current actor alone is not write permission.",
+    "Frontend integration, actual browser cookies/CSRF/CORS, trusted ingress and real provider/MFA acceptance.",
+    "Legacy/shared-identity/session cutover, platform enrollment/recovery, job authority, cluster-wide issuance/revocation and operational secret recovery."
+  ],
+  "remaining_gates": [
+    "Session routes remain disabled by default and unmounted in main. No production identity or business APIs have been enabled.",
+    "Four known local recovery/fencing xfails and the existing database publication-gap xfail remain release gates.",
+    "Google-only identity/enrollment and privileged MFA restrictions, real provider/browser acceptance and full two-organization commercial journey remain pending."
+  ],
+  "next_deliverable": "Membership-scoped business permissions and invitation/onboarding request contracts through these dependencies, followed by approved provider/MFA and actual legacy/request/job cutover.",
+  "preservation": "No schema migration, primary-data change, live provider/network call/message/payment, paid provisioning, merge or deployment; credentials, knowledge, preview and unrelated work preserved.",
+  "pull_request": "https://github.com/shah-hussain-bangash/dubai-property-developers/pull/87",
+  "pr_merged": false,
+  "deployed": false,
+  "commercial_accepted": false,
+  "references": [
+    "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html"
+  ]
+}

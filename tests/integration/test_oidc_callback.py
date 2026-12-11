@@ -1,6 +1,7 @@
 """Mock HTTP callback → real durable attempts/session in disposable PostgreSQL."""
 
 import os
+import secrets
 from dataclasses import replace
 from datetime import timedelta
 from types import SimpleNamespace
@@ -10,12 +11,17 @@ from uuid import uuid4
 import httpx
 import pytest
 import sqlalchemy as sa
-from fastapi import FastAPI
+from fastapi import APIRouter, Depends, FastAPI
 
 from apps.api.app.membership_application import PREFIX, install_mock_membership_auth
+from apps.api.app.membership_http import PrivateMockAuthRoute
+from core.exceptions.errors import AuthenticationError
 from core.security.oidc_attempts import pkce_challenge
 from core.security.oidc_callback import MockOIDCCallbackFlow, MockOIDCCodeExchange, MockOIDCProvider
 from core.security.oidc_key_registry import MockOIDCKeyRegistry, MockOIDCKeySource
+from core.security.organization_membership import MembershipActor
+from database.models.governance import AuditLog
+from database.models.identity import Organization
 from database.models.organization_membership import OrganizationMembership as Member
 from database.repositories.membership_sessions import MembershipSessions, sessions
 from database.repositories.oidc_attempts import attempts
@@ -126,6 +132,7 @@ async def callback_db_case(attempt_case):
         clock=lambda: c.e.c.clock[0],
     )
     clients = {}
+    csrf_secret = secrets.token_bytes(32)
     for org in c.orgs:
         app = FastAPI()
         install_mock_membership_auth(
@@ -137,7 +144,22 @@ async def callback_db_case(attempt_case):
             get_organization=lambda org=org: org,
             rate_guard=lambda: None,
             clock=lambda: c.e.c.clock[0],
+            session_routes_enabled=True,
+            sessions=member_sessions,
+            csrf_secret=csrf_secret,
         )
+        browser_transport = app.state.membership_mock_session_transport
+        protected_router = APIRouter(route_class=PrivateMockAuthRoute)
+
+        @protected_router.post("/protected-test")
+        async def protected(actor: MembershipActor = Depends(browser_transport["get_actor"])):
+            return {
+                "organization_id": str(actor.organization_id),
+                "user_id": str(actor.user_id),
+                "version": actor.membership_version,
+            }
+
+        app.include_router(protected_router)
         clients[org] = httpx.AsyncClient(
             transport=httpx.ASGITransport(app=app), base_url=origins[org], follow_redirects=False
         )
@@ -297,3 +319,110 @@ async def test_invalidating_one_organizations_keys_keeps_other_owned_callback_av
         )
         assert len(rows) == 1 and rows[0]["organization_id"] == two
         assert rows[0]["user_id"] == d.c.e.reviews[1].user_id
+
+
+async def session_login(d, org):
+    params = await begin(d, org)
+    assert (await d.clients[org].get(PREFIX + "/callback", params=params)).status_code == 303
+    csrf = await d.clients[org].get(PREFIX + "/session/csrf")
+    assert csrf.status_code == 200
+    return d.clients[org].cookies.get("__Host-dpd_member_" + org.hex), csrf.json()["csrf_token"]
+
+
+async def test_http_current_membership_scoped_actor_csrf_and_idempotent_durable_logout(
+    callback_db_case,
+):
+    d = callback_db_case
+    credentials = {org: await session_login(d, org) for org in d.c.orgs}
+    for org, review in zip(d.c.orgs, d.c.e.reviews, strict=True):
+        client = d.clients[org]
+        token, csrf = credentials[org]
+        me = await client.get(PREFIX + "/session/me")
+        assert me.status_code == 200 and me.json()["user_id"] == str(review.user_id)
+        assert token not in me.text and me.headers["cache-control"] == "no-store"
+        assert (
+            await client.post("/protected-test", headers={"Origin": d.origins[org]})
+        ).status_code == 403
+        headers = {"Origin": d.origins[org], "X-CSRF-Token": csrf}
+        actor = await client.post(
+            "/protected-test", headers=headers, json={"user_id": "untrusted", "role": "owner"}
+        )
+        assert actor.status_code == 200 and actor.json() == {
+            "organization_id": str(org),
+            "user_id": str(review.user_id),
+            "version": 1,
+        }
+        for _ in range(2):
+            client.cookies.clear()
+            client.cookies.set("__Host-dpd_member_" + org.hex, token)
+            response = await client.post(PREFIX + "/session/logout", headers=headers)
+            assert response.status_code == 204
+        with pytest.raises(AuthenticationError):
+            await d.member_sessions.verify(token, organization_id=org)
+        assert (await client.get(PREFIX + "/session/me")).status_code == 401
+    async with d.c.e.c.factory() as session:
+        events = (
+            await session.scalars(
+                sa.select(AuditLog).where(
+                    AuditLog.organization_id.in_(d.c.orgs),
+                    AuditLog.action == "membership.session.revoked",
+                )
+            )
+        ).all()
+        assert len(events) == 2 and {event.organization_id for event in events} == set(d.c.orgs)
+
+
+async def test_wrong_organization_cannot_read_csrf_or_revoke_other_tenants_token(callback_db_case):
+    d = callback_db_case
+    one, two = d.c.orgs
+    token, csrf = await session_login(d, one)
+    d.clients[two].cookies.set("__Host-dpd_member_" + two.hex, token)
+    assert (await d.clients[two].get(PREFIX + "/session/csrf")).status_code == 401
+    assert (await d.clients[two].get(PREFIX + "/session/me")).status_code == 401
+    response = await d.clients[two].post(
+        PREFIX + "/session/logout", headers={"Origin": d.origins[two], "X-CSRF-Token": csrf}
+    )
+    assert response.status_code == 403
+    with pytest.raises(AuthenticationError):
+        await d.member_sessions.verify(token, organization_id=two)
+    assert await d.member_sessions.revoke(token, organization_id=two) is False
+    assert (
+        await d.member_sessions.verify(token, organization_id=one)
+    ).membership.organization_id == one
+
+
+@pytest.mark.parametrize("change", ["version", "suspension", "organization", "expiry"])
+async def test_current_database_authority_is_rechecked_but_logout_stays_available(
+    callback_db_case, change
+):
+    d, org = callback_db_case, callback_db_case.c.orgs[0]
+    _token, csrf = await session_login(d, org)
+    async with d.c.e.c.factory() as session, session.begin():
+        if change == "version":
+            await session.execute(
+                sa.update(Member).where(Member.organization_id == org).values(version=2)
+            )
+        elif change == "suspension":
+            await session.execute(
+                sa.update(Member)
+                .where(Member.organization_id == org)
+                .values(status="suspended", version=2)
+            )
+        elif change == "organization":
+            await session.execute(
+                sa.update(Organization).where(Organization.id == org).values(is_active=False)
+            )
+    if change == "expiry":
+        d.c.e.c.clock[0] += timedelta(hours=1)
+    assert (await d.clients[org].get(PREFIX + "/session/me")).status_code == 401
+    response = await d.clients[org].post(
+        PREFIX + "/session/logout", headers={"Origin": d.origins[org], "X-CSRF-Token": csrf}
+    )
+    assert response.status_code == 204
+    async with d.c.e.c.factory() as session:
+        row = (
+            (await session.execute(sa.select(sessions).where(sessions.c.organization_id == org)))
+            .mappings()
+            .one()
+        )
+        assert row["revoked_at"] is not None

@@ -183,6 +183,10 @@ class MockOIDCCallbackFlow:
         self._verifier_factory = verifier_factory
         self._clock = clock or (lambda: datetime.now(UTC))
 
+    @property
+    def session_issuer(self) -> CallbackSessionIssuer:
+        return self._sessions
+
     async def start(self, organization_id: UUID, browser_binding: str) -> str:
         valid_id(organization_id)
         exchange = self.exchanges.get(organization_id)

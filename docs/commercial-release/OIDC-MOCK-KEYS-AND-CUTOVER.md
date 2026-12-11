@@ -109,3 +109,7 @@ and dependency/resource warnings remain visible; no warning suppression or test 
 Next: protected membership-session requests, CSRF and logout using these staged contracts, followed
 by approved provider/MFA and actual legacy cutover acceptance. No merge, deployment, live provider
 call, message/payment or primary migration occurred.
+
+Follow-up: [M1i opt-in mock membership transport](MEMBERSHIP-MOCK-TRANSPORT.md) now composes scoped
+current-session reads, CSRF and durable logout with the callback service. The M1h results above remain
+historical; business permissions, actual provider/browser acceptance and legacy cutover remain pending.
