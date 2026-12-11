@@ -108,6 +108,32 @@ jobs:
           DATABASE_URL: postgresql+asyncpg://dubai_ai:dubai_ai_ci@localhost:5432/dubai_ai_test
       - name: Integration tests
         run: python -m pytest tests/integration --junitxml=integration-results.xml
+      - name: Durable recipient browser journeys
+        if: matrix.python == '3.12'
+        env:
+          RUN_RECIPIENT_DB_BROWSER_TESTS: "1"
+          RECIPIENT_BROWSER_DISPOSABLE_DB: "1"
+          RECIPIENT_BROWSER_OUTPUT: recipient-browser-evidence
+        run: |
+          RECIPIENT_BROWSER_EXECUTABLE="$(command -v google-chrome)"
+          export RECIPIENT_BROWSER_EXECUTABLE
+          python -m pytest tests/browser/test_recipient_durable_browser.py -q --junitxml=recipient-browser-results.xml
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          root = ET.parse("recipient-browser-results.xml")
+          cases = root.findall(".//testcase")
+          assert len(cases) == 2 and not root.findall(".//skipped"), "Both durable browser journeys must execute"
+          PY
+      - name: Upload durable browser evidence
+        if: always() && matrix.python == '3.12'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: recipient-durable-browser
+          path: |
+            recipient-browser-results.xml
+            recipient-browser-evidence
+          retention-days: 7
+          if-no-files-found: ignore
       - name: Summarize test results
         if: always()
         run: python scripts/maintenance/summarize_test_report.py integration-results.xml --label "Database integration (Python ${{ matrix.python }})"

@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-11",
+  "baseline_revision": "36c605f1eeb3e684189f221dc09767479321d401",
+  "scope": "Local actual Chromium and HTTPS connected to real disposable PostgreSQL. Identity provider tokens/exchanges and platform MFA remain synthetic. Test-only member landing shell reads protected real member API.",
+  "journeys": [
+    {
+      "scope": "Actual local Chromium + HTTPS + real PostgreSQL recipient redemption and fresh member session; mocked identity provider and direct synthetic operator MFA",
+      "passed": true,
+      "browser": "Chrome/159.0.8154.6",
+      "organization_id": "e262dd13-d576-4a94-b341-c2f17c314c27",
+      "user_id": "ee71ab9f-a035-4983-83b8-8228a91e017b",
+      "checks": [
+        "Durable ready intent: callback grants no access; recipient state refused by normal profile; member read denied before fresh sign-in",
+        "Explicit double-submit: one real signed recipient exchange and controlled database redemption; no member session after acceptance",
+        "Fresh separate member client/state/callback creates a real owned session and opens the protected fixture workspace",
+        "Consumed normal callback cannot exchange again or replace the existing member session",
+        "Same raw session renamed for the other organization is denied; original scoped session remains valid",
+        "CSRF-protected logout revokes access; no session cookies, token URLs, browser storage, external requests or script exceptions",
+        "Independent database reads confirm accepted intent, consumed PKCE attempts, owned identity/audit/session and durable logout revocation through a fresh engine"
+      ],
+      "role": "agent",
+      "session_id": "d46e6977-ad2e-4092-8f65-7aaab61707dd",
+      "records": {
+        "review_id": "8392fb29-fdde-4051-ac6e-f8bee3641bd1",
+        "invitation_id": "431d624e-66a5-4f51-b0aa-f21d3d90ec76",
+        "intent_id": "91f36a8a-4009-461b-8534-9aed6dff6f39",
+        "identity_id": "5697b83a-b041-49dc-9ab2-a6030a689e51",
+        "redemption_audit_id": "614b03e1-1490-43b1-a6c0-28c37a1fd791",
+        "membership_version": 1,
+        "session_revoked": true
+      }
+    },
+    {
+      "scope": "Actual local Chromium + HTTPS + real PostgreSQL recipient redemption and fresh member session; mocked identity provider and direct synthetic operator MFA",
+      "passed": true,
+      "browser": "Chrome/159.0.8154.6",
+      "organization_id": "9463a7f9-a405-4946-8927-731440908f9c",
+      "user_id": "0ffab685-6965-40e2-acff-0137a79a079b",
+      "checks": [
+        "Durable ready intent: callback grants no access; recipient state refused by normal profile; member read denied before fresh sign-in",
+        "Explicit double-submit: one real signed recipient exchange and controlled database redemption; no member session after acceptance",
+        "Fresh separate member client/state/callback creates a real owned session and opens the protected fixture workspace",
+        "Consumed normal callback cannot exchange again or replace the existing member session",
+        "Same raw session renamed for the other organization is denied; original scoped session remains valid",
+        "CSRF-protected logout revokes access; no session cookies, token URLs, browser storage, external requests or script exceptions",
+        "Independent database reads confirm accepted intent, consumed PKCE attempts, owned identity/audit/session and durable logout revocation through a fresh engine"
+      ],
+      "role": "auditor",
+      "session_id": "de5b3564-5243-4364-9aeb-cb5bcebc26a4",
+      "records": {
+        "review_id": "7068ad43-70a5-43b8-b03d-4894b6311960",
+        "invitation_id": "32aa030e-97fe-424c-b43b-86de15393dad",
+        "intent_id": "6dd53b3d-b040-4e49-8196-2378681efaad",
+        "identity_id": "db1a00d4-3729-40cb-83f9-4f21ffb68917",
+        "redemption_audit_id": "811ed504-3b30-485c-8ca0-7b81b11d8f19",
+        "membership_version": 1,
+        "session_revoked": true
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "docs/verification/screenshots/recipient-durable-browser-dec11/agent-ready.png",
+      "sha256": "8b6ecbd2cd7d31533c8c316a76acac709e31f9fcde115acc9f1de0a07cfdb196"
+    },
+    {
+      "path": "docs/verification/screenshots/recipient-durable-browser-dec11/agent-member.png",
+      "sha256": "39694a69b56a7c817609711226df701549bba61619e7141f6d4c2859082a87e4"
+    },
+    {
+      "path": "docs/verification/screenshots/recipient-durable-browser-dec11/auditor-member.png",
+      "sha256": "bce3c9be2564a7391df45b1565d80fc2690796c76d44a441beb0ffab82a67e13"
+    }
+  ],
+  "primary_data_changed": false,
+  "merged": false,
+  "deployed": false,
+  "pytest": {
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "4.767"
+  }
+}

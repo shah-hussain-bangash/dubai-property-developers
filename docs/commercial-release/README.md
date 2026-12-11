@@ -42,7 +42,10 @@ intent and explicit same-origin acceptance for development/test mocks only. The 
 access; success requires fresh normal member sign-in. Public activation remains pending.
 The [M1m local review page](RECIPIENT-REVIEW-UI.md) adds an explicit opt-in HTML confirmation UI
 with actual Chromium desktop/mobile checks using labelled memory/fake persistence. A combined durable
-database/browser/member-sign-in journey remains pending.
+database/browser/member-sign-in acceptance is recorded separately below.
+The [M1n durable browser journey](RECIPIENT-DURABLE-BROWSER.md) joins actual Chromium, disposable
+PostgreSQL, controlled recipient redemption and fresh owned member sessions for two organizations.
+Its provider and operator MFA remain synthetic; public activation and real provider acceptance remain pending.
 
 Serve agencies and developer sales teams with separately authorized organizations and brands.
 The release must complete one traceable journey in each of two organizations:
@@ -127,8 +130,8 @@ Reuse [pilot acceptance](../saas-pilot/PILOT-ACCEPTANCE.md),
 [transition/adoption](../saas-pilot/TRANSITION-AND-ADOPTION.md); do not replace their pending customer values.
 Each milestone records exact tested revision, commands/results, failures/skips, evidence and next deliverable.
 
-Next deliverable after M1m local review UI: one local browser journey through durable recipient
-acceptance and fresh normal member sign-in, retaining explicit operator review and separate client profiles.
+Next deliverable after M1n durable browser acceptance: interruption, revocation and suspension in
+the same disposable browser/database composition, with operator reconciliation and no automatic retry.
 Provider/MFA acceptance, platform enrollment/recovery, legacy/session/request/job cutover, full reconciliation
 and organization lifecycle acceptance remain gates.
 External acceptance remains pending; implementation continues locally.
