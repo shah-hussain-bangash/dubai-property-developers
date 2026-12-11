@@ -324,7 +324,7 @@ async def test_wrong_organization_browser_and_normal_state_are_refused_before_ex
     binding = r.clients[org].cookies.get("__Host-dpd_rb_" + org.hex)
     with pytest.raises(AuthenticationError):
         await r.store.get(org, params["state"], secrets.token_urlsafe(32))
-    normal = await r.d.member_flow.attempts.start(org, binding)
+    normal = await r.d.c.store(providers=r.d.providers).start(org, binding)
     assert (
         await r.clients[org].get(PREFIX + "/callback", params={**params, "state": normal.state})
     ).status_code == 401

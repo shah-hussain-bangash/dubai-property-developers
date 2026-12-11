@@ -17,7 +17,8 @@
       "skipped": 11,
       "failed": 0,
       "warnings": 2,
-      "new_unit_cases": 35
+      "new_unit_cases": 35,
+      "seconds": 6.08
     },
     "full_backend_command": "python -m pytest --cov --cov-report=term --cov-report=xml:../durable-actions-dec5/portfolio-finish/m1l-recipient-coverage-dec11.xml --junitxml=../durable-actions-dec5/portfolio-finish/m1l-recipient-backend-dec11.xml",
     "full_backend": {
@@ -38,7 +39,15 @@
     ],
     "offline_sql": "Alembic upgrade head --sql and downgrade 0014_recipient_intents:0013_oidc_login_attempts --sql passed; no database connection or migration applied.",
     "observed_blocker": "Refactoring attempt creation initially moved validation inside transaction entry. Existing regression tests caught storage access for invalid browser/provider; restored pre-storage checks and reran focused/full suites.",
-    "fixture_preflight": "All ten recipient journey cases and the isolated migration case register their existing fixture dependencies; not database execution."
+    "fixture_preflight": "All ten recipient journey cases and the isolated migration case register their existing fixture dependencies; not database execution.",
+    "corrected_focused": {
+      "passed": 148,
+      "skipped": 11,
+      "failed": 0,
+      "warnings": 2,
+      "seconds": 6.05,
+      "scope": "After CI fixture correction; application source unchanged from full local suite."
+    }
   },
   "database_acceptance": {
     "local": "Eleven new database cases skipped; included in 340 full-suite skips. PostgreSQL execution remains pending until CI evidence is recorded.",
@@ -50,7 +59,20 @@
       "Fresh store with retained keys resumes intent; changed provider/review refuses; invalid start rolls back both inserts and parent deletion cascades intent.",
       "Isolated 0014 schema upgrade/downgrade/re-upgrade, FK scope, lifecycle, hash/time validation and legacy-session preservation."
     ],
-    "provenance": "All accounts, data, RSA signatures and mock exchanges synthetic. Platform/operator MFA assertions are trusted test fixtures, not provider acceptance."
+    "provenance": "All accounts, data, RSA signatures and mock exchanges synthetic. Platform/operator MFA assertions are trusted test fixtures, not provider acceptance.",
+    "initial_ci_attempt": {
+      "revision": "4c56970ab821f5a363ca6e66e2b1687def5a98ce",
+      "run_id": 48740320280,
+      "python_versions": [
+        "3.12",
+        "3.15"
+      ],
+      "passed_per_job": 356,
+      "failed_per_job": 1,
+      "expected_failures_per_job": 1,
+      "warnings_per_job": 2,
+      "failure": "New normal-state isolation test referenced nonexistent member_flow.attempts; use the existing durable-store fixture configured with the installed normal provider instead. Application source unchanged; corrected CI results tracked in PR #87."
+    }
   },
   "manual_checks": {
     "source_review": "Compared explicit existing paths with baseline; reviewed state/claim ordering, purpose-separated ciphertext, locks, callback denial, scope and uncertain commit boundary.",
