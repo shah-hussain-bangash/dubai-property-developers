@@ -24,6 +24,10 @@ With this workspace's preview running: [Website](http://localhost:3137/) · [Pro
 
 ### Current screenshots
 
+**Footer colour follow-up:** the three lower panels now share the header’s black background, white text and gold accents. [Local verification](docs/verification/footer-match-local-2026-12-12.md). The older catalogue capture below predates this small styling correction.
+
+![Footer panels matching the black website header](docs/verification/assets/current-ui-2026-12-12/website-footer.jpg)
+
 Captured on 12 December 2026. Public screens use the existing local preview; authenticated portal screens use a separate disposable store containing fictional accounts and one fictional enquiry. The visible **API offline** badge is retained honestly. Facilities is separately labelled as a UI preview. [Capture inventory, routes and hashes](docs/verification/assets/current-ui-2026-12-12/manifest.json).
 
 **Website homepage — current imagery, navigation and enquiry actions**

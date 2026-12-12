@@ -91,6 +91,19 @@
       "bytes": 236527,
       "sha256": "50d58851d910f7fa23542f1c256fea98084f1bf5cb6e7fc50c1e73a287989094",
       "method": "Unmodified CUA browser JPEG capture; no generated UI or screenshot compositing"
+    },
+    {
+      "file": "website-footer.jpg",
+      "route": "/ (footer)",
+      "environment": "existing local website preview; no submission",
+      "pixels": [
+        1251,
+        996
+      ],
+      "bytes": 105141,
+      "sha256": "c9f7920901e295f81f5a079beb2a518c068a3786da3510585f79f0ab18995a34",
+      "method": "Unmodified CUA viewport JPEG capture",
+      "revision_note": "Footer CSS follow-up to fe4fcc8f24c8e99f4aec27c64b896cf315b33ed5; styles SHA256 7d18231acce1a2269c67b0ee4d3bb62fb16bff0cfa581998c40b26181f3253c5"
     }
   ]
 }
