@@ -19,6 +19,8 @@
 @media(prefers-reduced-motion:reduce){.propertyImage img,.paths>a{transition:none}}
 
 /* Modern luxury: architecture leads, with shared navy and champagne accents. */
+.heroCopy .enquiryReassurance{font-size:11px;line-height:1.8;color:#d9e4f0;max-width:420px;margin-top:16px!important}.mobileEnquiry{display:none}
+@media(max-width:760px){.website{padding-bottom:76px}.mobileEnquiry{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:30;align-items:center;justify-content:space-between;gap:12px;padding:12px 6% calc(12px + env(safe-area-inset-bottom));background:#0c1c2ef7;border-top:1px solid #617187;color:#e0e8f1;backdrop-filter:blur(12px)}.mobileEnquiry>span{font-size:10px;max-width:90px;line-height:1.6}.mobileEnquiry>a{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:44px;padding:12px 18px;background:var(--brand-gold);color:var(--brand-navy-deep);font-size:12px;font-weight:600;border-radius:4px}.heroCopy .enquiryReassurance{font-size:10px;max-width:310px}}
 .header a.gold{color:var(--brand-navy-deep,#0c1c2e)!important;background:var(--brand-gold,#d8b77e)}
 .hero .heroVisual{z-index:0}.hero .heroCopy{position:relative;z-index:1;pointer-events:none}.heroCopy a,.heroCopy h1,.heroCopy>p{pointer-events:auto}
 .header{background:var(--brand-navy-deep,#0c1c2e);color:#fff;position:sticky;top:0;font-family:var(--font-sans);font-size:13px;line-height:1.5;border-bottom:1px solid #ffffff24}
