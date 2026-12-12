@@ -78,7 +78,9 @@ def _launch_chromium(binary, root, profile_root):
                 creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
             )
             port_file = profile / "DevToolsActivePort"
-            deadline = time.monotonic() + 10
+            # A busy shared CI runner may need more than ten seconds to publish the port.
+            # Keep this bounded; do not relaunch the browser or retry any business action.
+            deadline = time.monotonic() + 30
             while True:
                 if process.poll() is not None:
                     raise RuntimeError("Disposable browser exited during startup")
