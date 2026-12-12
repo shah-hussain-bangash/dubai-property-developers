@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-12",
+  "base_revision": "465d2945d333c139cce6b909665d6511a7d4aff8",
+  "scope": "Decorative header image only; synthetic Facilities UI remains unconnected",
+  "checks": {
+    "typescript": "passed",
+    "scoped_eslint": "passed",
+    "focused_facilities_tests": {
+      "passed": 17,
+      "files": 4
+    },
+    "existing_authenticated_local_admin": {
+      "url": "http://localhost:3137/facilities",
+      "image_loaded": true,
+      "optimized_natural_width": 1200,
+      "rendered_header_width": 1133,
+      "rendered_header_height": 238,
+      "visual_review": "readable heading, dark overlay, image visible on right"
+    },
+    "english_mobile": {
+      "viewport_width": 390,
+      "viewport_height": 844,
+      "image_loaded": true,
+      "document_horizontal_overflow": false,
+      "rendered_header_height": 389
+    },
+    "arabic_mobile": {
+      "viewport_width": 320,
+      "viewport_height": 800,
+      "direction": "rtl",
+      "image_loaded": true,
+      "document_horizontal_overflow": false
+    },
+    "browser_console_errors_or_warnings": 0,
+    "browser_viewport_restored": true,
+    "language_restored": "English"
+  },
+  "limitations": [
+    "Headless eight-group report and prior source manifest describe the preceding theme increment; they were not rerun for this decorative change",
+    "No full backend, provider, model or production acceptance follows from the header change",
+    "New-head GitHub CI must be checked separately"
+  ],
+  "sha256_lf_or_binary": {
+    "apps/dashboard/src/features/facilities/FacilitiesWorkspace.tsx": "71dd9015ff4e48159ef6f5b8cd6aeea82f78e7c427dc95f0a312ada48a6edd3f",
+    "apps/dashboard/src/features/facilities/FacilitiesWorkspace.module.css": "c05e6307c031e73f9817d8940859274175f0eb1ea103df7a266fe30145d2d494",
+    "apps/dashboard/public/images/facilities/facilities-courtyard-hero.webp": "52047fc452afccecb844e269b76017d7ed60d6d83394aa715c6b775af2473316",
+    "docs/facilities/evidence/header-image.json": "687c4f8da25dbe1295dae61db500fd223b3c069ff6601e66f17ee5947ebc7c40"
+  }
+}

@@ -5,3 +5,12 @@
 @media(prefers-reduced-motion:reduce){.workspace *{scroll-behavior:auto!important}}
 
 .workspace button:hover:not(:disabled){background:var(--color-surface-hover);border-color:var(--color-gold)}.workspace button.primary:hover:not(:disabled){background:var(--color-primary-strong)}
+
+.header{position:relative;isolation:isolate;overflow:hidden;min-height:240px}
+.heroImage{object-fit:cover;object-position:70% 64%;z-index:-2}
+.header::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(6,15,29,.97) 0%,rgba(6,15,29,.90) 50%,rgba(6,15,29,.35) 100%);pointer-events:none}
+.headerContent{max-width:78%;padding-block-end:12px}
+.header>button{position:relative;flex-shrink:0}
+.workspace .heroCaption{position:absolute;inset-inline-end:18px;bottom:12px;padding:2px 8px;border-radius:6px;background:var(--color-bg-elevated);color:var(--color-text-muted);font-size:.7rem}
+.workspace[dir=rtl] .header::after{background:linear-gradient(270deg,rgba(6,15,29,.97) 0%,rgba(6,15,29,.90) 50%,rgba(6,15,29,.35) 100%)}
+@media(max-width:1000px){.headerContent{max-width:100%}.header{padding-block-end:38px}.header::after,.workspace[dir=rtl] .header::after{background:linear-gradient(180deg,rgba(6,15,29,.94),rgba(6,15,29,.80))}}

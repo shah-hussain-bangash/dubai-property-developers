@@ -4,6 +4,12 @@
 still in progress. This is not backend-connected, external-provider or production acceptance.
 The [delivery matrix](DELIVERY-MATRIX.json) preserves all ten capability areas and remaining gates.
 
+## Illustrative Facilities header — 12 December 2026
+
+Added a decorative fictional Dubai courtyard image with a dark reading overlay and bilingual illustrative-image label. The image is bundled locally as an optimized 205,342-byte WebP and served through Next Image; no remote image provider is contacted. Desktop admin-shell, 390px English mobile and 320px Arabic RTL views were inspected in the user's existing local portal. TypeScript, scoped ESLint and 17 focused tests passed. The temporary viewport override and language were restored.
+
+See [artwork provenance and prompt](evidence/header-image.json) and [header-specific observed checks/source hashes](evidence/header-image-local.json). The older browser-local report and source manifest remain historical to the preceding theme increment. The complete Facilities request remains in progress.
+
 ## Admin theme alignment
 
 The follow-up to initial UI revision `00e4b3d3a6cca71226bdfa2d30fc6d77e70d8303`
