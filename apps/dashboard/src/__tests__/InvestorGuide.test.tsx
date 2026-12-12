@@ -9,7 +9,7 @@ it('switches the investment route and carries its context to the enquiry',()=>{
  expect(screen.getByRole('heading',{name:'Understand the project. Plan beyond the first payment.'})).toBeVisible();
  expect(screen.getByRole('link',{name:/Discuss this investment route/})).toHaveAttribute('href','/enquire?source=home&interest=Investor%20brief%3A%20off-plan%20property');
  fireEvent.click(screen.getByRole('button',{name:'Development partnership',exact:true}));
- expect(screen.getByRole('link',{name:/Discuss this investment route/})).toHaveAttribute('href','/enquire?source=home&interest=Investor%20brief%3A%20development%20partnership');
+ expect(screen.getByRole('link',{name:/Discuss this investment route/})).toHaveAttribute('href','/enquire?source=home&interest=Investor%20brief%3A%20development%20partnership&purpose=Partnership');
 });
 it('updates the personal review list without presenting a recommendation and can reset it',()=>{
  render(<InvestorGuide/>);
