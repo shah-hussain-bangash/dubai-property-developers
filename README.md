@@ -24,9 +24,9 @@ With this workspace's preview running: [Website](http://localhost:3137/) · [Pro
 
 ### Current screenshots
 
-**Current footer — supplied reference treatment:** navy-to-black background, aligned white lower cards and a rounded enquiry link. Uses the existing palette and project-owned content. This supersedes the earlier all-black panel treatment. [Local verification](docs/verification/footer-reference-local-2026-12-12.md). Earlier gallery captures retain their recorded revision.
+**Current footer — supplied reference treatment:** navy-to-black background, aligned white cards, rounded enquiry link and two labelled social rows for Dubai Property Development and Zenith Group. Each has Facebook, Instagram, LinkedIn and YouTube icons using the public destinations observed in the reference. [Social links and checks](docs/verification/footer-socials-local-2026-12-12.md). Earlier gallery captures retain their recorded revision.
 
-![Current footer with navy-to-black background and aligned white cards](docs/verification/assets/current-ui-2026-12-12/website-footer-reference.jpg)
+![Current footer with both four-icon social rows and aligned white cards](docs/verification/assets/current-ui-2026-12-12/website-footer-socials.jpg)
 
 Captured on 12 December 2026. Public screens use the existing local preview; authenticated portal screens use a separate disposable store containing fictional accounts and one fictional enquiry. The visible **API offline** badge is retained honestly. Facilities is separately labelled as a UI preview. [Capture inventory, routes and hashes](docs/verification/assets/current-ui-2026-12-12/manifest.json).
 
