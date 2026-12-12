@@ -16,7 +16,7 @@ it('opens every disclosure enclosing a deep-linked target without opening unrela
 });
 it('reopens a collapsed guide from a same-page navigation click',()=>{
  render(<><WebsiteHeader/><details id="investor-guide"><summary>Review guide</summary>Content</details></>);
- fireEvent.click(screen.getByRole('link',{name:'Investor guide',exact:true}));expect(document.querySelector('details')?.open).toBe(true);
+ fireEvent.click(screen.getByRole('link',{name:'Investor guide'}));expect(document.querySelector('details')?.open).toBe(true);
 });
 it('filters fictional examples by combined criteria and resets an empty result',()=>{
  render(<PortfolioExamples/>);

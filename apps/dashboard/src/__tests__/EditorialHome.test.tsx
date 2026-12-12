@@ -18,15 +18,15 @@ it('opens and closes FAQ answers with accurate accessible state',()=>{
 });
 it('combines project location and category filters and recovers from an empty result',()=>{
  render(<WebsiteProperties/>);
- fireEvent.click(screen.getByRole('button',{name:'Partnership',exact:true}));
- fireEvent.change(screen.getByRole('combobox',{name:'Project location',exact:true}),{target:{value:'JVC'}});
+ fireEvent.click(screen.getByRole('button',{name:'Partnership'}));
+ fireEvent.change(screen.getByRole('combobox',{name:'Project location'}),{target:{value:'JVC'}});
  expect(screen.getByRole('status')).toHaveTextContent('0 reference projects');
  expect(screen.getByRole('heading',{name:'No reference projects match'})).toBeVisible();
- expect(screen.queryByRole('heading',{name:'Zenith J1',exact:true})).not.toBeInTheDocument();
+ expect(screen.queryByRole('heading',{name:'Zenith J1'})).not.toBeInTheDocument();
  fireEvent.click(screen.getByRole('button',{name:/Reset project filters/}));
  expect(screen.getByRole('status')).toHaveTextContent('8 reference projects');
- expect(screen.getByRole('combobox',{name:'Project location',exact:true})).toHaveValue('All locations');
- expect(screen.getByRole('button',{name:'All projects',exact:true})).toHaveAttribute('aria-pressed','true');
+ expect(screen.getByRole('combobox',{name:'Project location'})).toHaveValue('All locations');
+ expect(screen.getByRole('button',{name:'All projects'})).toHaveAttribute('aria-pressed','true');
 });
 it('retains both account and enquiry routes in the mobile menu and restores focus on Escape',()=>{
  render(<PublicHome/>);
@@ -34,7 +34,7 @@ it('retains both account and enquiry routes in the mobile menu and restores focu
  fireEvent.click(toggle);
  const nav=screen.getByRole('navigation',{name:'Website navigation'});
  expect(within(nav).getByRole('link',{name:/Agent sign in/})).toHaveAttribute('href','/login');
- expect(within(nav).getByRole('link',{name:'Admin sign in',exact:true})).toHaveAttribute('href','/admin/login');
+ expect(within(nav).getByRole('link',{name:'Admin sign in'})).toHaveAttribute('href','/admin/login');
  expect(within(nav).getByRole('link',{name:/Make an enquiry/})).toHaveAttribute('href','/enquire?source=home&interest=Investor%20brief');
  fireEvent.keyDown(toggle,{key:'Escape'});
  expect(toggle).toHaveAttribute('aria-expanded','false');
