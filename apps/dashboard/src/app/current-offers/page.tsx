@@ -1,1 +1,1 @@
-import type {Metadata} from 'next';import {OffersPage} from '@/features/portal/OffersPage';export const metadata:Metadata={title:'Current opportunities'};export default function Page(){return <OffersPage/>;}
+import type {Metadata} from 'next';import {OffersPage} from '@/features/portal/OffersPage';export const metadata:Metadata={title:'Current opportunities',description:'Explore property enquiry routes in the local portfolio.',alternates:{canonical:'/current-offers'}};export default function Page(){return <OffersPage/>;}

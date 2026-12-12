@@ -3,15 +3,16 @@ import {afterEach,expect,it,vi} from 'vitest';
 import {PublicHome} from '@/features/portal/PublicHome';
 afterEach(()=>{cleanup();vi.unstubAllGlobals();});
 
-it('presents the requested sections in order and clearly labels reference content and sample reviews',()=>{
+it('presents the requested sections in order and clearly separates reference content from documented portfolio case studies',()=>{
  const {container}=render(<PublicHome/>);
  expect([...container.querySelectorAll('main > section')].map(section=>section.id)).toEqual(['home','','about','offers','approach','process','testimonials','faq','enquiry']);
  fireEvent.click(screen.getByText('Explore the eight reference projects and investor checklist'));
  expect(screen.getAllByRole('link',{name:/Official details for/})).toHaveLength(8);
  expect(screen.getByRole('link',{name:'Official details for Zenith A3'})).toHaveAttribute('href','https://www.zenithupdate.com/projects/a3');
  expect(screen.getByText(/not confirmed investment offers/)).toBeVisible();
- expect(screen.getAllByText('SAMPLE · NOT A REAL REVIEW')).toHaveLength(3);
- expect(screen.getByText(/Fictional examples, not customer reviews/)).toBeVisible();
+ expect(screen.getByRole('heading',{name:'PORTFOLIO CASE STUDIES'})).toBeVisible();
+ expect(screen.getByRole('link',{name:'Enquiry journey evidence'})).toHaveAttribute('href','/case-study');
+ expect(screen.getByText(/not customer testimonials or company achievements/)).toBeVisible();
 });
 it('uses the real intake component inline and submits only after explicit consent and action',async()=>{
  const fetch=vi.fn().mockResolvedValueOnce({ok:true,json:async()=>({ticket:'t'.repeat(43)})}).mockResolvedValueOnce({ok:true,status:201,json:async()=>({reference:'DPD-E-BBBBBBBB'})});

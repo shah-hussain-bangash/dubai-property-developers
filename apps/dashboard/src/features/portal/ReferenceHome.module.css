@@ -16,3 +16,9 @@
 .quotes{margin-top:20px}
 .footer{margin-top:28px;padding-top:48px}
 @media(max-width:760px){.why,.opportunities,.strengths,.process,.testimonials,.faqContact,.enquiry{margin-block-start:20px;padding-block:32px}.site .intro{margin-bottom:20px!important}.reasonGrid,.routeGrid,.strengthGrid{gap:16px}.steps{margin-block:24px}.quotes{margin-top:18px}.footer{margin-top:20px;padding-top:36px}}
+
+.proofText{font-size:13px;line-height:1.7;margin-block:14px!important}.quotes figure>a{color:var(--brand-gold-ink);font-size:12px;text-decoration:underline;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}.navigation{gap:18px}
+@media(min-width:761px) and (max-width:1100px){.header{position:relative;z-index:5}.menuToggle{display:block}.navigation{display:none}.navigation.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--brand-black);padding:18px 22px;gap:0;border-top:1px solid var(--brand-line)}.navigation>a{font-size:12px;padding:15px;min-height:44px}.navigation .agent,.navigation .admin{margin-top:8px;text-align:center}.navigation .mobileContact{display:block;text-align:center}}
+
+/* Preserve the same header/footer colours outside the homepage wrapper. */
+.header{--gold:var(--brand-gold);--navy:var(--brand-navy)}.header a,.footer a{color:inherit;text-decoration:none}.navigation .agent{color:var(--brand-navy)}.navigation .admin{color:var(--brand-gold)}
