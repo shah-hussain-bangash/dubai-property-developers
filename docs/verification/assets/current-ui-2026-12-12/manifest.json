@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-12",
+  "timezone": "Asia/Dubai",
+  "application_revision": "82b782aa7e5be4622faa2a86ffab7f69a19e0fb5",
+  "source_review_revision": "633e8ad322d0da35fd6d6c279f4d4256f15ccf12",
+  "scope": "Local captures only, not hosted acceptance. Existing palette preserved. No real customer records or credentials included.",
+  "portal_receipt": "DPD-E-05842A5B",
+  "api_status": "Separate AI API offline in portal fixture",
+  "facilities_status": "Synthetic UI preview only; browser memory and simulated personas",
+  "files": [
+    {
+      "file": "website-home.jpg",
+      "route": "/",
+      "environment": "existing local website preview",
+      "pixels": [
+        1287,
+        996
+      ],
+      "bytes": 174207,
+      "sha256": "df68c56e0bb946e37c1880c904b063713a4da37c4397b50afe0710df97e71e1b",
+      "method": "Unmodified CUA browser JPEG capture; no generated UI or screenshot compositing"
+    },
+    {
+      "file": "website-properties.jpg",
+      "route": "/catalogue",
+      "environment": "existing local website preview",
+      "pixels": [
+        1287,
+        3308
+      ],
+      "bytes": 487754,
+      "sha256": "85ec826e2e4a51c4a8b2b962aac8c3aa33db8cecb3b1b1eac1f1092604e12093",
+      "method": "Unmodified CUA browser JPEG capture; no generated UI or screenshot compositing"
+    },
+    {
+      "file": "admin-sign-in.jpg",
+      "route": "/admin/login",
+      "environment": "existing local website preview; empty fields",
+      "pixels": [
+        1302,
+        1008
+      ],
+      "bytes": 119248,
+      "sha256": "205c879c0722fa3a06e7a0b0c1094ea1ab848a16b5ee864194d9a2b6d6ca1e3d",
+      "method": "Unmodified CUA browser JPEG capture; no generated UI or screenshot compositing"
+    },
+    {
+      "file": "admin-overview.jpg",
+      "route": "/overview",
+      "environment": "isolated synthetic authenticated admin",
+      "pixels": [
+        1265,
+        712
+      ],
+      "bytes": 105575,
+      "sha256": "836ec07dedbf1619aa2cd6b3f48a92d1f997e3b77855ddd48c376f55d9fa8e65",
+      "method": "Unmodified CUA browser JPEG capture; no generated UI or screenshot compositing"
+    },
+    {
+      "file": "admin-enquiry.jpg",
+      "route": "/enquiries",
+      "environment": "isolated synthetic authenticated admin",
+      "pixels": [
+        1265,
+        1265
+      ],
+      "bytes": 141998,
+      "sha256": "7435c574075974bc4079f6ce588986ed97ac859e2a98521e45b47af9931e3d33",
+      "method": "Unmodified CUA browser JPEG capture; no generated UI or screenshot compositing"
+    },
+    {
+      "file": "agent-client-brief.jpg",
+      "route": "/agent-portal, Client Desk",
+      "environment": "isolated synthetic authenticated approved operator",
+      "pixels": [
+        1265,
+        1264
+      ],
+      "bytes": 115232,
+      "sha256": "6806b7ced248d5625f3fba7de44ab05dddbc08d2f89cf7a9293ec99633c91ccc",
+      "method": "Unmodified CUA browser JPEG capture; no generated UI or screenshot compositing"
+    },
+    {
+      "file": "facilities-preview.jpg",
+      "route": "/facilities-preview",
+      "environment": "browser-memory synthetic UI preview",
+      "pixels": [
+        1265,
+        1906
+      ],
+      "bytes": 236527,
+      "sha256": "50d58851d910f7fa23542f1c256fea98084f1bf5cb6e7fc50c1e73a287989094",
+      "method": "Unmodified CUA browser JPEG capture; no generated UI or screenshot compositing"
+    }
+  ]
+}
