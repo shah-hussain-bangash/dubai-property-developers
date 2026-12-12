@@ -5,12 +5,13 @@ afterEach(()=>{cleanup();vi.unstubAllGlobals();});
 
 it('presents the requested sections in order and clearly labels reference content and sample reviews',()=>{
  const {container}=render(<PublicHome/>);
- expect([...container.querySelectorAll('main > section')].map(section=>section.id)).toEqual(['home','about','offers','properties','testimonials','enquiry']);
+ expect([...container.querySelectorAll('main > section')].map(section=>section.id)).toEqual(['home','','about','offers','approach','process','testimonials','faq','enquiry']);
+ fireEvent.click(screen.getByText('Explore the eight reference projects and investor checklist'));
  expect(screen.getAllByRole('link',{name:/Official details for/})).toHaveLength(8);
  expect(screen.getByRole('link',{name:'Official details for Zenith A3'})).toHaveAttribute('href','https://www.zenithupdate.com/projects/a3');
- expect(screen.getByText(/not confirmed services, investment products or a partnership/)).toBeVisible();
+ expect(screen.getByText(/not confirmed investment offers/)).toBeVisible();
  expect(screen.getAllByText('SAMPLE · NOT A REAL REVIEW')).toHaveLength(3);
- expect(screen.getByText(/fictional examples, not customer reviews/)).toBeVisible();
+ expect(screen.getByText(/Fictional examples, not customer reviews/)).toBeVisible();
 });
 it('uses the real intake component inline and submits only after explicit consent and action',async()=>{
  const fetch=vi.fn().mockResolvedValueOnce({ok:true,json:async()=>({ticket:'t'.repeat(43)})}).mockResolvedValueOnce({ok:true,status:201,json:async()=>({reference:'DPD-E-BBBBBBBB'})});

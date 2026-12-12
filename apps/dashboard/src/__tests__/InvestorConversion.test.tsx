@@ -4,9 +4,10 @@ import {PublicHome} from '@/features/portal/PublicHome';
 import {PublicEnquiryForm} from '@/features/enquiries/PublicEnquiryForm';
 afterEach(()=>{cleanup();vi.unstubAllGlobals();});
 
-it('makes an investment enquiry the primary hero action and preserves browsing',()=>{
+it('connects reference-style opportunity and consultation actions to working routes',()=>{
  render(<PublicHome/>);
- expect(screen.getByRole('link',{name:'Start your investment enquiry'})).toHaveAttribute('href','/enquire?source=home&interest=Investor%20brief');
+ expect(screen.getByRole('link',{name:'Book consultation'})).toHaveAttribute('href','/enquire?source=home&interest=Investor%20brief');
+ expect(screen.getByRole('link',{name:'Explore opportunities →'})).toHaveAttribute('href','#offers');
  expect(screen.getByRole('link',{name:'Browse properties'})).toHaveAttribute('href','/catalogue');
  expect(screen.getByText(/No account needed/)).toBeVisible();
  expect(screen.getByRole('link',{name:'Start an enquiry'})).toHaveAttribute('href','/enquire?source=home&interest=Investor%20brief');

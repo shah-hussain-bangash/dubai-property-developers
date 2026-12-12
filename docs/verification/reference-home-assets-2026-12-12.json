@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-12",
+  "reference": "https://whatarethebestinvestment.com/",
+  "method": "Public imagery downloaded from observed reference DOM URLs at user request; no external form or tracking scripts copied",
+  "assets": [
+    {
+      "path": "apps/dashboard/public/images/developers/reference/hero.avif",
+      "source": "https://whatarethebestinvestment.com/wp-content/uploads/2026/11/investment-home-hero-v2-1.avif",
+      "bytes": 142161,
+      "sha256": "16fc8e3ffb257cfd512336d6894d9303451528d6463d7254dbdd48b9398a43a2",
+      "use": "Visual reproduction requested by user; illustrative reference imagery, not verified project inventory"
+    },
+    {
+      "path": "apps/dashboard/public/images/developers/reference/day-skyline.avif",
+      "source": "https://whatarethebestinvestment.com/wp-content/uploads/2026/11/investment-day-skyline-v2-1.avif",
+      "bytes": 167894,
+      "sha256": "7ae4d35b86fe9f56190e1c9291e7f02c6e272ddfb3f5d4783bcc2a95f3d6791f",
+      "use": "Visual reproduction requested by user; illustrative reference imagery, not verified project inventory"
+    },
+    {
+      "path": "apps/dashboard/public/images/developers/reference/construction.avif",
+      "source": "https://whatarethebestinvestment.com/wp-content/uploads/2026/11/dubai-construction-1-1.avif",
+      "bytes": 369600,
+      "sha256": "0b29539ac1ffeaf039b2bbe684a1f8c2ee15219b012b54ffbfa93631204e5da3",
+      "use": "Visual reproduction requested by user; illustrative reference imagery, not verified project inventory"
+    },
+    {
+      "path": "apps/dashboard/public/images/developers/reference/partnership.avif",
+      "source": "https://whatarethebestinvestment.com/wp-content/uploads/2026/11/dubai-partnership-1-1.avif",
+      "bytes": 211890,
+      "sha256": "c97c25424ee52da188041b269683192d5e0253aae5c3aadc235be1db7b75812c",
+      "use": "Visual reproduction requested by user; illustrative reference imagery, not verified project inventory"
+    },
+    {
+      "path": "apps/dashboard/public/images/developers/reference/residences.avif",
+      "source": "https://whatarethebestinvestment.com/wp-content/uploads/2026/11/dubai-residences-1-1.avif",
+      "bytes": 403825,
+      "sha256": "3ba390ac9f72a154a389848efc6ac1d2aba3f4987c7c2a6963e680b8c6f171d7",
+      "use": "Visual reproduction requested by user; illustrative reference imagery, not verified project inventory"
+    },
+    {
+      "path": "apps/dashboard/public/images/developers/reference/interior.avif",
+      "source": "https://whatarethebestinvestment.com/wp-content/uploads/2026/11/dubai-interior-1-1.avif",
+      "bytes": 293553,
+      "sha256": "7fd14c9481f7a9313efd22bfe83dfae52f8aeea42d9f4c9f71e8b41b9854f607",
+      "use": "Visual reproduction requested by user; illustrative reference imagery, not verified project inventory"
+    }
+  ]
+}
