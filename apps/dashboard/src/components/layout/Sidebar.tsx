@@ -27,7 +27,7 @@ export function Sidebar({ id, pathname, open, onClose, panelRef, closeButtonRef,
   return (
     <aside ref={panelRef} id={id} className={cx(styles.sidebar, open && styles.open)} role={modal ? 'dialog' : undefined} aria-modal={modal ? true : undefined} aria-label={modal ? 'Main navigation menu' : 'Primary'}>
       <div className={styles.brandRow}>
-        <Link href="/overview" className={styles.brandLink} aria-label="Dubai Real Estate AI — Overview" onClick={onClose}>
+        <Link href="/overview" className={styles.brandLink} aria-label="Dubai Property Developers — Overview" onClick={onClose}>
           <BrandMark />
         </Link>
         <button ref={closeButtonRef} type="button" className={cx('btn btn-ghost', styles.closeButton)} onClick={onClose} aria-label="Close navigation">

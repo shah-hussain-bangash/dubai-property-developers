@@ -8,7 +8,7 @@
   gap: var(--space-3);
   height: var(--topbar-height);
   padding: 0 var(--space-6);
-  background: rgba(7, 28, 39, 0.96);
+  background: rgba(255, 255, 255, 0.97);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--color-border);
@@ -46,7 +46,8 @@
 .envBadge {
   padding: 2px 8px;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(212, 175, 90, 0.45);
+  border: 1px solid #d8b77e;
+  background: var(--color-gold-soft);
   color: var(--color-gold);
   font-size: 0.6875rem;
   font-weight: 700;

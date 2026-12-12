@@ -14,3 +14,15 @@
 .workspace .heroCaption{position:absolute;inset-inline-end:18px;bottom:12px;padding:2px 8px;border-radius:6px;background:var(--color-bg-elevated);color:var(--color-text-muted);font-size:.7rem}
 .workspace[dir=rtl] .header::after{background:linear-gradient(270deg,rgba(6,15,29,.97) 0%,rgba(6,15,29,.90) 50%,rgba(6,15,29,.35) 100%)}
 @media(max-width:1000px){.headerContent{max-width:100%}.header{padding-block-end:38px}.header::after,.workspace[dir=rtl] .header::after{background:linear-gradient(180deg,rgba(6,15,29,.94),rgba(6,15,29,.80))}}
+
+/* Shared ivory/navy workspace. The photograph remains a deliberate dark banner. */
+.workspace button{color:var(--color-text);background:var(--color-bg-elevated);font-weight:600;border-radius:10px}
+.workspace button.primary{background:var(--brand-gold);color:var(--brand-navy-deep);border-color:var(--brand-gold-hover)}
+.workspace button.primary:hover:not(:disabled){background:var(--brand-gold-hover)}
+.card,.stat{box-shadow:var(--shadow-card)}.header{color:#fff;border-color:#cbd3dd}.header .eyebrow{color:var(--brand-gold)}
+.header>button{background:var(--brand-navy);color:#fff;border-color:#8e9bad}.header>button:hover:not(:disabled){background:#253d58}
+.navigation{background:#fff;box-shadow:var(--shadow-card)}.navigation button{background:transparent}.navigation button[aria-current=page]{color:var(--brand-navy);background:var(--color-gold-soft);border-color:var(--brand-gold)}
+.banner{background:var(--color-warning-soft);color:#68440e;border-color:#d0ad70}.badge{background:var(--color-bg-elevated)}
+.badge.urgent{background:var(--color-danger-soft);color:var(--color-danger);border-color:#dca8b1}.badge.success{background:var(--color-success-soft);color:var(--color-success);border-color:#a5c4b2}
+.diagram{background:var(--brand-navy)}.status{border-inline-start-color:var(--brand-gold-ink)}.status.urgent,.error{background:var(--color-danger-soft);color:var(--color-danger);border-color:#dca8b1}
+.steps li[aria-current=step]{color:var(--brand-navy);background:var(--color-gold-soft)}

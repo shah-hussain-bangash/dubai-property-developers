@@ -30,3 +30,5 @@
   color: var(--color-gold);
   overflow-wrap: anywhere;
 }
+
+.logo img{border-radius:8px;display:block}.name{font-size:14px;line-height:1.4}.tagline{font-size:11px;line-height:1.6}

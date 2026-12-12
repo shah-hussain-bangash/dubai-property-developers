@@ -4,3 +4,7 @@
 
 .form>label{font-size:12px;font-weight:500}.submit{font-size:12px;font-weight:600}.help,.session{font-size:11px;line-height:1.8}.form input{letter-spacing:0}.notice{line-height:1.85}
 .accessHelp{border:1px solid #b5cdcc;background:#eaf4f1;border-radius:8px;padding:16px;color:#244d50;font-size:14px;line-height:1.75;margin-bottom:8px}.accessHelp strong{font-size:15px}.accessHelp p{margin:6px 0 10px}.accessHelp a{color:#115e56;text-decoration:underline;font-weight:650}.form>label{font-size:14px;font-weight:600}.help{font-size:13px}.session{font-size:12px;color:#536975}
+
+.form input,.form select{border-radius:10px;border-color:var(--color-border-strong);background:#fff;color:var(--brand-ink);font-size:15px}.form>label{color:var(--brand-ink)}.submit{background:var(--brand-gold);color:var(--brand-navy-deep);font-size:15px;min-height:48px;border:1px solid var(--brand-gold-hover);border-radius:10px}.submit:hover{background:var(--brand-gold-hover)}.help a{color:var(--brand-gold-ink)}.accessHelp{background:var(--color-info-soft);border-color:#b9cbdc;color:var(--brand-ink)}.accessHelp a{color:var(--color-info)}.notice,.session{color:var(--brand-muted)}
+
+.form{gap:8px}.form>label{margin-top:5px}.form input{min-height:48px;padding:12px 14px}.submit{padding:12px 17px;margin-top:10px}.accessHelp{padding:12px;font-size:13px;line-height:1.65}.accessHelp strong{font-size:14px}.accessHelp p{margin:4px 0 6px}.password>button{top:13px;min-height:24px}
