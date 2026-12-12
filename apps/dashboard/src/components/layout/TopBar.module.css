@@ -119,3 +119,6 @@
     display: none;
   }
 }
+
+/* Shared website and portal palette. */
+.topbar{--color-text:#fff;--color-text-muted:#d0d9e5;--color-text-subtle:#c5d0de;--color-surface-hover:#102744;background:var(--brand-black);color:#fff;border-color:#27394f}.region{color:#c5d0de}.envBadge{background:#d7a64d18;border-color:var(--brand-gold);color:#edc478}.topbar :global(.btn){background:var(--brand-navy);color:#fff;border-color:#697b90}.topbar :global(.btn):hover{background:var(--brand-navy)}.avatar{background:var(--brand-gold);color:var(--brand-navy)}

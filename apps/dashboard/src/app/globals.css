@@ -14,22 +14,23 @@
 }
 
 /* ==========================================================================
-   Design tokens — Dubai Property Developers (ivory, navy, champagne)
+   Design tokens — Dubai Property Developers (website navy, gold, black and white)
    ========================================================================== */
 
 :root {
   color-scheme: light;
   /* One property brand across public pages, sign-in and operational workspaces. */
-  --brand-navy: #14283f;
-  --brand-navy-deep: #0c1c2e;
-  --brand-gold: #d8b77e;
-  --brand-gold-hover: #c9a265;
-  --brand-gold-ink: #785524;
-  --brand-ivory: #f7f5f0;
+  --brand-navy: #031329;
+  --brand-navy-deep: #031329;
+  --brand-gold: #d7a64d;
+  --brand-gold-hover: #e4b96b;
+  --brand-gold-ink: #79551c;
+  --brand-ivory: #f5f6f8;
   --brand-white: #ffffff;
-  --brand-ink: #1c3048;
-  --brand-muted: #526378;
-  --brand-line: #dce1e7;
+  --brand-black: #000000;
+  --brand-ink: #102744;
+  --brand-muted: #4b6078;
+  --brand-line: #d5deea;
   --color-bg: var(--brand-ivory);
   --color-bg-elevated: #ffffff;
   --color-surface: #ffffff;
@@ -54,7 +55,7 @@
   --color-danger-soft: #fcecef;
   --color-info: #285c83;
   --color-info-soft: #eaf1f8;
-  --color-neutral: #526378;
+  --color-neutral: #4b6078;
   --color-neutral-soft: #eef1f5;
   --chart-1: #294f74;
   --chart-2: #9a6a2b;

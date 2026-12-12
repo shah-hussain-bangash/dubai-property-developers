@@ -8,3 +8,6 @@
 .form input,.form select{border-radius:10px;border-color:var(--color-border-strong);background:#fff;color:var(--brand-ink);font-size:15px}.form>label{color:var(--brand-ink)}.submit{background:var(--brand-gold);color:var(--brand-navy-deep);font-size:15px;min-height:48px;border:1px solid var(--brand-gold-hover);border-radius:10px}.submit:hover{background:var(--brand-gold-hover)}.help a{color:var(--brand-gold-ink)}.accessHelp{background:var(--color-info-soft);border-color:#b9cbdc;color:var(--brand-ink)}.accessHelp a{color:var(--color-info)}.notice,.session{color:var(--brand-muted)}
 
 .form{gap:8px}.form>label{margin-top:5px}.form input{min-height:48px;padding:12px 14px}.submit{padding:12px 17px;margin-top:10px}.accessHelp{padding:12px;font-size:13px;line-height:1.65}.accessHelp strong{font-size:14px}.accessHelp p{margin:4px 0 6px}.password>button{top:13px;min-height:24px}
+
+/* Shared website and portal palette. */
+.form input:focus,.form select:focus{border-color:var(--brand-gold-ink);box-shadow:0 0 0 3px #79551c22}.form button:focus-visible{outline-color:var(--brand-gold-ink)}.submit{background:var(--brand-gold);color:var(--brand-navy)}.submit:hover{background:var(--brand-gold-hover)}.form input[type=checkbox]{accent-color:var(--brand-gold-ink)}

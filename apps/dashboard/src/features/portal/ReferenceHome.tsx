@@ -69,7 +69,7 @@ export function ReferenceHome(){
  <header className={s.header} onKeyDown={e=>{if(e.key==='Escape'&&menu){setMenu(false);toggle.current?.focus();}}}>
   <Brand/><button ref={toggle} className={s.menuToggle} aria-label="Toggle navigation" aria-expanded={menu} aria-controls="reference-navigation" onClick={()=>setMenu(!menu)}>{menu?'Close −':'Menu +'}</button>
   <nav id="reference-navigation" aria-label="Website navigation" className={menu?s.navigation+' '+s.open:s.navigation} onClick={e=>{if((e.target as HTMLElement).closest('a'))setMenu(false);}}>
-   <a href="#home">Home</a><a href="#about">Property investment</a><Link href="/current-offers">Current offers</Link><a href="#approach">About us</a><Link href="/login" className={s.agent}>Agent sign in ↗</Link><Link href={enquiry} className={s.mobileContact}>Make an enquiry</Link>
+   <a href="#home">Home</a><a href="#about">Property investment</a><Link href="/current-offers">Current offers</Link><a href="#approach">About us</a><Link href="/login" className={s.agent}>Agent sign in ↗</Link><Link href="/admin/login" className={s.admin}>Admin sign in</Link><Link href={enquiry} className={s.mobileContact}>Make an enquiry</Link>
   </nav>
  </header>
  <main id="main-content">

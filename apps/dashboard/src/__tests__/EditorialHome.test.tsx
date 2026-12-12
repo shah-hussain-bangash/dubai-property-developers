@@ -34,6 +34,7 @@ it('retains both account and enquiry routes in the mobile menu and restores focu
  fireEvent.click(toggle);
  const nav=screen.getByRole('navigation',{name:'Website navigation'});
  expect(within(nav).getByRole('link',{name:/Agent sign in/})).toHaveAttribute('href','/login');
+ expect(within(nav).getByRole('link',{name:'Admin sign in',exact:true})).toHaveAttribute('href','/admin/login');
  expect(within(nav).getByRole('link',{name:/Make an enquiry/})).toHaveAttribute('href','/enquire?source=home&interest=Investor%20brief');
  fireEvent.keyDown(toggle,{key:'Escape'});
  expect(toggle).toHaveAttribute('aria-expanded','false');
