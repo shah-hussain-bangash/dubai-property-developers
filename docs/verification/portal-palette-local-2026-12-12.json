@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-12",
+  "timezone": "Asia/Dubai",
+  "base_revision": "3a213ff31a96e0822f5a693a1de5e705cd28bed9",
+  "environment": "local only",
+  "shared_palette": {
+    "navy": "#031329",
+    "gold": "#d7a64d",
+    "black": "#000000",
+    "white": "#ffffff"
+  },
+  "sampled_contrast": [
+    {
+      "foreground": "#031329",
+      "background": "#d7a64d",
+      "ratio": 8.37
+    },
+    {
+      "foreground": "#ffffff",
+      "background": "#031329",
+      "ratio": 18.6
+    },
+    {
+      "foreground": "#ffffff",
+      "background": "#000000",
+      "ratio": 21.0
+    },
+    {
+      "foreground": "#79551c",
+      "background": "#ffffff",
+      "ratio": 6.71
+    },
+    {
+      "foreground": "#4b6078",
+      "background": "#ffffff",
+      "ratio": 6.47
+    }
+  ],
+  "tests": {
+    "files": 17,
+    "passed": 98
+  },
+  "manual": [
+    "Desktop public login links and both sign-in layouts",
+    "320px both sign-in pages: no horizontal overflow",
+    "Isolated actual admin navigation components and static agent stylesheet preview; no account access",
+    "Observed pale sign-out button corrected to white text on #031329, verified in browser",
+    "390px admin menu opens and closes with Escape"
+  ],
+  "limits": [
+    "No authenticated portal journey was run",
+    "Isolated preview API reports offline; no backend availability claim",
+    "Sampled contrast only, not full accessibility certification",
+    "Final colour-only agent hero/planner refinements covered by final build; preceding focused tests cover unchanged behaviour"
+  ],
+  "sources": {
+    "apps/dashboard/src/app/globals.css": "c3145bdafe8bfb9a5a3ecdb65c4e00ed70222720b821a1df66058ba9970cdef5",
+    "apps/dashboard/src/components/layout/Sidebar.module.css": "dfe887db5ff5b0ecc606c291d1549bec4a437a4c2593fd60e8d0dfb9f04b45f8",
+    "apps/dashboard/src/components/layout/TopBar.module.css": "d7f5c42af18f83f402abbfa535e2c4ab2e483429593b125e0e00abdf86a610db",
+    "apps/dashboard/src/features/agent-portal/AgentPortal.module.css": "8f2b848630e2adc39192c24f6bd96c0489e4ebad030a346ddb7a4fc30f237dce",
+    "apps/dashboard/src/app/login/login.module.css": "0703dc36ae3b51bee9f890cf4b55bcb40832dbdf56772aa83348309485c971c1",
+    "apps/dashboard/src/features/auth/LoginForm.module.css": "411039827165c0461b151f1df4164f7c23fdf4723b9e1755d017c2ad36934901",
+    "apps/dashboard/src/app/login/page.tsx": "277980792cf61a6b9f6c5b1cb778b19fac7634e99b07f6bc4ea1f1d76be6c8ae",
+    "apps/dashboard/src/app/admin/login/page.tsx": "dbc755e76d14be84b057010d8b0b5ac708360797103efdf8afd393677aa6baeb",
+    "apps/dashboard/src/features/portal/ReferenceHome.tsx": "234d975bb53d86706390f02854c15c28b3908768f8f1718dbb0d1f873ab59ea0",
+    "apps/dashboard/src/features/portal/ReferenceHome.module.css": "5d1e7081b963ef36ed1d478fa90d3d5691bf50be4018d5ed05055e674ccdc2dc",
+    "apps/dashboard/src/__tests__/EditorialHome.test.tsx": "82539b25c3cf86b605fbf0ab69f11eb89050f8942767a28be5041107cfc39436"
+  }
+}

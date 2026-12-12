@@ -3,6 +3,7 @@
   align-items: center;
   gap: var(--space-3);
   min-width: 0;
+  max-width: 100%;
 }
 
 .logo {
@@ -21,11 +22,13 @@
   font-size: var(--text-sm);
   font-weight: 700;
   color: var(--color-text);
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .tagline {
   font-size: var(--text-xs);
   color: var(--color-gold);
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
+
+.logo img{border-radius:8px;display:block}.name{font-size:14px;line-height:1.4}.tagline{font-size:11px;line-height:1.6}

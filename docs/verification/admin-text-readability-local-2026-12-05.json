@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-05",
+  "scope": "Admin text visibility; CSS only",
+  "changes": [
+    "Scoped brighter primary, secondary and subtle text tokens to AppShell",
+    "Increased normal body text to 16px, sidebar labels to 15px and Knowledge labels to 16px",
+    "Increased helper text to 15px, strengthened weight and line spacing",
+    "Explicitly visible full-opacity placeholders and dark select options",
+    "Higher-contrast primary buttons and clearer error text"
+  ],
+  "contrast_measurements": [
+    {
+      "role": "Body",
+      "foreground": "#f1f5fb",
+      "background": "#132843",
+      "contrast_ratio": 13.59,
+      "normal_text_4_5_to_1": "passed"
+    },
+    {
+      "role": "Helper text",
+      "foreground": "#c8d7e7",
+      "background": "#0d2339",
+      "contrast_ratio": 10.88,
+      "normal_text_4_5_to_1": "passed"
+    },
+    {
+      "role": "Secondary text",
+      "foreground": "#c3d2e3",
+      "background": "#132843",
+      "contrast_ratio": 9.66,
+      "normal_text_4_5_to_1": "passed"
+    },
+    {
+      "role": "Placeholder",
+      "foreground": "#adc0d5",
+      "background": "#0a1729",
+      "contrast_ratio": 9.66,
+      "normal_text_4_5_to_1": "passed"
+    },
+    {
+      "role": "Sidebar label",
+      "foreground": "#d8e4f1",
+      "background": "#18314a",
+      "contrast_ratio": 10.33,
+      "normal_text_4_5_to_1": "passed"
+    },
+    {
+      "role": "Sidebar section",
+      "foreground": "#c3d2e3",
+      "background": "#0c2035",
+      "contrast_ratio": 10.72,
+      "normal_text_4_5_to_1": "passed"
+    },
+    {
+      "role": "Form label",
+      "foreground": "#e6edf6",
+      "background": "#0d2339",
+      "contrast_ratio": 13.53,
+      "normal_text_4_5_to_1": "passed"
+    },
+    {
+      "role": "Primary button",
+      "foreground": "#ffffff",
+      "background": "#2459b9",
+      "contrast_ratio": 6.55,
+      "normal_text_4_5_to_1": "passed"
+    },
+    {
+      "role": "Error",
+      "foreground": "#ffb6b6",
+      "background": "#0d2339",
+      "contrast_ratio": 9.58,
+      "normal_text_4_5_to_1": "passed"
+    }
+  ],
+  "build": "passed compilation, type validation and route generation; isolated Windows junction packaging warning may remain",
+  "verification_limits": [
+    "Contrast values are calculated for nine declared solid-color pairs, not a full rendered accessibility audit.",
+    "Browser preview tool unavailable; no visual screenshot confirmation claimed.",
+    "No application tests rerun for these reversible stylesheet-only changes; previous workspace suite remains separately recorded."
+  ],
+  "public_pages": "Root theme unchanged; new shared text tokens scoped to the Admin shell",
+  "backend_or_data_changes": false,
+  "deployed": false
+}

@@ -1,6 +1,7 @@
 'use client';
 
 import { PortalSignOut } from '@/features/auth/PortalSignOut';
+import type { RefObject } from 'react';
 import { cx } from '@/lib/cx';
 import { ApiStatusIndicator } from './ApiStatusIndicator';
 import { BrandMark } from './BrandMark';
@@ -10,13 +11,15 @@ export interface TopBarProps {
   navId: string;
   navOpen: boolean;
   onToggleNav: () => void;
+  menuButtonRef?: RefObject<HTMLButtonElement>;
 }
 
-export function TopBar({ navId, navOpen, onToggleNav }: TopBarProps) {
+export function TopBar({ navId, navOpen, onToggleNav, menuButtonRef }: TopBarProps) {
   return (
     <header className={styles.topbar}>
       <div className={styles.left}>
         <button
+          ref={menuButtonRef}
           type="button"
           className={cx('btn btn-ghost', styles.menuButton)}
           aria-controls={navId}

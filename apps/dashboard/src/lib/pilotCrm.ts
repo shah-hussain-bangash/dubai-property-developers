@@ -78,8 +78,12 @@ async function findLead(destination: Destination, key: string): Promise<string |
 }
 
 async function syncDirectory(path: string) {
-  const handle = await open(path, 'r');
-  try { await handle.sync(); } finally { await handle.close(); }
+  try {
+    const handle = await open(path, 'r');
+    try { await handle.sync(); } finally { await handle.close(); }
+  } catch {
+    throw new AgentError('CRM sync requires storage that supports durable directory writes. No CRM create request was sent.', 503);
+  }
 }
 
 // An existing attempt permits lookup only. Keep the marker after a timeout or rollback.

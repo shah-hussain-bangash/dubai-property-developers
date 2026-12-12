@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-11",
+  "baseline_revision": "523017e57b854b5d9cfdfda21f6a9036acd398b8",
+  "scope": "M1k signed recipient proof and server-only operator-reviewed atomic invitation/membership/identity rehearsal; no public browser or self-service redemption endpoint",
+  "implemented": [
+    "Recipient verifier shares existing real RS256/provider/audience/freshness/one-use browser-state checks and additionally requires signed normalized email and literal boolean email_verified=true. Normal identity verification remains email-free.",
+    "Recipient proof pins organization from consumed server attempt context and client from verifier configuration. Lifetime is capped by token, key snapshot, attempt and authentication freshness; sensitive identity/email fields are hidden from repr.",
+    "Immutable review pins pre-existing approved target account, operator, issuer/subject, initial membership version, invitation ID, expected client and review window. No account lookup/link by email or client authority fields.",
+    "Coordinator reuses ordered enrollment locks and existing locked redemption/enrollment implementations within one transaction; acceptance, member, identity and audits commit or roll back together. Current approvals, inviter authority, proof/review/operator freshness are rechecked.",
+    "Agent/auditor only; owner/manager redemption refused. Session issuance is a separate existing post-commit call, not guaranteed atomic response delivery; no automatic retry, route, CLI or runtime mounting."
+  ],
+  "local_automated": {
+    "python": "3.14.8",
+    "focused_command": "python -m pytest tests/unit/test_invitation_recipient_proof.py tests/unit/test_oidc_verification.py tests/unit/test_identity_enrollment.py tests/integration/test_invitation_redemption.py -q --junitxml=../durable-actions-dec5/portfolio-finish/m1k-redemption-focused-dec11.xml",
+    "focused": {
+      "passed": 145,
+      "skipped": 16,
+      "failed": 0,
+      "warnings": 2,
+      "seconds": 2.73,
+      "new_recipient_cases": 25
+    },
+    "full_backend_command": "python -m pytest --cov --cov-report=term --cov-report=xml:../durable-actions-dec5/portfolio-finish/m1k-redemption-coverage-dec11.xml --junitxml=../durable-actions-dec5/portfolio-finish/m1k-redemption-backend-dec11.xml",
+    "full_backend": {
+      "passed": 3365,
+      "skipped": 329,
+      "expected_failures": 4,
+      "failed": 0,
+      "warnings": 7,
+      "seconds": 234.6,
+      "line_coverage_percent": 83.42,
+      "covered_lines": 11628,
+      "valid_lines": 13939
+    },
+    "static_checks": [
+      "python -m ruff check .: passed",
+      "python -m ruff format --check .: passed, 831 files",
+      "python -m mypy agents core tools integrations schemas database knowledge workflows apps/api apps/worker: passed, 371 source files"
+    ],
+    "fixture_preflight": "pytest tests/integration/test_invitation_redemption.py --fixtures-per-test -q registers callback_db_case, attempt_case, enrollment_case and setup_case for all sixteen cases; no database execution.",
+    "observed_blocker": "Source inspection caught an inviter-approval query using a partial table definition without organization_id. Switched to the existing users definition containing tenant columns; added an offline SQL regression. The full suite was rerun on corrected source; initial pre-fix run is not used as final evidence.",
+    "warnings": "Seven full-suite warnings remain visible, including Authlib JOSE/HTTPX and Starlette TestClient deprecations; no suppression added."
+  },
+  "database_acceptance": {
+    "local": "Sixteen new redemption cases skipped locally with RUN_INTEGRATION_TESTS disabled; included in 329 full-suite skips, not passes.",
+    "ci": "Existing disposable PostgreSQL/Redis jobs on Python 3.12 and 3.15 run the integration directory and reject unexpected skips. Exact final revision/job IDs/results are recorded in PR #87 after execution.",
+    "cases": [
+      "Two reviewed organizations with repeated subject/email: owner creates invitation, generated signed recipient token consumes durable browser state, atomic member/identity creation, then an owned app session and protected me read.",
+      "Organization/client/subject/email/invitation/review mismatches refuse without partial access (six cases).",
+      "Owner/manager invitation redemption refused (two cases).",
+      "Concurrent acceptance gives one member/mapping/receipt.",
+      "Audit failure, proof expiry and conflicting identity roll back membership/invitation/new identity/audits (three cases).",
+      "Current recipient/operator/inviter approvals required (three cases)."
+    ],
+    "provenance": "All identities, accounts and data are synthetic. Owner/platform MFA is a directly supplied trusted fixture, not actual Google/provider MFA acceptance. Recipient signatures and durable nonce verification are real local cryptographic/database operations, not provider acceptance."
+  },
+  "manual_checks": {
+    "source_review": "Reviewed shared helper preservation, ordered locks, same-transaction composition, scope/client review pins, no email identifier lookup, private audit and post-commit session boundary.",
+    "browser": "Not run. No recipient browser/HTTP acceptance transport exists; protected ASGI reads do not prove actual browser self-service onboarding.",
+    "providers": "No real provider email/domain/MFA, secret custody, independent restore/key recovery, shared-identity cutover or deployment acceptance."
+  },
+  "planned_tests": [
+    "Durable recipient-purpose/browser/review/invitation intent, exact redirect/client, protected acceptance transport and uncertain-outcome reconciliation before any public route.",
+    "Approved provider email scope, claim typing/domain authority and real MFA; platform enrollment/recovery and actual legacy/shared-identity/session/request/job cutover.",
+    "Full customer journey, actual browser/ingress, independent recovery and production acceptance."
+  ],
+  "remaining_gates": [
+    "Coordinator remains unmounted/server-only with current reviewed operator approval. Public onboarding/recipient redemption flags remain disabled.",
+    "Google-only identity/enrollment schema and nonprivileged recipient role profile remain; provider and privileged onboarding acceptance are not established.",
+    "Nonce consumption precedes redemption transaction and is not restored by rollback. Session issuance follows commit; resolve uncertain receipt and use fresh sign-in instead of automatic repeated redemption.",
+    "Four known local recovery/fencing xfails and the existing database publication-gap xfail remain release blockers."
+  ],
+  "next_deliverable": "Purpose-bound durable recipient browser intent and protected acceptance transport, with public activation gated by real provider/MFA and legacy cutover acceptance.",
+  "preservation": "No schema/primary-data migration, real provider call/message/payment, paid provisioning, merge or deployment; credentials, knowledge, preview and unrelated work preserved.",
+  "pull_request": "https://github.com/shah-hussain-bangash/dubai-property-developers/pull/87",
+  "pr_merged": false,
+  "deployed": false,
+  "commercial_accepted": false,
+  "references": [
+    "https://developers.google.com/identity/openid-connect/openid-connect"
+  ]
+}

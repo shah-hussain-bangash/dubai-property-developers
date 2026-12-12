@@ -8,7 +8,7 @@
   gap: var(--space-3);
   height: var(--topbar-height);
   padding: 0 var(--space-6);
-  background: rgba(6, 15, 29, 0.82);
+  background: rgba(255, 255, 255, 0.97);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--color-border);
@@ -46,7 +46,8 @@
 .envBadge {
   padding: 2px 8px;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(212, 175, 90, 0.45);
+  border: 1px solid #d8b77e;
+  background: var(--color-gold-soft);
   color: var(--color-gold);
   font-size: 0.6875rem;
   font-weight: 700;
@@ -118,3 +119,6 @@
     display: none;
   }
 }
+
+/* Shared website and portal palette. */
+.topbar{--color-text:#fff;--color-text-muted:#d0d9e5;--color-text-subtle:#c5d0de;--color-surface-hover:#102744;background:var(--brand-black);color:#fff;border-color:#27394f}.region{color:#c5d0de}.envBadge{background:#d7a64d18;border-color:var(--brand-gold);color:#edc478}.topbar :global(.btn){background:var(--brand-navy);color:#fff;border-color:#697b90}.topbar :global(.btn):hover{background:var(--brand-navy)}.avatar{background:var(--brand-gold);color:var(--brand-navy)}

@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-07",
+  "baseline_revision": "8ec73d7f8ea2f779a162b8cf62810bcf1255aa07",
+  "scope": "Local portfolio/demo public catalogue filter clarity and reset",
+  "observed_failure": {
+    "before": "Select Villa, then refresh to a valid response containing only an Apartment. The initial regression failed: the dropdown value became empty/All types while the internal Villa filter still produced zero matches.",
+    "after": "The selected type remains visible as Villa (no current listings). Clear filters removes search, purpose, type and budget, returns to page one and focuses search without fetching or changing sort order."
+  },
+  "changes": [
+    "Keep a selected property type in its dropdown even when absent from the refreshed public snapshot.",
+    "Offer Clear filters whenever any filter is active, including on empty results.",
+    "Preserve availability warnings when clearing filters; clearing does not claim fresh availability.",
+    "Allow the tools row to wrap at tablet as well as mobile widths."
+  ],
+  "automated": {
+    "command": "npm run test -- src/__tests__/PublicCatalogueFilters.test.tsx src/__tests__/PublicCatalogueTimeout.test.tsx src/__tests__/PublicCatalogueRecovery.test.tsx src/__tests__/PropertyPublicationViews.test.tsx src/__tests__/PropertyPublication.test.ts",
+    "passed": 80,
+    "failed": 0,
+    "new_cases": 7,
+    "coverage": ["removed active type remains visible", "clear unavailable type without refetch", "clear all filters while retaining sort and moving focus", "reset later-page pagination", "honest empty catalogue", "retain failed-refresh availability warning", "restore a previously unavailable type on later refresh"],
+    "typecheck": "npm run typecheck passed",
+    "changed_file_lint": "zero errors; three existing native-image warnings remain",
+    "production_build": "npm run build passed; 11 existing native-image warnings remain"
+  },
+  "rendered_checks": {
+    "surface": "Codex in-app browser, local /catalogue",
+    "viewports": ["1280x900", "768x1024", "390x844"],
+    "document_scroll_widths": [1265, 753, 375],
+    "result": "Filter controls and Clear filters/Refresh availability fit within each viewport. Desktop/mobile screenshots were inspected inline. Desktop click and mobile Enter activation cleared active fields and returned focus to search. Mobile reset retained the empty-catalogue message; no listings were fabricated.",
+    "limits": "The existing local catalogue had no published listings. Populated, removed-type and pagination scenarios are automated fictional component tests, not manual browser evidence. No cross-engine, physical-device or full accessibility certification is claimed.",
+    "viewport_override": "reset after checks"
+  },
+  "environment_followup": "Copying preview files initially failed because the disk was nearly full. Both files were restored through direct writes and hashes matched the tested originals. Only the verified generated .next/cache directory in this acceptance checkout was removed. The production build completed successfully; no data stores or uploaded assets were deleted.",
+  "reproduction": [
+    "Run the focused command above for fictional refreshed-type, pagination and recovery cases.",
+    "In local /catalogue, enter search text, purpose and budget. Clear filters appears; activate it by click or Enter. Fields clear, sort remains, page resets and focus moves to search.",
+    "In a disposable populated catalogue, select a property type that is absent from the next valid refresh. The selected option should retain its value with a no-current-listings label. Clear filters should immediately reveal the other displayed records without another request."
+  ],
+  "data_preservation": "Existing demo records, private knowledge and original image files are preserved. No live CRM, email or production writes.",
+  "files": ["apps/dashboard/src/features/publications/PublicCatalogue.tsx", "apps/dashboard/src/features/publications/Catalogue.module.css", "apps/dashboard/src/__tests__/PublicCatalogueFilters.test.tsx"],
+  "merged": false,
+  "deployed": false
+}

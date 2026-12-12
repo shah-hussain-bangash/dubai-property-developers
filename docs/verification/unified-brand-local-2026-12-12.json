@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-12",
+  "environment": "local only",
+  "base_revision": "042b3a818cb3fafb2a2d26572b1a5629d128a3f4",
+  "palette": {
+    "navy": "#14283f",
+    "ivory": "#f7f5f0",
+    "gold": "#d8b77e"
+  },
+  "automated": {
+    "final_focused_frontend": {
+      "files": 7,
+      "passed": 43
+    },
+    "isolated_production_build": "passed",
+    "scoped_eslint": "passed",
+    "earlier_redesign_snapshot": {
+      "frontend_files": 151,
+      "frontend_passed": 1529,
+      "typescript": "passed",
+      "note": "Before final styling, homepage copy and admin eyebrow refinements; final checks are listed separately."
+    }
+  },
+  "manual": [
+    "Desktop public website, overview, knowledge and Facilities reviewed.",
+    "Agent and admin login forms reviewed without credential submission.",
+    "390px public navigation and portal modal drawer open/close and focus return checked.",
+    "320px homepage: enquiry action bottom 774.17px, highlights top 806.17px; 32px separation; no horizontal overflow.",
+    "320px Facilities Arabic RTL, decorative image and overflow checked; restored English."
+  ],
+  "sampled_contrast": {
+    "primary_button": 9.0,
+    "sidebar_search_hint": 9.19,
+    "muted_guidance": 5.64
+  },
+  "limits": [
+    "Contrast samples are not an exhaustive accessibility audit.",
+    "Real-device, screen-reader and authenticated agent acceptance remain pending.",
+    "External providers, production acceptance and deployment are outside this change.",
+    "Existing user data and authentication logic were not changed."
+  ],
+  "source_blobs": {
+    "apps/dashboard/src/app/demo-guide/page.module.css": "bced937bcf6ee8d9bc6ad56ceb04490e69859f83",
+    "apps/dashboard/src/app/globals.css": "043bd03533b236f0232657ae66af9fcb376bda07",
+    "apps/dashboard/src/app/login/login.module.css": "c0242e178ae6ba825dd2c2d2fc27ea7edd0b6254",
+    "apps/dashboard/src/app/saas-pilot/pilot.module.css": "9dd1e02c2f77627465afa43947d0e24543691a86",
+    "apps/dashboard/src/components/layout/AppShell.module.css": "542209ae28a116d85cd6e3db34911e068ed30c3b",
+    "apps/dashboard/src/components/layout/BrandMark.module.css": "e0fbdcee9e298761798b596617b1704e97eae22d",
+    "apps/dashboard/src/components/layout/BrandMark.tsx": "6ee1a69a077460e9576b2c6f45e5ad340d1d4a4c",
+    "apps/dashboard/src/components/layout/Sidebar.module.css": "6f0d9ab5c3e3760a805bc9e18eb5d59c97233baa",
+    "apps/dashboard/src/components/layout/Sidebar.tsx": "acbc77e44564535c3a6394598f636b39632ef733",
+    "apps/dashboard/src/components/layout/TopBar.module.css": "6f6b8bc3da556ee04456d9ecf81e65dbc73f035f",
+    "apps/dashboard/src/features/agent-portal/AgentPortal.module.css": "21bad0194a6025864853d40b6517c4e15656dd48",
+    "apps/dashboard/src/features/auth/LoginForm.module.css": "8e09d85122485afff23f091fa6f4a48af0f848fe",
+    "apps/dashboard/src/features/conversations/LocalAiPanel.module.css": "a67d5460d6c1b9c6311de790e69659aec8c2a39f",
+    "apps/dashboard/src/features/enquiries/Enquiries.module.css": "114318801e574e3d7329d140dc53323f3e057bbf",
+    "apps/dashboard/src/features/enquiries/OperationsWelcome.module.css": "84a9ebf8bdcb6d0ce5303ecf4df29a7eb9fa3f21",
+    "apps/dashboard/src/features/facilities/FacilitiesWorkspace.module.css": "38658779c494d45236df83c12a88fd2175257deb",
+    "apps/dashboard/src/features/knowledge/AgentKnowledgePanel.module.css": "7f23b653b6e3ed65044960444b0ce0165c7af67b",
+    "apps/dashboard/src/features/outreach/Outreach.module.css": "8e2299d30e1bc4be8307114b022737bee5f09a42",
+    "apps/dashboard/src/features/overview/DemoExperience.module.css": "89df80332ab37dd822bdb229eb76657b6a92805e",
+    "apps/dashboard/src/features/portal/Portal.module.css": "0fff1ad27d76373062cbe5616c3d6a50bca20f3f",
+    "apps/dashboard/src/features/portal/PublicHome.tsx": "a0fe9a1db7980b03155a35c085fa568accb25903",
+    "apps/dashboard/src/features/prospects/ProspectResearchWorkspace.module.css": "6b0646094bdb0eaf6581d0a32899e4932387844f",
+    "apps/dashboard/src/features/publications/Catalogue.module.css": "983cf62d16d06b9ac3716e830329b6e4e9ff07d1",
+    "apps/dashboard/src/app/admin/login/page.tsx": "9c9e0269ef5e05dbb51ecdc27e08746abb73c69e"
+  }
+}

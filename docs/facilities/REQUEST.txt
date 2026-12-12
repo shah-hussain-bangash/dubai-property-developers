@@ -1,0 +1,244 @@
+Continue development in:
+https://github.com/shah-hussain-bangash/dubai-property-developers
+
+Add a complete Facilities Operations module to the existing application. First implement its UI and UX across all agreed capabilities. Then connect and verify each function through the backend, persistence, integrations and operational controls.
+
+Preserve the existing public website, sales/CRM workflows, accounts, credentials, databases and running services.
+
+My objective is a useful production SaaS product with credible evidence for senior AI engineering, full-stack AI and architecture roles. Demonstrate working behavior and measured results.
+
+PHASE 1 — INSPECT AND RECORD THE COMPLETE SCOPE
+
+Read repository instructions and inspect the current source, open changes, authentication, organization model, UI components, APIs, tests and infrastructure.
+
+Reuse suitable existing infrastructure. Do not duplicate authentication, organization membership, uploads, notifications or audit mechanisms.
+
+Create a facilities delivery matrix covering every capability, screen, user action, backend dependency, test and acceptance requirement. Track each as:
+- Planned.
+- UI implemented.
+- Backend connected.
+- Locally verified.
+- Sandbox verified.
+- Production accepted.
+
+Do not mark a capability complete because its screen exists.
+
+PHASE 2 — DESIGN THE WORKSPACES AND ACCESS MODEL
+
+Use the existing sign-in foundation and direct users to authorized workspaces:
+
+1. Organization admin:
+Buildings, units, assets, staff memberships, contractors, configuration and reporting.
+
+2. Sales agent:
+Existing properties, enquiries, clients and viewings. Facilities access requires an additional explicit role.
+
+3. Facilities supervisor:
+Incident triage, urgency confirmation, approvals, assignments, escalation and repair verification.
+
+4. Technician or contractor:
+Assigned work orders, permitted location details, progress, repair notes and completion evidence.
+
+5. Resident or property owner:
+Issue reporting, requests for details, progress tracking, completion feedback and reopening requests.
+
+A user may hold multiple authorized roles. A UI role switch does not grant permission.
+
+Distinguish SaaS organization tenants from residents who rent property. Enforce organization, building, unit and assigned-job boundaries on the server during functional implementation.
+
+PHASE 3 — IMPLEMENT THE COMPLETE UI AND UX
+
+Implement these ten capability areas:
+
+1. Water-leak triage.
+2. Work orders and repair verification.
+3. AC fault triage.
+4. Recurring-fault analysis.
+5. Contractor performance.
+6. Preventive maintenance.
+7. Handover defects and warranty claims.
+8. Resident requests and updates.
+9. Water/energy usage anomalies.
+10. Building and portfolio reporting.
+
+Include:
+- Facilities overview and actionable queues.
+- Buildings, units and asset directory.
+- Incident creation and detail.
+- Source evidence and approved procedure viewer.
+- Supervisor review and approval.
+- Work-order dispatch and delivery status.
+- Technician mobile workspace.
+- Repair verification, closure and reopening.
+- Contractor directory and performance detail.
+- Maintenance calendar and schedules.
+- Handover inspections and warranty history.
+- Utility data import and availability states.
+- Reports, audit history and organization settings.
+
+Use a professional, consistent visual system matching the existing product. Prioritize readable information, clear actions and efficient task completion.
+
+Support English and Arabic RTL. Verify responsive desktop, tablet and mobile layouts, keyboard navigation, focus handling, contrast, zoom and accessible names.
+
+For every screen implement appropriate loading, empty, validation, pending, failed, stale, denied-access and recovery states.
+
+Use clearly labelled synthetic fixtures during this phase. Any interactive simulation must be visibly identified. Do not show fictional metrics as real operational results.
+
+When data is unavailable, utility anomaly and predictive features should explain the required input rather than display invented predictions.
+
+PHASE 4 — IMPLEMENT THE COMPLETE INCIDENT JOURNEY IN THE UI
+
+Make this journey navigable and coherent:
+
+Report → evidence assessment → supervisor decision → approved work order → delivery receipt → technician repair evidence → supervisor verification → close or reopen.
+
+Include:
+- Missing details returned to the reporter.
+- Rejection with a reason.
+- Duplicate or related reports.
+- Urgent notification and acknowledgement.
+- Approval expiry or changed details.
+- Delivery timeout and reconciliation.
+- Reassignment and contractor unavailability.
+- Repair rejected as incomplete.
+- Persistent issue reopened.
+
+Urgent notification must operate independently of AI processing and normal work-order approval, under an agreed escalation policy.
+
+Distinguish order delivery, technician completion and supervisor-verified closure.
+
+Complete and inspect the UI before moving to broad backend integration. Provide a running local preview, sanitized screenshots and a concise UI acceptance checklist. Do not describe the preview as production-ready.
+
+PHASE 5 — CONNECT REAL FUNCTIONALITY
+
+After the UI milestone, implement reviewable functional increments. Start with water-leak reporting and work orders, then AC triage, followed by the remaining capabilities.
+
+Use an appropriate modular design within the existing architecture.
+
+Implement durable records for:
+- Organizations, buildings, units and assets.
+- Incident versions and attachments.
+- Assessments and procedure references.
+- Approval decisions.
+- Work orders and delivery attempts.
+- Assignments and technician updates.
+- Repair evidence and closure/reopening.
+- Escalations and acknowledgements.
+- Schedules, inspections and warranty claims.
+- Utility readings and reporting measures.
+
+Define lifecycle transitions, ownership, concurrency rules and audit events. Use migrations and reproducible synthetic seed data.
+
+Persist state correctly across reloads, worker restarts and failures.
+
+Bind approvals to the reviewed incident version, scope, location and intended action. Material changes require re-review. Recheck current authority before dispatch.
+
+PHASE 6 — IMPLEMENT RELIABLE MAINTENANCE INTEGRATION
+
+Inspect existing adapters before adding a new integration.
+
+Define a maintenance-system contract and provide a disposable reference receiver for local verification.
+
+Implement:
+- Stable source references and idempotency keys.
+- Durable dispatch intent and delivery records.
+- Safe retries and bounded backoff.
+- Webhook authentication and deduplication.
+- Authoritative status reconciliation.
+- Operator investigation of uncertain outcomes.
+
+If the receiver commits an order but the response is lost, reconcile before repeating the request.
+
+Do not claim external acceptance until an approved maintenance sandbox has actually been exercised. Do not dispatch real jobs without authorization.
+
+PHASE 7 — ADD BOUNDED AI ASSISTANCE
+
+Implement Arabic–English report summaries, missing-detail suggestions and retrieval of approved maintenance procedures with citations.
+
+AI may suggest urgency but must disclose uncertainty. Photos alone cannot establish the cause or safety of a fault.
+
+Keep emergency escalation available when AI is unavailable. Do not let model output independently approve work, close incidents or operate physical equipment.
+
+Evaluate:
+- Summary correctness.
+- Citation support.
+- Missing-information detection.
+- Appropriate abstention.
+- Urgency suggestions and missed urgent cases.
+- Arabic–English equivalence.
+- Permission boundaries.
+- Latency and usage.
+
+Separate fixture tests from actual model runs. Obtain genuine facilities-domain review when available. Keep unavailable human acceptance pending.
+
+PHASE 8 — COMPLETE THE REMAINING CAPABILITIES
+
+Deliver every agreed capability with suitable evidence:
+
+- Recurring faults: link repeat incidents by building, unit and asset; explain matching.
+- Contractor performance: response, repair time, overdue work and reopening rates with clear denominators.
+- Preventive maintenance: recurring schedules, assigned inspections, missed tasks and completion history.
+- Handover/warranty: defect evidence, coverage dates, claim status and accountable owners.
+- Resident requests: permitted progress updates and controlled notifications.
+- Utility anomalies: validated readings, units, missing intervals and explainable baselines.
+- Portfolio reporting: reconciled building summaries with source periods and exclusions.
+
+Distinguish descriptive reporting from predictive models. Do not claim predictive maintenance from rules or insufficient historical data.
+
+PHASE 9 — VERIFY SECURITY, PRIVACY AND OPERATIONS
+
+Protect photos, resident details, unit information, documents and exports. Contractors receive only the information needed for assigned work.
+
+Implement appropriate retention, deletion, access history, secret handling and redacted logs.
+
+Verify:
+- Role and organization isolation.
+- Building/unit restrictions.
+- Disabled users and revoked assignments.
+- Concurrent updates and duplicate submissions.
+- Failed notifications and acknowledgement escalation.
+- Worker interruption and uncertain delivery.
+- Backup restoration and guarded rollback.
+- Representative workload performance.
+- Accessibility and real-device behavior.
+
+Prepare monitoring, alerts, support runbooks, migration procedures and manual fallback.
+
+Use current authoritative sources when assessing applicable legal requirements. Do not claim compliance certification or institutional approval without evidence.
+
+PHASE 10 — QUALIFY THE SAAS RELEASE
+
+Tie CI, images, migrations, screenshots, browser tests and acceptance records to one final release revision.
+
+Prepare authorized staging deployment and pilot materials. Before provisioning, identify provider, region, costs, data location and operational ownership.
+
+Measure actual:
+- Review and response time.
+- Urgent-case misses.
+- Supervisor overrides.
+- Delivery success and duplicates.
+- Repair time.
+- Reopening rate.
+- User adoption.
+
+Do not invent business savings or human feedback.
+
+Production acceptance requires actual environment verification, external integration evidence, monitored recovery and accountable sign-off.
+
+DELIVERY RULES
+
+Maintain the complete capability matrix throughout development so nothing disappears between phases.
+
+For each increment report:
+- Implemented screens and functions.
+- Simulated versus connected behavior.
+- Exact tested revision.
+- Observed passes, failures, skips and limitations.
+- Preview, screenshot, CI and review links.
+- Remaining dependencies and next increment.
+
+Prepare project-specific testing, security and architecture evidence from observed results. Keep unrelated projects unchanged.
+
+No primary data reset, unauthorized role changes, real customer messages, maintenance dispatch, paid provisioning, merge or deployment is authorized.
+
+Begin now with repository inspection and the complete Facilities Operations UI/UX milestone. After that milestone is verified, continue practical implementation function by function.

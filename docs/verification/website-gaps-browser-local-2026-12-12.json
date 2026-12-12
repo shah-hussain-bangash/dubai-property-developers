@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-12",
+  "timezone": "Asia/Dubai",
+  "environment": "isolated local built dashboard",
+  "method": "Actual browser intake, admin assignment and operator client-brief creation through CUA; read-only HTTP corroboration",
+  "receipt": "DPD-E-05842A5B",
+  "enquiry_id": "05842a5b6834a404870946aff4debbda",
+  "client_id": "9302b0a4126c30bc42866808959b82a5",
+  "owner_id": "cf5cfaef30d038a1b76a164476e04526",
+  "contact_permission": "enquiry",
+  "source": "website",
+  "page": "home",
+  "reference_retained_in_brief": true,
+  "owner_matches_assignment": true,
+  "other_operator_enquiries": 0,
+  "other_operator_clients": 0,
+  "approved_public_listings_created": 0,
+  "fictional_catalogue_examples": 6,
+  "external_actions": 0,
+  "notes": [
+    "Two eligible synthetic operators were prepared through test API setup before browser acceptance.",
+    "Brief creation required an explicit fictional AED 2,500,000 budget; the original enquiry budget remained unspecified.",
+    "Admin API status indicator reported offline for the separate AI backend; local portal routes still completed the journey.",
+    "No real provider acceptance or authenticated production access claimed."
+  ]
+}

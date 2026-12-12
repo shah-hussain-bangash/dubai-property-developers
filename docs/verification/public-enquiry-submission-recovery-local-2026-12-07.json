@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-07",
+  "baseline_revision": "fec7109bbab919bbc2f1a04b2a0f7967edb446e9",
+  "scope": "Local portfolio/demo explicit recovery of uncertain enquiry submission responses",
+  "observed_failure": {
+    "before": "A simulated server commit followed by a lost response exposed only Refresh form, which could issue a different ticket. The initial regression failed because there was no retry tied to the original submission.",
+    "after": "Uncertain outcomes retain the exact serialized body, ticket and endpoint. The user explicitly selects Retry original enquiry; it replays the same request so the existing server receipt can be recovered. No automatic resend occurs."
+  },
+  "changes": [
+    "Freeze the original enquiry details and consent during submission and uncertain recovery.",
+    "Do not offer ticket refresh while the original outcome is uncertain. Explain that it may already be saved and ask the user to keep the page open.",
+    "A success acknowledgement requires an HTTP-success response with the existing DPD-E reference format.",
+    "Network rejection, invalid JSON, invalid success references and server errors retain the original request for explicit retry.",
+    "A confirmed 4xx response with a readable error allows the user to correct details. Prevent overlapping submit handlers before React updates busy state.",
+    "Do not acknowledge or retry an old submission through a different default/pilot endpoint. Returning to its original endpoint retains the original ticket even if another preparation ticket was issued.",
+    "Align the pilot UI receipt fixture with the real server reference format and identify the existing validation-error fixture explicitly as HTTP 400."
+  ],
+  "automated": {
+    "command": "npm run test -- src/__tests__/PublicEnquirySubmissionRecovery.test.tsx src/__tests__/PublicEnquiryPreparationTimeout.test.tsx src/__tests__/PublicEnquiryPreparation.test.tsx src/__tests__/PilotCrmDurability.test.ts src/__tests__/SaasSharedDeployment.test.ts src/__tests__/SaasBrandStoreBoundary.test.ts src/__tests__/SaasPilotPortal.test.tsx src/__tests__/ConnectedEnquiries.test.ts src/__tests__/ConnectedEnquiryViews.test.tsx src/__tests__/PropertyPublication.test.ts src/__tests__/PropertyPublicationViews.test.tsx",
+    "passed": 118,
+    "failed": 0,
+    "new_cases": 11,
+    "new_coverage": ["lost commit response in default and pilot forms", "three invalid acknowledgement shapes", "HTTP 503 recovery", "invalid JSON recovery", "correctable HTTP 400 rejection", "overlapping submit prevention", "endpoint changes cannot misroute recovery", "real API discarded-response replay returns original reference and one stored enquiry"],
+    "api_evidence": "A temporary-store API case discarded the first HTTP 201 response, replayed the identical body, received HTTP 200 with duplicate=true and the stored reference, and found exactly one enquiry with original details and enquiry contact permission.",
+    "typecheck": {"command": "npm run typecheck", "result": "passed"},
+    "changed_file_lint": "passed without errors or warnings",
+    "production_build": {"command": "npm run build", "result": "passed; 11 existing native-image warnings remain"}
+  },
+  "manual_checks": "No new browser or hosted rehearsal. UI network-failure cases use fictional component fixtures; the API replay case uses its own temporary store. No enquiry was submitted to the existing interactive demo.",
+  "reproduction": [
+    "Run the focused command above.",
+    "In a disposable form, simulate a lost POST response after recording the first enquiry. The form should retain locked original details, show uncertain status and offer Retry original enquiry rather than Refresh form.",
+    "Retry explicitly. The ticket, endpoint and serialized body must match the first request; the server should return the original reference with one stored record.",
+    "Return an invalid success reference or an unparseable response. The form must not display a saved receipt. A clear HTTP 400 rejection should instead unlock corrections."
+  ],
+  "limitations": [
+    "Recovery data is held only in component memory; navigation or reload can lose the original request. The UI asks users to keep the page open. No persistent browser storage was added.",
+    "This change does not add a POST deadline or automatic retry. A POST that never settles can remain busy; preparation GET deadlines remain separate.",
+    "Duplicate recovery depends on retaining the server's enquiry receipt data; rollback or deletion of that data requires separate reconciliation.",
+    "No live CRM, email, provider delivery or browser-device certification is claimed."
+  ],
+  "data_preservation": "Existing accounts, enquiry records, property images, knowledge and provider settings were not changed. Tests use fictional fixtures and disposable stores only.",
+  "files": ["apps/dashboard/src/features/enquiries/PublicEnquiryForm.tsx", "apps/dashboard/src/__tests__/PublicEnquirySubmissionRecovery.test.tsx", "apps/dashboard/src/__tests__/ConnectedEnquiries.test.ts", "apps/dashboard/src/__tests__/PublicEnquiryPreparationTimeout.test.tsx", "apps/dashboard/src/__tests__/SaasPilotPortal.test.tsx"],
+  "pr_merged": false,
+  "deployed": false
+}

@@ -1,5 +1,101 @@
 # Dubai Property Developers
 
+## Current website and portal · 12 December 2026
+
+This is a **local portfolio/demo application**. The website and both portals share the existing navy, gold, black and white palette. Screenshots below show the current local UI at application revision `82b782a`; test/documentation revision `633e8ad` retains the same application code. They are not hosted acceptance or real customer records.
+
+### Latest functions
+
+| Area | What is available | Details and evidence |
+|---|---|---|
+| Public website | Image-led homepage, five enquiry routes, FAQs, shared navigation/footer and direct Agent/Admin sign-in links | [Website delivery record](docs/verification/website-gaps-local-2026-12-12.md) |
+| Property discovery | Separate approved catalogue and six explicitly fictional examples; filters, detail pages and property-context enquiries | [Example collection](apps/dashboard/src/features/portal/PortfolioExamples.tsx); example imagery is illustrative and these are not available listings |
+| Investor information | Expandable project references and investor checklist; anchor links reveal nested content | [Research and sources](docs/design/INVESTOR-WEBSITE-RESEARCH-2026-12-12.md) |
+| Enquiry to client brief | Contact permission and website source recorded; Admin assigns an approved operator; the owned brief retains the enquiry reference | [Actual local browser trace](docs/verification/website-gaps-browser-local-2026-12-12.json), receipt `DPD-E-05842A5B` |
+| Account workspaces | Separate Admin/Agent login, icon navigation, operations overview and operator Client Desk | [Palette and layout checks](docs/verification/portal-palette-local-2026-12-12.md) |
+| Agent knowledge | Agent-specific supplied sources and evaluation data, with source-scoped answers | [Capability guide](docs/case-study/PORTFOLIO_CAPABILITIES.md); the separate AI API is offline in the portal screenshots below |
+| Public information | About, Contact, Privacy, portfolio Terms and software case-study pages; consent-adjacent information links | [Delivery matrix](docs/verification/website-gaps-local-2026-12-12.md); case studies replace sample customer testimonials |
+| Search/share metadata | Canonical descriptions, share image, sitemap and robots routes | Local preview deliberately retains `noindex`; this does not certify production SEO |
+| Facilities | Image-led overview and repair-workflow workspace | **Synthetic UI preview only:** browser memory, simulated personas and no operational persistence/provider acceptance |
+
+### Current local links
+
+With this workspace's preview running: [Website](http://localhost:3137/) · [Properties](http://localhost:3137/catalogue) · [Agent sign in](http://localhost:3137/login) · [Admin sign in](http://localhost:3137/admin/login) · [Demo guide](http://localhost:3137/demo-guide). Admin navigation exposes **Facilities · UI preview** at `/facilities`. These loopback links work only on the computer running the app. Fresh checkout startup uses port 3000 by default; see [Quick start](#quick-start-windows). No credentials are published here.
+
+### Current screenshots
+
+**Enquiry form update:** the homepage now has a reference-style architectural backdrop and compact white form with six primary fields, preferences disclosure, consent and a gold Send button. [Implementation, 51 focused tests and remaining browser visual check](docs/verification/compact-enquiry-local-2026-12-12.md). The browser connection failed before a fresh form capture could be made; no current form screenshot is claimed.
+
+**Current footer — supplied reference treatment:** navy-to-black background, aligned white cards, rounded enquiry link and two labelled social rows for Dubai Property Development and Zenith Group. Each has Facebook, Instagram, LinkedIn and YouTube icons using the public destinations observed in the reference. [Social links and checks](docs/verification/footer-socials-local-2026-12-12.md). Earlier gallery captures retain their recorded revision.
+
+![Current footer with both four-icon social rows and aligned white cards](docs/verification/assets/current-ui-2026-12-12/website-footer-socials.jpg)
+
+Captured on 12 December 2026. Public screens use the existing local preview; authenticated portal screens use a separate disposable store containing fictional accounts and one fictional enquiry. The visible **API offline** badge is retained honestly. Facilities is separately labelled as a UI preview. [Capture inventory, routes and hashes](docs/verification/assets/current-ui-2026-12-12/manifest.json).
+
+**Website homepage — current imagery, navigation and enquiry actions**
+
+![Current local website homepage](docs/verification/assets/current-ui-2026-12-12/website-home.jpg)
+
+<details>
+<summary>Property collection and matching Admin sign-in</summary>
+
+The catalogue shows zero approved listings and a separate six-card fictional collection. The sign-in screenshot contains empty credential fields.
+
+![Property catalogue with separate fictional examples](docs/verification/assets/current-ui-2026-12-12/website-properties.jpg)
+
+![Admin sign-in using the website palette and skyline imagery](docs/verification/assets/current-ui-2026-12-12/admin-sign-in.jpg)
+
+</details>
+
+<details>
+<summary>Admin overview, enquiry consent and operator-owned client brief</summary>
+
+These screenshots show the same saved fictional journey, not a new submission: `DPD-E-05842A5B`, assigned to Fictional Operator Alpha. No real message, call or email was sent.
+
+![Admin overview with synthetic local records and API offline status](docs/verification/assets/current-ui-2026-12-12/admin-overview.jpg)
+
+![Admin enquiry showing source, contact permission and assigned fictional operator](docs/verification/assets/current-ui-2026-12-12/admin-enquiry.jpg)
+
+![Operator Client Desk retaining the source enquiry reference](docs/verification/assets/current-ui-2026-12-12/agent-client-brief.jpg)
+
+</details>
+
+<details>
+<summary>Facilities overview — synthetic UI preview</summary>
+
+This image demonstrates the Facilities interface only. Its simulated role selector grants no real permission; backend persistence, real delivery and full Facilities acceptance remain pending.
+
+![Facilities overview with explicit synthetic UI preview banner](docs/verification/assets/current-ui-2026-12-12/facilities-preview.jpg)
+
+</details>
+
+### Validation at the recorded revision
+
+**Browser-startup follow-up (local):** the fixture now allows a bounded thirty-second startup wait. All 14 startup/guard checks and 59 browser/operator checks passed locally, including all seven real browser journeys. [Correction, commands and limits](docs/verification/browser-startup-local-2026-12-12.md). New-head GitHub CI remains separate; the failure below is historical at `633e8ad`.
+
+- **Frontend:** all **1,550 tests in 157 files**, whole-project TypeScript, lint and production build passed at `633e8ad`. [Exact local commands](docs/verification/frontend-query-types-local-2026-12-12.md) · [GitHub run 48954972596](https://github.com/shah-hussain-bangash/dubai-property-developers/actions/runs/48954972596).
+- **Local journey:** browser intake → recorded consent/source → approved operator assignment → owned client brief passed; a second operator saw no enquiries or clients. [Browser evidence](docs/verification/website-gaps-browser-local-2026-12-12.json) · [HTTP recovery evidence](docs/verification/website-gaps-http-local-2026-12-12.json).
+- **Historical CI failure at `633e8ad`:** that run's Python 3.12 database integration tests passed (410 passed, one expected failure), but the subsequent durable-recipient browser group had **six passed and one failed**. `test_durable_operator_inspects_lost_acknowledgement_without_retry[revoked]` failed while starting its disposable server: `Disposable browser port was not readable in time`. [Failed job](https://github.com/shah-hussain-bangash/dubai-property-developers/actions/runs/48954972596/job/150572406163). The runner’s Chromium delay remains unexplained; that historical run is not green. The bounded-wait correction has passed local acceptance as recorded above; new-head CI is required. Python 3.15 integration and both backend jobs passed.
+- **This README/gallery update:** documentation and screenshot assets only; no application tests rerun for these edits. Images and local links were inspected. Earlier milestones below remain historical.
+
+No merge or deployment is implied. External provider acceptance, approved business material, physical-device/screen-reader checks and Core Web Vitals remain separate. The broader Facilities development request is still open.
+
+**Commercial development target (11 December 2026):** [first-release scope, audited capability matrix and acceptance gates](docs/commercial-release/README.md) · [data authority and role contracts](docs/commercial-release/AUTHORITY-AND-PERMISSIONS.md) · [provider and operational decisions](docs/commercial-release/FOUNDATION-DECISIONS.md). Local demo evidence below remains historical; commercial readiness, provider acceptance and deployment are not implied. Approved external sandbox accounts are not yet available.
+
+**Review candidate:** [0.1.0-demo.1 handoff and remaining acceptance](docs/deployment/portfolio-candidate-2026-12-05.json). The application includes a `/demo-guide` walkthrough and clearer Admin/Agent sign-in guidance. [Local visual acceptance passed on 7 December](docs/verification/visual-acceptance-local-2026-12-07.json); this is not a release tag or deployment.
+
+
+**Historical local milestone (4 December):** application revision `d80df4a` passed
+[all 12 GitHub checks](https://github.com/shah-hussain-bangash/dubai-property-developers/actions/runs/47340818817).
+[Fresh-checkout enquiry, account and recovery evidence](docs/verification/fresh-checkout-acceptance-local-2026-12-04.json)
+and the [current completion guide](docs/development/portfolio-completion-guide.md)
+describe the local portfolio scope and remaining production extensions. The PR
+remains unmerged; no hosted update or deployment is claimed.
+
+**Portfolio demonstration:** [Capability guide and local walkthrough instructions](docs/case-study/PORTFOLIO_CAPABILITIES.md) · [Seven-step screenshot walkthrough](docs/case-study/portfolio-demo.html).
+
+**Historical demo scope — local only:** [Start or reproduce the local portfolio demo](docs/development/local-demo.md). The [4 December HTTP journey](docs/verification/portfolio-demo-journey-local-2026-12-04.md) passed fictional intake, consent, assignment, an owned brief, operator isolation, restart and restored backup. [Earlier browser evidence](docs/verification/website-operations-local-2026-11-26.md) retains its own historical revision. Hosted verification was outside that portfolio scope; the commercial target above has its own release gates.
+
 
 
 **Featured case study:** [Dubai Property Developers · From website enquiry to an owned client brief](docs/case-study/DUBAI_PROPERTY_DEVELOPERS_CASE_STUDY.md). A fictional property enquiry illustrates consent, assignment, and client conversion in the operations portal.
@@ -10,7 +106,7 @@ A full-stack real estate website and operations portal with a Python API, a Next
 
 
 
-**Live demo:** [Public portfolio website](https://dubai-property-test.duckdns.org/)
+**Demo access:** [Local startup and verification instructions](docs/development/local-demo.md). No current hosted demo or deployment is claimed.
 
 
 
@@ -74,7 +170,7 @@ Local defaults use mock integrations, a deterministic mock LLM and fictional dem
 
 
 
-The [reference CI run](https://github.com/shah-hussain-bangash/dubai-property-developers/actions/runs/44920345593) for [commit `01359f8`](https://github.com/shah-hussain-bangash/dubai-property-developers/commit/01359f8ca7561be8eaf01e43a6d92fa2bd9f7ea0) reports:
+The **historical** [reference CI run](https://github.com/shah-hussain-bangash/dubai-property-developers/actions/runs/44920345593) for [commit `01359f8`](https://github.com/shah-hussain-bangash/dubai-property-developers/commit/01359f8ca7561be8eaf01e43a6d92fa2bd9f7ea0) reports:
 
 
 
@@ -184,7 +280,7 @@ docker compose up --build      # postgres+pgvector, redis, migrate, api, worker,
 
 
 
-The API works without PostgreSQL or Redis: the agent runtime uses in-memory stores, and `/ready` reports
+The API works without PostgreSQL or Redis: the default runtime uses in-memory stores with optional SQLite conversation memory, and `/ready` reports
 
 `degraded`. The database is needed for migrations, seeding and the integration tests.
 
@@ -276,7 +372,7 @@ docs/             architecture, api, agents, deployment, security, development
 
 | Embeddings | Offline hashing embedder (lexical, not semantic) |
 
-| Persistence | In-memory defaults; PostgreSQL lead and workflow stores are wired through runtime settings |
+| Persistence | PostgreSQL lead/workflow stores and optional SQLite scoped conversation memory; other runtime stores default to memory |
 
 | Auth | API dev principal + RBAC; token mode requires an explicitly registered verifier and fails closed without one. Browser account/OIDC components require separate configuration |
 
@@ -317,4 +413,3 @@ ESLint 9 is a compatibility step for the current Next.js lint configuration and 
 - [docs/security/README.md](docs/security/README.md): security controls and UAE compliance notes
 
 - [docs/development/integrations.md](docs/development/integrations.md): integration setup
-

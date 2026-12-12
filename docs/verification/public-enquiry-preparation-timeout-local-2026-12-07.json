@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-07",
+  "baseline_revision": "2514013293fb9a875af5b92c1ea1ad15fb36dbd7",
+  "scope": "Local portfolio/demo public and pilot enquiry preparation read deadlines",
+  "observed_failure": {
+    "before": "A never-settling preparation fetch remained busy after 15 seconds with no alert or retry. The initial regression failed.",
+    "after": "Preparation reads have a 15-second deadline covering transport and response JSON. Timeout produces an explicit retry message and Form not ready state, retaining entered details and consent."
+  },
+  "changes": [
+    "Cancel obsolete reads on retry, endpoint change and unmount. Race cancellation against the complete read so an abort-ignoring transport or JSON body cannot keep the form busy.",
+    "Ignore late results from timed-out or cancelled reads.",
+    "Associate prepared tickets with their default/pilot endpoint so a previous mode's ticket cannot enable the current form.",
+    "Disable submission while preparation is pending and distinguish failed readiness from active preparation.",
+    "Clear request deadlines and abort listeners when reads settle. POST submission behavior is not given this deadline or any automatic retry."
+  ],
+  "automated": {
+    "command": "npm run test -- src/__tests__/PublicEnquiryPreparationTimeout.test.tsx src/__tests__/PublicEnquiryPreparation.test.tsx src/__tests__/PilotCrmDurability.test.ts src/__tests__/SaasSharedDeployment.test.ts src/__tests__/SaasBrandStoreBoundary.test.ts src/__tests__/SaasPilotPortal.test.tsx src/__tests__/ConnectedEnquiries.test.ts src/__tests__/ConnectedEnquiryViews.test.tsx src/__tests__/PropertyPublication.test.ts src/__tests__/PropertyPublicationViews.test.tsx",
+    "passed": 107,
+    "failed": 0,
+    "new_cases": 10,
+    "new_coverage": ["deadline is not early and recovers at 15 seconds", "late fetch after successful retry", "late JSON body after successful retry", "unmount abort", "quick success clears deadline", "endpoint change ignores previous read", "old prepared ticket cannot enable another endpoint", "preparation refresh blocks concurrent submission", "preparation deadline does not cancel or repeat a POST", "already-cancelled read makes no request"],
+    "typecheck": {"command": "npm run typecheck", "result": "passed"},
+    "changed_file_lint": "passed without errors or warnings",
+    "production_build": {"command": "npm run build", "result": "passed; 11 existing native-image warnings remain"},
+    "test_followup": "The initial expanded run had one test-clock sequencing failure: the endpoint-change effect had not mounted its timer before the clock advanced. Flushing that render before advancing the clock corrected the harness; the final run passed all 107 cases."
+  },
+  "manual_checks": "No new manual-browser or hosted check. Faults, timers, endpoint switching and submissions use fictional rendered-component fixtures. Existing interactive demo data was not seeded or submitted to.",
+  "reproduction": [
+    "Run the focused command above for controlled stalled-fetch and stalled-body checks.",
+    "In a disposable local enquiry form, stall preparation, enter fictional details and consent, and wait 15 seconds. The timeout alert and Refresh form control should appear; the submit control should be disabled as Form not ready.",
+    "Restore a valid preparation response and retry. Details and consent should remain. A late response from the cancelled attempt must not replace the current ticket.",
+    "Switch default/pilot mode while preparation is pending. Only the current endpoint's validated ticket may enable submission."
+  ],
+  "limitations": [
+    "This deadline applies only to preparation GET reads. Uncertain POST acknowledgement recovery remains a separate behavior.",
+    "Cancellation does not undo any ticket already issued by the server.",
+    "A suspended browser event loop can delay the nominal deadline.",
+    "No live provider, physical-device or screen-reader audio certification is claimed."
+  ],
+  "data_preservation": "Existing accounts, enquiry records, property images, knowledge and provider settings were not changed. No live CRM, email or production writes.",
+  "files": ["apps/dashboard/src/features/enquiries/PublicEnquiryForm.tsx", "apps/dashboard/src/services/enquiryPreparationRead.ts", "apps/dashboard/src/__tests__/PublicEnquiryPreparationTimeout.test.tsx", "apps/dashboard/src/__tests__/PublicEnquiryPreparation.test.tsx"],
+  "pr_merged": false,
+  "deployed": false
+}

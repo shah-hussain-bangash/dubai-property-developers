@@ -1,0 +1,177 @@
+{
+  "milestone": "M1t",
+  "date": "2026-12-11",
+  "base_revision": "68b4496c91c7001ba390eb59ded754dbf41e89f4",
+  "published_revision_record": "PR #87 top status records exact published revision containing these source hashes",
+  "source_sha256_lf": [
+    {
+      "path": "core/security/operator_session_recovery.py",
+      "sha256": "56c39edd344831930e329ccb341d133bdfd28ace3c1f7215a792551c17074809"
+    },
+    {
+      "path": "database/repositories/operator_session_recovery.py",
+      "sha256": "e2bd2bd2a0e4955d96c9fbb72e7b25bde343dd523efd4917bf65421bf9c73990"
+    },
+    {
+      "path": "database/repositories/operator_sessions.py",
+      "sha256": "b2e5728a05ac65dfdd825137acf3d1fd93b157c279c214e32ae1bc7f4f1bebe2"
+    },
+    {
+      "path": "database/migrations/versions/0016_operator_replacements.py",
+      "sha256": "68cbd02e64f8ca80a0e754d929d4751b1e65afeae278abd6c3f20edd5ebcabfd"
+    },
+    {
+      "path": "tests/unit/test_operator_recovery.py",
+      "sha256": "41eba0e60418e575e797a674497688abba7c447a40968e0550b3eeaaba5e890b"
+    },
+    {
+      "path": "tests/unit/test_browser_migration_review.py",
+      "sha256": "fc82199bb7752599cee36b2a25f073b88c4d06f1bc79089d4840baa8c4f76b13"
+    },
+    {
+      "path": "tests/integration/test_operator_recovery.py",
+      "sha256": "2e0a434f38110a8f27d65461d38be5045fbbb668f3e834412db669fcbb6b6ce4"
+    },
+    {
+      "path": "tests/integration/test_operator_recovery_migration.py",
+      "sha256": "6167c84b8c81d138d9a367a82268e2572536e4d01e162b0301242ca55f42f1e4"
+    },
+    {
+      "path": "tests/integration/test_operator_sessions.py",
+      "sha256": "506da354a17947a372d56868f72c129b7263d21ff7bad9da7b522cb151ae8e54"
+    },
+    {
+      "path": "scripts/maintenance/check_recipient_durable_browser.ps1",
+      "sha256": "aa9d5a41286df20346a4bb2cf0248498393a332b00be6004effee82dc576f264"
+    }
+  ],
+  "scope": "Local reviewed replacement transaction and actual PostgreSQL/ASGI page-boundary verification; synthetic operator identity/MFA and reviewer approval setup; no public replacement endpoint",
+  "checks": {
+    "focused_unit": {
+      "command": "python -m pytest tests/unit/test_operator_recovery.py tests/unit/test_operator_session_review.py tests/unit/test_browser_migration_review.py -q",
+      "passed": 59,
+      "new_cases": 24,
+      "subtests": 9,
+      "warnings": 2
+    },
+    "isolated_database_browser": {
+      "command": "./scripts/maintenance/check_recipient_durable_browser.ps1 -PythonExecutable <existing-python> -BrowserExecutable <existing-chromium> -OutputDirectory <new-output>",
+      "passed": 59,
+      "browser_cases": 7,
+      "retained_database_cases": 29,
+      "new_replacement_page_cases": 22,
+      "new_migration_cases": 1,
+      "skipped": 0,
+      "warnings": 2,
+      "seconds": 40.9,
+      "cases": [
+        "test_durable_operator_inspects_lost_acknowledgement_without_retry[revoked]",
+        "test_durable_operator_inspects_lost_acknowledgement_without_retry[expired]",
+        "test_durable_browser_enforces_revocation_suspension_and_interruption[revoked-invitation]",
+        "test_durable_browser_enforces_revocation_suspension_and_interruption[suspended-member]",
+        "test_durable_browser_enforces_revocation_suspension_and_interruption[interrupted-acceptance]",
+        "test_browser_acceptance_requires_fresh_durable_owned_member_session[agent-organization]",
+        "test_browser_acceptance_requires_fresh_durable_owned_member_session[auditor-organization]",
+        "test_pending_and_committed_acceptance_have_distinct_audited_reads",
+        "test_failed_acknowledgement_reconciles_then_reports_current_suspension",
+        "test_authority_is_rechecked_after_page_load_before_data_or_audit[stale]",
+        "test_authority_is_rechecked_after_page_load_before_data_or_audit[future]",
+        "test_authority_is_rechecked_after_page_load_before_data_or_audit[wrong_operator]",
+        "test_authority_is_rechecked_after_page_load_before_data_or_audit[unapproved]",
+        "test_authority_is_rechecked_after_page_load_before_data_or_audit[inactive]",
+        "test_audit_failure_returns_no_snapshot_and_rolls_back",
+        "test_revoked_and_conflicting_acceptance_records_fail_closed",
+        "test_nonallowlisted_org_or_review_rejected_before_storage",
+        "test_existing_page_cannot_inspect_after_operator_session_ends[revoked]",
+        "test_existing_page_cannot_inspect_after_operator_session_ends[expired]",
+        "test_session_and_issue_audit_survive_independent_repository_restart",
+        "test_concurrent_scoped_revocation_is_audited_once_and_persists",
+        "test_persisted_sessions_never_override_time_review_or_scope[expiry]",
+        "test_persisted_sessions_never_override_time_review_or_scope[future]",
+        "test_persisted_sessions_never_override_time_review_or_scope[review_changed]",
+        "test_persisted_sessions_never_override_time_review_or_scope[review_expired]",
+        "test_persisted_sessions_never_override_time_review_or_scope[wrong_org]",
+        "test_persisted_sessions_never_override_time_review_or_scope[unknown_token]",
+        "test_current_database_authority_blocks_existing_and_new_sessions[operator_inactive]",
+        "test_current_database_authority_blocks_existing_and_new_sessions[approval_withdrawn]",
+        "test_current_database_authority_blocks_existing_and_new_sessions[platform_inactive]",
+        "test_current_database_authority_blocks_existing_and_new_sessions[target_inactive]",
+        "test_audit_failure_rolls_back_session_mutation[issue]",
+        "test_audit_failure_rolls_back_session_mutation[revoke]",
+        "test_revocation_requires_reviewed_fresh_operator",
+        "test_real_durable_verifier_drives_existing_http_contract",
+        "test_operator_migration_constraints_and_reversible_empty_upgrade",
+        "test_reauthentication_rotates_atomically_and_old_cookie_never_revives",
+        "test_reviewed_recovery_uses_fresh_mfa_and_separate_approved_reviewer[expired]",
+        "test_reviewed_recovery_uses_fresh_mfa_and_separate_approved_reviewer[revoked]",
+        "test_concurrent_reauthentication_has_one_success_and_one_receipt",
+        "test_policy_denials_preserve_old_state_without_receipt[wrong_cookie]",
+        "test_policy_denials_preserve_old_state_without_receipt[same_mfa]",
+        "test_policy_denials_preserve_old_state_without_receipt[active_recovery]",
+        "test_policy_denials_preserve_old_state_without_receipt[revoked_reauthentication]",
+        "test_policy_denials_preserve_old_state_without_receipt[expired_reauthentication]",
+        "test_policy_denials_preserve_old_state_without_receipt[reviewer_inactive]",
+        "test_policy_denials_preserve_old_state_without_receipt[reviewer_unapproved]",
+        "test_policy_denials_preserve_old_state_without_receipt[reviewer_other_platform]",
+        "test_policy_denials_preserve_old_state_without_receipt[subject_inactive]",
+        "test_policy_denials_preserve_old_state_without_receipt[subject_unapproved]",
+        "test_policy_denials_preserve_old_state_without_receipt[changed_access]",
+        "test_policy_denials_preserve_old_state_without_receipt[wrong_predecessor]",
+        "test_persistence_failure_rolls_back_old_revocation_new_session_and_receipt[receipt]",
+        "test_persistence_failure_rolls_back_old_revocation_new_session_and_receipt[replacement_audit]",
+        "test_persistence_failure_rolls_back_old_revocation_new_session_and_receipt[session_audit]",
+        "test_new_recovery_review_cannot_reuse_consumed_predecessor_after_lost_ack",
+        "test_reauthentication_preserves_other_independent_sessions",
+        "test_review_page_requires_new_cookie_and_new_csrf_after_reauthentication",
+        "test_replacement_receipt_migration_preserves_scope_one_use_and_unrelated_rows"
+      ]
+    },
+    "backend": {
+      "command": "python -m pytest --cov --cov-report=term --cov-report=xml:<output> --junitxml=<output>",
+      "passed": 3546,
+      "skipped": 400,
+      "xfail": 4,
+      "warnings": 7,
+      "seconds": 233.41,
+      "coverage_percent": 83.05,
+      "lines_covered": 12402,
+      "lines_valid": 14934
+    },
+    "static": {
+      "ruff": "passed",
+      "format": "passed",
+      "mypy_source_files": 385,
+      "powershell_parser": "passed",
+      "alembic_head": "0016_operator_replacements"
+    }
+  },
+  "verified": [
+    "Active reauthentication requires old credential and strictly newer MFA after review",
+    "Expired/revoked recovery uses no old credential and requires a separate approved active platform reviewer",
+    "Concurrent replacement creates one successor/receipt; consumed predecessor cannot be recovered again through another ticket",
+    "Receipt, session-audit and replacement-audit persistence failures roll back old-session revocation and successor insertion",
+    "Other independent sessions remain usable",
+    "Actual review page denies old cookie, then old CSRF with new cookie; new page binding permits inspection",
+    "Owned-schema constraint and empty downgrade/re-upgrade preserve unrelated session/sentinel rows"
+  ],
+  "earlier_attempt": {
+    "passed": 58,
+    "failed": 1,
+    "teardown_errors": 1,
+    "cause": "Missing sessions import in the new HTTP test cleanup; corrected before final 59-case passing run"
+  },
+  "remaining": [
+    "Actual local Chromium acceptance of reauthentication/recovery with fresh cookie and CSRF",
+    "Real identity/MFA/provider acceptance, platform enrollment and external recovery procedures",
+    "Recovery outside the access-review window or for inactive/unapproved accounts",
+    "Existing four recovery/fencing xfails and database publication-gap xfail remain release blockers"
+  ],
+  "limits": [
+    "No public credential-issuance, replacement, recovery or login endpoint; no startup registration",
+    "Trusted bootstrap issue remains available to test composition; replacement control is not account-wide session revocation",
+    "Lost replacement acknowledgement cannot retrieve the successor credential by replay",
+    "New migration applied only to newly owned disposable database/schema; no primary migration",
+    "Existing seven browser cases are regression evidence, not new recovery-browser acceptance",
+    "No merge, deployment, real provider call, customer message, paid service or live payment"
+  ]
+}

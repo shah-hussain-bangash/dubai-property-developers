@@ -14,90 +14,84 @@
 }
 
 /* ==========================================================================
-   Design tokens — Dubai Real Estate AI (dark navy, premium blue, gold accent)
+   Design tokens — Dubai Property Developers (website navy, gold, black and white)
    ========================================================================== */
 
 :root {
-  color-scheme: dark;
-
-  /* Surfaces */
-  --color-bg: #060f1d;
-  --color-bg-elevated: #0a1729;
-  --color-surface: #0e1f36;
-  --color-surface-2: #132843;
-  --color-surface-hover: #183253;
-  --color-border: #1d3555;
-  --color-border-strong: #2a4a73;
-
-  /* Text */
-  --color-text: #e8eef7;
-  --color-text-muted: #9aaecb;
-  --color-text-subtle: #6f86a6;
-
-  /* Brand */
-  --color-primary: #3d7bff;
-  --color-primary-strong: #2b63e3;
-  --color-primary-soft: rgba(61, 123, 255, 0.14);
-  --color-gold: #d4af5a;
-  --color-gold-strong: #e6c577;
-  --color-gold-soft: rgba(212, 175, 90, 0.14);
-
-  /* Semantic */
-  --color-success: #3dd598;
-  --color-success-soft: rgba(61, 213, 152, 0.14);
-  --color-warning: #f4bb4f;
-  --color-warning-soft: rgba(244, 187, 79, 0.14);
-  --color-danger: #f47676;
-  --color-danger-soft: rgba(244, 118, 118, 0.14);
-  --color-info: #62aeff;
-  --color-info-soft: rgba(98, 174, 255, 0.14);
-  --color-neutral: #9aaecb;
-  --color-neutral-soft: rgba(154, 174, 203, 0.12);
-
-  /* Charts */
-  --chart-1: #3d7bff;
-  --chart-2: #d4af5a;
-  --chart-3: #3dd598;
-  --chart-4: #a78bfa;
-  --chart-5: #62aeff;
-  --chart-6: #f4bb4f;
-  --chart-grid: rgba(154, 174, 203, 0.14);
-  --chart-track: rgba(154, 174, 203, 0.1);
-
-  /* Locally bundled fonts: builds and page views require no font provider. */
+  color-scheme: light;
+  /* One property brand across public pages, sign-in and operational workspaces. */
+  --brand-navy: #031329;
+  --brand-navy-deep: #031329;
+  --brand-gold: #d7a64d;
+  --brand-gold-hover: #e4b96b;
+  --brand-gold-ink: #79551c;
+  --brand-ivory: #f5f6f8;
+  --brand-white: #ffffff;
+  --brand-black: #000000;
+  --brand-ink: #102744;
+  --brand-muted: #4b6078;
+  --brand-line: #d5deea;
+  --color-bg: var(--brand-ivory);
+  --color-bg-elevated: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-2: #f0f3f7;
+  --color-surface-hover: #e7edf3;
+  --color-border: var(--brand-line);
+  --color-border-strong: #8e9bad;
+  --color-text: var(--brand-ink);
+  --color-text-muted: var(--brand-muted);
+  --color-text-subtle: #596c80;
+  --color-primary: var(--brand-navy);
+  --color-primary-strong: var(--brand-navy-deep);
+  --color-primary-soft: #edf1f6;
+  --color-gold: var(--brand-gold-ink);
+  --color-gold-strong: #735020;
+  --color-gold-soft: #f7eddc;
+  --color-success: #17603f;
+  --color-success-soft: #e8f3ec;
+  --color-warning: #805112;
+  --color-warning-soft: #fff2d9;
+  --color-danger: #a12e3b;
+  --color-danger-soft: #fcecef;
+  --color-info: #285c83;
+  --color-info-soft: #eaf1f8;
+  --color-neutral: #4b6078;
+  --color-neutral-soft: #eef1f5;
+  --chart-1: #294f74;
+  --chart-2: #9a6a2b;
+  --chart-3: #34765c;
+  --chart-4: #78628c;
+  --chart-5: #4d758f;
+  --chart-6: #ae6c41;
+  --chart-grid: #dce3eb;
+  --chart-track: #e8edf2;
   --font-sans: 'Manrope', 'Segoe UI', Arial, sans-serif;
   --font-display: 'Cormorant Garamond', Georgia, serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
-  --text-xs: 0.75rem;
-  --text-sm: 0.8125rem;
-  --text-base: 0.9375rem;
+  --text-xs: .8125rem;
+  --text-sm: .875rem;
+  --text-base: .9375rem;
   --text-lg: 1.125rem;
   --text-xl: 1.375rem;
   --text-2xl: 1.75rem;
-
-  /* Spacing */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
   --space-4: 1rem;
   --space-5: 1.25rem;
   --space-6: 1.5rem;
   --space-8: 2rem;
   --space-10: 2.5rem;
-
-  /* Shape & depth */
   --radius-sm: 6px;
   --radius-md: 10px;
-  --radius-lg: 14px;
+  --radius-lg: 16px;
   --radius-pill: 999px;
-  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 8px 24px rgba(0, 0, 0, 0.28);
-  --focus-ring: 0 0 0 3px rgba(212, 175, 90, 0.55);
-
-  /* Layout */
+  --shadow-card: 0 6px 24px rgba(20,40,63,.045);
+  --focus-ring: 0 0 0 3px rgba(120,85,36,.22);
   --sidebar-width: 264px;
-  --topbar-height: 64px;
+  --topbar-height: 72px;
   --content-max: 1440px;
-  --transition-fast: 120ms ease;
+  --transition-fast: 140ms ease;
 }
 
 /* ==========================================================================
@@ -122,10 +116,7 @@ html {
 
 body {
   min-height: 100vh;
-  background:
-    radial-gradient(1200px 600px at 100% -10%, rgba(61, 123, 255, 0.08), transparent 60%),
-    radial-gradient(900px 500px at -10% 110%, rgba(212, 175, 90, 0.05), transparent 60%),
-    var(--color-bg);
+  background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-sans);
   font-size: var(--text-base);
@@ -222,8 +213,8 @@ code,
   z-index: 100;
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-sm);
-  background: var(--color-gold);
-  color: #1a1407;
+  background: var(--brand-navy);
+  color: #fff;
   font-weight: 600;
 }
 
@@ -278,7 +269,7 @@ code,
 
 /* Panel: the standard card surface */
 .panel {
-  background: linear-gradient(180deg, var(--color-surface) 0%, var(--color-bg-elevated) 100%);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
@@ -333,7 +324,7 @@ code,
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  min-height: 38px;
+  min-height: 44px;
   padding: 0 var(--space-4);
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border-strong);
@@ -358,13 +349,13 @@ code,
 }
 
 .btn-primary {
-  background: linear-gradient(180deg, var(--color-primary) 0%, var(--color-primary-strong) 100%);
-  border-color: var(--color-primary-strong);
-  color: #fff;
+  background: var(--brand-gold);
+  border-color: var(--brand-gold-hover);
+  color: var(--brand-navy-deep);
 }
 
 .btn-primary:hover {
-  background: var(--color-primary-strong);
+  background: var(--brand-gold-hover);
 }
 
 .btn-ghost {
@@ -391,7 +382,7 @@ code,
 .input,
 .select {
   width: 100%;
-  min-height: 38px;
+  min-height: 44px;
   padding: 0 var(--space-3);
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border-strong);

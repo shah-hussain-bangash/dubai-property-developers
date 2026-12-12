@@ -1,0 +1,1628 @@
+{
+  "version": 1,
+  "priority": "Facilities first; resume saved operator-auth checkpoint only after this request is completed",
+  "status_values": [
+    "Planned",
+    "UI implemented",
+    "Backend connected",
+    "Locally verified",
+    "Sandbox verified",
+    "Production accepted"
+  ],
+  "ui_acceptance_gate": true,
+  "rows": [
+    {
+      "id": "C01",
+      "area": "capability",
+      "capability": "Water-leak triage",
+      "screens_and_actions": [
+        "Report leak",
+        "Assess evidence",
+        "Return missing details",
+        "Confirm urgency"
+      ],
+      "backend_dependencies": [
+        "Incident versions and private attachments",
+        "Approved procedures",
+        "Supervisor decision"
+      ],
+      "tests": [
+        "Intake validation",
+        "Missing detail return",
+        "Urgent path without AI",
+        "Version-bound approval"
+      ],
+      "acceptance": "One traceable report through repair verification; no photo-only cause or safety claim",
+      "status": "UI implemented",
+      "ui_paths": [
+        "apps/dashboard/src/features/facilities/FacilitiesWorkspace.tsx"
+      ],
+      "evidence": [
+        "docs/facilities/UI-ACCEPTANCE.md",
+        "docs/facilities/evidence/browser-local.json"
+      ],
+      "stages": {
+        "UI implemented": true,
+        "Backend connected": false,
+        "Locally verified": false,
+        "Sandbox verified": false,
+        "Production accepted": false
+      },
+      "ui_verification": "Synthetic local UI only. This stage does not satisfy the durable/provider/production acceptance requirement."
+    },
+    {
+      "id": "C02",
+      "area": "capability",
+      "capability": "Work orders and repair verification",
+      "screens_and_actions": [
+        "Approve",
+        "Dispatch",
+        "Reconcile receipt",
+        "Assign",
+        "Repair evidence",
+        "Verify",
+        "Close",
+        "Reopen"
+      ],
+      "backend_dependencies": [
+        "Approval projection",
+        "Durable dispatch/outbox",
+        "Assignments",
+        "Evidence",
+        "Audit"
+      ],
+      "tests": [
+        "Concurrent dispatch",
+        "Lost response",
+        "Reassignment",
+        "Rejected repair",
+        "Reopening"
+      ],
+      "acceptance": "Delivery, technician completion and supervisor closure are distinct and durable",
+      "status": "UI implemented",
+      "ui_paths": [
+        "apps/dashboard/src/features/facilities/FacilitiesWorkspace.tsx"
+      ],
+      "evidence": [
+        "docs/facilities/UI-ACCEPTANCE.md",
+        "docs/facilities/evidence/browser-local.json"
+      ],
+      "stages": {
+        "UI implemented": true,
+        "Backend connected": false,
+        "Locally verified": false,
+        "Sandbox verified": false,
+        "Production accepted": false
+      },
+      "ui_verification": "Synthetic local UI only. This stage does not satisfy the durable/provider/production acceptance requirement."
+    },
+    {
+      "id": "C03",
+      "area": "capability",
+      "capability": "AC fault triage",
+      "screens_and_actions": [
+        "Report AC fault",
+        "Assess details",
+        "Reference approved procedure",
+        "Review action"
+      ],
+      "backend_dependencies": [
+        "Shared incident service",
+        "Approved retrieval",
+        "Asset scope"
+      ],
+      "tests": [
+        "AC details",
+        "Abstention",
+        "Urgency uncertainty",
+        "Permission tests"
+      ],
+      "acceptance": "No unsupported diagnosis or equipment operation; same reviewed work-order journey",
+      "status": "UI implemented",
+      "ui_paths": [
+        "apps/dashboard/src/features/facilities/FacilitiesWorkspace.tsx"
+      ],
+      "evidence": [
+        "docs/facilities/UI-ACCEPTANCE.md",
+        "docs/facilities/evidence/browser-local.json"
+      ],
+      "stages": {
+        "UI implemented": true,
+        "Backend connected": false,
+        "Locally verified": false,
+        "Sandbox verified": false,
+        "Production accepted": false
+      },
+      "ui_verification": "Synthetic local UI only. This stage does not satisfy the durable/provider/production acceptance requirement."
+    },
+    {
+      "id": "C04",
+      "area": "capability",
+      "capability": "Recurring-fault analysis",
+      "screens_and_actions": [
+        "Link repeat reports",
+        "Inspect matching explanation",
+        "Review related incidents"
+      ],
+      "backend_dependencies": [
+        "Building/unit/asset incident history",
+        "Versioned matching rules"
+      ],
+      "tests": [
+        "Exact/ambiguous matches",
+        "Scope denial",
+        "Explainability"
+      ],
+      "acceptance": "Source incidents and matching fields visible; no invented root cause or prediction",
+      "status": "UI implemented",
+      "ui_paths": [
+        "apps/dashboard/src/features/facilities/FacilitiesWorkspace.tsx"
+      ],
+      "evidence": [
+        "docs/facilities/UI-ACCEPTANCE.md",
+        "docs/facilities/evidence/browser-local.json"
+      ],
+      "stages": {
+        "UI implemented": true,
+        "Backend connected": false,
+        "Locally verified": false,
+        "Sandbox verified": false,
+        "Production accepted": false
+      },
+      "ui_verification": "Synthetic local UI only. This stage does not satisfy the durable/provider/production acceptance requirement."
+    },
+    {
+      "id": "C05",
+      "area": "capability",
+      "capability": "Contractor performance",
+      "screens_and_actions": [
+        "Directory",
+        "Availability",
+        "Performance detail",
+        "Reassignment"
+      ],
+      "backend_dependencies": [
+        "Contractor memberships",
+        "Assigned work history",
+        "Period measures"
+      ],
+      "tests": [
+        "Denominator reconciliation",
+        "Unavailable contractor",
+        "Restricted job visibility"
+      ],
+      "acceptance": "Response/repair/overdue/reopening measures identify population, exclusions and period",
+      "status": "UI implemented",
+      "ui_paths": [
+        "apps/dashboard/src/features/facilities/FacilitiesWorkspace.tsx"
+      ],
+      "evidence": [
+        "docs/facilities/UI-ACCEPTANCE.md",
+        "docs/facilities/evidence/browser-local.json"
+      ],
+      "stages": {
+        "UI implemented": true,
+        "Backend connected": false,
+        "Locally verified": false,
+        "Sandbox verified": false,
+        "Production accepted": false
+      },
+      "ui_verification": "Synthetic local UI only. This stage does not satisfy the durable/provider/production acceptance requirement."
+    },
+    {
+      "id": "C06",
+      "area": "capability",
+      "capability": "Preventive maintenance",
+      "screens_and_actions": [
+        "Calendar",
+        "Recurring schedule",
+        "Assign inspection",
+        "Complete",
+        "Missed task history"
+      ],
+      "backend_dependencies": [
+        "Durable schedules",
+        "Scheduler",
+        "Inspection work orders"
+      ],
+      "tests": [
+        "Recurrence/replay",
+        "Missed task",
+        "Completion history",
+        "Restart"
+      ],
+      "acceptance": "One scheduled task per occurrence and accountable completion history",
+      "status": "UI implemented",
+      "ui_paths": [
+        "apps/dashboard/src/features/facilities/FacilitiesWorkspace.tsx"
+      ],
+      "evidence": [
+        "docs/facilities/UI-ACCEPTANCE.md",
+        "docs/facilities/evidence/browser-local.json"
+      ],
+      "stages": {
+        "UI implemented": true,
+        "Backend connected": false,
+        "Locally verified": false,
+        "Sandbox verified": false,
+        "Production accepted": false
+      },
+      "ui_verification": "Synthetic local UI only. This stage does not satisfy the durable/provider/production acceptance requirement."
+    },
+    {
+      "id": "C07",
+      "area": "capability",
+      "capability": "Handover defects and warranty claims",
+      "screens_and_actions": [
+        "Inspection",
+        "Defect evidence",
+        "Coverage dates",
+        "Claim owner",
+        "Status history"
+      ],
+      "backend_dependencies": [
+        "Inspection and warranty models",
+        "Private evidence",
+        "Notifications"
+      ],
+      "tests": [
+        "Coverage boundaries",
+        "Claim history",
+        "Owner access"
+      ],
+      "acceptance": "Each claim retains defect, coverage, owner and decision history",
+      "status": "UI implemented",
+      "ui_paths": [
+        "apps/dashboard/src/features/facilities/FacilitiesWorkspace.tsx"
+      ],
+      "evidence": [
+        "docs/facilities/UI-ACCEPTANCE.md",
+        "docs/facilities/evidence/browser-local.json"
+      ],
+      "stages": {
+        "UI implemented": true,
+        "Backend connected": false,
+        "Locally verified": false,
+        "Sandbox verified": false,
+        "Production accepted": false
+      },
+      "ui_verification": "Synthetic local UI only. This stage does not satisfy the durable/provider/production acceptance requirement."
+    },
+    {
+      "id": "C08",
+      "area": "capability",
+      "capability": "Resident requests and updates",
+      "screens_and_actions": [
+        "Report",
+        "Respond to details",
+        "Track permitted progress",
+        "Feedback",
+        "Request reopen"
+      ],
+      "backend_dependencies": [
+        "Resident/unit grants",
+        "Incident history",
+        "Controlled notifications"
+      ],
+      "tests": [
+        "Other unit denied",
+        "Private notes excluded",
+        "Feedback/reopen"
+      ],
+      "acceptance": "Residents see only permitted records; SaaS organization and property occupant remain distinct",
+      "status": "UI implemented",
+      "ui_paths": [
+        "apps/dashboard/src/features/facilities/FacilitiesWorkspace.tsx"
+      ],
+      "evidence": [
+        "docs/facilities/UI-ACCEPTANCE.md",
+        "docs/facilities/evidence/browser-local.json"
+      ],
+      "stages": {
+        "UI implemented": true,
+        "Backend connected": false,
+        "Locally verified": false,
+        "Sandbox verified": false,
+        "Production accepted": false
+      },
+      "ui_verification": "Synthetic local UI only. This stage does not satisfy the durable/provider/production acceptance requirement."
+    },
+    {
+      "id": "C09",
+      "area": "capability",
+      "capability": "Water/energy usage anomalies",
+      "screens_and_actions": [
+        "Import readings",
+        "Validate units and intervals",
+        "Inspect availability",
+        "Explain baseline"
+      ],
+      "backend_dependencies": [
+        "Meter registry",
+        "Validated readings",
+        "Descriptive baseline"
+      ],
+      "tests": [
+        "Missing/duplicate intervals",
+        "Mixed units",
+        "Insufficient history",
+        "Source period"
+      ],
+      "acceptance": "No prediction or anomaly result without sufficient validated input; descriptive method disclosed",
+      "status": "UI implemented",
+      "ui_paths": [
+        "apps/dashboard/src/features/facilities/FacilitiesWorkspace.tsx"
+      ],
+      "evidence": [
+        "docs/facilities/UI-ACCEPTANCE.md",
+        "docs/facilities/evidence/browser-local.json"
+      ],
+      "stages": {
+        "UI implemented": true,
+        "Backend connected": false,
+        "Locally verified": false,
+        "Sandbox verified": false,
+        "Production accepted": false
+      },
+      "ui_verification": "Synthetic local UI only. This stage does not satisfy the durable/provider/production acceptance requirement."
+    },
+    {
+      "id": "C10",
+      "area": "capability",
+      "capability": "Building and portfolio reporting",
+      "screens_and_actions": [
+        "Building summary",
+        "Portfolio filters",
+        "Export",
+        "Source drilldown"
+      ],
+      "backend_dependencies": [
+        "Reconciled lifecycle events",
+        "Period/denominator definitions",
+        "Export authorization"
+      ],
+      "tests": [
+        "Counts reconcile",
+        "Exclusions",
+        "Cross-tenant export denial"
+      ],
+      "acceptance": "Every measure links to period and eligible source records; synthetic metrics labelled",
+      "status": "UI implemented",
+      "ui_paths": [
+        "apps/dashboard/src/features/facilities/FacilitiesWorkspace.tsx"
+      ],
+      "evidence": [
+        "docs/facilities/UI-ACCEPTANCE.md",
+        "docs/facilities/evidence/browser-local.json"
+      ],
+      "stages": {
+        "UI implemented": true,
+        "Backend connected": false,
+        "Locally verified": false,
+        "Sandbox verified": false,
+        "Production accepted": false
+      },
+      "ui_verification": "Synthetic local UI only. This stage does not satisfy the durable/provider/production acceptance requirement."
+    },
+    {
+      "id": "S01",
+      "area": "screen",
+      "capability": "Facilities overview",
+      "screens_and_actions": [
+        "Actionable queues",
+        "Urgent acknowledgement",
+        "Source drilldown"
+      ],
+      "backend_dependencies": [
+        "Reuse existing auth/organization/audit services",
+        "Facilities scoped records"
+      ],
+      "tests": [
+        "Loading/empty/validation/pending/failed/stale/denied/recovery states",
+        "Keyboard/focus",
+        "English/Arabic RTL",
+        "Desktop/tablet/mobile/zoom"
+      ],
+      "acceptance": "UI verified separately before backend connection; never treat a screen as a completed capability",
+      "status": "UI implemented",
+      "ui_paths": [
+        "apps/dashboard/src/features/facilities/FacilitiesWorkspace.tsx"
+      ],
+      "evidence": [
+        "docs/facilities/UI-ACCEPTANCE.md",
+        "docs/facilities/evidence/browser-local.json"
+      ],
+      "stages": {
+        "UI implemented": true,
+        "Backend connected": false,
+        "Locally verified": false,
+        "Sandbox verified": false,
+        "Production accepted": false
+      },
+      "ui_verification": "Synthetic local UI only. This stage does not satisfy the durable/provider/production acceptance requirement."
+    },
+    {
+      "id": "S02",
+      "area": "screen",
+      "capability": "Building, unit and asset directory",
+      "screens_and_actions": [
+        "Create/edit records",
+        "Inspect hierarchy",
+        "Retire safely"
+      ],
+      "backend_dependencies": [
+        "Reuse existing auth/organization/audit services",
+        "Facilities scoped records"
+      ],
+      "tests": [
+        "Loading/empty/validation/pending/failed/stale/denied/recovery states",
+        "Keyboard/focus",
+        "English/Arabic RTL",
+        "Desktop/tablet/mobile/zoom"
+      ],
+      "acceptance": "UI verified separately before backend connection; never treat a screen as a completed capability",
+      "status": "UI implemented",
+      "ui_paths": [
+        "apps/dashboard/src/features/facilities/FacilitiesWorkspace.tsx"
+      ],
+      "evidence": [
+        "docs/facilities/UI-ACCEPTANCE.md",
+        "docs/facilities/evidence/browser-local.json"
+      ],
+      "stages": {
+        "UI implemented": true,
+        "Backend connected": false,
+        "Locally verified": false,
+        "Sandbox verified": false,
+        "Production accepted": false
+      },
+      "ui_verification": "Synthetic local UI only. This stage does not satisfy the durable/provider/production acceptance requirement."
+    },
+    {
+      "id": "S03",
+      "area": "screen",
+      "capability": "Staff memberships and configuration",
+      "screens_and_actions": [
+        "Inspect explicit grants",
+        "Membership editor",
+        "Approval status"
+      ],
+      "backend_dependencies": [
+        "Reuse existing auth/organization/audit services",
+        "Facilities scoped records"
+      ],
+      "tests": [
+        "Loading/empty/validation/pending/failed/stale/denied/recovery states",
+        "Keyboard/focus",
+        "English/Arabic RTL",
+        "Desktop/tablet/mobile/zoom"
+      ],
+      "acceptance": "UI verified separately before backend connection; never treat a screen as a completed capability",
+      "status": "UI implemented",
+      "ui_paths": [
+        "apps/dashboard/src/features/facilities/FacilitiesWorkspace.tsx"
+      ],
+      "evidence": [
+        "docs/facilities/UI-ACCEPTANCE.md",
+        "docs/facilities/evidence/browser-local.json"
+      ],
+      "stages": {
+        "UI implemented": true,
+        "Backend connected": false,
+        "Locally verified": false,
+        "Sandbox verified": false,
+        "Production accepted": false
+      },
+      "ui_verification": "Synthetic local UI only. This stage does not satisfy the durable/provider/production acceptance requirement."
+    },
+    {
+      "id": "S04",
+      "area": "screen",
+      "capability": "Incident creation and detail",
+      "screens_and_actions": [
+        "Validation",
+        "Evidence metadata/viewer",
+        "Version history",
+        "Unsaved draft protection"
+      ],
+      "backend_dependencies": [
+        "Reuse existing auth/organization/audit services",
+        "Facilities scoped records"
+      ],
+      "tests": [
+        "Loading/empty/validation/pending/failed/stale/denied/recovery states",
+        "Keyboard/focus",
+        "English/Arabic RTL",
+        "Desktop/tablet/mobile/zoom"
+      ],
+      "acceptance": "UI verified separately before backend connection; never treat a screen as a completed capability",
+      "status": "UI implemented",
+      "ui_paths": [
+        "apps/dashboard/src/features/facilities/FacilitiesWorkspace.tsx"
+      ],
+      "evidence": [
+        "docs/facilities/UI-ACCEPTANCE.md",
+        "docs/facilities/evidence/browser-local.json"
+      ],
+      "stages": {
+        "UI implemented": true,
+        "Backend connected": false,
+        "Locally verified": false,
+        "Sandbox verified": false,
+        "Production accepted": false
+      },
+      "ui_verification": "Synthetic local UI only. This stage does not satisfy the durable/provider/production acceptance requirement."
+    },
+    {
+      "id": "S05",
+      "area": "screen",
+      "capability": "Source evidence and approved procedures",
+      "screens_and_actions": [
+        "Permissioned viewer",
+        "Citation/version",
+        "Unavailable/stale source"
+      ],
+      "backend_dependencies": [
+        "Reuse existing auth/organization/audit services",
+        "Facilities scoped records"
+      ],
+      "tests": [
+        "Loading/empty/validation/pending/failed/stale/denied/recovery states",
+        "Keyboard/focus",
+        "English/Arabic RTL",
+        "Desktop/tablet/mobile/zoom"
+      ],
+      "acceptance": "UI verified separately before backend connection; never treat a screen as a completed capability",
+      "status": "UI implemented",
+      "ui_paths": [
+        "apps/dashboard/src/features/facilities/FacilitiesWorkspace.tsx"
+      ],
+      "evidence": [
+        "docs/facilities/UI-ACCEPTANCE.md",
+        "docs/facilities/evidence/browser-local.json"
+      ],
+      "stages": {
+        "UI implemented": true,
+        "Backend connected": false,
+        "Locally verified": false,
+        "Sandbox verified": false,
+        "Production accepted": false
+      },
+      "ui_verification": "Synthetic local UI only. This stage does not satisfy the durable/provider/production acceptance requirement."
+    },
+    {
+      "id": "S06",
+      "area": "screen",
+      "capability": "Supervisor decision and approval",
+      "screens_and_actions": [
+        "Request details",
+        "Reject reason",
+        "Confirm urgency",
+        "Approve exact version"
+      ],
+      "backend_dependencies": [
+        "Reuse existing auth/organization/audit services",
+        "Facilities scoped records"
+      ],
+      "tests": [
+        "Loading/empty/validation/pending/failed/stale/denied/recovery states",
+        "Keyboard/focus",
+        "English/Arabic RTL",
+        "Desktop/tablet/mobile/zoom"
+      ],
+      "acceptance": "UI verified separately before backend connection; never treat a screen as a completed capability",
+      "status": "UI implemented",
+      "ui_paths": [
+        "apps/dashboard/src/features/facilities/FacilitiesWorkspace.tsx"
+      ],
+      "evidence": [
+        "docs/facilities/UI-ACCEPTANCE.md",
+        "docs/facilities/evidence/browser-local.json"
+      ],
+      "stages": {
+        "UI implemented": true,
+        "Backend connected": false,
+        "Locally verified": false,
+        "Sandbox verified": false,
+        "Production accepted": false
+      },
+      "ui_verification": "Synthetic local UI only. This stage does not satisfy the durable/provider/production acceptance requirement."
+    },
+    {
+      "id": "S07",
+      "area": "screen",
+      "capability": "Dispatch and delivery status",
+      "screens_and_actions": [
+        "Stable source reference",
+        "Pending",
+        "Timeout",
+        "Reconcile before retry"
+      ],
+      "backend_dependencies": [
+        "Reuse existing auth/organization/audit services",
+        "Facilities scoped records"
+      ],
+      "tests": [
+        "Loading/empty/validation/pending/failed/stale/denied/recovery states",
+        "Keyboard/focus",
+        "English/Arabic RTL",
+        "Desktop/tablet/mobile/zoom"
+      ],
+      "acceptance": "UI verified separately before backend connection; never treat a screen as a completed capability",
+      "status": "UI implemented",
+      "ui_paths": [
+        "apps/dashboard/src/features/facilities/FacilitiesWorkspace.tsx"
+      ],
+      "evidence": [
+        "docs/facilities/UI-ACCEPTANCE.md",
+        "docs/facilities/evidence/browser-local.json"
+      ],
+      "stages": {
+        "UI implemented": true,
+        "Backend connected": false,
+        "Locally verified": false,
+        "Sandbox verified": false,
+        "Production accepted": false
+      },
+      "ui_verification": "Synthetic local UI only. This stage does not satisfy the durable/provider/production acceptance requirement."
+    },
+    {
+      "id": "S08",
+      "area": "screen",
+      "capability": "Technician mobile workspace",
+      "screens_and_actions": [
+        "Assigned jobs only",
+        "Progress",
+        "Repair notes",
+        "Evidence",
+        "Completion"
+      ],
+      "backend_dependencies": [
+        "Reuse existing auth/organization/audit services",
+        "Facilities scoped records"
+      ],
+      "tests": [
+        "Loading/empty/validation/pending/failed/stale/denied/recovery states",
+        "Keyboard/focus",
+        "English/Arabic RTL",
+        "Desktop/tablet/mobile/zoom"
+      ],
+      "acceptance": "UI verified separately before backend connection; never treat a screen as a completed capability",
+      "status": "UI implemented",
+      "ui_paths": [
+        "apps/dashboard/src/features/facilities/FacilitiesWorkspace.tsx"
+      ],
+      "evidence": [
+        "docs/facilities/UI-ACCEPTANCE.md",
+        "docs/facilities/evidence/browser-local.json"
+      ],
+      "stages": {
+        "UI implemented": true,
+        "Backend connected": false,
+        "Locally verified": false,
+        "Sandbox verified": false,
+        "Production accepted": false
+      },
+      "ui_verification": "Synthetic local UI only. This stage does not satisfy the durable/provider/production acceptance requirement."
+    },
+    {
+      "id": "S09",
+      "area": "screen",
+      "capability": "Repair verification",
+      "screens_and_actions": [
+        "Reject incomplete repair",
+        "Verify closure",
+        "Feedback",
+        "Controlled reopening"
+      ],
+      "backend_dependencies": [
+        "Reuse existing auth/organization/audit services",
+        "Facilities scoped records"
+      ],
+      "tests": [
+        "Loading/empty/validation/pending/failed/stale/denied/recovery states",
+        "Keyboard/focus",
+        "English/Arabic RTL",
+        "Desktop/tablet/mobile/zoom"
+      ],
+      "acceptance": "UI verified separately before backend connection; never treat a screen as a completed capability",
+      "status": "UI implemented",
+      "ui_paths": [
+        "apps/dashboard/src/features/facilities/FacilitiesWorkspace.tsx"
+      ],
+      "evidence": [
+        "docs/facilities/UI-ACCEPTANCE.md",
+        "docs/facilities/evidence/browser-local.json"
+      ],
+      "stages": {
+        "UI implemented": true,
+        "Backend connected": false,
+        "Locally verified": false,
+        "Sandbox verified": false,
+        "Production accepted": false
+      },
+      "ui_verification": "Synthetic local UI only. This stage does not satisfy the durable/provider/production acceptance requirement."
+    },
+    {
+      "id": "S10",
+      "area": "screen",
+      "capability": "Contractor directory and performance",
+      "screens_and_actions": [
+        "Eligible categories",
+        "Availability",
+        "Assigned-job detail",
+        "Measured denominators"
+      ],
+      "backend_dependencies": [
+        "Reuse existing auth/organization/audit services",
+        "Facilities scoped records"
+      ],
+      "tests": [
+        "Loading/empty/validation/pending/failed/stale/denied/recovery states",
+        "Keyboard/focus",
+        "English/Arabic RTL",
+        "Desktop/tablet/mobile/zoom"
+      ],
+      "acceptance": "UI verified separately before backend connection; never treat a screen as a completed capability",
+      "status": "UI implemented",
+      "ui_paths": [
+        "apps/dashboard/src/features/facilities/FacilitiesWorkspace.tsx"
+      ],
+      "evidence": [
+        "docs/facilities/UI-ACCEPTANCE.md",
+        "docs/facilities/evidence/browser-local.json"
+      ],
+      "stages": {
+        "UI implemented": true,
+        "Backend connected": false,
+        "Locally verified": false,
+        "Sandbox verified": false,
+        "Production accepted": false
+      },
+      "ui_verification": "Synthetic local UI only. This stage does not satisfy the durable/provider/production acceptance requirement."
+    },
+    {
+      "id": "S11",
+      "area": "screen",
+      "capability": "Maintenance calendar",
+      "screens_and_actions": [
+        "Schedule",
+        "Inspect occurrence",
+        "Missed task",
+        "History"
+      ],
+      "backend_dependencies": [
+        "Reuse existing auth/organization/audit services",
+        "Facilities scoped records"
+      ],
+      "tests": [
+        "Loading/empty/validation/pending/failed/stale/denied/recovery states",
+        "Keyboard/focus",
+        "English/Arabic RTL",
+        "Desktop/tablet/mobile/zoom"
+      ],
+      "acceptance": "UI verified separately before backend connection; never treat a screen as a completed capability",
+      "status": "UI implemented",
+      "ui_paths": [
+        "apps/dashboard/src/features/facilities/FacilitiesWorkspace.tsx"
+      ],
+      "evidence": [
+        "docs/facilities/UI-ACCEPTANCE.md",
+        "docs/facilities/evidence/browser-local.json"
+      ],
+      "stages": {
+        "UI implemented": true,
+        "Backend connected": false,
+        "Locally verified": false,
+        "Sandbox verified": false,
+        "Production accepted": false
+      },
+      "ui_verification": "Synthetic local UI only. This stage does not satisfy the durable/provider/production acceptance requirement."
+    },
+    {
+      "id": "S12",
+      "area": "screen",
+      "capability": "Handover and warranty workspace",
+      "screens_and_actions": [
+        "Inspect",
+        "Register defect",
+        "Coverage",
+        "Claim updates"
+      ],
+      "backend_dependencies": [
+        "Reuse existing auth/organization/audit services",
+        "Facilities scoped records"
+      ],
+      "tests": [
+        "Loading/empty/validation/pending/failed/stale/denied/recovery states",
+        "Keyboard/focus",
+        "English/Arabic RTL",
+        "Desktop/tablet/mobile/zoom"
+      ],
+      "acceptance": "UI verified separately before backend connection; never treat a screen as a completed capability",
+      "status": "UI implemented",
+      "ui_paths": [
+        "apps/dashboard/src/features/facilities/FacilitiesWorkspace.tsx"
+      ],
+      "evidence": [
+        "docs/facilities/UI-ACCEPTANCE.md",
+        "docs/facilities/evidence/browser-local.json"
+      ],
+      "stages": {
+        "UI implemented": true,
+        "Backend connected": false,
+        "Locally verified": false,
+        "Sandbox verified": false,
+        "Production accepted": false
+      },
+      "ui_verification": "Synthetic local UI only. This stage does not satisfy the durable/provider/production acceptance requirement."
+    },
+    {
+      "id": "S13",
+      "area": "screen",
+      "capability": "Resident workspace",
+      "screens_and_actions": [
+        "Own unit requests",
+        "Details reply",
+        "Permitted progress",
+        "Feedback/reopening"
+      ],
+      "backend_dependencies": [
+        "Reuse existing auth/organization/audit services",
+        "Facilities scoped records"
+      ],
+      "tests": [
+        "Loading/empty/validation/pending/failed/stale/denied/recovery states",
+        "Keyboard/focus",
+        "English/Arabic RTL",
+        "Desktop/tablet/mobile/zoom"
+      ],
+      "acceptance": "UI verified separately before backend connection; never treat a screen as a completed capability",
+      "status": "UI implemented",
+      "ui_paths": [
+        "apps/dashboard/src/features/facilities/FacilitiesWorkspace.tsx"
+      ],
+      "evidence": [
+        "docs/facilities/UI-ACCEPTANCE.md",
+        "docs/facilities/evidence/browser-local.json"
+      ],
+      "stages": {
+        "UI implemented": true,
+        "Backend connected": false,
+        "Locally verified": false,
+        "Sandbox verified": false,
+        "Production accepted": false
+      },
+      "ui_verification": "Synthetic local UI only. This stage does not satisfy the durable/provider/production acceptance requirement."
+    },
+    {
+      "id": "S14",
+      "area": "screen",
+      "capability": "Utility import workspace",
+      "screens_and_actions": [
+        "CSV preview",
+        "Validation",
+        "Missing input",
+        "Baseline availability"
+      ],
+      "backend_dependencies": [
+        "Reuse existing auth/organization/audit services",
+        "Facilities scoped records"
+      ],
+      "tests": [
+        "Loading/empty/validation/pending/failed/stale/denied/recovery states",
+        "Keyboard/focus",
+        "English/Arabic RTL",
+        "Desktop/tablet/mobile/zoom"
+      ],
+      "acceptance": "UI verified separately before backend connection; never treat a screen as a completed capability",
+      "status": "UI implemented",
+      "ui_paths": [
+        "apps/dashboard/src/features/facilities/FacilitiesWorkspace.tsx"
+      ],
+      "evidence": [
+        "docs/facilities/UI-ACCEPTANCE.md",
+        "docs/facilities/evidence/browser-local.json"
+      ],
+      "stages": {
+        "UI implemented": true,
+        "Backend connected": false,
+        "Locally verified": false,
+        "Sandbox verified": false,
+        "Production accepted": false
+      },
+      "ui_verification": "Synthetic local UI only. This stage does not satisfy the durable/provider/production acceptance requirement."
+    },
+    {
+      "id": "S15",
+      "area": "screen",
+      "capability": "Reports and audit workspace",
+      "screens_and_actions": [
+        "Period filters",
+        "Source counts",
+        "Export",
+        "Actor/action/version trail"
+      ],
+      "backend_dependencies": [
+        "Reuse existing auth/organization/audit services",
+        "Facilities scoped records"
+      ],
+      "tests": [
+        "Loading/empty/validation/pending/failed/stale/denied/recovery states",
+        "Keyboard/focus",
+        "English/Arabic RTL",
+        "Desktop/tablet/mobile/zoom"
+      ],
+      "acceptance": "UI verified separately before backend connection; never treat a screen as a completed capability",
+      "status": "UI implemented",
+      "ui_paths": [
+        "apps/dashboard/src/features/facilities/FacilitiesWorkspace.tsx"
+      ],
+      "evidence": [
+        "docs/facilities/UI-ACCEPTANCE.md",
+        "docs/facilities/evidence/browser-local.json"
+      ],
+      "stages": {
+        "UI implemented": true,
+        "Backend connected": false,
+        "Locally verified": false,
+        "Sandbox verified": false,
+        "Production accepted": false
+      },
+      "ui_verification": "Synthetic local UI only. This stage does not satisfy the durable/provider/production acceptance requirement."
+    },
+    {
+      "id": "S16",
+      "area": "screen",
+      "capability": "Organization settings",
+      "screens_and_actions": [
+        "Escalation policy",
+        "Retention",
+        "Integration status",
+        "Operational ownership"
+      ],
+      "backend_dependencies": [
+        "Reuse existing auth/organization/audit services",
+        "Facilities scoped records"
+      ],
+      "tests": [
+        "Loading/empty/validation/pending/failed/stale/denied/recovery states",
+        "Keyboard/focus",
+        "English/Arabic RTL",
+        "Desktop/tablet/mobile/zoom"
+      ],
+      "acceptance": "UI verified separately before backend connection; never treat a screen as a completed capability",
+      "status": "UI implemented",
+      "ui_paths": [
+        "apps/dashboard/src/features/facilities/FacilitiesWorkspace.tsx"
+      ],
+      "evidence": [
+        "docs/facilities/UI-ACCEPTANCE.md",
+        "docs/facilities/evidence/browser-local.json"
+      ],
+      "stages": {
+        "UI implemented": true,
+        "Backend connected": false,
+        "Locally verified": false,
+        "Sandbox verified": false,
+        "Production accepted": false
+      },
+      "ui_verification": "Synthetic local UI only. This stage does not satisfy the durable/provider/production acceptance requirement."
+    },
+    {
+      "id": "J01",
+      "area": "journey",
+      "capability": "Missing details and rejection",
+      "screens_and_actions": [
+        "Return to reporter",
+        "Reply with new version",
+        "Reject with reason"
+      ],
+      "backend_dependencies": [
+        "Versioned lifecycle",
+        "Durable records",
+        "Current authority",
+        "Existing audit"
+      ],
+      "tests": [
+        "Positive path",
+        "Negative/replay/concurrent path",
+        "Worker interruption where relevant"
+      ],
+      "acceptance": "Traceable source, version, scope and accountable owner through every transition",
+      "status": "UI implemented",
+      "ui_paths": [
+        "apps/dashboard/src/features/facilities/FacilitiesWorkspace.tsx"
+      ],
+      "evidence": [
+        "docs/facilities/UI-ACCEPTANCE.md",
+        "docs/facilities/evidence/browser-local.json"
+      ],
+      "stages": {
+        "UI implemented": true,
+        "Backend connected": false,
+        "Locally verified": false,
+        "Sandbox verified": false,
+        "Production accepted": false
+      },
+      "ui_verification": "Synthetic local UI only. This stage does not satisfy the durable/provider/production acceptance requirement."
+    },
+    {
+      "id": "J02",
+      "area": "journey",
+      "capability": "Related and duplicate reports",
+      "screens_and_actions": [
+        "Link exact source",
+        "Explain relation",
+        "Prevent duplicate dispatch"
+      ],
+      "backend_dependencies": [
+        "Versioned lifecycle",
+        "Durable records",
+        "Current authority",
+        "Existing audit"
+      ],
+      "tests": [
+        "Positive path",
+        "Negative/replay/concurrent path",
+        "Worker interruption where relevant"
+      ],
+      "acceptance": "Traceable source, version, scope and accountable owner through every transition",
+      "status": "UI implemented",
+      "ui_paths": [
+        "apps/dashboard/src/features/facilities/FacilitiesWorkspace.tsx"
+      ],
+      "evidence": [
+        "docs/facilities/UI-ACCEPTANCE.md",
+        "docs/facilities/evidence/browser-local.json"
+      ],
+      "stages": {
+        "UI implemented": true,
+        "Backend connected": false,
+        "Locally verified": false,
+        "Sandbox verified": false,
+        "Production accepted": false
+      },
+      "ui_verification": "Synthetic local UI only. This stage does not satisfy the durable/provider/production acceptance requirement."
+    },
+    {
+      "id": "J03",
+      "area": "journey",
+      "capability": "Urgent escalation independent of AI",
+      "screens_and_actions": [
+        "Notify urgent channel",
+        "Acknowledge",
+        "Missed acknowledgement escalation",
+        "Manual fallback"
+      ],
+      "backend_dependencies": [
+        "Versioned lifecycle",
+        "Durable records",
+        "Current authority",
+        "Existing audit"
+      ],
+      "tests": [
+        "Positive path",
+        "Negative/replay/concurrent path",
+        "Worker interruption where relevant"
+      ],
+      "acceptance": "Traceable source, version, scope and accountable owner through every transition",
+      "status": "UI implemented",
+      "ui_paths": [
+        "apps/dashboard/src/features/facilities/FacilitiesWorkspace.tsx"
+      ],
+      "evidence": [
+        "docs/facilities/UI-ACCEPTANCE.md",
+        "docs/facilities/evidence/browser-local.json"
+      ],
+      "stages": {
+        "UI implemented": true,
+        "Backend connected": false,
+        "Locally verified": false,
+        "Sandbox verified": false,
+        "Production accepted": false
+      },
+      "ui_verification": "Synthetic local UI only. This stage does not satisfy the durable/provider/production acceptance requirement."
+    },
+    {
+      "id": "J04",
+      "area": "journey",
+      "capability": "Approval invalidation",
+      "screens_and_actions": [
+        "Material detail/location/action change",
+        "Expiry",
+        "Mandatory re-review"
+      ],
+      "backend_dependencies": [
+        "Versioned lifecycle",
+        "Durable records",
+        "Current authority",
+        "Existing audit"
+      ],
+      "tests": [
+        "Positive path",
+        "Negative/replay/concurrent path",
+        "Worker interruption where relevant"
+      ],
+      "acceptance": "Traceable source, version, scope and accountable owner through every transition",
+      "status": "UI implemented",
+      "ui_paths": [
+        "apps/dashboard/src/features/facilities/FacilitiesWorkspace.tsx"
+      ],
+      "evidence": [
+        "docs/facilities/UI-ACCEPTANCE.md",
+        "docs/facilities/evidence/browser-local.json"
+      ],
+      "stages": {
+        "UI implemented": true,
+        "Backend connected": false,
+        "Locally verified": false,
+        "Sandbox verified": false,
+        "Production accepted": false
+      },
+      "ui_verification": "Synthetic local UI only. This stage does not satisfy the durable/provider/production acceptance requirement."
+    },
+    {
+      "id": "J05",
+      "area": "journey",
+      "capability": "Uncertain delivery",
+      "screens_and_actions": [
+        "Receiver commit plus lost response",
+        "Authoritative lookup",
+        "No blind repeat"
+      ],
+      "backend_dependencies": [
+        "Versioned lifecycle",
+        "Durable records",
+        "Current authority",
+        "Existing audit"
+      ],
+      "tests": [
+        "Positive path",
+        "Negative/replay/concurrent path",
+        "Worker interruption where relevant"
+      ],
+      "acceptance": "Traceable source, version, scope and accountable owner through every transition",
+      "status": "UI implemented",
+      "ui_paths": [
+        "apps/dashboard/src/features/facilities/FacilitiesWorkspace.tsx"
+      ],
+      "evidence": [
+        "docs/facilities/UI-ACCEPTANCE.md",
+        "docs/facilities/evidence/browser-local.json"
+      ],
+      "stages": {
+        "UI implemented": true,
+        "Backend connected": false,
+        "Locally verified": false,
+        "Sandbox verified": false,
+        "Production accepted": false
+      },
+      "ui_verification": "Synthetic local UI only. This stage does not satisfy the durable/provider/production acceptance requirement."
+    },
+    {
+      "id": "J06",
+      "area": "journey",
+      "capability": "Assignments and unavailability",
+      "screens_and_actions": [
+        "Eligible operator",
+        "Unavailable contractor",
+        "Reassign",
+        "Revoke old assignment"
+      ],
+      "backend_dependencies": [
+        "Versioned lifecycle",
+        "Durable records",
+        "Current authority",
+        "Existing audit"
+      ],
+      "tests": [
+        "Positive path",
+        "Negative/replay/concurrent path",
+        "Worker interruption where relevant"
+      ],
+      "acceptance": "Traceable source, version, scope and accountable owner through every transition",
+      "status": "UI implemented",
+      "ui_paths": [
+        "apps/dashboard/src/features/facilities/FacilitiesWorkspace.tsx"
+      ],
+      "evidence": [
+        "docs/facilities/UI-ACCEPTANCE.md",
+        "docs/facilities/evidence/browser-local.json"
+      ],
+      "stages": {
+        "UI implemented": true,
+        "Backend connected": false,
+        "Locally verified": false,
+        "Sandbox verified": false,
+        "Production accepted": false
+      },
+      "ui_verification": "Synthetic local UI only. This stage does not satisfy the durable/provider/production acceptance requirement."
+    },
+    {
+      "id": "J07",
+      "area": "journey",
+      "capability": "Incomplete or persistent repair",
+      "screens_and_actions": [
+        "Technician completion",
+        "Supervisor rejects",
+        "Rework",
+        "Close",
+        "Reopen"
+      ],
+      "backend_dependencies": [
+        "Versioned lifecycle",
+        "Durable records",
+        "Current authority",
+        "Existing audit"
+      ],
+      "tests": [
+        "Positive path",
+        "Negative/replay/concurrent path",
+        "Worker interruption where relevant"
+      ],
+      "acceptance": "Traceable source, version, scope and accountable owner through every transition",
+      "status": "UI implemented",
+      "ui_paths": [
+        "apps/dashboard/src/features/facilities/FacilitiesWorkspace.tsx"
+      ],
+      "evidence": [
+        "docs/facilities/UI-ACCEPTANCE.md",
+        "docs/facilities/evidence/browser-local.json"
+      ],
+      "stages": {
+        "UI implemented": true,
+        "Backend connected": false,
+        "Locally verified": false,
+        "Sandbox verified": false,
+        "Production accepted": false
+      },
+      "ui_verification": "Synthetic local UI only. This stage does not satisfy the durable/provider/production acceptance requirement."
+    },
+    {
+      "id": "A01",
+      "area": "access",
+      "capability": "Five authorized workspaces and multi-role access",
+      "screens_and_actions": [
+        "Admin",
+        "Sales agent",
+        "Supervisor",
+        "Technician/contractor",
+        "Resident/property owner",
+        "Role switch"
+      ],
+      "backend_dependencies": [
+        "Existing sign-in and membership",
+        "Explicit facilities grants",
+        "Building/unit/job scopes"
+      ],
+      "tests": [
+        "Cross-role and organization",
+        "Disabled user",
+        "Revoked assignment",
+        "Sales role without facilities grant"
+      ],
+      "acceptance": "UI role switching never grants server authority; no duplicate authentication stack",
+      "status": "Planned",
+      "ui_paths": [
+        "apps/dashboard/src/features/facilities/FacilitiesWorkspace.tsx"
+      ],
+      "evidence": [
+        "docs/facilities/UI-ACCEPTANCE.md"
+      ],
+      "stages": {
+        "UI implemented": false,
+        "Backend connected": false,
+        "Locally verified": false,
+        "Sandbox verified": false,
+        "Production accepted": false
+      },
+      "ui_progress": "Simulated controls and local checks present; full policy, accessibility, operational or model acceptance remains planned."
+    },
+    {
+      "id": "U01",
+      "area": "ui",
+      "capability": "Visual system, bilingual accessibility and all data states",
+      "screens_and_actions": [
+        "Readable hierarchy",
+        "Responsive navigation",
+        "English/Arabic RTL",
+        "Keyboard",
+        "Focus",
+        "Contrast",
+        "Zoom",
+        "Accessible names"
+      ],
+      "backend_dependencies": [
+        "Existing tokens/components",
+        "UI state contracts"
+      ],
+      "tests": [
+        "Desktop/tablet/mobile screenshots",
+        "Keyboard/zoom/RTL checks",
+        "Actual devices pending"
+      ],
+      "acceptance": "Inspect complete UI before broad backend work; retain measured checklist and local preview",
+      "status": "Planned",
+      "ui_paths": [
+        "apps/dashboard/src/features/facilities/FacilitiesWorkspace.tsx"
+      ],
+      "evidence": [
+        "docs/facilities/UI-ACCEPTANCE.md"
+      ],
+      "stages": {
+        "UI implemented": false,
+        "Backend connected": false,
+        "Locally verified": false,
+        "Sandbox verified": false,
+        "Production accepted": false
+      },
+      "ui_progress": "Simulated controls and local checks present; full policy, accessibility, operational or model acceptance remains planned."
+    },
+    {
+      "id": "D01",
+      "area": "data",
+      "capability": "Durable facilities records and lifecycle",
+      "screens_and_actions": [
+        "Organizations/buildings/units/assets",
+        "Incidents/evidence",
+        "Assessments/procedures",
+        "Approvals",
+        "Dispatch/delivery",
+        "Assignments/repairs",
+        "Escalations",
+        "Schedules/claims",
+        "Readings/reports"
+      ],
+      "backend_dependencies": [
+        "Existing PostgreSQL/migrations",
+        "Existing membership and audit",
+        "Private uploads"
+      ],
+      "tests": [
+        "Reload/restart",
+        "Optimistic versions",
+        "Replay",
+        "Concurrent mutations",
+        "Guarded rollback"
+      ],
+      "acceptance": "Additive migrations and reproducible synthetic seeds; preserve all primary data",
+      "status": "Planned",
+      "ui_paths": [],
+      "evidence": [],
+      "stages": {
+        "UI implemented": false,
+        "Backend connected": false,
+        "Locally verified": false,
+        "Sandbox verified": false,
+        "Production accepted": false
+      }
+    },
+    {
+      "id": "I01",
+      "area": "integration",
+      "capability": "Reliable maintenance reference receiver",
+      "screens_and_actions": [
+        "Inspect adapters",
+        "Reference receiver",
+        "Idempotency",
+        "Backoff",
+        "Authenticated webhook",
+        "Deduplication",
+        "Reconciliation",
+        "Investigation"
+      ],
+      "backend_dependencies": [
+        "Existing adapters and durable outbox",
+        "Reference receiver contract",
+        "Approved external sandbox"
+      ],
+      "tests": [
+        "Lost response",
+        "Duplicate webhook",
+        "Bounded retry",
+        "Recovery fencing"
+      ],
+      "acceptance": "Local receiver acceptance separated from unavailable external maintenance sandbox; no real jobs",
+      "status": "Planned",
+      "ui_paths": [],
+      "evidence": [],
+      "stages": {
+        "UI implemented": false,
+        "Backend connected": false,
+        "Locally verified": false,
+        "Sandbox verified": false,
+        "Production accepted": false
+      }
+    },
+    {
+      "id": "N01",
+      "area": "operations",
+      "capability": "Controlled notifications and escalation",
+      "screens_and_actions": [
+        "Urgent acknowledgement",
+        "Failure/retry",
+        "Withdrawal",
+        "Fallback",
+        "Operator investigation"
+      ],
+      "backend_dependencies": [
+        "Existing notification adapters",
+        "Durable escalation events",
+        "Approved policy"
+      ],
+      "tests": [
+        "AI unavailable",
+        "Notification failure",
+        "Ack deadline",
+        "Duplicate sends"
+      ],
+      "acceptance": "No real messages; policy/ownership and approved sandbox acceptance remain explicit gates",
+      "status": "Planned",
+      "ui_paths": [
+        "apps/dashboard/src/features/facilities/FacilitiesWorkspace.tsx"
+      ],
+      "evidence": [
+        "docs/facilities/UI-ACCEPTANCE.md"
+      ],
+      "stages": {
+        "UI implemented": false,
+        "Backend connected": false,
+        "Locally verified": false,
+        "Sandbox verified": false,
+        "Production accepted": false
+      },
+      "ui_progress": "Simulated controls and local checks present; full policy, accessibility, operational or model acceptance remains planned."
+    },
+    {
+      "id": "AI01",
+      "area": "ai",
+      "capability": "Bounded bilingual assistance and evaluations",
+      "screens_and_actions": [
+        "Summary",
+        "Missing details",
+        "Approved procedure citations",
+        "Uncertain urgency",
+        "Abstention"
+      ],
+      "backend_dependencies": [
+        "Existing per-agent knowledge and evaluations",
+        "Approved corpus",
+        "Frozen model/prompt"
+      ],
+      "tests": [
+        "Correctness/support/abstention",
+        "Missed urgent cases",
+        "Arabic equivalence",
+        "Permissions",
+        "Latency/usage"
+      ],
+      "acceptance": "Separate fixtures and actual model runs; no autonomous approvals, closure or physical control; domain review pending",
+      "status": "Planned",
+      "ui_paths": [
+        "apps/dashboard/src/features/facilities/FacilitiesWorkspace.tsx"
+      ],
+      "evidence": [
+        "docs/facilities/UI-ACCEPTANCE.md"
+      ],
+      "stages": {
+        "UI implemented": false,
+        "Backend connected": false,
+        "Locally verified": false,
+        "Sandbox verified": false,
+        "Production accepted": false
+      },
+      "ui_progress": "Simulated controls and local checks present; full policy, accessibility, operational or model acceptance remains planned."
+    },
+    {
+      "id": "P01",
+      "area": "privacy",
+      "capability": "Privacy, retention and access history",
+      "screens_and_actions": [
+        "Private photos/resident/unit data",
+        "Minimum contractor disclosure",
+        "Exports",
+        "Retention/deletion",
+        "Secret/log handling"
+      ],
+      "backend_dependencies": [
+        "Existing auth/audit/uploads",
+        "Scoped storage",
+        "Current legal assessment"
+      ],
+      "tests": [
+        "Tenant/building/unit/job denial",
+        "Redacted logs",
+        "Retention/deletion",
+        "Access history"
+      ],
+      "acceptance": "No compliance certification; authoritative legal review and accountable approval when assessing release",
+      "status": "Planned",
+      "ui_paths": [],
+      "evidence": [],
+      "stages": {
+        "UI implemented": false,
+        "Backend connected": false,
+        "Locally verified": false,
+        "Sandbox verified": false,
+        "Production accepted": false
+      }
+    },
+    {
+      "id": "O01",
+      "area": "operations",
+      "capability": "Reliability, performance and support",
+      "screens_and_actions": [
+        "Crash/replay",
+        "Backup restore",
+        "Guarded rollback",
+        "Workload",
+        "Monitoring/alerts",
+        "Runbooks",
+        "Manual fallback"
+      ],
+      "backend_dependencies": [
+        "Existing infrastructure and CI",
+        "Measured workload",
+        "Operational owner"
+      ],
+      "tests": [
+        "Restore rehearsal",
+        "Worker interruption",
+        "Uncertain delivery",
+        "Representative load",
+        "Real devices"
+      ],
+      "acceptance": "Measured results only; existing recovery/fencing blockers stay visible",
+      "status": "Planned",
+      "ui_paths": [],
+      "evidence": [],
+      "stages": {
+        "UI implemented": false,
+        "Backend connected": false,
+        "Locally verified": false,
+        "Sandbox verified": false,
+        "Production accepted": false
+      }
+    },
+    {
+      "id": "R01",
+      "area": "release",
+      "capability": "Final revision, staging and pilot qualification",
+      "screens_and_actions": [
+        "Tie CI/images/migrations/screenshots",
+        "Provider/region/cost/data location",
+        "Authorized staging",
+        "Pilot measures",
+        "Accountable sign-off"
+      ],
+      "backend_dependencies": [
+        "Approved environment/provider access",
+        "Operational owner",
+        "Human/domain acceptance"
+      ],
+      "tests": [
+        "Final immutable revision",
+        "Actual response/review/repair/reopen/adoption measures"
+      ],
+      "acceptance": "No provisioning, paid services, merge or deployment authorized; external/production acceptance pending",
+      "status": "Planned",
+      "ui_paths": [],
+      "evidence": [],
+      "stages": {
+        "UI implemented": false,
+        "Backend connected": false,
+        "Locally verified": false,
+        "Sandbox verified": false,
+        "Production accepted": false
+      }
+    }
+  ],
+  "ui_acceptance_scope": "Local synthetic UI gate only; no durable functionality, real authorization, provider acceptance or production readiness",
+  "ui_acceptance_limitations": [
+    "Native browser zoom, assistive technology and physical device acceptance pending; 200%-equivalent reflow verified",
+    "Contractor duration/rate measures explain missing timestamped inputs rather than invent metrics",
+    "Persona switching and multi-grant editors are simulations; server enforcement and workspace routing remain planned",
+    "Private persistent attachment viewing, retention and incident notification delivery remain unconnected"
+  ]
+}

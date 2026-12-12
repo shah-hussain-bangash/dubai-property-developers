@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-07",
+  "baseline_revision": "991bbcc7c2bc60af8f5b87ae552a3471160dc5c9",
+  "scope": "Local portfolio/demo catalogue sorting and pagination status",
+  "observed_failure": {
+    "before": "Three regression cases changed the sort order from page three of a 25-property fictional catalogue. All three failed: the catalogue remained on page three, so the first results in the requested order were hidden.",
+    "after": "Choosing lowest price, highest price or newest publication returns to page one of the current filtered results. Active filters and sort-control focus remain."
+  },
+  "changes": [
+    "Reset the page to one when changing the sort order, matching existing filter-change behavior.",
+    "Expose page text through an atomic polite status region so assistive technology can announce page changes without a forced focus move."
+  ],
+  "automated": {
+    "command": "npm run test -- src/__tests__/PublicCatalogueSorting.test.tsx src/__tests__/PropertyGallerySelection.test.tsx src/__tests__/PublicCatalogueFilters.test.tsx src/__tests__/PublicCatalogueTimeout.test.tsx src/__tests__/PublicCatalogueRecovery.test.tsx src/__tests__/PropertyPublicationViews.test.tsx src/__tests__/PropertyPublication.test.ts",
+    "passed": 90,
+    "failed": 0,
+    "new_cases": 5,
+    "new_coverage": ["lowest price from a later page", "highest price from a later page", "newest publication from a later page", "retain filters and focus without refetching", "polite atomic page status updates and pagination limits"],
+    "typecheck": {"command": "npm run typecheck", "result": "passed"},
+    "changed_file_lint": "passed with zero errors; three existing native-image warnings remain",
+    "production_build": {"command": "npm run build", "result": "passed; 11 existing native-image warnings remain"}
+  },
+  "manual_checks": "No new manual-browser check for this behavior-only change. Populated sorting scenarios use fictional rendered-component fixtures in jsdom; the existing local public catalogue was not seeded or modified.",
+  "planned_checks": "NVDA/VoiceOver spoken output remains unverified. Status-region markup and text changes are automated evidence, not screen-reader audio certification.",
+  "reproduction": [
+    "Run the focused command above.",
+    "In a disposable catalogue with at least 25 listings, navigate to page three. Select each sort order; page one and its correct leading property should appear.",
+    "Repeat with active location/purpose/type/budget filters. The filters should remain, the sort control should retain focus and no refresh request should be sent.",
+    "Use Next/Previous and inspect the Page X of Y status. Confirm the last/first page limits remain enforced."
+  ],
+  "data_preservation": "No existing enquiry, account, property, knowledge or image data changed. No live CRM, email or production writes.",
+  "files": ["apps/dashboard/src/features/publications/PublicCatalogue.tsx", "apps/dashboard/src/__tests__/PublicCatalogueSorting.test.tsx"],
+  "merged": false,
+  "deployed": false
+}

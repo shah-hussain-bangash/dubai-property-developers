@@ -1,0 +1,125 @@
+{
+  "date": "2026-12-10",
+  "baseline_revision": "2714c2e94a11972ec2a67f8a07d05f76ccb0561f",
+  "main_revision": "4a8f674d4460caaaa7eb58ffc2059e64f3bf6a25",
+  "scope": "Commercial-release audit and M0 staging/production storage/startup safety",
+  "provenance": "Local candidate based on the baseline above. Reviewed files are published in PR 87; its latest section records the exact final revision and independent CI. No merge or deployment.",
+  "audit": {
+    "reviewed": [
+      "main and open PR metadata",
+      "PR 87 checks and limitations",
+      "API authentication/runtime composition",
+      "portal host/session/member boundaries",
+      "property/enquiry/brief and pilot CRM/follow-up/viewing stores",
+      "database models and migrations 0001 through 0010",
+      "transactional outbox, processor and recovery prototypes",
+      "CI and tests",
+      "pilot adoption, migration, scorecard and staging documents"
+    ],
+    "open_prs": [
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93
+    ],
+    "baseline_ci": "All 12 checks passed at the recorded baseline. This does not mean skipped or expected-failure tests passed.",
+    "critical_findings": [
+      "Portal JSON stores and Python/PostgreSQL stores are separate authorities, not one commercial data path.",
+      "Organization lifecycle, complete role model, production identity/MFA, subscriptions and complete booking/reporting remain release gaps.",
+      "The encrypted transactional outbox and authenticated processor already exist but are not wired into the running worker. Recovery publication/fencing expected failures remain release blockers.",
+      "Before M0, non-development profiles could select memory lead/history storage; worker composition bypassed the API configuration gate and engine creation did not verify required connectivity."
+    ]
+  },
+  "implemented": [
+    "Reject non-PostgreSQL lead/history storage and skipped dependency checking outside development/test.",
+    "Validate shared runtime construction before adapters/pools so workers and direct callers get the API safety gate.",
+    "Reject mismatched injected runtime settings in staging/production API composition.",
+    "Require bounded PostgreSQL and Redis startup checks, sanitize failures, propagate cancellation and never mark failed initialization complete.",
+    "Preserve explicit memory/mock development/test behavior; no environment files or services changed.",
+    "Add commercial scope/capability matrix, role/data authority contracts, provider/access recommendations and acceptance milestones; retain historical evidence and existing pilot documents."
+  ],
+  "initial_regression": "Seven new release-storage/composition cases failed before the implementation; all passed after it.",
+  "automated": {
+    "focused_command": "python -m pytest tests/unit/test_release_storage_gate.py tests/unit/test_core_config_and_security.py tests/unit/test_readiness_timeouts.py tests/unit/test_database_readiness_probe.py tests/unit/test_redis_readiness_probe.py tests/unit/test_reliable_worker.py tests/unit/test_worker_handlers.py tests/integration/test_release_dependency_startup.py -q --no-cov",
+    "focused": {
+      "passed": 67,
+      "skipped": 2,
+      "passing_subtests": 5,
+      "failed": 0
+    },
+    "new_cases": {
+      "local_unit_passed": 20,
+      "real_dependency_cases_pending_local": 2
+    },
+    "full_backend_command": "python -m pytest --junitxml=../durable-actions-dec5/portfolio-finish/commercial-foundation-backend-dec10.xml --cov --cov-report=term --cov-report=xml:../durable-actions-dec5/portfolio-finish/commercial-foundation-coverage-dec10.xml",
+    "full_backend": {
+      "passed": 2937,
+      "skipped": 161,
+      "expected_failures": 4,
+      "failed": 0,
+      "warnings": 6,
+      "seconds": 195.28,
+      "line_coverage_percent": 84.19,
+      "covered_lines": 10041,
+      "valid_lines": 11927
+    },
+    "static_checks": [
+      "python -m ruff check .: passed",
+      "python -m ruff format --check .: 774 files already formatted",
+      "python -m mypy agents core tools integrations schemas database knowledge workflows apps/api apps/worker: passed, 350 source files",
+      "python -m alembic upgrade head --sql: passed; no database migration executed"
+    ],
+    "frontend_build": "npm run build passed with process-scoped workspace TEMP/TMP. This resolves the previous local capacity-blocked build for this candidate; capacity was available again, not reclaimed by unrelated-file deletion.",
+    "two_brand_command": "npm run test -- src/__tests__/SaasSharedDeployment.test.ts src/__tests__/SaasBrandStoreBoundary.test.ts src/__tests__/PilotCrmDurability.test.ts src/__tests__/SaasPilotPortal.test.tsx src/__tests__/ConnectedEnquiries.test.ts src/__tests__/PropertyPublication.test.ts",
+    "two_brand_tests": {
+      "passed": 66,
+      "failed": 0,
+      "mode": "Fictional route/store fixtures and provider doubles. On unsupported native Windows durability, CRM creation is explicitly refused with zero provider creates, not reported as working CRM delivery."
+    },
+    "http_command": "python scripts/maintenance/check_portal_journey.py --dashboard apps/dashboard --check-accounts --check-photos --output ../durable-actions-dec5/portfolio-finish/commercial-foundation-http-journey-dec10.json",
+    "http_journey": {
+      "mode": "Fresh loopback-only Next.js HTTP server and disposable records, no browser automation",
+      "receipt": "DPD-E-F8C93919",
+      "enquiry_id": "f8c93919f3b5892ab8d1f2949d029bc7",
+      "client_id": "52586de0a52387c0e81cae4da1ccf23c",
+      "owner_id": "aacdadb4dc3b977ea820ffd8c58aac65",
+      "consent": "enquiry",
+      "source": "website",
+      "ownership_and_source_retained": true,
+      "duplicate_intake_no_extra_record": true,
+      "other_operator_enquiries": 0,
+      "other_operator_clients": 0,
+      "account_session_approval_suspension_checks": "passed",
+      "restart_and_quiesced_restore": "passed",
+      "private_photo_access_and_original_preservation": "passed",
+      "live_email": false,
+      "backend_agent_integration": false,
+      "external_actions": 0
+    },
+    "credential_check": "Reviewed changed-file staging scan with existing gitleaks rules and full redaction: no leaks found; no exceptions broadened. Full history scan belongs to final CI.",
+    "local_python": "3.14.8",
+    "existing_frontend_image_warnings": 11
+  },
+  "browser": {
+    "observed": "Existing local Admin sign-in and demo-guide pages loaded and exposed the expected role guidance, walkthrough and clearly fictional practice. No form was submitted.",
+    "scope": "Anonymous inspection of the running preview; no revision identity was established for that process. No new signed-in, mobile, RTL, screen-reader or complete two-organization browser acceptance."
+  },
+  "dependencies": [
+    "Owner confirmed no approved CRM, messaging, identity or payment sandboxes. Use labelled mocks; external acceptance pending.",
+    "Local Docker access was unavailable/unresponsive; the read-only version check was stopped. New real-dependency tests are opt-in locally and run in the existing disposable database/Redis CI jobs.",
+    "Production identity, shared tenant storage/migration, recovery fencing, real delivery, billing, full bookings/reporting and environment sign-off remain release gates."
+  ],
+  "limitations": [
+    "Startup probes verify connectivity, not schema compatibility, production identity readiness, complete durable stores or a cross-system recovery protocol.",
+    "No current six-role membership/invitation implementation or subscription billing is claimed.",
+    "Proposed load/SLO targets and pilot outcomes remain unmeasured. No customer results, savings or compliance certification were invented.",
+    "No provider provisioning, live charge, real message, primary-data migration, merge or deployment occurred."
+  ],
+  "next_deliverable": "M1 durable organization/membership/invitation contract, migration rehearsal and trusted identity binding; retain external-provider gates.",
+  "data_preservation": "Existing credentials, private records, knowledge, uploads, running preview and unrelated projects were preserved. New acceptance used disposable synthetic records only.",
+  "pr_merged": false,
+  "deployed": false
+}

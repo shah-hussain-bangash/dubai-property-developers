@@ -1,0 +1,25 @@
+{
+  "priority": "Finish the attached Facilities Operations prompt before resuming the paused operator-authentication work",
+  "source_prompt": "docs/facilities/REQUEST.txt (user attachment d4d297d9-90ea-468c-b2c9-a57656128e47)",
+  "facilities_complete": false,
+  "reminder": {
+    "trigger": "After the Facilities Operations prompt is completed",
+    "message": "Resume browser acceptance of reviewed operator reauthentication/recovery from PR #87 revision 7ebc8c7b301609622e657384c294778d30f21cd9.",
+    "paused_revision": "7ebc8c7b301609622e657384c294778d30f21cd9",
+    "pr": "https://github.com/shah-hussain-bangash/dubai-property-developers/pull/87",
+    "historical_results": {
+      "github_checks_passed": 12,
+      "backend_passed_each_python": 3546,
+      "integration_passed_each_python": 410,
+      "browser_regressions_passed": 7
+    },
+    "reminder_delivered": false
+  },
+  "constraints": [
+    "No primary reset or unauthorized role changes",
+    "No real customer messages, maintenance dispatch, paid provisioning, merge or deployment",
+    "Complete and inspect UI before broad backend integration",
+    "Synthetic identity/provider setup; external and domain acceptance remain pending"
+  ],
+  "current_milestone": "Local synthetic UI inspected; durable water-leak reporting and work-order implementation is next"
+}

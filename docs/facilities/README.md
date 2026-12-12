@@ -1,0 +1,53 @@
+# Facilities Operations delivery
+
+Facilities is the current priority. The complete request is preserved in [REQUEST.txt](REQUEST.txt)
+and the canonical [delivery matrix](DELIVERY-MATRIX.json) tracks every capability, screen,
+exception, access boundary and release requirement. Screens and simulations are not backend
+or production acceptance. Broad backend integration starts only after the UI acceptance gate.
+
+## Inspected baseline
+
+11 December 2026: PR #87 at `7ebc8c7b301609622e657384c294778d30f21cd9`, main at
+`4a8f674d4460caaaa7eb58ffc2059e64f3bf6a25`. The baseline has 230 local modified/untracked
+paths, including earlier published work; none are reset or blanket-staged. No Facilities
+module, maintenance-system adapter or facilities domain models were found in inspected sources.
+
+The Next.js dashboard uses an existing navy/blue/gold token system, `AppShell`, accessible
+navigation and icon components. The dashboard layout checks the existing owner session.
+The sales portal has its own established member/sign-in flow and scoped pilot organization
+routing. Neither existing role vocabulary currently implements the new five-workspace
+facilities policy. A UI profile selector is therefore explicitly a simulation, not authorization.
+
+The Python foundation already has organization memberships, approvals, PostgreSQL migrations,
+audits and staged durable identity/session services. Reuse these instead of adding parallel
+accounts or organization systems. Existing Slack/WhatsApp/CRM/calendar adapters default to
+mocks; existing outbox/recovery and approval mechanisms require reuse and review. The known
+workflow-recovery/fencing and publication-gap xfails remain release blockers. Existing assigned
+knowledge sources/evaluations should serve bounded AI assistance later. Facilities-specific
+private attachment scope and retention require implementation using the upload/storage boundary.
+
+CI covers frontend tests/type checks/build, Python versions, database integration, browser
+journeys, containers, Windows setup, workflow validation and redacted credential scans.
+No primary database, credential, running preview or external integration is changed by inspection.
+
+## UI gate
+
+The local synthetic UI gate passed on 11 December 2026. See the
+[acceptance checklist and reproduction steps](UI-ACCEPTANCE.md),
+[browser evidence](evidence/browser-local.json) and [source manifest](evidence/source-manifest.json).
+This permits the first local functional increment; it does not complete the Facilities request.
+
+Use fictional fixtures only. Complete all ten capability areas and the incident journey,
+including the negative/recovery branches in the matrix. Inspect English/Arabic RTL, keyboard
+focus, accessible names, contrast, zoom and desktop/tablet/mobile layouts. Preserve local
+preview/screenshots and distinguish automated checks from manual inspection and pending
+real-device/domain review. No backend-connected, sandbox-verified or production-accepted
+claim follows from an interactive screen.
+
+## Paused work and reminder
+
+[DELIVERY-STATE.json](DELIVERY-STATE.json) records the user's priority and reminder. After the
+Facilities prompt is completed, remind the user to resume **browser acceptance of reviewed
+operator reauthentication/recovery**, starting from PR #87 revision `7ebc8c7b3016`.
+Its historical baseline was 12 passing GitHub checks, 3,546 backend tests and 410 integration
+tests per Python version, plus seven browser regressions. Those results are not Facilities tests.

@@ -1,0 +1,19 @@
+{
+  "environment": "disposable-local",
+  "method": "real Next.js HTTP routes; no browser automation",
+  "receipt": "DPD-E-D2684441",
+  "enquiry_id": "d268444115bd35b28e6db748525c513e",
+  "client_id": "5a08fa5439f059378d2a4c33e73c5412",
+  "owner_id": "94e7921df8b3ad21b678b3d6940d157b",
+  "consent": "enquiry",
+  "source": "website",
+  "page": "home",
+  "source_and_ownership_retained": true,
+  "duplicate_intake_creates_no_extra_record": true,
+  "other_operator_enquiries": 0,
+  "other_operator_clients": 0,
+  "restart_visibility": "passed",
+  "quiesced_backup_restore": "passed",
+  "external_actions": 0,
+  "backend_agent_integration_tested": false
+}

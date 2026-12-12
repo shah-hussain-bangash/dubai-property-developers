@@ -1,5 +1,7 @@
 # Architecture
 
+> Historical foundation overview. The [10 December commercial baseline and acceptance matrix](docs/commercial-release/README.md) and [current authority contracts](docs/commercial-release/AUTHORITY-AND-PERMISSIONS.md) identify later implementations, remaining separate stores and production gaps. Read them before treating the persistence notes below as current runtime wiring.
+
 ## Goals
 
 1. **Safe by construction.** Permissions, approvals and policies are enforced in code (the ToolGateway),
