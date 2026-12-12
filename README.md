@@ -24,6 +24,8 @@ With this workspace's preview running: [Website](http://localhost:3137/) · [Pro
 
 ### Current screenshots
 
+**Enquiry form update:** the homepage now has a reference-style architectural backdrop and compact white form with six primary fields, preferences disclosure, consent and a gold Send button. [Implementation, 51 focused tests and remaining browser visual check](docs/verification/compact-enquiry-local-2026-12-12.md). The browser connection failed before a fresh form capture could be made; no current form screenshot is claimed.
+
 **Current footer — supplied reference treatment:** navy-to-black background, aligned white cards, rounded enquiry link and two labelled social rows for Dubai Property Development and Zenith Group. Each has Facebook, Instagram, LinkedIn and YouTube icons using the public destinations observed in the reference. [Social links and checks](docs/verification/footer-socials-local-2026-12-12.md). Earlier gallery captures retain their recorded revision.
 
 ![Current footer with both four-icon social rows and aligned white cards](docs/verification/assets/current-ui-2026-12-12/website-footer-socials.jpg)
