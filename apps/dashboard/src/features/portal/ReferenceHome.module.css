@@ -7,3 +7,12 @@
 
 /* Shared website and portal palette. */
 .navigation .admin{border:1px solid var(--gold);color:var(--gold);border-radius:4px;padding:12px 14px}.navigation .admin:hover{background:var(--navy);color:#fff}@media(max-width:760px){.navigation .admin{margin-top:8px;text-align:center}}
+
+/* Moderate breathing room between content chapters; keep the hero and icon strip together. */
+.why,.opportunities,.strengths,.process,.testimonials,.faqContact,.enquiry{margin-block-start:28px;margin-block-end:0;padding-block:44px}
+.site .intro{margin-bottom:22px!important}
+.reasonGrid,.routeGrid,.strengthGrid{gap:18px}
+.steps{margin-block:28px}
+.quotes{margin-top:20px}
+.footer{margin-top:28px;padding-top:48px}
+@media(max-width:760px){.why,.opportunities,.strengths,.process,.testimonials,.faqContact,.enquiry{margin-block-start:20px;padding-block:32px}.site .intro{margin-bottom:20px!important}.reasonGrid,.routeGrid,.strengthGrid{gap:16px}.steps{margin-block:24px}.quotes{margin-top:18px}.footer{margin-top:20px;padding-top:36px}}
