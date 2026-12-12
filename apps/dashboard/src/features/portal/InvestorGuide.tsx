@@ -16,11 +16,11 @@ const checks=[
  ['review','Independent review','Use qualified legal, finance, tax and technical advisers where relevant before committing funds.']
 ];
 
-export function InvestorGuide(){
+export function InvestorGuide({sectionId='investor-guide'}:{sectionId?:string}){
  const [selected,setSelected]=useState('ready');
  const [checked,setChecked]=useState<string[]>([]);
  const path=paths.find(p=>p.id===selected)!;
- return <section id="investor-guide" className={s.guide} aria-labelledby="investor-guide-title">
+ return <section id={sectionId} className={s.guide} aria-labelledby="investor-guide-title">
   <div className={s.top}><div><p className={s.eyebrow}>THE INVESTOR GUIDE</p><h2 id="investor-guide-title">A clear brief.<br/>A better starting point.</h2></div><div><p>Understand the type of opportunity before you compare individual properties. Choose a route to see the questions, documents and costs worth discussing.</p><a className={s.download} href="/guides/dubai-property-investor-checklist.txt" download>Download investor checklist <span aria-hidden="true">↓</span></a></div></div>
   <div className={s.pathButtons} role="group" aria-label="Investment route">{paths.map(p=><button type="button" key={p.id} aria-pressed={selected===p.id} aria-controls="investment-route-detail" onClick={()=>setSelected(p.id)}>{p.label}<span aria-hidden="true">↗</span></button>)}</div>
   <div id="investment-route-detail" className={s.route} aria-labelledby="investment-route-title"><div className={s.routeIntro}><p className={s.eyebrow}>{path.label}</p><h3 id="investment-route-title">{path.title}</h3><p>{path.intro}</p><Link href={'/enquire?source=home&interest='+encodeURIComponent(path.interest)+(path.id==='partnership'?'&purpose=Partnership':'')}>Discuss this investment route <span aria-hidden="true">↗</span></Link></div><dl className={s.details}>{path.items.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></div>

@@ -10,7 +10,7 @@ it('makes an investment enquiry the primary hero action and preserves browsing',
  expect(screen.getByRole('link',{name:'Browse properties'})).toHaveAttribute('href','/catalogue');
  expect(screen.getByText(/No account needed/)).toBeVisible();
  expect(screen.getByRole('link',{name:'Start an enquiry'})).toHaveAttribute('href','/enquire?source=home&interest=Investor%20brief');
- expect(screen.getByRole('link',{name:/Develop a partnership/})).toHaveAttribute('href','/enquire?source=home&interest=Developer%20partnerships&purpose=Partnership');
+ expect(screen.getByRole('link',{name:'Explore Development partnership'})).toHaveAttribute('href','/enquire?source=home&purpose=Partnership&interest=Development%20partnership');
 });
 it('requires the selected contact channel while preserving entered contact details',async()=>{
  vi.stubGlobal('fetch',vi.fn().mockResolvedValue({ok:true,json:async()=>({ticket:'t'.repeat(43)})}));
