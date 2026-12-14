@@ -1624,5 +1624,27 @@
     "Contractor duration/rate measures explain missing timestamped inputs rather than invent metrics",
     "Persona switching and multi-grant editors are simulations; server enforcement and workspace routing remain planned",
     "Private persistent attachment viewing, retention and incident notification delivery remain unconnected"
+  ],
+  "foundation_milestones": [
+    {
+      "id": "F01",
+      "name": "Local durable water-leak intake repository",
+      "status": "Locally verified repository foundation; no HTTP/UI connection",
+      "evidence": [
+        "docs/verification/facilities-intake-local-2026-12-14.md"
+      ],
+      "scope": [
+        "Location-scoped explicit grants",
+        "Existing durable membership session checks",
+        "Idempotent reports and versioned missing-detail requests",
+        "Atomic audits and additive migration"
+      ],
+      "remaining": [
+        "Reviewed grant provisioning",
+        "Authenticated API and UI connection",
+        "Five-workspace acceptance",
+        "Work orders, dispatch, evidence and verified closure"
+      ]
+    }
   ]
 }

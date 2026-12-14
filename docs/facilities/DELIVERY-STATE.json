@@ -21,5 +21,6 @@
     "Complete and inspect UI before broad backend integration",
     "Synthetic identity/provider setup; external and domain acceptance remain pending"
   ],
-  "current_milestone": "Local synthetic UI inspected; durable water-leak reporting and work-order implementation is next"
+  "current_milestone": "F01 local durable intake repository verified; reviewed grant provisioning and authenticated API/UI connection next, followed by work orders",
+  "foundation_evidence": "docs/verification/facilities-intake-local-2026-12-14.md"
 }

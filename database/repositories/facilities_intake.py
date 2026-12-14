@@ -1,0 +1,328 @@
+"""Staged local facilities intake. No HTTP registration, role grant API or dispatch.
+
+Trusted composition must reuse the membership session service's transaction-bound
+require_request_actor callback. Grants are provisioned only in synthetic fixtures
+in this increment; legacy account/role policies are untouched.
+"""
+
+import json
+from collections.abc import AsyncIterator, Awaitable, Callable
+from contextlib import asynccontextmanager
+from dataclasses import dataclass, field
+from hashlib import sha256
+from uuid import UUID, uuid4
+
+import sqlalchemy as sa
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from core.exceptions.errors import AuthorizationError, ConflictError, NotFoundError
+from core.security.account_contracts import SessionFactory
+from core.security.organization_membership import SessionMembershipActor, valid_id, valid_version
+from database.models.facilities import (
+    FacilitiesGrant,
+    FacilitiesIncident,
+    FacilitiesIncidentRevision,
+    FacilitiesLocation,
+)
+from database.models.governance import AuditLog
+from database.models.identity import Organization
+from schemas.facilities.models import DetailsRequest, WaterLeakReport
+
+SessionAuthority = Callable[[AsyncSession, SessionMembershipActor], Awaitable[None]]
+
+
+@dataclass(frozen=True, slots=True)
+class IncidentSnapshot:
+    id: UUID
+    organization_id: UUID
+    location_id: UUID
+    reporter_id: UUID
+    version: int
+    status: str
+    description: str = field(repr=False)
+    reported_urgent: bool
+    question: str = field(repr=False)
+
+
+class FacilitiesIntake:
+    def __init__(
+        self, factory: SessionFactory, *, environment: str, session_authority: SessionAuthority
+    ) -> None:
+        if environment not in {"test", "development"} or not callable(session_authority):
+            raise ValueError("Explicit local session authority is required")
+        self._factory = factory
+        self._authority = session_authority
+
+    @asynccontextmanager
+    async def _transaction(self, actor: SessionMembershipActor) -> AsyncIterator[AsyncSession]:
+        if not isinstance(actor, SessionMembershipActor):
+            raise AuthorizationError("Current membership session required")
+        try:
+            async with self._factory() as session, session.begin():
+                # Existing coarse organization lock serializes intake retries and edits.
+                org = await session.scalar(
+                    sa.select(Organization.id)
+                    .where(
+                        Organization.id == actor.organization_id, Organization.is_active.is_(True)
+                    )
+                    .with_for_update()
+                )
+                if org is None:
+                    raise AuthorizationError("Facilities access unavailable")
+                await self._authority(session, actor)
+                yield session
+                # Expiry, suspension, membership version and identity are rechecked before commit.
+                await self._authority(session, actor)
+        except IntegrityError:
+            raise ConflictError("Facilities record changed; reload before retrying") from None
+
+    async def _scope(
+        self,
+        session: AsyncSession,
+        actor: SessionMembershipActor,
+        location_id: UUID,
+        permission: str,
+    ) -> None:
+        chain: list[UUID] = []
+        kinds: list[str] = []
+        current: UUID | None = location_id
+        while current is not None and len(chain) < 3:
+            if current in chain:
+                raise AuthorizationError("Facilities location unavailable")
+            row = await session.scalar(
+                sa.select(FacilitiesLocation)
+                .where(
+                    FacilitiesLocation.id == current,
+                    FacilitiesLocation.organization_id == actor.organization_id,
+                    FacilitiesLocation.active.is_(True),
+                )
+                .with_for_update()
+            )
+            if row is None:
+                raise AuthorizationError("Facilities location unavailable")
+            chain.append(row.id)
+            kinds.append(row.kind)
+            current = row.parent_id
+        if current is not None or kinds not in (
+            ["building"],
+            ["unit", "building"],
+            ["asset", "building"],
+            ["asset", "unit", "building"],
+        ):
+            raise AuthorizationError("Facilities location unavailable")
+        grant = await session.scalar(
+            sa.select(FacilitiesGrant.id)
+            .where(
+                FacilitiesGrant.organization_id == actor.organization_id,
+                FacilitiesGrant.user_id == actor.user_id,
+                FacilitiesGrant.location_id.in_(chain),
+                FacilitiesGrant.permission == permission,
+                FacilitiesGrant.active.is_(True),
+            )
+            .with_for_update()
+        )
+        if grant is None:
+            raise AuthorizationError("Explicit facilities permission required")
+
+    @staticmethod
+    async def _incident(
+        session: AsyncSession, actor: SessionMembershipActor, incident_id: UUID
+    ) -> FacilitiesIncident:
+        valid_id(incident_id)
+        row = await session.scalar(
+            sa.select(FacilitiesIncident).where(
+                FacilitiesIncident.id == incident_id,
+                FacilitiesIncident.organization_id == actor.organization_id,
+            )
+        )
+        if row is None:
+            raise NotFoundError("Facilities incident unavailable")
+        return row
+
+    @staticmethod
+    async def _snapshot(session: AsyncSession, row: FacilitiesIncident) -> IncidentSnapshot:
+        revision = await session.scalar(
+            sa.select(FacilitiesIncidentRevision).where(
+                FacilitiesIncidentRevision.organization_id == row.organization_id,
+                FacilitiesIncidentRevision.incident_id == row.id,
+                FacilitiesIncidentRevision.version == row.version,
+            )
+        )
+        if revision is None:
+            raise ConflictError("Facilities revision unavailable")
+        return IncidentSnapshot(
+            row.id,
+            row.organization_id,
+            row.location_id,
+            row.reporter_id,
+            row.version,
+            row.status,
+            revision.description,
+            revision.reported_urgent,
+            revision.question,
+        )
+
+    @staticmethod
+    def _audit(
+        session: AsyncSession,
+        actor: SessionMembershipActor,
+        row: FacilitiesIncident,
+        action: str,
+        urgent: bool,
+    ) -> None:
+        session.add(
+            AuditLog(
+                organization_id=actor.organization_id,
+                actor=str(actor.user_id),
+                action="facilities." + action,
+                resource_type="facilities_incident",
+                resource_id=str(row.id),
+                outcome="success",
+                details={
+                    "location_id": str(row.location_id),
+                    "version": row.version,
+                    "status": row.status,
+                    "reported_urgent": urgent,
+                },
+            )
+        )
+        if urgent and action in {"reported", "revised"}:
+            # Durable flag only: not a notification, acknowledgement or safety assessment.
+            session.add(
+                AuditLog(
+                    organization_id=actor.organization_id,
+                    actor=str(actor.user_id),
+                    action="facilities.urgent_flagged",
+                    resource_type="facilities_incident",
+                    resource_id=str(row.id),
+                    outcome="recorded",
+                    details={"version": row.version, "notification": "not_connected"},
+                )
+            )
+
+    async def report(
+        self, actor: SessionMembershipActor, request_id: UUID, report: WaterLeakReport
+    ) -> IncidentSnapshot:
+        valid_id(request_id)
+        if not isinstance(report, WaterLeakReport):
+            raise ValueError("Validated water-leak report required")
+        report = WaterLeakReport.model_validate(report.model_dump())
+        fingerprint = sha256(
+            json.dumps(
+                report.model_dump(mode="json"), sort_keys=True, separators=(",", ":")
+            ).encode()
+        ).hexdigest()
+        async with self._transaction(actor) as session:
+            await self._scope(session, actor, report.location_id, "report")
+            existing = await session.scalar(
+                sa.select(FacilitiesIncident).where(
+                    FacilitiesIncident.organization_id == actor.organization_id,
+                    FacilitiesIncident.reporter_id == actor.user_id,
+                    FacilitiesIncident.request_id == request_id,
+                )
+            )
+            if existing is not None:
+                if existing.input_digest != fingerprint:
+                    raise ConflictError(
+                        "The intake request was already used for a different report"
+                    )
+                return await self._snapshot(session, existing)
+            row = FacilitiesIncident(
+                id=uuid4(),
+                organization_id=actor.organization_id,
+                location_id=report.location_id,
+                reporter_id=actor.user_id,
+                request_id=request_id,
+                input_digest=fingerprint,
+                version=1,
+                status="reported",
+            )
+            session.add(row)
+            await session.flush()
+            session.add(
+                FacilitiesIncidentRevision(
+                    organization_id=actor.organization_id,
+                    incident_id=row.id,
+                    version=1,
+                    actor_id=actor.user_id,
+                    description=report.description,
+                    reported_urgent=report.reported_urgent,
+                    question="",
+                )
+            )
+            self._audit(session, actor, row, "reported", report.reported_urgent)
+            await session.flush()
+            return await self._snapshot(session, row)
+
+    async def get(self, actor: SessionMembershipActor, incident_id: UUID) -> IncidentSnapshot:
+        async with self._transaction(actor) as session:
+            row = await self._incident(session, actor, incident_id)
+            await self._scope(
+                session,
+                actor,
+                row.location_id,
+                "report" if row.reporter_id == actor.user_id else "review",
+            )
+            return await self._snapshot(session, row)
+
+    async def _revise(
+        self,
+        actor: SessionMembershipActor,
+        incident_id: UUID,
+        version: int,
+        report: WaterLeakReport | None,
+        question: DetailsRequest | None,
+    ) -> IncidentSnapshot:
+        valid_version(version)
+        async with self._transaction(actor) as session:
+            row = await self._incident(session, actor, incident_id)
+            await self._scope(session, actor, row.location_id, "report" if report else "review")
+            if report and (
+                row.reporter_id != actor.user_id or report.location_id != row.location_id
+            ):
+                raise AuthorizationError("Only the reporter can revise this report at its location")
+            if row.version != version:
+                raise ConflictError("Facilities incident changed; reload before retrying")
+            before = await self._snapshot(session, row)
+            row.version += 1
+            row.status = "reported" if report else "needs_details"
+            urgent = report.reported_urgent if report else before.reported_urgent
+            session.add(
+                FacilitiesIncidentRevision(
+                    organization_id=actor.organization_id,
+                    incident_id=row.id,
+                    version=row.version,
+                    actor_id=actor.user_id,
+                    description=report.description if report else before.description,
+                    reported_urgent=urgent,
+                    question=question.question if question else "",
+                )
+            )
+            self._audit(session, actor, row, "revised" if report else "details_requested", urgent)
+            await session.flush()
+            return await self._snapshot(session, row)
+
+    async def revise(
+        self,
+        actor: SessionMembershipActor,
+        incident_id: UUID,
+        version: int,
+        report: WaterLeakReport,
+    ) -> IncidentSnapshot:
+        if not isinstance(report, WaterLeakReport):
+            raise ValueError("Validated water-leak report required")
+        report = WaterLeakReport.model_validate(report.model_dump())
+        return await self._revise(actor, incident_id, version, report, None)
+
+    async def request_details(
+        self,
+        actor: SessionMembershipActor,
+        incident_id: UUID,
+        version: int,
+        request: DetailsRequest,
+    ) -> IncidentSnapshot:
+        if not isinstance(request, DetailsRequest):
+            raise ValueError("Validated details request required")
+        request = DetailsRequest.model_validate(request.model_dump())
+        return await self._revise(actor, incident_id, version, None, request)

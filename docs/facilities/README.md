@@ -1,5 +1,7 @@
 # Facilities Operations delivery
 
+14 December 2026: [F01 durable intake repository](../verification/facilities-intake-local-2026-12-14.md) is locally verified. This is a backend foundation only; the UI gate and full capability rows do not imply an API connection. Reviewed grant provisioning and authenticated UI integration are next.
+
 Facilities is the current priority. The complete request is preserved in [REQUEST.txt](REQUEST.txt)
 and the canonical [delivery matrix](DELIVERY-MATRIX.json) tracks every capability, screen,
 exception, access boundary and release requirement. Screens and simulations are not backend

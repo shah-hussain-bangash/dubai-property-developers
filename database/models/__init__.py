@@ -8,6 +8,12 @@ from database.models.agent import (
 from database.models.background_job import BackgroundJob
 from database.models.conversation import Conversation, Message
 from database.models.crm import Contact, Lead, Opportunity, Task
+from database.models.facilities import (
+    FacilitiesGrant,
+    FacilitiesIncident,
+    FacilitiesIncidentRevision,
+    FacilitiesLocation,
+)
 from database.models.governance import ApprovalRequestRecord, AuditLog
 from database.models.identity import Organization, Role, User, UserRole
 from database.models.integration import (
@@ -40,6 +46,10 @@ __all__ = [
     "Contact",
     "Conversation",
     "ExternalSyncRecord",
+    "FacilitiesGrant",
+    "FacilitiesIncident",
+    "FacilitiesIncidentRevision",
+    "FacilitiesLocation",
     "IntegrationConnection",
     "JobOutbox",
     "JobRecoveryOperation",

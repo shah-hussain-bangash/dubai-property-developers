@@ -1,7 +1,15 @@
 param(
     [Parameter(Mandatory = $true)][string]$PythonExecutable,
     [Parameter(Mandatory = $true)][string]$BrowserExecutable,
-    [Parameter(Mandatory = $true)][string]$OutputDirectory
+    [Parameter(Mandatory = $true)][string]$OutputDirectory,
+    [string[]]$TestPaths = @(
+        'tests/browser',
+        'tests/integration/test_invitation_outcomes.py',
+        'tests/integration/test_operator_sessions.py',
+        'tests/integration/test_operator_session_migration.py',
+        'tests/integration/test_operator_recovery.py',
+        'tests/integration/test_operator_recovery_migration.py'
+    )
 )
 $ErrorActionPreference = 'Stop'
 $pythonPath = (Resolve-Path -LiteralPath $PythonExecutable).Path
@@ -45,9 +53,9 @@ try {
     if (-not $ready) { throw 'Disposable PostgreSQL did not become ready.' }
     & $pythonPath -m alembic upgrade head
     if ($LASTEXITCODE -ne 0) { throw 'Disposable database migration failed.' }
-    & $pythonPath -m pytest tests/browser tests/integration/test_invitation_outcomes.py tests/integration/test_operator_sessions.py tests/integration/test_operator_session_migration.py tests/integration/test_operator_recovery.py tests/integration/test_operator_recovery_migration.py -q -p no:cacheprovider "--basetemp=$outputPath/pytest-temp" "--junitxml=$outputPath/durable-browser-results.xml"
+    & $pythonPath -m pytest @TestPaths -q -p no:cacheprovider "--basetemp=$outputPath/pytest-temp" "--junitxml=$outputPath/durable-browser-results.xml"
     if ($LASTEXITCODE -ne 0) { throw 'Durable browser journey failed; inspect the saved evidence.' }
-    Write-Host 'All seven fictional browser/database cases and focused operator integration tests passed.'
+    Write-Host 'Selected disposable browser/database checks passed; exact results are in the JUnit report.'
 }
 finally {
     try {

@@ -1,0 +1,202 @@
+{
+  "date": "2026-12-14",
+  "environment": "local synthetic disposable PostgreSQL",
+  "base_revision": "cab4f0c2c072d0707e376cbfe03d34c0e5ac87f8",
+  "facilities_complete": false,
+  "ui_connected": false,
+  "focused_tests": {
+    "passed": 30,
+    "failed": 0,
+    "warnings": 1,
+    "cases": [
+      {
+        "name": "test_intake_is_idempotent_durable_and_audited_without_copying_report_text",
+        "class": "tests.integration.test_facilities_intake",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_changed_payload_cannot_reuse_an_intake_request",
+        "class": "tests.integration.test_facilities_intake",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_unit_organization_and_forged_identity_are_rejected",
+        "class": "tests.integration.test_facilities_intake",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_owner_membership_has_no_implicit_facilities_permission",
+        "class": "tests.integration.test_facilities_intake",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_details_request_and_reporter_revision_preserve_each_version",
+        "class": "tests.integration.test_facilities_intake",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_concurrent_reviews_have_one_winner_and_one_version_conflict",
+        "class": "tests.integration.test_facilities_intake",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_grant_revocation_and_session_revocation_apply_to_saved_records",
+        "class": "tests.integration.test_facilities_intake",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_membership_version_change_invalidates_existing_request_actor",
+        "class": "tests.integration.test_facilities_intake",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_audit_failure_rolls_back_the_incident_and_revision",
+        "class": "tests.integration.test_facilities_intake",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_authority_is_rechecked_before_commit_and_failure_rolls_back",
+        "class": "tests.integration.test_facilities_intake",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_database_rejects_a_cross_organization_location_grant",
+        "class": "tests.integration.test_facilities_intake",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_invalid_location_hierarchy_is_denied",
+        "class": "tests.integration.test_facilities_intake",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_populated_facilities_migration_refuses_destructive_rollback",
+        "class": "tests.integration.test_facilities_intake",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_untrusted_intake_cannot_supply_scope_roles_or_invalid_content[change0]",
+        "class": "tests.unit.test_facilities_intake_contracts",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_untrusted_intake_cannot_supply_scope_roles_or_invalid_content[change1]",
+        "class": "tests.unit.test_facilities_intake_contracts",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_untrusted_intake_cannot_supply_scope_roles_or_invalid_content[change2]",
+        "class": "tests.unit.test_facilities_intake_contracts",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_untrusted_intake_cannot_supply_scope_roles_or_invalid_content[change3]",
+        "class": "tests.unit.test_facilities_intake_contracts",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_untrusted_intake_cannot_supply_scope_roles_or_invalid_content[change4]",
+        "class": "tests.unit.test_facilities_intake_contracts",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_untrusted_intake_cannot_supply_scope_roles_or_invalid_content[change5]",
+        "class": "tests.unit.test_facilities_intake_contracts",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_untrusted_intake_cannot_supply_scope_roles_or_invalid_content[change6]",
+        "class": "tests.unit.test_facilities_intake_contracts",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_untrusted_intake_cannot_supply_scope_roles_or_invalid_content[change7]",
+        "class": "tests.unit.test_facilities_intake_contracts",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_arabic_english_and_multiline_report_are_preserved",
+        "class": "tests.unit.test_facilities_intake_contracts",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_detail_questions_are_bounded[ ]",
+        "class": "tests.unit.test_facilities_intake_contracts",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_detail_questions_are_bounded[question1]",
+        "class": "tests.unit.test_facilities_intake_contracts",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_detail_questions_are_bounded[text\\x01]",
+        "class": "tests.unit.test_facilities_intake_contracts",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_foundation_requires_explicit_local_environment[production]",
+        "class": "tests.unit.test_facilities_intake_contracts",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_foundation_requires_explicit_local_environment[staging]",
+        "class": "tests.unit.test_facilities_intake_contracts",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_foundation_requires_explicit_local_environment[]",
+        "class": "tests.unit.test_facilities_intake_contracts",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_ui_or_legacy_membership_actor_is_not_a_session_authority",
+        "class": "tests.unit.test_facilities_intake_contracts",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_constructed_invalid_model_is_revalidated_before_storage",
+        "class": "tests.unit.test_facilities_intake_contracts",
+        "outcome": "passed"
+      }
+    ]
+  },
+  "migration": {
+    "head": "0017_facilities_intake",
+    "populated_rollback": "blocked in integration test",
+    "empty_downgrade_reupgrade": "passed",
+    "offline_sql": "passed"
+  },
+  "source_mypy": {
+    "passed": true,
+    "source_files": 389
+  },
+  "scoped_ruff": "passed; 9 files formatted",
+  "powershell_parse": "passed",
+  "limitations": [
+    "No runtime routes or UI connection",
+    "No notification or dispatch",
+    "No five-persona browser acceptance",
+    "No process restart or backup/restore acceptance",
+    "No external sandbox or production acceptance"
+  ],
+  "backend_junit": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "417",
+    "tests": "4649",
+    "time": "217.386",
+    "timestamp": "2026-12-14T10:28:43.054282+04:00"
+  },
+  "backend_console_summary": {
+    "passed": 3570,
+    "skipped": 413,
+    "xfailed": 4,
+    "warnings": 7,
+    "failed": 0,
+    "seconds": 217.68,
+    "note": "JUnit test count also includes pytest subtests; JUnit skipped includes expected failures."
+  },
+  "backend_coverage": "0.8272"
+}

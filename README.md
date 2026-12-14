@@ -1,5 +1,7 @@
 # Dubai Property Developers
 
+Facilities update · 14 December 2026: the [durable local intake foundation](docs/verification/facilities-intake-local-2026-12-14.md) now stores fictional water-leak reports with explicit location grants, version history and atomic audits. **The Facilities UI remains a synthetic preview; its API connection and work-order lifecycle are pending.**
+
 ## Current website and portal · 12 December 2026
 
 This is a **local portfolio/demo application**. The website and both portals share the existing navy, gold, black and white palette. Screenshots below show the current local UI at application revision `82b782a`; test/documentation revision `633e8ad` retains the same application code. They are not hosted acceptance or real customer records.
