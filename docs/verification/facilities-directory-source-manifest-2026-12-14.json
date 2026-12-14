@@ -1,0 +1,19 @@
+{
+  "base_revision": "296efc8a4c992d82ebde458e05d06ae82ecc75f8",
+  "sha256": {
+    "database/repositories/facilities_directory.py": "ab7edb90d7ec3b8766b1560985522f8386e21653e2f8cf006d1757e1a2489682",
+    "database/repositories/membership_sessions.py": "e958dcf697f33daa03bd824a6098eeb2eaf08aad44b0242d763fae3ca0613570",
+    "apps/api/app/facilities_http.py": "e4b999fb9e66dfe761f853a1813238c0c312574436c2c994f9e7fe01731c9691",
+    "apps/api/app/membership_application.py": "de38dc2fa6c83c54b4aeaff1e4e960e8be5f6a2515f7cb7119b248e9c5ac4f69",
+    "tests/unit/test_facilities_http_composition.py": "0aa1c887a1376b3a87e47a6540f9a2ebad5401f91880f8c86494671222f34284",
+    "tests/integration/test_facilities_setup_http.py": "26a891c3b768cb40965324246e72afb5b4fafb055dd0e1012b00d351d0661e7f",
+    "tests/integration/test_facilities_directory.py": "17c5205bed1781c595f80c02f2434228cfa60627f90adc1f047c6fcc5ccd4d80",
+    "tests/unit/test_facilities_directory_contracts.py": "7e9b6a2f8d610390e56186d4425a92a7bc5270a97c447ebb9b312898ed2e1b2d",
+    "README.md": "dc44b74ed3c52ca0d8a9cf0ee36a7d2243d3af18a84ab8a93f319ba822e48d24",
+    "docs/facilities/README.md": "3de15e0dd7d9c32d8706f29c0ec13eac144da48197d02bb82985deedd7f93631",
+    "docs/facilities/DELIVERY-STATE.json": "d9a7e1269e0d8b1c871956842c402dd20454b52c930ba5d32a902b44e802e976",
+    "docs/facilities/DELIVERY-MATRIX.json": "ba78ad9c2588d1de508c346126ad498143a6720fd72035b8c1513052b1dc70d1",
+    "docs/verification/facilities-directory-local-2026-12-14.md": "bcc0665f26a100167b4765dc4685037ee52b02733612cdbaea9e28896956a59f",
+    "docs/verification/facilities-directory-local-2026-12-14.json": "4be08674baeff5b90d88d705a948ce4d8daeb666a99c33644b543ae26776f656"
+  }
+}

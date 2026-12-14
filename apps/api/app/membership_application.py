@@ -127,6 +127,7 @@ def install_mock_membership_auth(
             raise ValueError("Facilities requires the durable membership session transport")
         facilities = create_mock_facilities_routes(
             store=sessions.facilities_intake(environment=environment),
+            directory=sessions.facilities_directory(environment=environment),
             get_actor=transport["get_actor"],
             setup=sessions.facilities_provisioning(environment=environment)
             if facilities_setup_routes_enabled

@@ -1,5 +1,7 @@
 # Dubai Property Developers
 
+Facilities directory update · 14 December 2026: [scoped location discovery and incident queues](docs/verification/facilities-directory-local-2026-12-14.md) now use current session and location grants with bounded pagination. **The Facilities screens remain a synthetic preview until their browser connection is verified.**
+
 Facilities access update · 14 December 2026: [explicit local location and grant setup](docs/verification/facilities-provisioning-local-2026-12-14.md) now supports an administrator-authorized agent reporting journey and versioned revocation. **The Facilities screens remain a synthetic preview.**
 
 Testing update · 14 December 2026: [credential-scanner self-test reliability](docs/verification/scanner-probe-reliability-2026-12-14.md), with repeated detection/redaction checks and unchanged scan rules.

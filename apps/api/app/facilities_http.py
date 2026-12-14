@@ -16,6 +16,7 @@ from apps.api.app.membership_http import parse_mock_json, private
 from core.exceptions.errors import PlatformError
 from core.security.account_contracts import Dependency
 from core.security.organization_membership import SessionMembershipActor, valid_id
+from database.repositories.facilities_directory import FacilitiesDirectory
 from database.repositories.facilities_intake import FacilitiesIntake, IncidentSnapshot
 from database.repositories.facilities_provisioning import FacilitiesProvisioning
 from schemas.facilities.models import DetailsRequest, WaterLeakReport
@@ -89,16 +90,46 @@ def _response(snapshot: IncidentSnapshot) -> Response:
     )
 
 
+async def _page_query(
+    request: Request, *, with_permission: bool = False
+) -> tuple[int, UUID | None, str]:
+    allowed = {"limit", "after", "permission"} if with_permission else {"limit", "after"}
+    if set(request.query_params) - allowed or any(
+        len(request.query_params.getlist(key)) != 1 for key in request.query_params
+    ):
+        raise HTTPException(400)
+    async with asyncio.timeout(2):
+        async for chunk in request.stream():
+            if chunk:
+                raise HTTPException(400)
+    raw = request.query_params.get("limit", "25")
+    if (
+        not raw.isascii()
+        or not raw.isdecimal()
+        or not 1 <= len(raw) <= 2
+        or not 1 <= int(raw) <= 50
+    ):
+        raise HTTPException(422)
+    after = _id(request.query_params["after"]) if "after" in request.query_params else None
+    permission = request.query_params.get("permission", "report")
+    if permission not in {"report", "review"}:
+        raise HTTPException(422)
+    return int(raw), after, permission
+
+
 def create_mock_facilities_routes(
     *,
     store: FacilitiesIntake,
     get_actor: Dependency,
     setup: FacilitiesProvisioning | None = None,
+    directory: FacilitiesDirectory | None = None,
 ) -> APIRouter:
     if not isinstance(store, FacilitiesIntake) or not callable(get_actor):
         raise ValueError("Durable session-bound Facilities store required")
     if setup is not None and not isinstance(setup, FacilitiesProvisioning):
         raise ValueError("Durable local Facilities setup required")
+    if directory is not None and not isinstance(directory, FacilitiesDirectory):
+        raise ValueError("Durable local Facilities directory required")
     router = APIRouter(prefix="/facilities", route_class=PrivateFacilitiesRoute)
 
     async def actor(current: SessionMembershipActor = Depends(get_actor)) -> SessionMembershipActor:
@@ -140,6 +171,47 @@ def create_mock_facilities_routes(
         return _response(
             await store.request_details(current, _id(incident_id), body.version, body.request)
         )
+
+    if directory is not None:
+
+        @router.get("/directory/locations")
+        async def locations(
+            request: Request, current: SessionMembershipActor = Depends(actor)
+        ) -> Response:
+            limit, after, permission = await _page_query(request, with_permission=True)
+            assert directory is not None
+            page = await directory.locations(
+                current, permission=permission, limit=limit, after=after
+            )
+            return JSONResponse(
+                {"mode": "mock", "permission": permission, "page": jsonable_encoder(asdict(page))}
+            )
+
+        @router.get("/incidents")
+        async def queue(
+            request: Request, current: SessionMembershipActor = Depends(actor)
+        ) -> Response:
+            limit, after, _ = await _page_query(request)
+            assert directory is not None
+            page = await directory.incidents(current, limit=limit, after=after)
+            return JSONResponse(
+                {
+                    "mode": "mock",
+                    "dispatch_connected": False,
+                    "page": jsonable_encoder(asdict(page)),
+                }
+            )
+
+        if setup is not None:
+
+            @router.get("/setup/locations")
+            async def registry(
+                request: Request, current: SessionMembershipActor = Depends(actor)
+            ) -> Response:
+                limit, after, _ = await _page_query(request)
+                assert directory is not None
+                page = await directory.admin_locations(current, limit=limit, after=after)
+                return JSONResponse({"mode": "mock", "page": jsonable_encoder(asdict(page))})
 
     if setup is not None:
 

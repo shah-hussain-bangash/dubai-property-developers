@@ -50,6 +50,7 @@ async def setup_http_case(provision_case):
     app.include_router(
         create_mock_facilities_routes(
             store=p.f.s.store.facilities_intake(environment="test"),
+            directory=p.f.s.store.facilities_directory(environment="test"),
             setup=p.store,
             get_actor=transport["get_actor"],
         ),

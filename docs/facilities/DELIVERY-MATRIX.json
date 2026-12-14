@@ -1686,6 +1686,26 @@
         "Five-workspace browser acceptance",
         "Work-order lifecycle"
       ]
+    },
+    {
+      "id": "F04",
+      "name": "Scoped active location directory and incident read models",
+      "status": "Locally verified SQL/HTTP with current explicit permissions; UI unconnected",
+      "evidence": [
+        "docs/verification/facilities-directory-local-2026-12-14.md"
+      ],
+      "scope": [
+        "Bounded SQL selection before pagination",
+        "Explicit report/review discovery and readable incident summaries",
+        "Separate administrator active registry",
+        "Current access rechecked for each cursor page"
+      ],
+      "remaining": [
+        "Authenticated browser/UI connection",
+        "Empty, denied and stale-state UX",
+        "Five-workspace browser acceptance",
+        "Work-order lifecycle"
+      ]
     }
   ]
 }

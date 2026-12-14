@@ -39,6 +39,7 @@ from database.models.identity import Organization
 from database.models.organization_membership import OrganizationMembership
 from database.repositories.account_registration import identities
 from database.repositories.account_sessions import table, token_digest, users
+from database.repositories.facilities_directory import FacilitiesDirectory
 from database.repositories.facilities_intake import FacilitiesIntake
 from database.repositories.facilities_provisioning import FacilitiesProvisioning
 from database.repositories.organization_memberships import OrganizationMembershipStore, snapshot
@@ -303,6 +304,11 @@ class MembershipSessions:
 
     def facilities_intake(self, *, environment: str) -> FacilitiesIntake:
         return FacilitiesIntake(
+            self._factory, environment=environment, session_authority=self.require_request_actor
+        )
+
+    def facilities_directory(self, *, environment: str) -> FacilitiesDirectory:
+        return FacilitiesDirectory(
             self._factory, environment=environment, session_authority=self.require_request_actor
         )
 
