@@ -17,15 +17,16 @@ it('presents the requested sections in order and clearly separates reference con
 it('uses the real intake component inline and submits only after explicit consent and action',async()=>{
  const fetch=vi.fn().mockResolvedValueOnce({ok:true,json:async()=>({ticket:'t'.repeat(43)})}).mockResolvedValueOnce({ok:true,status:201,json:async()=>({reference:'DPD-E-BBBBBBBB'})});
  vi.stubGlobal('fetch',fetch);render(<PublicHome/>);
- const button=await screen.findByRole('button',{name:/Submit property enquiry/});
+ const button=await screen.findByRole('button',{name:'Send'});
  expect(fetch.mock.calls.every(call=>call[1]?.method!=='POST')).toBe(true);
  fireEvent.change(screen.getByLabelText('Full name'),{target:{value:'Fictional phase visitor'}});
  fireEvent.change(screen.getByLabelText('Email address'),{target:{value:'fictional.phase@example.test'}});
+ fireEvent.change(screen.getByLabelText('Community, project or area of interest'),{target:{value:'Fictional Dubai Marina brief'}});
  fireEvent.change(screen.getByLabelText('Your enquiry'),{target:{value:'Synthetic phase acceptance only.'}});
  fireEvent.click(screen.getByRole('checkbox',{name:/I agree that the property team/}));
  fireEvent.submit(button.closest('form')!);
  expect(await screen.findByText('DPD-E-BBBBBBBB')).toBeVisible();
  const body=JSON.parse(fetch.mock.calls[1][1].body);
- expect(body.page).toBe('home');expect(body.consent).toBe(true);expect(body.interest).toBe('Investor brief');
+ expect(body.page).toBe('home');expect(body.consent).toBe(true);expect(body.interest).toBe('Fictional Dubai Marina brief');
  expect(screen.getByText(/no email or message has been sent/)).toBeVisible();
 });

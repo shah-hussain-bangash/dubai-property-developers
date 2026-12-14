@@ -35,3 +35,7 @@ The reference’s background image and markup were inspected through the connect
 Preview once the browser connection is restored: `http://localhost:3137/#enquiry`. Confirm two-column desktop presentation, stacked small-screen fields, readable receipt/error text, unchecked consent, preference validation and recovery before visual sign-off. A pixel-identical result is not certified.
 
 New-head GitHub CI is separate. No merge, deployment, live provider action or account change. Broader Facilities work remains open.
+
+## Follow-up · 14 December
+
+The browser connection recovered. [Actual desktop/mobile and fictional submission acceptance](compact-enquiry-browser-local-2026-12-14.md) now closes the visual gap recorded above. The earlier pending status remains historical.
