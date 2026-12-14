@@ -1,5 +1,7 @@
 # Dubai Property Developers
 
+Facilities HTTP update · 14 December 2026: [protected local intake endpoints](docs/verification/facilities-http-local-2026-12-14.md) reuse durable membership sessions and explicit location access. The endpoints are opt-in; **the Facilities screens remain a synthetic preview**.
+
 Facilities update · 14 December 2026: the [durable local intake foundation](docs/verification/facilities-intake-local-2026-12-14.md) now stores fictional water-leak reports with explicit location grants, version history and atomic audits. **The Facilities UI remains a synthetic preview; its API connection and work-order lifecycle are pending.**
 
 ## Current website and portal · 12 December 2026

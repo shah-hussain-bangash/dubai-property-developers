@@ -57,7 +57,11 @@ def _constant(value: str) -> None:
     raise ValueError("Non-finite JSON value")
 
 
-async def parse_mock_json[B: BaseModel](request: Request, model: type[B]) -> B:
+async def parse_mock_json[B: BaseModel](
+    request: Request, model: type[B], *, max_bytes: int = 4096
+) -> B:
+    if type(max_bytes) is not int or not 1 <= max_bytes <= 16384:
+        raise ValueError("Reviewed request size limit required")
     if (
         request.query_params
         or request.headers.getlist("content-type") != ["application/json"]
@@ -69,7 +73,7 @@ async def parse_mock_json[B: BaseModel](request: Request, model: type[B]) -> B:
         async with asyncio.timeout(2):
             async for chunk in request.stream():
                 raw.extend(chunk)
-                if len(raw) > 4096:
+                if len(raw) > max_bytes:
                     raise ValueError("Bounded request required")
         return model.model_validate(
             json.loads(raw.decode("utf-8"), object_pairs_hook=_object, parse_constant=_constant)

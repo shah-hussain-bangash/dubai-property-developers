@@ -1645,6 +1645,26 @@
         "Five-workspace acceptance",
         "Work orders, dispatch, evidence and verified closure"
       ]
+    },
+    {
+      "id": "F02",
+      "name": "Opt-in local membership-authenticated intake HTTP bridge",
+      "status": "Locally verified HTTP-to-database boundary; UI remains unconnected",
+      "evidence": [
+        "docs/verification/facilities-http-local-2026-12-14.md"
+      ],
+      "scope": [
+        "Existing secure membership session and CSRF transport",
+        "Explicit local route opt-in",
+        "Report/read/details/revision HTTP endpoints",
+        "Private bounded responses and durable access enforcement"
+      ],
+      "remaining": [
+        "Reviewed location/grant provisioning",
+        "Distinct-persona workspace routing",
+        "UI connection and browser journey",
+        "Work-order lifecycle"
+      ]
     }
   ]
 }

@@ -18,6 +18,7 @@ from apps.api.app.dependencies.membership_browser import (
     MembershipBrowserSessions,
     create_mock_membership_transport,
 )
+from apps.api.app.facilities_http import create_mock_facilities_routes
 from apps.api.app.membership_http import PrivateMockAuthRoute
 from apps.api.app.membership_management import create_mock_membership_management
 from core.security.account_contracts import Dependency
@@ -42,6 +43,7 @@ def install_mock_membership_auth(
     post_login_path: str = "/",
     session_routes_enabled: bool = False,
     membership_routes_enabled: bool = False,
+    facilities_routes_enabled: bool = False,
     sessions: MembershipBrowserSessions | None = None,
     csrf_secret: bytes | None = None,
     clock: Callable[[], datetime] | None = None,
@@ -112,6 +114,16 @@ def install_mock_membership_auth(
         raise ValueError("Session services require explicit transport opt-in")
     if type(membership_routes_enabled) is not bool:
         raise ValueError("Explicit membership management setting required")
+    if type(facilities_routes_enabled) is not bool:
+        raise ValueError("Explicit local Facilities route setting required")
+    facilities = None
+    if facilities_routes_enabled:
+        if transport is None or not isinstance(sessions, MembershipSessions):
+            raise ValueError("Facilities requires the durable membership session transport")
+        facilities = create_mock_facilities_routes(
+            store=sessions.facilities_intake(environment=environment),
+            get_actor=transport["get_actor"],
+        )
     management = None
     if membership_routes_enabled:
         if transport is None or not isinstance(sessions, MembershipSessions):
@@ -210,6 +222,8 @@ def install_mock_membership_auth(
 
     if transport is not None:
         router.include_router(transport["router"])
+    if facilities is not None:
+        router.include_router(facilities)
     if management is not None:
         router.include_router(management)
     app.include_router(router)

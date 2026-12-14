@@ -21,6 +21,7 @@
     "Complete and inspect UI before broad backend integration",
     "Synthetic identity/provider setup; external and domain acceptance remain pending"
   ],
-  "current_milestone": "F01 local durable intake repository verified; reviewed grant provisioning and authenticated API/UI connection next, followed by work orders",
-  "foundation_evidence": "docs/verification/facilities-intake-local-2026-12-14.md"
+  "current_milestone": "F02 opt-in local HTTP intake bridge verified; reviewed grant provisioning, distinct-persona workspace routing and UI connection next, followed by work orders",
+  "foundation_evidence": "docs/verification/facilities-intake-local-2026-12-14.md",
+  "http_bridge_evidence": "docs/verification/facilities-http-local-2026-12-14.md"
 }
