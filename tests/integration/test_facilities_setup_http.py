@@ -135,18 +135,19 @@ async def test_admin_grants_distinct_reporter_then_revokes_without_changing_comm
     assert me.json()["role"] == "agent" and me.json()["membership_version"] == 1
 
 
+@pytest.mark.parametrize("page", ["/setup/workspace", "/setup/locations/new"])
 @pytest.mark.parametrize(
     "kind,expected",
     [("owner", 200), ("agent", 403), ("query", 400), ("body", 400), ("cross_site", 403)],
 )
 async def test_registry_shell_requires_current_owner_and_fixed_same_origin_route(
-    setup_http_case, kind, expected
+    setup_http_case, kind, expected, page
 ):
     c = setup_http_case
     client = c.agent.client if kind == "agent" else c.admin.client
     response = await client.request(
         "GET",
-        PREFIX + "/setup/workspace" + ("?return_to=/other" if kind == "query" else ""),
+        PREFIX + page + ("?return_to=/other" if kind == "query" else ""),
         **(
             {"content": b"unsupported"}
             if kind == "body"
@@ -158,10 +159,15 @@ async def test_registry_shell_requires_current_owner_and_fixed_same_origin_route
     assert response.status_code == expected
     assert response.headers["cache-control"] == "no-store"
     if expected == 200:
-        assert "Your buildings, units and assets" in response.text
+        assert (
+            "Your buildings, units and assets"
+            if page == "/setup/workspace"
+            else "Add an operational location"
+        ) in response.text
         assert "frame-ancestors 'none'" in response.headers["content-security-policy"]
     else:
         assert "Your buildings, units and assets" not in response.text
+        assert "Add an operational location" not in response.text
 
 
 async def test_admin_http_creates_idempotent_location_hierarchy(setup_http_case):

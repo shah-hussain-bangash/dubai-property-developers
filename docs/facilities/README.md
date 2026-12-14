@@ -1,5 +1,7 @@
 # Facilities Operations delivery
 
+14 December 2026: [F09 owner location creation](../verification/facilities-location-create-local-2026-12-14.md) locally verifies building/unit/asset saves, hierarchy, permissions unchanged and explicit same-request retry after a lost acknowledgement. All sixteen browser regressions passed. Grant-management UI and broader runtime/workspace/lifecycle delivery remain pending.
+
 14 December 2026: [F08 read-only organization-admin registry](../verification/facilities-registry-local-2026-12-14.md) connects the existing owner-checked directory with pagination, reload, read recovery and English/Arabic mobile layout. No creation/grant-management interface or broader workspace completion is claimed.
 
 14 December 2026: [F07 fresh local Chromium sign-in](../verification/facilities-fresh-signin-local-2026-12-14.md) passed approved-member, unknown-identity and no-grant paths without injected member cookies. All 12 browser regressions passed. Persistent activation, external-provider acceptance, remaining workspaces and the work-order lifecycle remain pending.

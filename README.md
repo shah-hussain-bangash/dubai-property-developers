@@ -1,5 +1,7 @@
 # Dubai Property Developers
 
+Facilities location update · 14 December 2026: [owner location creation](docs/verification/facilities-location-create-local-2026-12-14.md) now saves buildings, units and assets through the existing scoped API. Local browser checks confirm parent relationships, single audits and same-request recovery after a lost save response; grant-management UI and runtime activation remain pending.
+
 Facilities registry update · 14 December 2026: the [read-only organization-admin location screen](docs/verification/facilities-registry-local-2026-12-14.md) now connects to the existing owner-checked directory. Pagination, reload, empty/recovery states, agent denial and Arabic mobile layout are locally verified; runtime activation and remaining Facilities workflows stay pending.
 
 Facilities verification update · 14 December 2026: [fresh local browser sign-in](docs/verification/facilities-fresh-signin-local-2026-12-14.md) passed without an injected member cookie. All 12 browser journeys and 30 focused integration/unit cases passed; external-provider acceptance and persistent runtime activation remain pending.
@@ -37,6 +39,14 @@ This is a **local portfolio/demo application**. The website and both portals sha
 | Facilities | Full synthetic operations preview plus an opt-in connected local intake screen | [Saved-report browser evidence](docs/verification/facilities-workspace-local-2026-12-14.md); first intake screen persists reports, while other preview capabilities and main-portal routing remain pending |
 
 
+
+### Local Facilities location creation · 14 December 2026
+
+Organization owners can create a building, unit or asset using the existing audited API. A lost save response retains the same request for an explicit retry; creating a location does not grant member access. The navy/gold theme is unchanged.
+
+![Owner location creation form](docs/verification/assets/facilities-location-create-2026-12-14/location-form.png)
+
+[Saved references, Arabic mobile screenshot and reproduction](docs/verification/facilities-location-create-local-2026-12-14.md)
 
 ### Local organization-admin location registry · 14 December 2026
 

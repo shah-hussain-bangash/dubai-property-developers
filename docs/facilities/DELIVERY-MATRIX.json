@@ -1798,6 +1798,31 @@
         "Work-order delivery and repair verification",
         "External and domain acceptance"
       ]
+    },
+    {
+      "id": "F09",
+      "name": "Owner building/unit/asset creation",
+      "status": "Locally verified existing scoped API through owner form; hierarchy and one audit per location; lost acknowledgement resolved using identical request",
+      "evidence": [
+        "docs/verification/facilities-location-create-local-2026-12-14.md"
+      ],
+      "ui_paths": [
+        "/api/v1/membership-auth/facilities/setup/locations/new"
+      ],
+      "scope": [
+        "Owner/session check before page and command",
+        "Existing parent registry and audited idempotent creation API",
+        "Explicit retry with frozen ID and payload; no automatic write retry",
+        "English/Arabic RTL and desktop/mobile captures",
+        "Location creation grants no member permission"
+      ],
+      "remaining": [
+        "Grant-management interface",
+        "Persistent local runtime activation",
+        "Complete authorized workspaces and work-order lifecycle",
+        "Durable recovery of unresolved browser drafts",
+        "External and domain acceptance"
+      ]
     }
   ]
 }

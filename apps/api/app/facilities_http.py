@@ -12,6 +12,7 @@ from fastapi.responses import JSONResponse
 from fastapi.routing import APIRoute
 from pydantic import BaseModel, ConfigDict, Field, StrictInt
 
+from apps.api.app.facilities_location_form import location_form_page
 from apps.api.app.facilities_registry import registry_page
 from apps.api.app.facilities_workspace import workspace_page
 from apps.api.app.membership_http import parse_mock_json, private
@@ -172,6 +173,20 @@ def create_mock_facilities_routes(
                 assert directory is not None
                 await directory.admin_locations(current, limit=1)
                 return registry_page()
+
+            @router.get("/setup/locations/new")
+            async def new_location_workspace(
+                request: Request, current: SessionMembershipActor = Depends(actor)
+            ) -> Response:
+                if request.query_params:
+                    raise HTTPException(400)
+                async with asyncio.timeout(2):
+                    async for chunk in request.stream():
+                        if chunk:
+                            raise HTTPException(400)
+                assert directory is not None
+                await directory.admin_locations(current, limit=1)
+                return location_form_page()
 
     @router.post("/incidents")
     async def report(
