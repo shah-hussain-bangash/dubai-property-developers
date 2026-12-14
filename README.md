@@ -1,5 +1,7 @@
 # Dubai Property Developers
 
+Facilities permissions update · 14 December 2026: [owner permission management](docs/verification/facilities-permissions-local-2026-12-14.md) now inspects and explicitly changes direct report/review grants. Local checks confirm reporter access and revocation, unchanged commercial roles, and read-only reconciliation after an uncertain save. Parent grants may still provide access; runtime activation remains pending.
+
 Facilities location update · 14 December 2026: [owner location creation](docs/verification/facilities-location-create-local-2026-12-14.md) now saves buildings, units and assets through the existing scoped API. Local browser checks confirm parent relationships, single audits and same-request recovery after a lost save response; grant-management UI and runtime activation remain pending.
 
 Facilities registry update · 14 December 2026: the [read-only organization-admin location screen](docs/verification/facilities-registry-local-2026-12-14.md) now connects to the existing owner-checked directory. Pagination, reload, empty/recovery states, agent denial and Arabic mobile layout are locally verified; runtime activation and remaining Facilities workflows stay pending.
@@ -39,6 +41,14 @@ This is a **local portfolio/demo application**. The website and both portals sha
 | Facilities | Full synthetic operations preview plus an opt-in connected local intake screen | [Saved-report browser evidence](docs/verification/facilities-workspace-local-2026-12-14.md); first intake screen persists reports, while other preview capabilities and main-portal routing remain pending |
 
 
+
+### Local Facilities member permissions · 14 December 2026
+
+Owners can select an existing member, inspect a direct location grant and explicitly allow or revoke report/review permission. The screen requires scope review and reinspection after uncertain writes. Commercial roles and parent-grant inheritance are preserved.
+
+![Owner direct-permission inspection](docs/verification/assets/facilities-permissions-2026-12-14/inspect-permission.png)
+
+[Local grant/revoke results, Arabic mobile state and reproduction](docs/verification/facilities-permissions-local-2026-12-14.md)
 
 ### Local Facilities location creation · 14 December 2026
 

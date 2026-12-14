@@ -12,6 +12,7 @@ from fastapi.responses import JSONResponse
 from fastapi.routing import APIRoute
 from pydantic import BaseModel, ConfigDict, Field, StrictInt
 
+from apps.api.app.facilities_grant_form import grant_form_page
 from apps.api.app.facilities_location_form import location_form_page
 from apps.api.app.facilities_registry import registry_page
 from apps.api.app.facilities_workspace import workspace_page
@@ -188,6 +189,20 @@ def create_mock_facilities_routes(
                 await directory.admin_locations(current, limit=1)
                 return location_form_page()
 
+            @router.get("/setup/permissions")
+            async def permissions_workspace(
+                request: Request, current: SessionMembershipActor = Depends(actor)
+            ) -> Response:
+                if request.query_params:
+                    raise HTTPException(400)
+                async with asyncio.timeout(2):
+                    async for chunk in request.stream():
+                        if chunk:
+                            raise HTTPException(400)
+                assert setup is not None
+                await setup.members(current, limit=1)
+                return grant_form_page()
+
     @router.post("/incidents")
     async def report(
         request: Request, current: SessionMembershipActor = Depends(actor)
@@ -265,6 +280,15 @@ def create_mock_facilities_routes(
                 return JSONResponse({"mode": "mock", "page": jsonable_encoder(asdict(page))})
 
     if setup is not None:
+
+        @router.get("/setup/members")
+        async def members(
+            request: Request, current: SessionMembershipActor = Depends(actor)
+        ) -> Response:
+            limit, after, _ = await _page_query(request)
+            assert setup is not None
+            page = await setup.members(current, limit=limit, after=after)
+            return JSONResponse({"mode": "mock", "page": jsonable_encoder(asdict(page))})
 
         @router.get("/setup/grants/{user_id}/{location_id}/{permission}")
         async def inspect_grant(

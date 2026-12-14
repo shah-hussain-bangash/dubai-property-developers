@@ -1823,6 +1823,30 @@
         "Durable recovery of unresolved browser drafts",
         "External and domain acceptance"
       ]
+    },
+    {
+      "id": "F10",
+      "name": "Owner direct Facilities permission management",
+      "status": "Locally verified explicit direct grant inspection/change, reporter access/revocation and uncertain-write read reconciliation; commercial roles unchanged",
+      "evidence": [
+        "docs/verification/facilities-permissions-local-2026-12-14.md"
+      ],
+      "ui_paths": [
+        "/api/v1/membership-auth/facilities/setup/permissions"
+      ],
+      "scope": [
+        "Current owner/session authority and bounded same-organization membership projection",
+        "Existing audited optimistic grant command; membership and grant versions rechecked",
+        "Direct versus inherited access explicitly distinguished",
+        "Read-only reinspection after uncertain writes; no automatic write retry",
+        "English/Arabic mobile and desktop captures"
+      ],
+      "remaining": [
+        "Effective inherited-access explanation tree",
+        "Persistent local runtime activation",
+        "Remaining authorized workspaces and work-order lifecycle",
+        "External and domain acceptance"
+      ]
     }
   ]
 }

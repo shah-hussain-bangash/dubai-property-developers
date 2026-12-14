@@ -135,7 +135,7 @@ async def test_admin_grants_distinct_reporter_then_revokes_without_changing_comm
     assert me.json()["role"] == "agent" and me.json()["membership_version"] == 1
 
 
-@pytest.mark.parametrize("page", ["/setup/workspace", "/setup/locations/new"])
+@pytest.mark.parametrize("page", ["/setup/workspace", "/setup/locations/new", "/setup/permissions"])
 @pytest.mark.parametrize(
     "kind,expected",
     [("owner", 200), ("agent", 403), ("query", 400), ("body", 400), ("cross_site", 403)],
@@ -159,15 +159,56 @@ async def test_registry_shell_requires_current_owner_and_fixed_same_origin_route
     assert response.status_code == expected
     assert response.headers["cache-control"] == "no-store"
     if expected == 200:
-        assert (
-            "Your buildings, units and assets"
-            if page == "/setup/workspace"
-            else "Add an operational location"
-        ) in response.text
+        title = {
+            "/setup/workspace": "Your buildings, units and assets",
+            "/setup/locations/new": "Add an operational location",
+            "/setup/permissions": "Review location access",
+        }[page]
+        assert title in response.text
         assert "frame-ancestors 'none'" in response.headers["content-security-policy"]
     else:
         assert "Your buildings, units and assets" not in response.text
         assert "Add an operational location" not in response.text
+        assert "Review location access" not in response.text
+
+
+async def test_owner_member_projection_is_paginated_scoped_and_minimal(setup_http_case):
+    c = setup_http_case
+    response = await c.admin.client.get(PREFIX + "/setup/members?limit=1")
+    assert response.status_code == 200 and response.headers["cache-control"] == "no-store"
+    first = response.json()["page"]
+    assert len(first["items"]) == 1 and first["next_after"] == first["items"][0]["user_id"]
+    response = await c.admin.client.get(
+        PREFIX + "/setup/members?limit=1&after=" + first["next_after"]
+    )
+    second = response.json()["page"]
+    assert len(second["items"]) == 1 and second["next_after"] is None
+    rows = first["items"] + second["items"]
+    assert {row["user_id"] for row in rows} == {str(c.p.user), str(c.p.f.actor.user_id)}
+    assert all(row["organization_id"] == str(c.p.f.actor.organization_id) for row in rows)
+    assert all(
+        set(row) == {"organization_id", "user_id", "role", "status", "version", "display_name"}
+        for row in rows
+    )
+    assert (await c.agent.client.get(PREFIX + "/setup/members")).status_code == 403
+
+
+@pytest.mark.parametrize(
+    "query,expected",
+    [
+        ("?limit=0", 422),
+        ("?limit=51", 422),
+        ("?limit=1&limit=2", 400),
+        ("?after=invalid", 422),
+        ("?organization_id=other", 400),
+    ],
+)
+async def test_member_projection_rejects_invalid_or_scope_selecting_queries(
+    setup_http_case, query, expected
+):
+    response = await setup_http_case.admin.client.get(PREFIX + "/setup/members" + query)
+    assert response.status_code == expected
+    assert response.headers["cache-control"] == "no-store"
 
 
 async def test_admin_http_creates_idempotent_location_hierarchy(setup_http_case):

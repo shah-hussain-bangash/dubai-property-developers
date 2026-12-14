@@ -70,7 +70,9 @@ def test_explicit_durable_composition_installs_only_intake_routes(route_case, se
             "/api/v1/membership-auth/facilities/setup/locations",
             "/api/v1/membership-auth/facilities/setup/workspace",
             "/api/v1/membership-auth/facilities/setup/locations/new",
+            "/api/v1/membership-auth/facilities/setup/permissions",
             "/api/v1/membership-auth/facilities/setup/grants",
+            "/api/v1/membership-auth/facilities/setup/members",
             "/api/v1/membership-auth/facilities/setup/grants/{user_id}/{location_id}/{permission}",
         }
     assert paths == expected

@@ -7,12 +7,18 @@ import sqlalchemy as sa
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from core.exceptions.errors import AuthorizationError, ConflictError
-from core.security.organization_membership import SessionMembershipActor, valid_id
+from core.security.organization_membership import (
+    MembershipSnapshot,
+    SessionMembershipActor,
+    valid_id,
+)
 from database.models.facilities import FacilitiesGrant, FacilitiesLocation
 from database.models.governance import AuditLog
+from database.models.identity import User
 from database.models.organization_membership import OrganizationMembership
 from database.repositories.account_sessions import users
 from database.repositories.facilities_intake import FacilitiesIntake
+from database.repositories.organization_memberships import snapshot
 from schemas.facilities.provisioning import ChangeGrant, CreateLocation
 
 
@@ -36,7 +42,66 @@ class GrantSnapshot:
     version: int
 
 
+@dataclass(frozen=True, slots=True)
+class FacilitiesMemberSummary(MembershipSnapshot):
+    display_name: str
+
+
+@dataclass(frozen=True, slots=True)
+class FacilitiesMemberPage:
+    items: list[FacilitiesMemberSummary]
+    next_after: UUID | None
+
+
 class FacilitiesProvisioning(FacilitiesIntake):
+    async def members(
+        self, actor: SessionMembershipActor, *, limit: int = 25, after: UUID | None = None
+    ) -> FacilitiesMemberPage:
+        """Minimal owner-only projection of existing memberships, including revocation targets."""
+        if type(limit) is not int or not 1 <= limit <= 50:
+            raise ValueError("Bounded member page required")
+        if after is not None:
+            valid_id(after)
+        async with self._transaction(actor) as session:
+            await self._admin(session, actor)
+            query = (
+                sa.select(OrganizationMembership, User.full_name)
+                .join(
+                    User,
+                    sa.and_(
+                        User.id == OrganizationMembership.user_id,
+                        User.organization_id == OrganizationMembership.organization_id,
+                    ),
+                )
+                .where(OrganizationMembership.organization_id == actor.organization_id)
+            )
+            if after is not None:
+                query = query.where(OrganizationMembership.user_id > after)
+            rows = list(
+                (
+                    await session.execute(
+                        query.order_by(OrganizationMembership.user_id).limit(limit + 1)
+                    )
+                ).all()
+            )
+            items = []
+            for row, name in rows[:limit]:
+                member = snapshot(row)
+                items.append(
+                    FacilitiesMemberSummary(
+                        member.organization_id,
+                        member.user_id,
+                        member.role,
+                        member.status,
+                        member.version,
+                        name,
+                    )
+                )
+            return FacilitiesMemberPage(
+                items,
+                rows[limit - 1][0].user_id if len(rows) > limit else None,
+            )
+
     async def inspect_grant(
         self, actor: SessionMembershipActor, user_id: UUID, location_id: UUID, permission: str
     ) -> GrantSnapshot | None:

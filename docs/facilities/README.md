@@ -1,5 +1,7 @@
 # Facilities Operations delivery
 
+14 December 2026: [F10 direct member permissions](../verification/facilities-permissions-local-2026-12-14.md) locally verifies owner inspection, explicit report/review grant controls, effective reporter grant/revoke behavior and GET-only reconciliation after a lost response. All eighteen browser regressions passed. Direct revocation does not remove inherited parent grants; activation and remaining workflows are pending.
+
 14 December 2026: [F09 owner location creation](../verification/facilities-location-create-local-2026-12-14.md) locally verifies building/unit/asset saves, hierarchy, permissions unchanged and explicit same-request retry after a lost acknowledgement. All sixteen browser regressions passed. Grant-management UI and broader runtime/workspace/lifecycle delivery remain pending.
 
 14 December 2026: [F08 read-only organization-admin registry](../verification/facilities-registry-local-2026-12-14.md) connects the existing owner-checked directory with pagination, reload, read recovery and English/Arabic mobile layout. No creation/grant-management interface or broader workspace completion is claimed.
