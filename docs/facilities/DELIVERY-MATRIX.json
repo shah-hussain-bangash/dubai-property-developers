@@ -1774,6 +1774,30 @@
         "Complete Next.js portal browser acceptance",
         "Five-workspace routing and work-order lifecycle"
       ]
+    },
+    {
+      "id": "F08",
+      "name": "Read-only organization-admin location registry",
+      "status": "Locally verified owner-only registry, pagination, reload, read recovery, suspension and agent denial; English/Arabic mobile layout checked",
+      "evidence": [
+        "docs/verification/facilities-registry-local-2026-12-14.md"
+      ],
+      "ui_paths": [
+        "/api/v1/membership-auth/facilities/setup/workspace"
+      ],
+      "scope": [
+        "Existing owner/session and organization directory authority",
+        "Read-only active buildings, units and assets; stable parent references",
+        "Existing theme; visible focus and Arabic RTL",
+        "No new roles, schema or default runtime activation"
+      ],
+      "remaining": [
+        "Creation and grant-management interfaces",
+        "Persistent local runtime activation",
+        "All five complete authorized workspaces",
+        "Work-order delivery and repair verification",
+        "External and domain acceptance"
+      ]
     }
   ]
 }

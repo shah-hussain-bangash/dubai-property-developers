@@ -1,5 +1,7 @@
 # Facilities Operations delivery
 
+14 December 2026: [F08 read-only organization-admin registry](../verification/facilities-registry-local-2026-12-14.md) connects the existing owner-checked directory with pagination, reload, read recovery and English/Arabic mobile layout. No creation/grant-management interface or broader workspace completion is claimed.
+
 14 December 2026: [F07 fresh local Chromium sign-in](../verification/facilities-fresh-signin-local-2026-12-14.md) passed approved-member, unknown-identity and no-grant paths without injected member cookies. All 12 browser regressions passed. Persistent activation, external-provider acceptance, remaining workspaces and the work-order lifecycle remain pending.
 
 14 December 2026: [F06 local portal access and member entry](../verification/facilities-entry-local-2026-12-14.md) implements a configured same-site handoff, fresh mock callback and fixed neutral entry return. Runtime activation, interactive provider acceptance and all-workspace routing remain pending.

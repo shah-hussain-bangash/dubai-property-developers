@@ -1,0 +1,478 @@
+{
+  "date": "2026-12-14",
+  "base_revision": "d65c8211e2b3940d8262cbe42e95dc3d3f7b27fd",
+  "historical_base_github_checks_passed": 12,
+  "facilities_complete": false,
+  "runtime_activated": false,
+  "external_provider_acceptance": false,
+  "scope": "Read-only owner registry; no new role/schema/permission or runtime activation",
+  "source_mypy_files_passed": 3,
+  "scoped_ruff": "six files check and format passed",
+  "javascript_syntax": "both scripts passed",
+  "workflow_yaml": "parsed",
+  "credential_scan": "passed without new exceptions",
+  "combined": {
+    "passed": 67,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 2,
+    "seconds": 42.25,
+    "cases": [
+      {
+        "name": "test_facilities_browser_saved_intake_and_stale_draft[saved-journey]",
+        "class": "tests.browser.test_facilities_browser"
+      },
+      {
+        "name": "test_facilities_browser_saved_intake_and_stale_draft[stale-draft]",
+        "class": "tests.browser.test_facilities_browser"
+      },
+      {
+        "name": "test_facilities_owner_registry_browser[pagination-revocation]",
+        "class": "tests.browser.test_facilities_registry_browser"
+      },
+      {
+        "name": "test_facilities_owner_registry_browser[empty-recovery]",
+        "class": "tests.browser.test_facilities_registry_browser"
+      },
+      {
+        "name": "test_facilities_fresh_browser_signin[approved]",
+        "class": "tests.browser.test_facilities_signin_browser"
+      },
+      {
+        "name": "test_facilities_fresh_browser_signin[unknown_identity]",
+        "class": "tests.browser.test_facilities_signin_browser"
+      },
+      {
+        "name": "test_facilities_fresh_browser_signin[no_grant]",
+        "class": "tests.browser.test_facilities_signin_browser"
+      },
+      {
+        "name": "test_durable_operator_inspects_lost_acknowledgement_without_retry[revoked]",
+        "class": "tests.browser.test_operator_outcome_browser"
+      },
+      {
+        "name": "test_durable_operator_inspects_lost_acknowledgement_without_retry[expired]",
+        "class": "tests.browser.test_operator_outcome_browser"
+      },
+      {
+        "name": "test_durable_browser_enforces_revocation_suspension_and_interruption[revoked-invitation]",
+        "class": "tests.browser.test_recipient_durable_access"
+      },
+      {
+        "name": "test_durable_browser_enforces_revocation_suspension_and_interruption[suspended-member]",
+        "class": "tests.browser.test_recipient_durable_access"
+      },
+      {
+        "name": "test_durable_browser_enforces_revocation_suspension_and_interruption[interrupted-acceptance]",
+        "class": "tests.browser.test_recipient_durable_access"
+      },
+      {
+        "name": "test_browser_acceptance_requires_fresh_durable_owned_member_session[agent-organization]",
+        "class": "tests.browser.test_recipient_durable_browser"
+      },
+      {
+        "name": "test_browser_acceptance_requires_fresh_durable_owned_member_session[auditor-organization]",
+        "class": "tests.browser.test_recipient_durable_browser"
+      },
+      {
+        "name": "test_admin_grants_distinct_reporter_then_revokes_without_changing_commercial_role",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_registry_shell_requires_current_owner_and_fixed_same_origin_route[owner-200]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_registry_shell_requires_current_owner_and_fixed_same_origin_route[agent-403]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_registry_shell_requires_current_owner_and_fixed_same_origin_route[query-400]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_registry_shell_requires_current_owner_and_fixed_same_origin_route[body-400]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_registry_shell_requires_current_owner_and_fixed_same_origin_route[cross_site-403]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_admin_http_creates_idempotent_location_hierarchy",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_setup_http_rejects_unauthorized_or_stale_requests[agent_self_grant]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_setup_http_rejects_unauthorized_or_stale_requests[agent_location]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_setup_http_rejects_unauthorized_or_stale_requests[missing_csrf]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_setup_http_rejects_unauthorized_or_stale_requests[injected_org]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_setup_http_rejects_unauthorized_or_stale_requests[bool_version]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_setup_http_rejects_unauthorized_or_stale_requests[stale_membership]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_setup_http_rejects_unauthorized_or_stale_requests[stale_grant]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_directory_is_explicit_and_admin_registry_does_not_grant_reporting",
+        "class": "tests.integration.test_facilities_directory"
+      },
+      {
+        "name": "test_directory_sql_matches_existing_per_location_policy[report]",
+        "class": "tests.integration.test_facilities_directory"
+      },
+      {
+        "name": "test_directory_sql_matches_existing_per_location_policy[review]",
+        "class": "tests.integration.test_facilities_directory"
+      },
+      {
+        "name": "test_queue_uses_own_report_or_explicit_review_and_keeps_summaries_minimal",
+        "class": "tests.integration.test_facilities_directory"
+      },
+      {
+        "name": "test_cursor_pages_are_bounded_ordered_and_recheck_revoked_access",
+        "class": "tests.integration.test_facilities_directory"
+      },
+      {
+        "name": "test_inactive_or_malformed_ancestors_do_not_leak_directory_or_queue[inactive_unit]",
+        "class": "tests.integration.test_facilities_directory"
+      },
+      {
+        "name": "test_inactive_or_malformed_ancestors_do_not_leak_directory_or_queue[inactive_building]",
+        "class": "tests.integration.test_facilities_directory"
+      },
+      {
+        "name": "test_inactive_or_malformed_ancestors_do_not_leak_directory_or_queue[invalid_unit_parent]",
+        "class": "tests.integration.test_facilities_directory"
+      },
+      {
+        "name": "test_revoked_session_cannot_read_even_an_empty_directory",
+        "class": "tests.integration.test_facilities_directory"
+      },
+      {
+        "name": "test_http_discovery_report_queue_and_revocation",
+        "class": "tests.integration.test_facilities_directory"
+      },
+      {
+        "name": "test_directory_http_rejects_ambiguous_or_unbounded_queries[limit=0-422]",
+        "class": "tests.integration.test_facilities_directory"
+      },
+      {
+        "name": "test_directory_http_rejects_ambiguous_or_unbounded_queries[limit=51-422]",
+        "class": "tests.integration.test_facilities_directory"
+      },
+      {
+        "name": "test_directory_http_rejects_ambiguous_or_unbounded_queries[limit=-1-422]",
+        "class": "tests.integration.test_facilities_directory"
+      },
+      {
+        "name": "test_directory_http_rejects_ambiguous_or_unbounded_queries[limit=1e2-422]",
+        "class": "tests.integration.test_facilities_directory"
+      },
+      {
+        "name": "test_directory_http_rejects_ambiguous_or_unbounded_queries[limit=\\u0662-422]",
+        "class": "tests.integration.test_facilities_directory"
+      },
+      {
+        "name": "test_directory_http_rejects_ambiguous_or_unbounded_queries[limit=1&limit=2-400]",
+        "class": "tests.integration.test_facilities_directory"
+      },
+      {
+        "name": "test_directory_http_rejects_ambiguous_or_unbounded_queries[after=invalid-422]",
+        "class": "tests.integration.test_facilities_directory"
+      },
+      {
+        "name": "test_directory_http_rejects_ambiguous_or_unbounded_queries[after=-422]",
+        "class": "tests.integration.test_facilities_directory"
+      },
+      {
+        "name": "test_directory_http_rejects_ambiguous_or_unbounded_queries[permission=owner-422]",
+        "class": "tests.integration.test_facilities_directory"
+      },
+      {
+        "name": "test_directory_http_rejects_ambiguous_or_unbounded_queries[organization_id=other-400]",
+        "class": "tests.integration.test_facilities_directory"
+      },
+      {
+        "name": "test_directory_http_rejects_ambiguous_or_unbounded_queries[permission=report&permission=review-400]",
+        "class": "tests.integration.test_facilities_directory"
+      },
+      {
+        "name": "test_read_bodies_unsupported_queue_filters_and_private_failures",
+        "class": "tests.integration.test_facilities_directory"
+      },
+      {
+        "name": "test_disabled_does_not_install_routes",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_facilities_remains_absent_without_additional_opt_in",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_non_boolean_opt_in_rejected[1]",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_non_boolean_opt_in_rejected[true]",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_non_boolean_opt_in_rejected[None]",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_facilities_cannot_use_mock_or_missing_session_store",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_explicit_durable_composition_installs_only_intake_routes[False]",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_explicit_durable_composition_installs_only_intake_routes[True]",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_router_requires_durable_repository",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_setup_requires_boolean_opt_in[1]",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_setup_requires_boolean_opt_in[true]",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_setup_requires_boolean_opt_in[None]",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_setup_cannot_be_enabled_without_intake",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_workspace_requires_boolean_opt_in[1]",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_workspace_requires_boolean_opt_in[true]",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_workspace_requires_boolean_opt_in[None]",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_workspace_cannot_be_enabled_without_intake",
+        "class": "tests.unit.test_facilities_http_composition"
+      }
+    ]
+  },
+  "focused": {
+    "passed": 33,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 2,
+    "seconds": 10.01,
+    "cases": [
+      {
+        "name": "test_facilities_owner_registry_browser[pagination-revocation]",
+        "class": "tests.browser.test_facilities_registry_browser"
+      },
+      {
+        "name": "test_facilities_owner_registry_browser[empty-recovery]",
+        "class": "tests.browser.test_facilities_registry_browser"
+      },
+      {
+        "name": "test_admin_grants_distinct_reporter_then_revokes_without_changing_commercial_role",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_registry_shell_requires_current_owner_and_fixed_same_origin_route[owner-200]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_registry_shell_requires_current_owner_and_fixed_same_origin_route[agent-403]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_registry_shell_requires_current_owner_and_fixed_same_origin_route[query-400]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_registry_shell_requires_current_owner_and_fixed_same_origin_route[body-400]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_registry_shell_requires_current_owner_and_fixed_same_origin_route[cross_site-403]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_admin_http_creates_idempotent_location_hierarchy",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_setup_http_rejects_unauthorized_or_stale_requests[agent_self_grant]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_setup_http_rejects_unauthorized_or_stale_requests[agent_location]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_setup_http_rejects_unauthorized_or_stale_requests[missing_csrf]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_setup_http_rejects_unauthorized_or_stale_requests[injected_org]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_setup_http_rejects_unauthorized_or_stale_requests[bool_version]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_setup_http_rejects_unauthorized_or_stale_requests[stale_membership]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_setup_http_rejects_unauthorized_or_stale_requests[stale_grant]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_disabled_does_not_install_routes",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_facilities_remains_absent_without_additional_opt_in",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_non_boolean_opt_in_rejected[1]",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_non_boolean_opt_in_rejected[true]",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_non_boolean_opt_in_rejected[None]",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_facilities_cannot_use_mock_or_missing_session_store",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_explicit_durable_composition_installs_only_intake_routes[False]",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_explicit_durable_composition_installs_only_intake_routes[True]",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_router_requires_durable_repository",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_setup_requires_boolean_opt_in[1]",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_setup_requires_boolean_opt_in[true]",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_setup_requires_boolean_opt_in[None]",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_setup_cannot_be_enabled_without_intake",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_workspace_requires_boolean_opt_in[1]",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_workspace_requires_boolean_opt_in[true]",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_workspace_requires_boolean_opt_in[None]",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_workspace_cannot_be_enabled_without_intake",
+        "class": "tests.unit.test_facilities_http_composition"
+      }
+    ]
+  },
+  "final_layout": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 2,
+    "seconds": 4.27,
+    "cases": [
+      {
+        "name": "test_facilities_owner_registry_browser[pagination-revocation]",
+        "class": "tests.browser.test_facilities_registry_browser"
+      },
+      {
+        "name": "test_facilities_owner_registry_browser[empty-recovery]",
+        "class": "tests.browser.test_facilities_registry_browser"
+      }
+    ]
+  },
+  "workflow_browser_gate": "14 exact cases passed; missing/skipped negative controls rejected",
+  "browser_reports": [
+    {
+      "passed": true,
+      "scenario": "pagination-revocation",
+      "preissued_fixture_session": true,
+      "read_failure_recovered": true,
+      "agent_registry_denied": true,
+      "read_only_audit_count_unchanged": true
+    },
+    {
+      "passed": true,
+      "scenario": "empty-recovery",
+      "preissued_fixture_session": true,
+      "read_failure_recovered": true,
+      "agent_registry_denied": true,
+      "read_only_audit_count_unchanged": true
+    }
+  ],
+  "backend": {
+    "passed": 3614,
+    "failed": 0,
+    "skipped": 507,
+    "expected_failures": 4,
+    "warnings": 7,
+    "seconds": 223.85,
+    "line_rate": 0.8171,
+    "coverage_file_isolated": true
+  }
+}

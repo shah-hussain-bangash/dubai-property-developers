@@ -1,5 +1,7 @@
 # Dubai Property Developers
 
+Facilities registry update · 14 December 2026: the [read-only organization-admin location screen](docs/verification/facilities-registry-local-2026-12-14.md) now connects to the existing owner-checked directory. Pagination, reload, empty/recovery states, agent denial and Arabic mobile layout are locally verified; runtime activation and remaining Facilities workflows stay pending.
+
 Facilities verification update · 14 December 2026: [fresh local browser sign-in](docs/verification/facilities-fresh-signin-local-2026-12-14.md) passed without an injected member cookie. All 12 browser journeys and 30 focused integration/unit cases passed; external-provider acceptance and persistent runtime activation remain pending.
 
 Facilities entry update · 14 December 2026: the [portal access panel and member sign-in handoff](docs/verification/facilities-entry-local-2026-12-14.md) now connect configured local navigation to the existing member-session boundary. The connection is opt-in; no runtime activation or external-provider acceptance is claimed.
@@ -35,6 +37,14 @@ This is a **local portfolio/demo application**. The website and both portals sha
 | Facilities | Full synthetic operations preview plus an opt-in connected local intake screen | [Saved-report browser evidence](docs/verification/facilities-workspace-local-2026-12-14.md); first intake screen persists reports, while other preview capabilities and main-portal routing remain pending |
 
 
+
+### Local organization-admin location registry · 14 December 2026
+
+Owners can inspect their organization’s active buildings, units and assets through the configured local member workspace. Agents cannot open this read-only screen. The current navy/gold theme is preserved.
+
+![Read-only Facilities organization registry](docs/verification/assets/facilities-registry-2026-12-14/owner-registry.png)
+
+[Local results, Arabic mobile screenshot and reproduction](docs/verification/facilities-registry-local-2026-12-14.md)
 
 ### Fresh local Facilities sign-in · 14 December 2026
 

@@ -68,6 +68,7 @@ def test_explicit_durable_composition_installs_only_intake_routes(route_case, se
             "/api/v1/membership-auth/facilities/workspace",
             "/api/v1/membership-auth/facilities/entry",
             "/api/v1/membership-auth/facilities/setup/locations",
+            "/api/v1/membership-auth/facilities/setup/workspace",
             "/api/v1/membership-auth/facilities/setup/grants",
             "/api/v1/membership-auth/facilities/setup/grants/{user_id}/{location_id}/{permission}",
         }
