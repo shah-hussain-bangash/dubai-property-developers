@@ -1847,6 +1847,27 @@
         "Remaining authorized workspaces and work-order lifecycle",
         "External and domain acceptance"
       ]
+    },
+    {
+      "id": "F11",
+      "name": "Read-only location-grant explanation",
+      "status": "Locally verified shared canonical direct/parent scope, basic member eligibility and source inspection; actual reporting agrees with grant changes",
+      "evidence": [
+        "docs/verification/facilities-access-local-2026-12-14.md"
+      ],
+      "scope": [
+        "Owner-only same-organization read",
+        "Same bounded active location/grant rule used by reporting and review",
+        "Direct revocation distinguished from inherited grant access",
+        "Parent source inspection is read-only and clears scope review",
+        "Failed explanation reads clear old sources; English/Arabic mobile checks"
+      ],
+      "remaining": [
+        "Complete session-specific and record-specific authorization trace",
+        "Persistent local runtime activation",
+        "Remaining authorized workspaces and work-order lifecycle",
+        "External and domain acceptance"
+      ]
     }
   ]
 }

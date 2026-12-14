@@ -1,5 +1,7 @@
 # Facilities Operations delivery
 
+14 December 2026: [F11 inherited location grants](../verification/facilities-access-local-2026-12-14.md) locally verifies shared canonical scope, parent-source inspection, retained reporting after direct revocation, denial after final parent revocation and failed-read recovery. All twenty browser regressions passed. Current sessions, record rules, activation and remaining Facilities workflows are still required.
+
 14 December 2026: [F10 direct member permissions](../verification/facilities-permissions-local-2026-12-14.md) locally verifies owner inspection, explicit report/review grant controls, effective reporter grant/revoke behavior and GET-only reconciliation after a lost response. All eighteen browser regressions passed. Direct revocation does not remove inherited parent grants; activation and remaining workflows are pending.
 
 14 December 2026: [F09 owner location creation](../verification/facilities-location-create-local-2026-12-14.md) locally verifies building/unit/asset saves, hierarchy, permissions unchanged and explicit same-request retry after a lost acknowledgement. All sixteen browser regressions passed. Grant-management UI and broader runtime/workspace/lifecycle delivery remain pending.

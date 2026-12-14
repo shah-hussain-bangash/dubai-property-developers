@@ -1,5 +1,7 @@
 # Dubai Property Developers
 
+Facilities access update · 14 December 2026: [inherited location-grant explanations](docs/verification/facilities-access-local-2026-12-14.md) now show why a parent grant can retain permission after direct revocation. Reporting and the explanation share the same bounded location rule. All twenty browser journeys passed locally; valid sessions, record rules and runtime activation remain separate requirements.
+
 Facilities permissions update · 14 December 2026: [owner permission management](docs/verification/facilities-permissions-local-2026-12-14.md) now inspects and explicitly changes direct report/review grants. Local checks confirm reporter access and revocation, unchanged commercial roles, and read-only reconciliation after an uncertain save. Parent grants may still provide access; runtime activation remains pending.
 
 Facilities location update · 14 December 2026: [owner location creation](docs/verification/facilities-location-create-local-2026-12-14.md) now saves buildings, units and assets through the existing scoped API. Local browser checks confirm parent relationships, single audits and same-request recovery after a lost save response; grant-management UI and runtime activation remain pending.
@@ -41,6 +43,14 @@ This is a **local portfolio/demo application**. The website and both portals sha
 | Facilities | Full synthetic operations preview plus an opt-in connected local intake screen | [Saved-report browser evidence](docs/verification/facilities-workspace-local-2026-12-14.md); first intake screen persists reports, while other preview capabilities and main-portal routing remain pending |
 
 
+
+### Local inherited Facilities access · 14 December 2026
+
+A revoked direct unit grant can coexist with an active building grant. The owner screen now shows that source and can inspect its direct grant before a separate explicit change. The explanation does not replace session or record-level authorization.
+
+![Inherited building permission after unit revocation](docs/verification/assets/facilities-access-2026-12-14/inherited-access.png)
+
+[Local reporting proof, Arabic mobile view and reproduction](docs/verification/facilities-access-local-2026-12-14.md)
 
 ### Local Facilities member permissions · 14 December 2026
 

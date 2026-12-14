@@ -6,7 +6,7 @@ from uuid import UUID, uuid4
 import sqlalchemy as sa
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from core.exceptions.errors import AuthorizationError, ConflictError
+from core.exceptions.errors import AuthorizationError, ConflictError, NotFoundError
 from core.security.organization_membership import (
     MembershipSnapshot,
     SessionMembershipActor,
@@ -53,7 +53,91 @@ class FacilitiesMemberPage:
     next_after: UUID | None
 
 
+@dataclass(frozen=True, slots=True)
+class GrantSource:
+    grant_id: UUID
+    location_id: UUID
+    location_code: str
+    version: int
+    direct: bool
+
+
+@dataclass(frozen=True, slots=True)
+class AccessExplanation:
+    organization_id: UUID
+    user_id: UUID
+    location_id: UUID
+    permission: str
+    membership_version: int
+    member_eligible: bool
+    location_allowed: bool
+    sources: list[GrantSource]
+
+
 class FacilitiesProvisioning(FacilitiesIntake):
+    async def explain_access(
+        self, actor: SessionMembershipActor, user_id: UUID, location_id: UUID, permission: str
+    ) -> AccessExplanation:
+        valid_id(user_id)
+        valid_id(location_id)
+        if permission not in {"report", "review"}:
+            raise ValueError("Known Facilities permission required")
+        async with self._transaction(actor) as session:
+            await self._admin(session, actor)
+            target = (
+                await session.execute(
+                    sa.select(OrganizationMembership, users.c.is_active, users.c.approval_status)
+                    .join(
+                        users,
+                        sa.and_(
+                            users.c.id == OrganizationMembership.user_id,
+                            users.c.organization_id == OrganizationMembership.organization_id,
+                        ),
+                    )
+                    .where(
+                        OrganizationMembership.organization_id == actor.organization_id,
+                        OrganizationMembership.user_id == user_id,
+                    )
+                )
+            ).first()
+            if target is None:
+                raise NotFoundError("Organization member unavailable")
+            try:
+                grants = await self._location_grants(
+                    session, actor.organization_id, user_id, location_id, permission
+                )
+            except AuthorizationError:
+                grants = []
+            names = dict(
+                (
+                    await session.execute(
+                        sa.select(FacilitiesLocation.id, FacilitiesLocation.code).where(
+                            FacilitiesLocation.organization_id == actor.organization_id,
+                            FacilitiesLocation.id.in_([g.location_id for g in grants]),
+                        )
+                    )
+                ).all()
+            )
+            return AccessExplanation(
+                actor.organization_id,
+                user_id,
+                location_id,
+                permission,
+                target[0].version,
+                target[0].status == "active" and bool(target[1]) and target[2] == "approved",
+                bool(grants),
+                [
+                    GrantSource(
+                        g.id,
+                        g.location_id,
+                        names[g.location_id],
+                        g.version,
+                        g.location_id == location_id,
+                    )
+                    for g in grants
+                ],
+            )
+
     async def members(
         self, actor: SessionMembershipActor, *, limit: int = 25, after: UUID | None = None
     ) -> FacilitiesMemberPage:

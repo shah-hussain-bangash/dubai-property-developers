@@ -281,6 +281,32 @@ def create_mock_facilities_routes(
 
     if setup is not None:
 
+        @router.get("/setup/access/{user_id}/{location_id}/{permission}")
+        async def explain_access(
+            user_id: str,
+            location_id: str,
+            permission: str,
+            request: Request,
+            current: SessionMembershipActor = Depends(actor),
+        ) -> Response:
+            if request.query_params:
+                raise HTTPException(400)
+            async with asyncio.timeout(2):
+                async for chunk in request.stream():
+                    if chunk:
+                        raise HTTPException(400)
+            assert setup is not None
+            explanation = await setup.explain_access(
+                current, _id(user_id), _id(location_id), permission
+            )
+            return JSONResponse(
+                {
+                    "mode": "mock",
+                    "requires_current_session": True,
+                    "access": jsonable_encoder(asdict(explanation)),
+                }
+            )
+
         @router.get("/setup/members")
         async def members(
             request: Request, current: SessionMembershipActor = Depends(actor)

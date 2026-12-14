@@ -84,6 +84,23 @@ class FacilitiesIntake:
         location_id: UUID,
         permission: str,
     ) -> None:
+        await self._location_grants(
+            session, actor.organization_id, actor.user_id, location_id, permission
+        )
+
+    async def _location_grants(
+        self,
+        session: AsyncSession,
+        organization_id: UUID,
+        user_id: UUID,
+        location_id: UUID,
+        permission: str,
+    ) -> list[FacilitiesGrant]:
+        """Canonical bounded location policy; caller must hold current request authority."""
+        for value in (organization_id, user_id, location_id):
+            valid_id(value)
+        if permission not in {"report", "review"}:
+            raise ValueError("Known Facilities permission required")
         chain: list[UUID] = []
         kinds: list[str] = []
         current: UUID | None = location_id
@@ -94,7 +111,7 @@ class FacilitiesIntake:
                 sa.select(FacilitiesLocation)
                 .where(
                     FacilitiesLocation.id == current,
-                    FacilitiesLocation.organization_id == actor.organization_id,
+                    FacilitiesLocation.organization_id == organization_id,
                     FacilitiesLocation.active.is_(True),
                 )
                 .with_for_update()
@@ -111,19 +128,25 @@ class FacilitiesIntake:
             ["asset", "unit", "building"],
         ):
             raise AuthorizationError("Facilities location unavailable")
-        grant = await session.scalar(
-            sa.select(FacilitiesGrant.id)
-            .where(
-                FacilitiesGrant.organization_id == actor.organization_id,
-                FacilitiesGrant.user_id == actor.user_id,
-                FacilitiesGrant.location_id.in_(chain),
-                FacilitiesGrant.permission == permission,
-                FacilitiesGrant.active.is_(True),
-            )
-            .with_for_update()
+        grants = list(
+            (
+                await session.scalars(
+                    sa.select(FacilitiesGrant)
+                    .where(
+                        FacilitiesGrant.organization_id == organization_id,
+                        FacilitiesGrant.user_id == user_id,
+                        FacilitiesGrant.location_id.in_(chain),
+                        FacilitiesGrant.permission == permission,
+                        FacilitiesGrant.active.is_(True),
+                    )
+                    .order_by(FacilitiesGrant.location_id)
+                    .with_for_update()
+                )
+            ).all()
         )
-        if grant is None:
+        if not grants:
             raise AuthorizationError("Explicit facilities permission required")
+        return grants
 
     @staticmethod
     async def _incident(
