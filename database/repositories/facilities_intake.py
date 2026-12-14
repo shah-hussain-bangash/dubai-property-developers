@@ -1,8 +1,8 @@
-"""Staged local facilities intake. No HTTP registration, role grant API or dispatch.
+"""Staged local facilities intake; no default HTTP registration or dispatch.
 
 Trusted composition must reuse the membership session service's transaction-bound
 require_request_actor callback. Grants are provisioned only in synthetic fixtures
-in this increment; legacy account/role policies are untouched.
+or explicit local FacilitiesProvisioning; legacy account/role policies are untouched.
 """
 
 import json

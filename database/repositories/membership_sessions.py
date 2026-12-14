@@ -40,6 +40,7 @@ from database.models.organization_membership import OrganizationMembership
 from database.repositories.account_registration import identities
 from database.repositories.account_sessions import table, token_digest, users
 from database.repositories.facilities_intake import FacilitiesIntake
+from database.repositories.facilities_provisioning import FacilitiesProvisioning
 from database.repositories.organization_memberships import OrganizationMembershipStore, snapshot
 
 sessions = table(
@@ -308,6 +309,11 @@ class MembershipSessions:
     def membership_store(self) -> OrganizationMembershipStore:
         return OrganizationMembershipStore(
             self._factory, clock=self._clock, session_authority=self.require_request_actor
+        )
+
+    def facilities_provisioning(self, *, environment: str) -> FacilitiesProvisioning:
+        return FacilitiesProvisioning(
+            self._factory, environment=environment, session_authority=self.require_request_actor
         )
 
     async def revoke(self, token: str, *, organization_id: UUID | None = None) -> bool:

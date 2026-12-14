@@ -1665,6 +1665,27 @@
         "UI connection and browser journey",
         "Work-order lifecycle"
       ]
+    },
+    {
+      "id": "F03",
+      "name": "Local explicit location and Facilities grant setup",
+      "status": "Locally verified repository/API with distinct admin and agent sessions; UI unconnected",
+      "evidence": [
+        "docs/verification/facilities-provisioning-local-2026-12-14.md"
+      ],
+      "scope": [
+        "Current organization-admin session authority",
+        "Create immutable operational location hierarchy",
+        "Inspect and version explicit report/review grants",
+        "Distinct reporter grant/report/revoke HTTP journey",
+        "Preserving additive grant migration and atomic audits"
+      ],
+      "remaining": [
+        "Scoped directory/read models",
+        "Authenticated UI and workspace connection",
+        "Five-workspace browser acceptance",
+        "Work-order lifecycle"
+      ]
     }
   ]
 }

@@ -60,11 +60,13 @@ class FacilitiesGrant(UUIDPrimaryKeyMixin, TenantMixin, TimestampMixin, Base):
             name="fk_facilities_grant_location",
         ),
         sa.CheckConstraint("permission IN ('report','review')", name="permission"),
+        sa.CheckConstraint("version > 0", name="version"),
     )
     user_id: Mapped[UUID] = mapped_column(sa.Uuid(), nullable=False)
     location_id: Mapped[UUID] = mapped_column(sa.Uuid(), nullable=False)
     permission: Mapped[str] = mapped_column(sa.String(16), nullable=False)
     active: Mapped[bool] = mapped_column(sa.Boolean(), nullable=False, default=True)
+    version: Mapped[int] = mapped_column(sa.Integer(), nullable=False, default=1)
 
 
 class FacilitiesIncident(UUIDPrimaryKeyMixin, TenantMixin, TimestampMixin, Base):

@@ -1,5 +1,7 @@
 # Dubai Property Developers
 
+Facilities access update · 14 December 2026: [explicit local location and grant setup](docs/verification/facilities-provisioning-local-2026-12-14.md) now supports an administrator-authorized agent reporting journey and versioned revocation. **The Facilities screens remain a synthetic preview.**
+
 Testing update · 14 December 2026: [credential-scanner self-test reliability](docs/verification/scanner-probe-reliability-2026-12-14.md), with repeated detection/redaction checks and unchanged scan rules.
 
 Facilities HTTP update · 14 December 2026: [protected local intake endpoints](docs/verification/facilities-http-local-2026-12-14.md) reuse durable membership sessions and explicit location access. The endpoints are opt-in; **the Facilities screens remain a synthetic preview**.

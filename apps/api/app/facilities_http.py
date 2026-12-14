@@ -17,7 +17,9 @@ from core.exceptions.errors import PlatformError
 from core.security.account_contracts import Dependency
 from core.security.organization_membership import SessionMembershipActor, valid_id
 from database.repositories.facilities_intake import FacilitiesIntake, IncidentSnapshot
+from database.repositories.facilities_provisioning import FacilitiesProvisioning
 from schemas.facilities.models import DetailsRequest, WaterLeakReport
+from schemas.facilities.provisioning import ChangeGrant, CreateLocation
 
 
 class ReportBody(BaseModel):
@@ -87,9 +89,16 @@ def _response(snapshot: IncidentSnapshot) -> Response:
     )
 
 
-def create_mock_facilities_routes(*, store: FacilitiesIntake, get_actor: Dependency) -> APIRouter:
+def create_mock_facilities_routes(
+    *,
+    store: FacilitiesIntake,
+    get_actor: Dependency,
+    setup: FacilitiesProvisioning | None = None,
+) -> APIRouter:
     if not isinstance(store, FacilitiesIntake) or not callable(get_actor):
         raise ValueError("Durable session-bound Facilities store required")
+    if setup is not None and not isinstance(setup, FacilitiesProvisioning):
+        raise ValueError("Durable local Facilities setup required")
     router = APIRouter(prefix="/facilities", route_class=PrivateFacilitiesRoute)
 
     async def actor(current: SessionMembershipActor = Depends(get_actor)) -> SessionMembershipActor:
@@ -131,5 +140,48 @@ def create_mock_facilities_routes(*, store: FacilitiesIntake, get_actor: Depende
         return _response(
             await store.request_details(current, _id(incident_id), body.version, body.request)
         )
+
+    if setup is not None:
+
+        @router.get("/setup/grants/{user_id}/{location_id}/{permission}")
+        async def inspect_grant(
+            user_id: str,
+            location_id: str,
+            permission: str,
+            request: Request,
+            current: SessionMembershipActor = Depends(actor),
+        ) -> Response:
+            if request.query_params:
+                raise HTTPException(400)
+            async with asyncio.timeout(2):
+                async for chunk in request.stream():
+                    if chunk:
+                        raise HTTPException(400)
+            assert setup is not None
+            grant = await setup.inspect_grant(current, _id(user_id), _id(location_id), permission)
+            return JSONResponse(
+                {
+                    "mode": "mock",
+                    "grant": jsonable_encoder(asdict(grant)) if grant is not None else None,
+                }
+            )
+
+        @router.post("/setup/locations")
+        async def create_location(
+            request: Request, current: SessionMembershipActor = Depends(actor)
+        ) -> Response:
+            body = await parse_mock_json(request, CreateLocation)
+            assert setup is not None
+            location = await setup.create_location(current, body)
+            return JSONResponse({"mode": "mock", "location": jsonable_encoder(asdict(location))})
+
+        @router.post("/setup/grants")
+        async def change_grant(
+            request: Request, current: SessionMembershipActor = Depends(actor)
+        ) -> Response:
+            body = await parse_mock_json(request, ChangeGrant)
+            assert setup is not None
+            grant = await setup.change_grant(current, body)
+            return JSONResponse({"mode": "mock", "grant": jsonable_encoder(asdict(grant))})
 
     return router

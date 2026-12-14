@@ -44,6 +44,7 @@ def install_mock_membership_auth(
     session_routes_enabled: bool = False,
     membership_routes_enabled: bool = False,
     facilities_routes_enabled: bool = False,
+    facilities_setup_routes_enabled: bool = False,
     sessions: MembershipBrowserSessions | None = None,
     csrf_secret: bytes | None = None,
     clock: Callable[[], datetime] | None = None,
@@ -116,6 +117,10 @@ def install_mock_membership_auth(
         raise ValueError("Explicit membership management setting required")
     if type(facilities_routes_enabled) is not bool:
         raise ValueError("Explicit local Facilities route setting required")
+    if type(facilities_setup_routes_enabled) is not bool:
+        raise ValueError("Explicit local Facilities setup setting required")
+    if facilities_setup_routes_enabled and not facilities_routes_enabled:
+        raise ValueError("Facilities setup requires explicit intake route opt-in")
     facilities = None
     if facilities_routes_enabled:
         if transport is None or not isinstance(sessions, MembershipSessions):
@@ -123,6 +128,9 @@ def install_mock_membership_auth(
         facilities = create_mock_facilities_routes(
             store=sessions.facilities_intake(environment=environment),
             get_actor=transport["get_actor"],
+            setup=sessions.facilities_provisioning(environment=environment)
+            if facilities_setup_routes_enabled
+            else None,
         )
     management = None
     if membership_routes_enabled:

@@ -1,5 +1,7 @@
 # Facilities Operations delivery
 
+14 December 2026: [F03 local location/grant setup](../verification/facilities-provisioning-local-2026-12-14.md) is verified through distinct admin/agent HTTP sessions. It remains explicitly opt-in; scoped directory/read models and the browser/UI connection are next.
+
 14 December 2026: [F02 protected HTTP bridge](../verification/facilities-http-local-2026-12-14.md) is locally verified against synthetic data. It is not mounted by normal entry points; reviewed grant provisioning and the UI connection remain pending.
 
 14 December 2026: [F01 durable intake repository](../verification/facilities-intake-local-2026-12-14.md) is locally verified. This is a backend foundation only; the UI gate and full capability rows do not imply an API connection. Reviewed grant provisioning and authenticated UI integration are next.

@@ -37,7 +37,8 @@ def test_facilities_cannot_use_mock_or_missing_session_store(route_case):
         )
 
 
-def test_explicit_durable_composition_installs_only_intake_routes(route_case):
+@pytest.mark.parametrize("setup_enabled", [False, True])
+def test_explicit_durable_composition_installs_only_intake_routes(route_case, setup_enabled):
     c = route_case
     sessions = MembershipSessions(
         Mock(), trusted_issuers={c.org: frozenset({c.flow.exchanges[c.org].config.provider.issuer})}
@@ -49,16 +50,24 @@ def test_explicit_durable_composition_installs_only_intake_routes(route_case):
         **c.options,
         session_routes_enabled=True,
         facilities_routes_enabled=True,
+        facilities_setup_routes_enabled=setup_enabled,
         sessions=sessions,
         csrf_secret=b"synthetic-test-csrf-secret-32bytes",
     )
     paths = {path for path in app.openapi()["paths"] if "facilities" in path}
-    assert paths == {
+    expected = {
         "/api/v1/membership-auth/facilities/incidents",
         "/api/v1/membership-auth/facilities/incidents/{incident_id}",
         "/api/v1/membership-auth/facilities/incidents/{incident_id}/revision",
         "/api/v1/membership-auth/facilities/incidents/{incident_id}/details",
     }
+    if setup_enabled:
+        expected |= {
+            "/api/v1/membership-auth/facilities/setup/locations",
+            "/api/v1/membership-auth/facilities/setup/grants",
+            "/api/v1/membership-auth/facilities/setup/grants/{user_id}/{location_id}/{permission}",
+        }
+    assert paths == expected
     with pytest.raises(ValueError, match="Install once"):
         install_mock_membership_auth(app, **c.options)
 
@@ -66,3 +75,18 @@ def test_explicit_durable_composition_installs_only_intake_routes(route_case):
 def test_router_requires_durable_repository():
     with pytest.raises(ValueError, match="Durable"):
         create_mock_facilities_routes(store=object(), get_actor=lambda: None)
+
+
+@pytest.mark.parametrize("flag", [1, "true", None])
+def test_setup_requires_boolean_opt_in(route_case, flag):
+    with pytest.raises(ValueError, match="setup"):
+        install_mock_membership_auth(
+            FastAPI(), **route_case.options, facilities_setup_routes_enabled=flag
+        )
+
+
+def test_setup_cannot_be_enabled_without_intake(route_case):
+    with pytest.raises(ValueError, match="explicit intake"):
+        install_mock_membership_auth(
+            FastAPI(), **route_case.options, facilities_setup_routes_enabled=True
+        )

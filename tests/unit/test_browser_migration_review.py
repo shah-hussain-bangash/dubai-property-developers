@@ -35,7 +35,12 @@ class Tests(unittest.TestCase):
         operator = "0015_operator_sessions"
         replacements = "0016_operator_replacements"
         facilities = "0017_facilities_intake"
-        self.assertEqual(result["active_heads"], [facilities])
+        grants = "0018_facilities_grant_versions"
+        self.assertEqual(result["active_heads"], [grants])
+        self.assertEqual(
+            readiness["_migration_metadata"](VERSIONS / (grants + ".py")),
+            (grants, facilities),
+        )
         self.assertEqual(
             readiness["_migration_metadata"](VERSIONS / (facilities + ".py")),
             (facilities, replacements),
