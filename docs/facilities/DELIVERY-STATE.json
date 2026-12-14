@@ -21,7 +21,7 @@
     "Complete and inspect UI before broad backend integration",
     "Synthetic identity/provider setup; external and domain acceptance remain pending"
   ],
-  "current_milestone": "F06 local portal entry and member sign-in handoff implemented and locally verified; runtime activation, interactive provider acceptance, five-workspace routing and work-order lifecycle remain pending",
+  "current_milestone": "F07 fresh local mock-provider browser sign-in verified without injected member cookies; persistent activation, external provider, five-workspace routing and work-order lifecycle remain pending",
   "foundation_evidence": "docs/verification/facilities-intake-local-2026-12-14.md",
   "http_bridge_evidence": "docs/verification/facilities-http-local-2026-12-14.md",
   "provisioning_evidence": "docs/verification/facilities-provisioning-local-2026-12-14.md",
@@ -29,5 +29,7 @@
   "connected_workspace_evidence": "docs/verification/facilities-workspace-local-2026-12-14.md",
   "first_local_intake_connected": true,
   "portal_entry_evidence": "docs/verification/facilities-entry-local-2026-12-14.md",
-  "portal_handoff_implemented": true
+  "portal_handoff_implemented": true,
+  "fresh_mock_browser_signin_verified": true,
+  "fresh_mock_browser_evidence": "docs/verification/facilities-fresh-signin-local-2026-12-14.md"
 }

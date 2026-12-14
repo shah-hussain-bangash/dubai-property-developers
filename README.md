@@ -1,5 +1,7 @@
 # Dubai Property Developers
 
+Facilities verification update · 14 December 2026: [fresh local browser sign-in](docs/verification/facilities-fresh-signin-local-2026-12-14.md) passed without an injected member cookie. All 12 browser journeys and 30 focused integration/unit cases passed; external-provider acceptance and persistent runtime activation remain pending.
+
 Facilities entry update · 14 December 2026: the [portal access panel and member sign-in handoff](docs/verification/facilities-entry-local-2026-12-14.md) now connect configured local navigation to the existing member-session boundary. The connection is opt-in; no runtime activation or external-provider acceptance is claimed.
 
 Facilities connected-screen update · 14 December 2026: the [first local saved-report workspace](docs/verification/facilities-workspace-local-2026-12-14.md) now completes report/reload/review/revision through durable member sessions. The full Facilities preview and normal portal routing remain separate; no deployment is enabled.
@@ -33,6 +35,14 @@ This is a **local portfolio/demo application**. The website and both portals sha
 | Facilities | Full synthetic operations preview plus an opt-in connected local intake screen | [Saved-report browser evidence](docs/verification/facilities-workspace-local-2026-12-14.md); first intake screen persists reports, while other preview capabilities and main-portal routing remain pending |
 
 
+
+### Fresh local Facilities sign-in · 14 December 2026
+
+A fresh Chromium profile completed the local mock-provider sign-in, saved one owned fictional report and reopened it after reload. The unknown-identity and missing-grant journeys were also verified. This does not activate the preview or establish external-provider acceptance.
+
+![Owned report after fresh local sign-in](docs/verification/assets/facilities-fresh-signin-2026-12-14/fresh-member-saved-report.png)
+
+[Reproduction, results and remaining delivery](docs/verification/facilities-fresh-signin-local-2026-12-14.md)
 
 ### Local Facilities member entry · 14 December 2026
 

@@ -1,5 +1,7 @@
 # Facilities Operations delivery
 
+14 December 2026: [F07 fresh local Chromium sign-in](../verification/facilities-fresh-signin-local-2026-12-14.md) passed approved-member, unknown-identity and no-grant paths without injected member cookies. All 12 browser regressions passed. Persistent activation, external-provider acceptance, remaining workspaces and the work-order lifecycle remain pending.
+
 14 December 2026: [F06 local portal access and member entry](../verification/facilities-entry-local-2026-12-14.md) implements a configured same-site handoff, fresh mock callback and fixed neutral entry return. Runtime activation, interactive provider acceptance and all-workspace routing remain pending.
 
 14 December 2026: [F05 connected local intake screen](../verification/facilities-workspace-local-2026-12-14.md) passed report persistence, reviewer handoff, stale-draft and revoked-access browser journeys. It is opt-in under durable member sessions; full-preview/main-portal routing and remaining workspaces are pending.

@@ -126,7 +126,8 @@ jobs:
           expected |= {"test_durable_browser_enforces_revocation_suspension_and_interruption[" + name + "]" for name in ("revoked-invitation", "suspended-member", "interrupted-acceptance")}
           expected |= {"test_durable_operator_inspects_lost_acknowledgement_without_retry[" + name + "]" for name in ("revoked", "expired")}
           expected |= {"test_facilities_browser_saved_intake_and_stale_draft[" + name + "]" for name in ("saved-journey", "stale-draft")}
-          assert {case.attrib["name"] for case in cases} == expected and len(cases) == 9 and not root.findall(".//skipped"), "All nine named durable browser cases must execute"
+          expected |= {"test_facilities_fresh_browser_signin[" + name + "]" for name in ("approved", "unknown_identity", "no_grant")}
+          assert {case.attrib["name"] for case in cases} == expected and len(cases) == 12 and not root.findall(".//skipped"), "All twelve named durable browser cases must execute"
           PY
       - name: Upload durable browser evidence
         if: always() && matrix.python == '3.12'

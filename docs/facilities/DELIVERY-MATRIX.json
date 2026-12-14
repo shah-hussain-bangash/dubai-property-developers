@@ -1754,6 +1754,26 @@
         "All five workspace routes",
         "Work-order lifecycle"
       ]
+    },
+    {
+      "id": "F07",
+      "name": "Fresh local mock-provider browser sign-in",
+      "status": "Locally verified: three new browser journeys and all twelve browser regressions; external-provider acceptance pending",
+      "evidence": [
+        "docs/verification/facilities-fresh-signin-local-2026-12-14.md"
+      ],
+      "scope": [
+        "Empty browser profile; no member-cookie injection",
+        "Loopback mock-provider interaction with existing signed callback/PKCE/session services",
+        "Report persistence, ownership, consumed attempt and atomic audit verified through SQL",
+        "Unknown identity receives no session; missing grant receives report API denial"
+      ],
+      "remaining": [
+        "Persistent local runtime activation",
+        "External identity-provider acceptance",
+        "Complete Next.js portal browser acceptance",
+        "Five-workspace routing and work-order lifecycle"
+      ]
     }
   ]
 }
