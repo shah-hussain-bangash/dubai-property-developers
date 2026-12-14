@@ -18,6 +18,7 @@ from apps.api.app.dependencies.membership_browser import (
     MembershipBrowserSessions,
     create_mock_membership_transport,
 )
+from apps.api.app.facilities_entry import entry_page
 from apps.api.app.facilities_http import create_mock_facilities_routes
 from apps.api.app.membership_http import PrivateMockAuthRoute
 from apps.api.app.membership_management import create_mock_membership_management
@@ -127,6 +128,16 @@ def install_mock_membership_auth(
         raise ValueError("Explicit local Facilities workspace setting required")
     if facilities_workspace_enabled and not facilities_routes_enabled:
         raise ValueError("Facilities workspace requires explicit intake route opt-in")
+    if facilities_workspace_enabled:
+        if post_login_path not in {
+            "/",
+            PREFIX + "/facilities/workspace",
+            PREFIX + "/facilities/entry",
+        }:
+            raise ValueError("Facilities sign-in requires its fixed entry landing")
+        # Provider return navigation lands on the private neutral shell; its explicit
+        # same-site continuation keeps protected API navigation rules unchanged.
+        post_login_path = PREFIX + "/facilities/entry"
     facilities = None
     if facilities_routes_enabled:
         if transport is None or not isinstance(sessions, MembershipSessions):
@@ -173,6 +184,21 @@ def install_mock_membership_auth(
         if value is not None:
             nonce_digest(value)
         return value
+
+    if facilities_workspace_enabled:
+
+        @router.get("/facilities/entry")
+        async def facilities_entry(
+            request: Request, org: UUID = Depends(get_organization)
+        ) -> Response:
+            context(request, org)
+            if request.query_params:
+                raise HTTPException(400)
+            async with asyncio.timeout(2):
+                async for chunk in request.stream():
+                    if chunk:
+                        raise HTTPException(400)
+            return entry_page(flow.exchanges[org].config.authorization_endpoint)
 
     @router.post("/start")
     async def start(request: Request, org: UUID = Depends(get_organization)) -> Response:

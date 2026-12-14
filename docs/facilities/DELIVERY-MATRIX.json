@@ -1730,6 +1730,30 @@
         "Work orders, repair evidence and verified closure",
         "External/provider/domain acceptance"
       ]
+    },
+    {
+      "id": "F06",
+      "name": "Local portal access panel and member entry handoff",
+      "status": "Locally verified configured navigation, fresh mock callback via HTTP and existing-member browser continuation; external interactive sign-in pending",
+      "evidence": [
+        "docs/verification/facilities-entry-local-2026-12-14.md"
+      ],
+      "ui_paths": [
+        "/facilities",
+        "/api/v1/membership-auth/facilities/entry"
+      ],
+      "scope": [
+        "Exact opted-in local origin on separate cookie hostname",
+        "No forwarding or interpretation of portal credentials",
+        "Existing member sign-in flow and fixed neutral entry return",
+        "Approved membership and explicit location permissions remain required"
+      ],
+      "remaining": [
+        "Persistent local service configuration and runtime activation",
+        "Interactive provider acceptance and approved accounts",
+        "All five workspace routes",
+        "Work-order lifecycle"
+      ]
     }
   ]
 }

@@ -1,5 +1,7 @@
 # Dubai Property Developers
 
+Facilities entry update · 14 December 2026: the [portal access panel and member sign-in handoff](docs/verification/facilities-entry-local-2026-12-14.md) now connect configured local navigation to the existing member-session boundary. The connection is opt-in; no runtime activation or external-provider acceptance is claimed.
+
 Facilities connected-screen update · 14 December 2026: the [first local saved-report workspace](docs/verification/facilities-workspace-local-2026-12-14.md) now completes report/reload/review/revision through durable member sessions. The full Facilities preview and normal portal routing remain separate; no deployment is enabled.
 
 Facilities directory update · 14 December 2026: [scoped location discovery and incident queues](docs/verification/facilities-directory-local-2026-12-14.md) now use current session and location grants with bounded pagination. **The Facilities screens remain a synthetic preview until their browser connection is verified.**
@@ -30,6 +32,15 @@ This is a **local portfolio/demo application**. The website and both portals sha
 | Search/share metadata | Canonical descriptions, share image, sitemap and robots routes | Local preview deliberately retains `noindex`; this does not certify production SEO |
 | Facilities | Full synthetic operations preview plus an opt-in connected local intake screen | [Saved-report browser evidence](docs/verification/facilities-workspace-local-2026-12-14.md); first intake screen persists reports, while other preview capabilities and main-portal routing remain pending |
 
+
+
+### Local Facilities member entry · 14 December 2026
+
+The Admin portal Facilities page now includes a guarded local access panel above the unchanged preview. This actual browser screenshot shows the separate member entry with a test-issued durable session. Fresh mock callbacks are verified separately through HTTP; external interactive sign-in remains pending.
+
+![Local Facilities member entry](docs/verification/assets/facilities-entry-2026-12-14/member-entry.png)
+
+[Local setup, checks and remaining scope](docs/verification/facilities-entry-local-2026-12-14.md)
 
 ### Connected Facilities intake · 14 December 2026
 

@@ -13,7 +13,9 @@ import uvicorn
 from fastapi import FastAPI
 
 from apps.api.app.dependencies.membership_browser import create_mock_membership_transport
+from apps.api.app.facilities_entry import entry_page
 from apps.api.app.facilities_http import create_mock_facilities_routes
+from apps.api.app.membership_http import private
 from database.models.facilities import FacilitiesIncident, FacilitiesIncidentRevision
 from database.models.governance import AuditLog
 from database.repositories.facilities_intake import FacilitiesIntake
@@ -89,7 +91,20 @@ def journey(p, origin, binary, tmp_path, output, loop, scenario, calls):
     report = {"passed": False, "scenario": scenario, "checks": []}
     with isolated_chromium(binary, tmp_path) as browser:
         cookie(browser, origin, p.f.actor.organization_id, p.token.token)
-        open_workspace(browser, origin)
+        browser.call("Page.navigate", dict(url=origin + ROOT + "/facilities/entry"))
+        browser.wait(
+            "document.getElementById('continue') && !document.getElementById('continue').hidden"
+        )
+        browser.screenshot(output / "member-entry.png")
+        browser.evaluate(
+            "document.documentElement.dataset.leaving='1';document.getElementById('continue').click()"
+        )
+        browser.wait(
+            "document.documentElement.dataset.leaving!=='1' && document.getElementById('status')?.textContent.startsWith('Current access refreshed')"
+        )
+        report["checks"].append(
+            "Existing durable member session checked on the entry screen; explicit same-site continuation opened saved reports"
+        )
         browser.wait("!document.getElementById('report-fields').disabled")
         field(browser, "location", str(p.f.unit))
         field(browser, "description", "Fictional pipe leak · تسرب مياه")
@@ -268,6 +283,13 @@ async def test_facilities_browser_saved_intake_and_stale_draft(
         workspace_navigation_enabled=True,
     )
     app = FastAPI()
+
+    @app.get(ROOT + "/facilities/entry")
+    async def fixture_entry():
+        # Visual continuation fixture only; production-composition origin/start/callback
+        # behavior is exercised separately by test_facilities_entry.py.
+        return private(entry_page("https://mock.example.com/authorize"))
+
     app.include_router(transport["router"], prefix=ROOT)
     app.include_router(
         create_mock_facilities_routes(
