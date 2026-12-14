@@ -51,6 +51,7 @@ def test_explicit_durable_composition_installs_only_intake_routes(route_case, se
         session_routes_enabled=True,
         facilities_routes_enabled=True,
         facilities_setup_routes_enabled=setup_enabled,
+        facilities_workspace_enabled=setup_enabled,
         sessions=sessions,
         csrf_secret=b"synthetic-test-csrf-secret-32bytes",
     )
@@ -64,6 +65,7 @@ def test_explicit_durable_composition_installs_only_intake_routes(route_case, se
     }
     if setup_enabled:
         expected |= {
+            "/api/v1/membership-auth/facilities/workspace",
             "/api/v1/membership-auth/facilities/setup/locations",
             "/api/v1/membership-auth/facilities/setup/grants",
             "/api/v1/membership-auth/facilities/setup/grants/{user_id}/{location_id}/{permission}",
@@ -90,4 +92,19 @@ def test_setup_cannot_be_enabled_without_intake(route_case):
     with pytest.raises(ValueError, match="explicit intake"):
         install_mock_membership_auth(
             FastAPI(), **route_case.options, facilities_setup_routes_enabled=True
+        )
+
+
+@pytest.mark.parametrize("flag", [1, "true", None])
+def test_workspace_requires_boolean_opt_in(route_case, flag):
+    with pytest.raises(ValueError, match="workspace"):
+        install_mock_membership_auth(
+            FastAPI(), **route_case.options, facilities_workspace_enabled=flag
+        )
+
+
+def test_workspace_cannot_be_enabled_without_intake(route_case):
+    with pytest.raises(ValueError, match="explicit intake"):
+        install_mock_membership_auth(
+            FastAPI(), **route_case.options, facilities_workspace_enabled=True
         )

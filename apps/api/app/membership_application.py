@@ -45,6 +45,7 @@ def install_mock_membership_auth(
     membership_routes_enabled: bool = False,
     facilities_routes_enabled: bool = False,
     facilities_setup_routes_enabled: bool = False,
+    facilities_workspace_enabled: bool = False,
     sessions: MembershipBrowserSessions | None = None,
     csrf_secret: bytes | None = None,
     clock: Callable[[], datetime] | None = None,
@@ -110,6 +111,7 @@ def install_mock_membership_auth(
             get_organization=get_organization,
             rate_guard=rate_guard,
             clock=clock,
+            workspace_navigation_enabled=facilities_workspace_enabled,
         )
     elif sessions is not None or csrf_secret is not None:
         raise ValueError("Session services require explicit transport opt-in")
@@ -121,6 +123,10 @@ def install_mock_membership_auth(
         raise ValueError("Explicit local Facilities setup setting required")
     if facilities_setup_routes_enabled and not facilities_routes_enabled:
         raise ValueError("Facilities setup requires explicit intake route opt-in")
+    if type(facilities_workspace_enabled) is not bool:
+        raise ValueError("Explicit local Facilities workspace setting required")
+    if facilities_workspace_enabled and not facilities_routes_enabled:
+        raise ValueError("Facilities workspace requires explicit intake route opt-in")
     facilities = None
     if facilities_routes_enabled:
         if transport is None or not isinstance(sessions, MembershipSessions):
@@ -128,6 +134,7 @@ def install_mock_membership_auth(
         facilities = create_mock_facilities_routes(
             store=sessions.facilities_intake(environment=environment),
             directory=sessions.facilities_directory(environment=environment),
+            workspace_enabled=facilities_workspace_enabled,
             get_actor=transport["get_actor"],
             setup=sessions.facilities_provisioning(environment=environment)
             if facilities_setup_routes_enabled

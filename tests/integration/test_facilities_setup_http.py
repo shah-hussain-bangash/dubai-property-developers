@@ -44,6 +44,7 @@ async def setup_http_case(provision_case):
         get_organization=org,
         rate_guard=guard,
         clock=lambda: p.f.c.clock[0],
+        workspace_navigation_enabled=True,
     )
     app = FastAPI()
     app.include_router(transport["router"], prefix=ROOT)
@@ -51,6 +52,7 @@ async def setup_http_case(provision_case):
         create_mock_facilities_routes(
             store=p.f.s.store.facilities_intake(environment="test"),
             directory=p.f.s.store.facilities_directory(environment="test"),
+            workspace_enabled=True,
             setup=p.store,
             get_actor=transport["get_actor"],
         ),

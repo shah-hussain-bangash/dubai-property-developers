@@ -63,7 +63,10 @@ def create_mock_membership_transport(
     get_organization: Dependency,
     rate_guard: Dependency,
     clock: Callable[[], datetime] | None = None,
+    workspace_navigation_enabled: bool = False,
 ) -> MembershipBrowserTransport:
+    if type(workspace_navigation_enabled) is not bool:
+        raise ValueError("Explicit workspace navigation setting required")
     if not isinstance(csrf_secret, bytes) or not 32 <= len(csrf_secret) <= 64:
         raise ValueError("Dedicated 32-64 byte membership CSRF secret required")
     if (
@@ -130,8 +133,16 @@ def create_mock_membership_transport(
         current = _Context(org, origin, values[0])
         supplied_origins = request.headers.getlist("origin")
         sites = request.headers.getlist("sec-fetch-site")
+        workspace_navigation = (
+            workspace_navigation_enabled
+            and request.method == "GET"
+            and request.url.path == "/api/v1/membership-auth/facilities/workspace"
+            and sites == ["none"]
+            and request.headers.getlist("sec-fetch-mode") == ["navigate"]
+            and request.headers.getlist("sec-fetch-dest") == ["document"]
+        )
         if (supplied_origins and supplied_origins != [origin]) or (
-            sites and sites != ["same-origin"]
+            sites and sites != ["same-origin"] and not workspace_navigation
         ):
             raise HTTPException(403)
         if request.method not in {"GET", "HEAD", "OPTIONS"}:

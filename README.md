@@ -1,5 +1,7 @@
 # Dubai Property Developers
 
+Facilities connected-screen update · 14 December 2026: the [first local saved-report workspace](docs/verification/facilities-workspace-local-2026-12-14.md) now completes report/reload/review/revision through durable member sessions. The full Facilities preview and normal portal routing remain separate; no deployment is enabled.
+
 Facilities directory update · 14 December 2026: [scoped location discovery and incident queues](docs/verification/facilities-directory-local-2026-12-14.md) now use current session and location grants with bounded pagination. **The Facilities screens remain a synthetic preview until their browser connection is verified.**
 
 Facilities access update · 14 December 2026: [explicit local location and grant setup](docs/verification/facilities-provisioning-local-2026-12-14.md) now supports an administrator-authorized agent reporting journey and versioned revocation. **The Facilities screens remain a synthetic preview.**
@@ -26,7 +28,16 @@ This is a **local portfolio/demo application**. The website and both portals sha
 | Agent knowledge | Agent-specific supplied sources and evaluation data, with source-scoped answers | [Capability guide](docs/case-study/PORTFOLIO_CAPABILITIES.md); the separate AI API is offline in the portal screenshots below |
 | Public information | About, Contact, Privacy, portfolio Terms and software case-study pages; consent-adjacent information links | [Delivery matrix](docs/verification/website-gaps-local-2026-12-12.md); case studies replace sample customer testimonials |
 | Search/share metadata | Canonical descriptions, share image, sitemap and robots routes | Local preview deliberately retains `noindex`; this does not certify production SEO |
-| Facilities | Image-led overview and repair-workflow workspace | **Synthetic UI preview only:** browser memory, simulated personas and no operational persistence/provider acceptance |
+| Facilities | Full synthetic operations preview plus an opt-in connected local intake screen | [Saved-report browser evidence](docs/verification/facilities-workspace-local-2026-12-14.md); first intake screen persists reports, while other preview capabilities and main-portal routing remain pending |
+
+
+### Connected Facilities intake · 14 December 2026
+
+Actual local browser screenshots using fictional records and durable member sessions. The supplied literal-markup fixture checks safe text rendering. These are not hosted/provider acceptance.
+
+![Connected local Facilities intake](docs/verification/assets/facilities-connected-2026-12-14/desktop.png)
+
+[320px mobile](docs/verification/assets/facilities-connected-2026-12-14/mobile.png) · [Arabic RTL](docs/verification/assets/facilities-connected-2026-12-14/arabic.png) · [Stale-draft protection](docs/verification/assets/facilities-connected-2026-12-14/stale.png) · [Results and remaining scope](docs/verification/facilities-workspace-local-2026-12-14.md)
 
 ### Current local links
 

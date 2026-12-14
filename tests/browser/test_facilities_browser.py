@@ -1,0 +1,362 @@
+"""Connected Chromium screen through real PostgreSQL and synthetic durable member sessions."""
+
+import asyncio
+import json
+import os
+import secrets
+import socket
+from uuid import UUID
+
+import pytest
+import sqlalchemy as sa
+import uvicorn
+from fastapi import FastAPI
+
+from apps.api.app.dependencies.membership_browser import create_mock_membership_transport
+from apps.api.app.facilities_http import create_mock_facilities_routes
+from database.models.facilities import FacilitiesIncident, FacilitiesIncidentRevision
+from database.models.governance import AuditLog
+from database.repositories.facilities_intake import FacilitiesIntake
+from schemas.facilities.models import WaterLeakReport
+from tests.browser.browser_runtime import isolated_chromium, loopback_tls
+from tests.browser.test_recipient_durable_access import output_directory
+from tests.browser.test_recipient_durable_browser import ReadyServer, check_environment
+from tests.integration.test_facilities_intake import facilities_case as facilities_case
+from tests.integration.test_facilities_provisioning import command
+from tests.integration.test_facilities_provisioning import provision_case as provision_case
+from tests.integration.test_membership_sessions import session_case as session_case
+from tests.integration.test_organization_setup import setup_case as setup_case
+
+pytestmark = [
+    pytest.mark.asyncio,
+    pytest.mark.skipif(
+        os.getenv("RUN_RECIPIENT_DB_BROWSER_TESTS") != "1",
+        reason="Explicit disposable PostgreSQL browser opt-in required",
+    ),
+]
+ROOT = "/api/v1/membership-auth"
+PAGE = ROOT + "/facilities/workspace"
+
+
+def field(browser, id_, value):
+    browser.evaluate(
+        "(()=>{const node=document.getElementById("
+        + json.dumps(id_)
+        + ");node.value="
+        + json.dumps(value)
+        + ";node.dispatchEvent(new Event('input',{bubbles:true}));})()"
+    )
+
+
+def cookie(browser, origin, org, token):
+    assert browser.call(
+        "Network.setCookie",
+        dict(
+            name="__Host-dpd_member_" + org.hex,
+            value=token,
+            url=origin + "/",
+            secure=True,
+            httpOnly=True,
+            sameSite="Lax",
+            path="/",
+        ),
+    )["success"]
+
+
+def open_workspace(browser, origin):
+    browser.evaluate("document.documentElement.dataset.leaving='1'")
+    browser.call("Page.navigate", dict(url=origin + PAGE))
+    try:
+        browser.wait(
+            "document.documentElement.dataset.leaving!=='1' && document.getElementById('status')?.textContent.startsWith('Current access refreshed')"
+        )
+    except AssertionError:
+        state = browser.evaluate(
+            "({status:document.getElementById('status')?.textContent,scripts:document.scripts.length,title:document.title,body:document.body?.innerText,me:location.pathname})"
+        )
+        raise AssertionError(
+            "Workspace did not become ready: "
+            + json.dumps(state)
+            + "; errors="
+            + str(browser.errors)
+        ) from None
+
+
+def journey(p, origin, binary, tmp_path, output, loop, scenario, calls):
+    def execute(operation):
+        return asyncio.run_coroutine_threadsafe(operation, loop).result(timeout=15)
+
+    report = {"passed": False, "scenario": scenario, "checks": []}
+    with isolated_chromium(binary, tmp_path) as browser:
+        cookie(browser, origin, p.f.actor.organization_id, p.token.token)
+        open_workspace(browser, origin)
+        browser.wait("!document.getElementById('report-fields').disabled")
+        field(browser, "location", str(p.f.unit))
+        field(browser, "description", "Fictional pipe leak · تسرب مياه")
+        browser.evaluate("document.getElementById('report-form').requestSubmit()")
+        browser.wait(
+            "document.getElementById('status').textContent.includes('could not be confirmed')"
+        )
+        assert len(calls) == 1
+        assert browser.evaluate(
+            "document.getElementById('receipt').hidden && document.getElementById('report-fields').disabled && !document.getElementById('retry-report').hidden"
+        )
+        browser.evaluate("document.getElementById('retry-report').click()")
+        browser.wait(
+            "!document.getElementById('receipt').hidden && document.getElementById('queue').children.length===1"
+        )
+        assert len(calls) == 2 and calls[0] == calls[1]
+        id_ = UUID(browser.evaluate("document.getElementById('receipt-id').textContent"))
+        report["checks"].append(
+            "Lost acknowledgement after commit: no automatic retry; explicit same-request retry returned one durable report"
+        )
+        browser.evaluate("document.documentElement.dataset.leaving='1'")
+        browser.call("Page.reload")
+        browser.wait(
+            "document.documentElement.dataset.leaving!=='1' && document.getElementById('queue')?.children.length===1"
+        )
+        browser.evaluate("document.querySelector('#queue button').click()")
+        browser.wait(
+            "document.getElementById('record-version').textContent==='1' && !document.getElementById('record').hidden"
+        )
+        assert (
+            browser.evaluate("document.getElementById('saved-description').textContent")
+            == "Fictional pipe leak · تسرب مياه"
+        )
+        report["checks"].append(
+            "Browser reload discovered the same saved report and retained its source reporter"
+        )
+        cookie(browser, origin, p.f.actor.organization_id, p.f.issued.token)
+        open_workspace(browser, origin)
+        browser.wait("document.getElementById('queue').children.length===1")
+        browser.evaluate("document.querySelector('#queue button').click()")
+        browser.wait("!document.getElementById('detail-form').hidden")
+        field(browser, "question", "Which fictional fixture? أي أنبوب؟")
+        browser.evaluate("document.getElementById('detail-form').requestSubmit()")
+        browser.wait("document.getElementById('record-version').textContent==='2'")
+        cookie(browser, origin, p.f.actor.organization_id, p.token.token)
+        open_workspace(browser, origin)
+        browser.wait("document.getElementById('queue').children.length===1")
+        browser.evaluate("document.querySelector('#queue button').click()")
+        browser.wait(
+            "document.getElementById('record-version').textContent==='2' && !document.getElementById('edit-form').hidden"
+        )
+        assert (
+            browser.evaluate("document.getElementById('saved-question').textContent")
+            == "Which fictional fixture? أي أنبوب؟"
+        )
+        field(browser, "edit-description", "Fictional unit 101 pipe · <img src=x> · أنبوب الوحدة")
+        browser.evaluate("document.getElementById('edit-form').requestSubmit()")
+        browser.wait(
+            "document.getElementById('record-version').textContent==='3' && document.getElementById('record-status').textContent.includes('new version is saved')"
+        )
+        assert browser.evaluate(
+            "document.querySelector('#saved-description img')===null && document.getElementById('saved-question').hidden"
+        )
+        report["checks"].append(
+            "Distinct reviewer requested missing details; original reporter saved version 3; supplied markup remained literal text"
+        )
+        browser.screenshot(output / "connected-intake-desktop.png")
+        browser.call(
+            "Emulation.setDeviceMetricsOverride",
+            dict(width=320, height=900, deviceScaleFactor=1, mobile=True),
+        )
+        browser.wait("document.documentElement.scrollWidth<=window.innerWidth")
+        browser.screenshot(output / "connected-intake-mobile.png")
+        browser.evaluate("document.getElementById('language').click()")
+        assert browser.evaluate(
+            "document.documentElement.dir==='rtl' && document.documentElement.lang==='ar'"
+        )
+        assert browser.evaluate(
+            "document.documentElement.scrollWidth<=window.innerWidth && document.getElementById('location').options[0].textContent.includes('اختر')"
+        )
+        browser.screenshot(output / "connected-intake-arabic.png")
+        browser.evaluate("document.getElementById('language').click()")
+        browser.call(
+            "Emulation.setDeviceMetricsOverride",
+            dict(width=1200, height=1000, deviceScaleFactor=1, mobile=False),
+        )
+        report["checks"].append(
+            "Desktop and 320px layout inspected without horizontal overflow; Arabic RTL shell retained supplied Arabic text"
+        )
+        if scenario == "stale-draft":
+            field(browser, "edit-description", "Fictional unsaved draft kept after conflict")
+            execute(
+                p.f.store().revise(
+                    p.reporter,
+                    id_,
+                    3,
+                    WaterLeakReport(
+                        location_id=p.f.unit, description="Fictional independent saved correction"
+                    ),
+                )
+            )
+            browser.evaluate("document.getElementById('edit-form').requestSubmit()")
+            browser.wait(
+                "document.getElementById('record-status').textContent.includes('Your draft is kept')"
+            )
+            assert browser.evaluate(
+                "document.getElementById('edit-fields').disabled && document.getElementById('edit-description').value==='Fictional unsaved draft kept after conflict'"
+            )
+            saved = execute(p.f.store().get(p.reporter, id_))
+            assert (
+                saved.version == 4 and saved.description == "Fictional independent saved correction"
+            )
+            browser.screenshot(output / "connected-intake-stale.png")
+            report["checks"].append(
+                "Stale version 3 submission could not overwrite version 4; local draft retained and further writes disabled"
+            )
+        else:
+            execute(p.store.change_grant(p.f.actor, command(p, active=False, version=1)))
+            browser.evaluate("document.getElementById('refresh').click()")
+            browser.wait(
+                "document.getElementById('report-fields').disabled && document.getElementById('record').hidden && document.getElementById('queue').children.length===0"
+            )
+            execute(p.f.s.store.revoke(p.token.token, organization_id=p.f.actor.organization_id))
+            browser.evaluate("document.getElementById('refresh').click()")
+            browser.wait(
+                "document.getElementById('status').textContent.startsWith('Access is unavailable')"
+            )
+            assert browser.evaluate(
+                "document.getElementById('saved-description').textContent==='' && document.getElementById('receipt').hidden"
+            )
+            browser.screenshot(output / "connected-intake-denied.png")
+            report["checks"].append(
+                "Grant revocation hid saved reports; durable session revocation cleared private details and disabled reporting"
+            )
+        report.update(
+            passed=True,
+            incident_id=str(id_),
+            organization_id=str(p.reporter.organization_id),
+            reporter_id=str(p.reporter.user_id),
+            expected_version=4 if scenario == "stale-draft" else 3,
+            submission_calls=2,
+            unique_request_ids=1,
+            limits="Durable sessions are issued by the isolated test harness; provider identity assertions are synthetic. This does not verify interactive provider sign-in or all five workspaces.",
+        )
+    return report
+
+
+@pytest.mark.parametrize("scenario", ["saved-journey", "stale-draft"])
+async def test_facilities_browser_saved_intake_and_stale_draft(
+    provision_case, tmp_path, monkeypatch, scenario
+):
+    binary = check_environment()
+    p = provision_case
+    await p.store.change_grant(p.f.actor, command(p))
+    output = output_directory(tmp_path, "facilities-" + scenario)
+    listener = socket.socket()
+    listener.bind(("127.0.0.1", 0))
+    listener.listen(128)
+    listener.setblocking(False)
+    origin = "https://127.0.0.1:" + str(listener.getsockname()[1])
+    key, cert = loopback_tls(tmp_path)
+
+    async def org():
+        return p.f.actor.organization_id
+
+    async def guard():
+        return None
+
+    transport = create_mock_membership_transport(
+        sessions=p.f.s.store,
+        trusted_origins={p.f.actor.organization_id: origin},
+        csrf_secret=secrets.token_bytes(32),
+        get_organization=org,
+        rate_guard=guard,
+        clock=lambda: p.f.c.clock[0],
+        workspace_navigation_enabled=True,
+    )
+    app = FastAPI()
+    app.include_router(transport["router"], prefix=ROOT)
+    app.include_router(
+        create_mock_facilities_routes(
+            store=p.f.s.store.facilities_intake(environment="test"),
+            directory=p.f.s.store.facilities_directory(environment="test"),
+            workspace_enabled=True,
+            get_actor=transport["get_actor"],
+        ),
+        prefix=ROOT,
+    )
+    calls = []
+    original = FacilitiesIntake.report
+
+    async def lost_once(self, actor, request_id, report):
+        calls.append(str(request_id))
+        saved = await original(self, actor, request_id, report)
+        if len(calls) == 1:
+            raise RuntimeError("Synthetic lost acknowledgement after commit")
+        return saved
+
+    monkeypatch.setattr(FacilitiesIntake, "report", lost_once)
+    server = ReadyServer(
+        uvicorn.Config(
+            app,
+            host="127.0.0.1",
+            port=0,
+            log_level="critical",
+            timeout_graceful_shutdown=2,
+            timeout_keep_alive=1,
+            ssl_keyfile=str(key),
+            ssl_certfile=str(cert),
+        )
+    )
+    task = asyncio.create_task(server.serve(sockets=[listener]))
+    report = {"passed": False}
+    try:
+        async with asyncio.timeout(10):
+            await server.ready.wait()
+        report = await asyncio.to_thread(
+            journey,
+            p,
+            origin,
+            binary,
+            tmp_path,
+            output,
+            asyncio.get_running_loop(),
+            scenario,
+            calls,
+        )
+        async with p.f.c.factory() as session:
+            incident = await session.get(FacilitiesIncident, UUID(report["incident_id"]))
+            assert (
+                incident.reporter_id == p.reporter.user_id
+                and incident.version == report["expected_version"]
+            )
+            assert (
+                await session.scalar(
+                    sa.select(sa.func.count())
+                    .select_from(FacilitiesIncident)
+                    .where(FacilitiesIncident.organization_id == p.reporter.organization_id)
+                )
+                == 1
+            )
+            assert (
+                await session.scalar(
+                    sa.select(sa.func.count())
+                    .select_from(FacilitiesIncidentRevision)
+                    .where(FacilitiesIncidentRevision.incident_id == incident.id)
+                )
+                == report["expected_version"]
+            )
+            actions = list(
+                (
+                    await session.scalars(
+                        sa.select(AuditLog.action).where(AuditLog.resource_id == str(incident.id))
+                    )
+                ).all()
+            )
+            assert (
+                actions.count("facilities.reported") == 1
+                and actions.count("facilities.details_requested") == 1
+            )
+        report["checks"].append(
+            "Independent SQL read confirmed one report, original reporter, exact revision count and atomic report/detail-request audits"
+        )
+    finally:
+        server.should_exit = True
+        await asyncio.wait_for(asyncio.gather(task, return_exceptions=True), timeout=10)
+        listener.close()
+        (output / "facilities-browser-report.json").write_text(
+            json.dumps(report, indent=2) + "\n", encoding="utf-8"
+        )

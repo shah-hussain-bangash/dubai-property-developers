@@ -56,6 +56,7 @@ exclude = ["tests*", "apps.dashboard*"]
 
 [tool.setuptools.package-data]
 "knowledge.agent_data" = ["data/*.json"]
+"apps.api.app" = ["facilities_assets/*.css", "facilities_assets/*.js"]
 
 # ---------------------------------------------------------------- pytest
 [tool.pytest.ini_options]

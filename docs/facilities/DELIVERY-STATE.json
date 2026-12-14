@@ -21,9 +21,11 @@
     "Complete and inspect UI before broad backend integration",
     "Synthetic identity/provider setup; external and domain acceptance remain pending"
   ],
-  "current_milestone": "F04 scoped directory and incident summaries locally verified; authenticated browser/UI connection, empty/denied/stale states and five-workspace routing next, followed by work orders",
+  "current_milestone": "F05 first opt-in connected local intake screen browser-verified; main-portal session/navigation integration, five-workspace routing and work-order lifecycle remain next",
   "foundation_evidence": "docs/verification/facilities-intake-local-2026-12-14.md",
   "http_bridge_evidence": "docs/verification/facilities-http-local-2026-12-14.md",
   "provisioning_evidence": "docs/verification/facilities-provisioning-local-2026-12-14.md",
-  "directory_evidence": "docs/verification/facilities-directory-local-2026-12-14.md"
+  "directory_evidence": "docs/verification/facilities-directory-local-2026-12-14.md",
+  "connected_workspace_evidence": "docs/verification/facilities-workspace-local-2026-12-14.md",
+  "first_local_intake_connected": true
 }

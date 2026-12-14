@@ -1706,6 +1706,30 @@
         "Five-workspace browser acceptance",
         "Work-order lifecycle"
       ]
+    },
+    {
+      "id": "F05",
+      "name": "First opt-in connected local intake workspace",
+      "status": "Local browser verified through durable sessions and PostgreSQL; full preview/main portal remain unconnected",
+      "evidence": [
+        "docs/verification/facilities-workspace-local-2026-12-14.md"
+      ],
+      "ui_paths": [
+        "/api/v1/membership-auth/facilities/workspace"
+      ],
+      "scope": [
+        "Saved report/receipt/queue/reload",
+        "Distinct reviewer missing-detail request and reporter revision",
+        "Same-request uncertain-response retry",
+        "Stale-draft and revoked-access controls",
+        "English/Arabic RTL and mobile shell"
+      ],
+      "remaining": [
+        "Main-portal session/navigation integration",
+        "All five workspaces",
+        "Work orders, repair evidence and verified closure",
+        "External/provider/domain acceptance"
+      ]
     }
   ]
 }

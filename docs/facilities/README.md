@@ -1,5 +1,7 @@
 # Facilities Operations delivery
 
+14 December 2026: [F05 connected local intake screen](../verification/facilities-workspace-local-2026-12-14.md) passed report persistence, reviewer handoff, stale-draft and revoked-access browser journeys. It is opt-in under durable member sessions; full-preview/main-portal routing and remaining workspaces are pending.
+
 14 December 2026: [F04 scoped directory and incident summaries](../verification/facilities-directory-local-2026-12-14.md) are locally verified through SQL and HTTP. The authenticated browser/UI connection and five-workspace routing remain next.
 
 14 December 2026: [F03 local location/grant setup](../verification/facilities-provisioning-local-2026-12-14.md) is verified through distinct admin/agent HTTP sessions. It remains explicitly opt-in; scoped directory/read models and the browser/UI connection are next.

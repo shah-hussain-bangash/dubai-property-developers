@@ -12,6 +12,7 @@ from fastapi.responses import JSONResponse
 from fastapi.routing import APIRoute
 from pydantic import BaseModel, ConfigDict, Field, StrictInt
 
+from apps.api.app.facilities_workspace import workspace_page
 from apps.api.app.membership_http import parse_mock_json, private
 from core.exceptions.errors import PlatformError
 from core.security.account_contracts import Dependency
@@ -123,6 +124,7 @@ def create_mock_facilities_routes(
     get_actor: Dependency,
     setup: FacilitiesProvisioning | None = None,
     directory: FacilitiesDirectory | None = None,
+    workspace_enabled: bool = False,
 ) -> APIRouter:
     if not isinstance(store, FacilitiesIntake) or not callable(get_actor):
         raise ValueError("Durable session-bound Facilities store required")
@@ -130,12 +132,29 @@ def create_mock_facilities_routes(
         raise ValueError("Durable local Facilities setup required")
     if directory is not None and not isinstance(directory, FacilitiesDirectory):
         raise ValueError("Durable local Facilities directory required")
+    if type(workspace_enabled) is not bool or (workspace_enabled and directory is None):
+        raise ValueError("Workspace requires explicit local directory opt-in")
     router = APIRouter(prefix="/facilities", route_class=PrivateFacilitiesRoute)
 
     async def actor(current: SessionMembershipActor = Depends(get_actor)) -> SessionMembershipActor:
         if not isinstance(current, SessionMembershipActor):
             raise HTTPException(401)
         return current
+
+    if workspace_enabled:
+
+        @router.get("/workspace")
+        async def workspace(
+            request: Request, current: SessionMembershipActor = Depends(actor)
+        ) -> Response:
+            if request.query_params:
+                raise HTTPException(400)
+            async with asyncio.timeout(2):
+                async for chunk in request.stream():
+                    if chunk:
+                        raise HTTPException(400)
+            # Server-owned session dependency is the same one used by all Facilities reads/writes.
+            return workspace_page()
 
     @router.post("/incidents")
     async def report(
