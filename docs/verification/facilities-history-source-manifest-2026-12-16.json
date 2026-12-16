@@ -1,0 +1,65 @@
+{
+  "base_revision": "398d3b36170aa6b63639522158000cf2bd1ecd6a",
+  "files": [
+    {
+      "path": "database/repositories/facilities_intake.py",
+      "sha256": "9368f211c42c9917cfa3d1e1a07b37da272960d333cf9516f14b19ec99b6ef52"
+    },
+    {
+      "path": "apps/api/app/facilities_http.py",
+      "sha256": "6c6ef32637f5d2a4d777ae72dfc4cde18a8d602a0f3f90c100f5eb02712a391b"
+    },
+    {
+      "path": "apps/api/app/facilities_workspace.py",
+      "sha256": "541394e9c19e74724270b8d76bc8ae53fea0f32508c06a0d7a64b0187defefe5"
+    },
+    {
+      "path": "apps/api/app/facilities_assets/workspace.js",
+      "sha256": "abe88f01a9e3f5e905620e5d69c83d47815403db6d5c768368ad96d4d4511633"
+    },
+    {
+      "path": "tests/integration/test_facilities_history.py",
+      "sha256": "96961c843980db2474f3ed96ec971edf68ef0921e497c5b4aa847b9fd9c2688c"
+    },
+    {
+      "path": "tests/browser/test_facilities_browser.py",
+      "sha256": "cad807eb487f2a6e3095456d18a4d494fbe77d712bfb8ae67956f944098faa88"
+    },
+    {
+      "path": "tests/unit/test_facilities_http_composition.py",
+      "sha256": "bcd44df15226aba4fff9fc468ca1e4697fb5ab45c38060ec8d5dfa56846fb1d0"
+    },
+    {
+      "path": "README.md",
+      "sha256": "d9013877cd6581c0ed2c5b7dfff0525f98e9bb12505a11398c88b595c48f0fca"
+    },
+    {
+      "path": "docs/facilities/README.md",
+      "sha256": "08f4b19f79da6a3b8d43f7f8d7b7d1278d179430fa299f1dd2c19a3ba60be34b"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-STATE.json",
+      "sha256": "b489f9fa3eb8d81cf84beb7b893b1b72e25cf2407bf97d05ae6ab5aff7c45d84"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-MATRIX.json",
+      "sha256": "59c7877cbe5434fae2d6a09ba0035fcc2f3e91fe15170723a934dc75e72a1617"
+    },
+    {
+      "path": "docs/verification/facilities-history-local-2026-12-16.md",
+      "sha256": "1abaefe905a9d2ebecdc4312f383978aa89b591539888f72ee843cb1109e268d"
+    },
+    {
+      "path": "docs/verification/facilities-history-local-2026-12-16.json",
+      "sha256": "bd170dfe2af53d5b186c9e5bd5b570c9eafeb55af11ad4505bd4c6c63de66b65"
+    },
+    {
+      "path": "docs/verification/assets/facilities-history-2026-12-16/connected-history-desktop.png",
+      "sha256": "2d4000bae94609b5232aa2df761d24a4caa033cc5b1e45d622fa4024c0c44ede"
+    },
+    {
+      "path": "docs/verification/assets/facilities-history-2026-12-16/connected-history-arabic.png",
+      "sha256": "7229acf1f29d90f86f2206dad7566bcbf1dca82d6917f868274e9cb139a7a602"
+    }
+  ]
+}

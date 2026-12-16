@@ -1,5 +1,7 @@
 # Dubai Property Developers
 
+Facilities history · 16 December 2026: [F14 saved report versions](docs/verification/facilities-history-local-2026-12-16.md) connects read-only, access-checked history in English and Arabic. All 20 browser journeys and 96 selected checks passed locally; remaining Facilities workflows are pending.
+
 Dependency audit update · 16 December 2026: [semver patch verification](docs/verification/semver-audit-local-2026-12-16.md) resolves the frontend audit finding locally with two compatible lockfile updates. Zero vulnerabilities, all 1,572 frontend tests, typecheck, lint and production build passed; new GitHub verification is pending.
 
 Facilities sign-out · 16 December 2026: [local member sign-out](docs/verification/facilities-signout-local-2026-12-16.md) now revokes the existing session, returns to member entry and preserves saved reports. All twenty browser journeys passed locally.

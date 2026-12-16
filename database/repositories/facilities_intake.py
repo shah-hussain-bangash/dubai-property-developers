@@ -9,6 +9,7 @@ import json
 from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
+from datetime import datetime
 from hashlib import sha256
 from uuid import UUID, uuid4
 
@@ -43,6 +44,25 @@ class IncidentSnapshot:
     description: str = field(repr=False)
     reported_urgent: bool
     question: str = field(repr=False)
+
+
+@dataclass(frozen=True, slots=True)
+class IncidentRevision:
+    version: int
+    actor_id: UUID
+    description: str = field(repr=False)
+    reported_urgent: bool
+    question: str = field(repr=False)
+    created_at: datetime
+
+
+@dataclass(frozen=True, slots=True)
+class IncidentHistory:
+    incident_id: UUID
+    organization_id: UUID
+    current_version: int
+    items: list[IncidentRevision]
+    next_before: int | None
 
 
 class FacilitiesIntake:
@@ -288,6 +308,60 @@ class FacilitiesIntake:
                 "report" if row.reporter_id == actor.user_id else "review",
             )
             return await self._snapshot(session, row)
+
+    async def history(
+        self,
+        actor: SessionMembershipActor,
+        incident_id: UUID,
+        *,
+        limit: int = 25,
+        before: int | None = None,
+    ) -> IncidentHistory:
+        if type(limit) is not int or not 1 <= limit <= 50:
+            raise ValueError("History page limit must be between 1 and 50")
+        if before is not None:
+            valid_version(before)
+            if before > 2147483647:
+                raise ValueError("History cursor exceeds the stored version range")
+        async with self._transaction(actor) as session:
+            row = await self._incident(session, actor, incident_id)
+            await self._scope(
+                session,
+                actor,
+                row.location_id,
+                "report" if row.reporter_id == actor.user_id else "review",
+            )
+            query = sa.select(FacilitiesIncidentRevision).where(
+                FacilitiesIncidentRevision.organization_id == row.organization_id,
+                FacilitiesIncidentRevision.incident_id == row.id,
+            )
+            if before is not None:
+                query = query.where(FacilitiesIncidentRevision.version < before)
+            revisions = list(
+                (
+                    await session.scalars(
+                        query.order_by(FacilitiesIncidentRevision.version.desc()).limit(limit + 1)
+                    )
+                ).all()
+            )
+            items = [
+                IncidentRevision(
+                    revision.version,
+                    revision.actor_id,
+                    revision.description,
+                    revision.reported_urgent,
+                    revision.question,
+                    revision.created_at,
+                )
+                for revision in revisions[:limit]
+            ]
+            return IncidentHistory(
+                row.id,
+                row.organization_id,
+                row.version,
+                items,
+                items[-1].version if len(revisions) > limit else None,
+            )
 
     async def _revise(
         self,

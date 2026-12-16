@@ -149,6 +149,11 @@ def journey(p, origin, binary, tmp_path, output, loop, scenario, calls):
         field(browser, "question", "Which fictional fixture? أي أنبوب؟")
         browser.evaluate("document.getElementById('detail-form').requestSubmit()")
         browser.wait("document.getElementById('record-version').textContent==='2'")
+        browser.evaluate("document.getElementById('load-history').click()")
+        browser.wait("document.getElementById('history').children.length===2")
+        assert browser.evaluate(
+            "document.querySelector('#history li').dataset.version==='2' && document.getElementById('history').textContent.includes('Which fictional fixture?')"
+        )
         cookie(browser, origin, p.f.actor.organization_id, p.token.token)
         open_workspace(browser, origin)
         browser.wait("document.getElementById('queue').children.length===1")
@@ -171,6 +176,23 @@ def journey(p, origin, binary, tmp_path, output, loop, scenario, calls):
         report["checks"].append(
             "Distinct reviewer requested missing details; original reporter saved version 3; supplied markup remained literal text"
         )
+        browser.evaluate("document.getElementById('load-history').click()")
+        browser.wait("document.getElementById('history').children.length===3")
+        assert browser.evaluate(
+            "Array.from(document.querySelectorAll('#history li')).map(node=>node.dataset.version).join(',')==='3,2,1' && document.querySelector('#history img')===null && document.getElementById('more-history').hidden"
+        )
+        assert str(p.reporter.user_id) in browser.evaluate(
+            "document.getElementById('history').textContent"
+        )
+        assert str(p.f.actor.user_id) in browser.evaluate(
+            "document.getElementById('history').textContent"
+        )
+        browser.evaluate("document.getElementById('history-title').scrollIntoView()")
+        browser.screenshot(output / "connected-history-desktop.png")
+        browser.evaluate("window.scrollTo(0,0)")
+        report["checks"].append(
+            "Reviewer and reporter read saved history; versions 3,2,1 preserve both actor references and literal text without a write"
+        )
         browser.screenshot(output / "connected-intake-desktop.png")
         browser.call(
             "Emulation.setDeviceMetricsOverride",
@@ -179,6 +201,9 @@ def journey(p, origin, binary, tmp_path, output, loop, scenario, calls):
         browser.wait("document.documentElement.scrollWidth<=window.innerWidth")
         browser.screenshot(output / "connected-intake-mobile.png")
         browser.evaluate("document.getElementById('language').click()")
+        assert browser.evaluate("document.getElementById('history').children.length===0")
+        browser.evaluate("document.getElementById('load-history').click()")
+        browser.wait("document.getElementById('history').children.length===3")
         assert browser.evaluate(
             "document.documentElement.dir==='rtl' && document.documentElement.lang==='ar'"
         )
@@ -186,10 +211,29 @@ def journey(p, origin, binary, tmp_path, output, loop, scenario, calls):
             "document.documentElement.scrollWidth<=window.innerWidth && document.getElementById('location').options[0].textContent.includes('اختر')"
         )
         browser.screenshot(output / "connected-intake-arabic.png")
+        browser.evaluate("document.getElementById('history-title').scrollIntoView()")
+        browser.screenshot(output / "connected-history-arabic.png")
+        browser.evaluate("window.scrollTo(0,0)")
         browser.evaluate("document.getElementById('language').click()")
         browser.call(
             "Emulation.setDeviceMetricsOverride",
             dict(width=1200, height=1000, deviceScaleFactor=1, mobile=False),
+        )
+        browser.evaluate(
+            "window.historyFetch=window.fetch;window.fetch=(url,options)=>String(url).includes('/history?')?Promise.reject(new Error('Synthetic history outage')):window.historyFetch(url,options);document.getElementById('load-history').click()"
+        )
+        browser.wait(
+            "document.getElementById('history-status').textContent.startsWith('History is unavailable')"
+        )
+        assert browser.evaluate(
+            "document.getElementById('history').children.length===0 && document.getElementById('record-version').textContent==='3' && !document.getElementById('load-history').disabled"
+        )
+        browser.evaluate(
+            "window.fetch=window.historyFetch;document.getElementById('load-history').click()"
+        )
+        browser.wait("document.getElementById('history').children.length===3")
+        report["checks"].append(
+            "History read failure cleared its display without altering the saved report; explicit read retry recovered"
         )
         report["checks"].append(
             "Desktop and 320px layout inspected without horizontal overflow; Arabic RTL shell retained supplied Arabic text"
@@ -233,7 +277,7 @@ def journey(p, origin, binary, tmp_path, output, loop, scenario, calls):
                 "document.getElementById('status').textContent.startsWith('Access is unavailable')"
             )
             assert browser.evaluate(
-                "document.getElementById('saved-description').textContent==='' && document.getElementById('receipt').hidden"
+                "document.getElementById('saved-description').textContent==='' && document.getElementById('receipt').hidden && document.getElementById('history').children.length===0"
             )
             browser.screenshot(output / "connected-intake-denied.png")
             report["checks"].append(

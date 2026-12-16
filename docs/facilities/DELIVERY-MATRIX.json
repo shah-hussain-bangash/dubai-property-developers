@@ -1894,6 +1894,19 @@
         "Remaining workspaces and work-order lifecycle",
         "External acceptance"
       ]
+    },
+    {
+      "id": "F14",
+      "name": "Connected saved report revision history",
+      "status": "Locally verified read-only scoped history, bounded API pagination, reporter/reviewer trace, Arabic display and read-failure recovery",
+      "evidence": [
+        "docs/verification/facilities-history-local-2026-12-16.md"
+      ],
+      "remaining": [
+        "Persistent local activation",
+        "Approval and work-order lifecycle",
+        "External acceptance"
+      ]
     }
   ]
 }

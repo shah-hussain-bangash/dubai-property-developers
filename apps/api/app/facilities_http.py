@@ -222,6 +222,38 @@ def create_mock_facilities_routes(
                     raise HTTPException(400)
         return _response(await store.get(current, _id(incident_id)))
 
+    @router.get("/incidents/{incident_id}/history")
+    async def history(
+        incident_id: str, request: Request, current: SessionMembershipActor = Depends(actor)
+    ) -> Response:
+        if set(request.query_params) - {"limit", "before"} or any(
+            len(request.query_params.getlist(key)) != 1 for key in request.query_params
+        ):
+            raise HTTPException(400)
+        async with asyncio.timeout(2):
+            async for chunk in request.stream():
+                if chunk:
+                    raise HTTPException(400)
+
+        def number(key: str, default: str, maximum: int) -> int:
+            raw = request.query_params.get(key, default)
+            if (
+                not raw.isascii()
+                or not raw.isdecimal()
+                or not 1 <= len(raw) <= 10
+                or raw.startswith("0")
+                or not 1 <= int(raw) <= maximum
+            ):
+                raise HTTPException(422)
+            return int(raw)
+
+        limit = number("limit", "25", 50)
+        before = number("before", "1", 2147483647) if "before" in request.query_params else None
+        page = await store.history(current, _id(incident_id), limit=limit, before=before)
+        return JSONResponse(
+            {"mode": "mock", "dispatch_connected": False, "history": jsonable_encoder(asdict(page))}
+        )
+
     @router.post("/incidents/{incident_id}/revision")
     async def revise(
         incident_id: str, request: Request, current: SessionMembershipActor = Depends(actor)
