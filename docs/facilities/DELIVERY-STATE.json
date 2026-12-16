@@ -21,7 +21,7 @@
     "Complete and inspect UI before broad backend integration",
     "Synthetic identity/provider setup; external and domain acceptance remain pending"
   ],
-  "current_milestone": "F18 immutable local assignment review locally verified with exact-draft proof and fictional confirmations; external verification, reassignment, dispatch/lifecycle and activation pending",
+  "current_milestone": "F19 standalone reference maintenance contract/receiver/client locally verified; portal disconnected; durable sender intent, dispatch/lifecycle and external acceptance pending",
   "foundation_evidence": "docs/verification/facilities-intake-local-2026-12-14.md",
   "http_bridge_evidence": "docs/verification/facilities-http-local-2026-12-14.md",
   "provisioning_evidence": "docs/verification/facilities-provisioning-local-2026-12-14.md",
@@ -58,5 +58,7 @@
   "local_decision_github_verification": "CI 49738422831 and Dependency Review 49738423176 passed on 23b3a5744c6150656d4f19f59f784cd93d163368",
   "assignment_review_evidence": "docs/verification/facilities-assignment-local-2026-12-16.md",
   "local_assignment_review_connected": true,
-  "work_order_draft_github_verification": "CI 49742423707 and Dependency Review 49742423734 passed on ac2c6bea59598e378941be4d90e1f90b3d3feec2"
+  "work_order_draft_github_verification": "CI 49742423707 and Dependency Review 49742423734 passed on ac2c6bea59598e378941be4d90e1f90b3d3feec2",
+  "maintenance_reference_evidence": "docs/verification/maintenance-reference-local-2026-12-16.md",
+  "local_maintenance_reference_verified": true
 }

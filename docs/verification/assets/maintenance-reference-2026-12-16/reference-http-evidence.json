@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "transport": "real numeric-loopback HTTP",
+  "restart": "server and store recreated in the same Python process",
+  "failure": "synthetic HTTP 503 after durable commit, not a TCP disconnect",
+  "source_reference": "f204804d-a794-4eb5-9854-2419abea7bf6",
+  "organization_id": "9661d580-80ba-492d-81ba-766645115498",
+  "work_order_id": "51e16278-54aa-454e-b7a4-6c885c91e025",
+  "assignment_review_id": "0f75da73-9459-4962-8635-9c3a36bc2c57",
+  "request_digest": "a7fb2f5570e6a23eb31db8b91c2c7f7918e96410486930bc8684f51f68909e72",
+  "receipt_id": "5caa9dd9-f914-4f4a-831e-e41b572bb9b3",
+  "requests": [
+    {
+      "method": "GET",
+      "status": 404
+    },
+    {
+      "method": "POST",
+      "status": 503
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 403
+    }
+  ],
+  "writes": 1,
+  "replay_after_restart_denied": true,
+  "altered_order_conflict": true,
+  "mode": "reference",
+  "operational_dispatch": false,
+  "real_provider_acceptance": false
+}

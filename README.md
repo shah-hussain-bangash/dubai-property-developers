@@ -1,5 +1,7 @@
 # Dubai Property Developers
 
+16 December 2026: [F19 local maintenance reference protocol](docs/verification/maintenance-reference-local-2026-12-16.md) adds an isolated signed receiver and encrypted receipts, with read reconciliation before any repeated write. 50 focused checks and a real loopback HTTP/server-store restart passed. Portal dispatch, durable sender intent and external acceptance remain pending.
+
 Facilities assignment review · 16 December 2026: [F18 local assignment decisions](docs/verification/facilities-assignment-local-2026-12-16.md) binds approval/rejection to the exact draft and proposed assignee, with explicit fictional confirmations and atomic audits. All 332 Facilities/browser checks passed locally. External verification, dispatch and technician access remain pending.
 
 Facilities drafts · 16 December 2026: [F17 permission-scoped work-order preparation](docs/verification/facilities-work-draft-local-2026-12-16.md) connects explicit work permission, candidate discovery and a durable draft tied to a reviewed version. All 274 Facilities/browser checks passed locally. Assignment approval, availability and dispatch remain pending.

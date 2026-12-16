@@ -1962,6 +1962,20 @@
         "Assigned technician access and reliable dispatch",
         "Repair lifecycle and persistent activation"
       ]
+    },
+    {
+      "id": "F19",
+      "name": "Standalone non-operational maintenance reference protocol",
+      "status": "Locally verified contract, encrypted receipts, HMAC/replay persistence, one-write client and reconciliation; no portal dispatch connection",
+      "evidence": [
+        "docs/verification/maintenance-reference-local-2026-12-16.md"
+      ],
+      "remaining": [
+        "Durable sender intent and current-authority/approval consumption",
+        "Dispatch attempts, operator investigation and status webhooks",
+        "Technician lifecycle and persistent activation",
+        "Approved external maintenance sandbox and domain acceptance"
+      ]
     }
   ]
 }

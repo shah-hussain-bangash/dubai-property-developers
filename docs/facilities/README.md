@@ -1,5 +1,7 @@
 # Facilities Operations delivery
 
+16 December 2026: [F19 local maintenance reference protocol](../verification/maintenance-reference-local-2026-12-16.md) adds an isolated signed receiver and encrypted receipts, with read reconciliation before any repeated write. 50 focused checks and a real loopback HTTP/server-store restart passed. Portal dispatch, durable sender intent and external acceptance remain pending.
+
 16 December 2026: [F18 local assignment review](../verification/facilities-assignment-local-2026-12-16.md) adds immutable exact-draft approval/rejection, current-scope/expiry checks and lost-response reconciliation. Availability and skills are fictional reviewer attestations only; dispatch and remaining workflows are pending.
 
 16 December 2026: [F17 connected work-order drafts](../verification/facilities-work-draft-local-2026-12-16.md) preserves the source review and proposed candidate with current membership/grant checks. Every Facilities integration file and all twenty browser journeys passed locally. This is draft preparation only; assignment approval and dispatch are pending.
