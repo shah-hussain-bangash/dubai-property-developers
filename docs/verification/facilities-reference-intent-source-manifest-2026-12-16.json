@@ -1,0 +1,49 @@
+{
+  "base_revision": "069484a5df091796489005cf3dbc60875fee837d",
+  "files": [
+    {
+      "path": "database/repositories/postgres_job_outbox_store.py",
+      "sha256": "f080dec5e98949980c95dac5f2a15bdb0b049e43b5ba1e3340b26cf5811305a6"
+    },
+    {
+      "path": "database/repositories/facilities_reference_intents.py",
+      "sha256": "f940e46b61399654c4ae5358d441811645196bd801afb4e1ffe0e79d7370d804"
+    },
+    {
+      "path": "schemas/facilities/reference_delivery.py",
+      "sha256": "121ef59ee0741f1c4a8ce1e04cdf37a1203d28fb78bf98f42de3bb94bae43b42"
+    },
+    {
+      "path": "tests/unit/test_facilities_reference_intent_contracts.py",
+      "sha256": "c1d63934600c2216db1da72a75eb05e8a9be4c5de1bded3abe1b7a7ff960b338"
+    },
+    {
+      "path": "tests/integration/test_facilities_reference_intents.py",
+      "sha256": "407ef66c3dcf4b53a66f11e43d85463f0239bac7c103131a93c3593b390b6fa1"
+    },
+    {
+      "path": "README.md",
+      "sha256": "a3a0ffb056f758628f9d751904cf11051fc10913445d25d9e0740aae8cad98ce"
+    },
+    {
+      "path": "docs/facilities/README.md",
+      "sha256": "3403411b1566095fe0f47aacefda1f8063bbef0c1538016f5905517e296ca9b6"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-STATE.json",
+      "sha256": "f7d4664b42548a577abb2302a44a4ffd7b4177d6a270a23e821ff4eedc56f165"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-MATRIX.json",
+      "sha256": "b4811f00e9fb9cfd5f41af03f74592a2d6bdeb831ed7e2b8f38be041c824427d"
+    },
+    {
+      "path": "docs/verification/facilities-reference-intent-local-2026-12-16.md",
+      "sha256": "0f38ad1ed1a276e1ca72a289071dd336dcc42e4cc9c4c423b4036cbefc84d5f4"
+    },
+    {
+      "path": "docs/verification/facilities-reference-intent-local-2026-12-16.json",
+      "sha256": "d252b75f665c761c76209efe26f1dc1942f99743dc138d65b0586778fc10596c"
+    }
+  ]
+}

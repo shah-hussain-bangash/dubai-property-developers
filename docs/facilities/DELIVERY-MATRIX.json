@@ -1976,6 +1976,20 @@
         "Technician lifecycle and persistent activation",
         "Approved external maintenance sandbox and domain acceptance"
       ]
+    },
+    {
+      "id": "F20",
+      "name": "Atomic held reference intent for exact approved work order",
+      "status": "Locally verified current-scope reservation, existing encrypted outbox/job storage, unique stable reference and atomic audit; no dispatch or queue publication",
+      "evidence": [
+        "docs/verification/facilities-reference-intent-local-2026-12-16.md"
+      ],
+      "remaining": [
+        "Approval consumption and current authority at transmission",
+        "Delivery attempts/receipts, uncertainty investigation and webhooks",
+        "Technician authorization, reassignment and repair lifecycle",
+        "Provider/domain acceptance and persistent activation"
+      ]
     }
   ]
 }
