@@ -1,5 +1,6 @@
 """Bounded water-leak intake, independent of AI and dispatch."""
 
+from typing import Literal
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, field_validator
@@ -34,6 +35,19 @@ class DetailsRequest(BaseModel):
     question: str = Field(min_length=1, max_length=1000)
 
     @field_validator("question")
+    @classmethod
+    def readable_text(cls, value: str) -> str:
+        return WaterLeakReport.readable_text(value)
+
+
+class ManualAssessment(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True, str_strip_whitespace=True)
+
+    findings: str = Field(min_length=1, max_length=3000)
+    proposed_action: str = Field(min_length=1, max_length=1000)
+    urgency: Literal["routine", "urgent"]
+
+    @field_validator("findings", "proposed_action")
     @classmethod
     def readable_text(cls, value: str) -> str:
         return WaterLeakReport.readable_text(value)

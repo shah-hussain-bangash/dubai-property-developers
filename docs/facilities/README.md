@@ -1,5 +1,7 @@
 # Facilities Operations delivery
 
+16 December 2026: [F15 connected manual assessment](../verification/facilities-assessment-local-2026-12-16.md) records an authorized review of a saved incident version and verifies uncertainty recovery. Approval, work orders and remaining workflows are pending.
+
 16 December 2026: [F14 connected report history](../verification/facilities-history-local-2026-12-16.md) exposes saved descriptions, questions and saving-account references without changing the report. Local browser/API verification passed; remaining lifecycle work is pending.
 
 16 December 2026: [dashboard semver audit correction](../verification/semver-audit-local-2026-12-16.md) passed clean installation, zero-vulnerability audit and the full frontend checks locally. Facilities runtime/workspace/lifecycle delivery remains pending.

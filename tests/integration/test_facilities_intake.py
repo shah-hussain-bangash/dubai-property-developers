@@ -16,6 +16,9 @@ from sqlalchemy.exc import IntegrityError
 from core.exceptions.errors import AuthenticationError, AuthorizationError, ConflictError
 from core.security.organization_membership import SessionMembershipActor
 from database.models.facilities import (
+    FacilitiesAssessment,
+)
+from database.models.facilities import (
     FacilitiesGrant as Grant,
 )
 from database.models.facilities import (
@@ -124,7 +127,7 @@ async def facilities_case(session_case):
         )
     finally:
         async with c.factory() as session, session.begin():
-            for model in (Revision, Incident, Grant):
+            for model in (FacilitiesAssessment, Revision, Incident, Grant):
                 await session.execute(sa.delete(model).where(model.organization_id.in_(c.orgs)))
             for location in (asset, unit, second_unit, building):
                 await session.execute(sa.delete(Location).where(Location.id == location))
@@ -370,7 +373,7 @@ async def test_populated_facilities_migration_refuses_destructive_rollback(facil
     async with c.c.factory() as session:
         assert (
             await session.scalar(sa.text("SELECT version_num FROM alembic_version"))
-            == "0018_facilities_grant_versions"
+            == "0019_facilities_assessments"
         )
         assert (
             await session.scalar(

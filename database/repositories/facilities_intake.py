@@ -21,6 +21,7 @@ from core.exceptions.errors import AuthorizationError, ConflictError, NotFoundEr
 from core.security.account_contracts import SessionFactory
 from core.security.organization_membership import SessionMembershipActor, valid_id, valid_version
 from database.models.facilities import (
+    FacilitiesAssessment,
     FacilitiesGrant,
     FacilitiesIncident,
     FacilitiesIncidentRevision,
@@ -28,7 +29,7 @@ from database.models.facilities import (
 )
 from database.models.governance import AuditLog
 from database.models.identity import Organization
-from schemas.facilities.models import DetailsRequest, WaterLeakReport
+from schemas.facilities.models import DetailsRequest, ManualAssessment, WaterLeakReport
 
 SessionAuthority = Callable[[AsyncSession, SessionMembershipActor], Awaitable[None]]
 
@@ -63,6 +64,27 @@ class IncidentHistory:
     current_version: int
     items: list[IncidentRevision]
     next_before: int | None
+
+
+@dataclass(frozen=True, slots=True)
+class AssessmentSnapshot:
+    incident_id: UUID
+    organization_id: UUID
+    location_id: UUID
+    version: int
+    actor_id: UUID
+    findings: str = field(repr=False)
+    proposed_action: str = field(repr=False)
+    urgency: str
+    created_at: datetime
+
+
+@dataclass(frozen=True, slots=True)
+class AssessmentView:
+    incident_id: UUID
+    organization_id: UUID
+    current_version: int
+    assessment: AssessmentSnapshot | None
 
 
 class FacilitiesIntake:
@@ -362,6 +384,92 @@ class FacilitiesIntake:
                 items,
                 items[-1].version if len(revisions) > limit else None,
             )
+
+    @staticmethod
+    def _assessment(row: FacilitiesAssessment, location_id: UUID) -> AssessmentSnapshot:
+        return AssessmentSnapshot(
+            row.incident_id,
+            row.organization_id,
+            location_id,
+            row.version,
+            row.actor_id,
+            row.findings,
+            row.proposed_action,
+            row.urgency,
+            row.created_at,
+        )
+
+    async def assessment(self, actor: SessionMembershipActor, incident_id: UUID) -> AssessmentView:
+        async with self._transaction(actor) as session:
+            row = await self._incident(session, actor, incident_id)
+            await self._scope(
+                session,
+                actor,
+                row.location_id,
+                "report" if row.reporter_id == actor.user_id else "review",
+            )
+            saved = await session.get(
+                FacilitiesAssessment, (row.organization_id, row.id, row.version)
+            )
+            return AssessmentView(
+                row.id,
+                row.organization_id,
+                row.version,
+                self._assessment(saved, row.location_id) if saved is not None else None,
+            )
+
+    async def assess(
+        self,
+        actor: SessionMembershipActor,
+        incident_id: UUID,
+        version: int,
+        assessment: ManualAssessment,
+    ) -> AssessmentSnapshot:
+        valid_version(version)
+        if not isinstance(assessment, ManualAssessment):
+            raise ValueError("Validated manual assessment required")
+        assessment = ManualAssessment.model_validate(assessment.model_dump())
+        async with self._transaction(actor) as session:
+            row = await self._incident(session, actor, incident_id)
+            await self._scope(session, actor, row.location_id, "review")
+            if row.version != version or row.status != "reported":
+                raise ConflictError("Reload the reported version before assessment")
+            saved = await session.get(FacilitiesAssessment, (row.organization_id, row.id, version))
+            if saved is not None:
+                if saved.actor_id != actor.user_id or (
+                    saved.findings,
+                    saved.proposed_action,
+                    saved.urgency,
+                ) != (assessment.findings, assessment.proposed_action, assessment.urgency):
+                    raise ConflictError("This version already has an immutable manual assessment")
+                return self._assessment(saved, row.location_id)
+            saved = FacilitiesAssessment(
+                organization_id=row.organization_id,
+                incident_id=row.id,
+                version=version,
+                actor_id=actor.user_id,
+                **assessment.model_dump(),
+            )
+            session.add(saved)
+            session.add(
+                AuditLog(
+                    organization_id=row.organization_id,
+                    actor=str(actor.user_id),
+                    action="facilities.assessed",
+                    resource_type="facilities_incident",
+                    resource_id=str(row.id),
+                    outcome="recorded",
+                    details={
+                        "version": version,
+                        "location_id": str(row.location_id),
+                        "urgency": assessment.urgency,
+                        "approval": "not_granted",
+                        "dispatch": "not_connected",
+                    },
+                )
+            )
+            await session.flush()
+            return self._assessment(saved, row.location_id)
 
     async def _revise(
         self,

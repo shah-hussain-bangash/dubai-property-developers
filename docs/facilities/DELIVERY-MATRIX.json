@@ -1907,6 +1907,19 @@
         "Approval and work-order lifecycle",
         "External acceptance"
       ]
+    },
+    {
+      "id": "F15",
+      "name": "Connected immutable manual assessment",
+      "status": "Locally verified exact-version manual review, current explicit grant, atomic audit, retry and lost-response reconciliation",
+      "evidence": [
+        "docs/verification/facilities-assessment-local-2026-12-16.md"
+      ],
+      "remaining": [
+        "Assessment amendment/history UI",
+        "Approval and work-order lifecycle",
+        "Persistent activation and external acceptance"
+      ]
     }
   ]
 }

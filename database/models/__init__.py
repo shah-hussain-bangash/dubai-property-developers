@@ -9,6 +9,7 @@ from database.models.background_job import BackgroundJob
 from database.models.conversation import Conversation, Message
 from database.models.crm import Contact, Lead, Opportunity, Task
 from database.models.facilities import (
+    FacilitiesAssessment,
     FacilitiesGrant,
     FacilitiesIncident,
     FacilitiesIncidentRevision,
@@ -46,6 +47,7 @@ __all__ = [
     "Contact",
     "Conversation",
     "ExternalSyncRecord",
+    "FacilitiesAssessment",
     "FacilitiesGrant",
     "FacilitiesIncident",
     "FacilitiesIncidentRevision",

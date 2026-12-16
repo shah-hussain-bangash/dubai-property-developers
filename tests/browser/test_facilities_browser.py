@@ -193,6 +193,59 @@ def journey(p, origin, binary, tmp_path, output, loop, scenario, calls):
         report["checks"].append(
             "Reviewer and reporter read saved history; versions 3,2,1 preserve both actor references and literal text without a write"
         )
+        assert browser.evaluate("document.getElementById('assessment-form').hidden")
+        cookie(browser, origin, p.f.actor.organization_id, p.f.issued.token)
+        open_workspace(browser, origin)
+        browser.wait("document.getElementById('queue').children.length===1")
+        browser.evaluate("document.querySelector('#queue button').click()")
+        browser.wait("!document.getElementById('assessment-form').hidden")
+        field(browser, "findings", "Fictional manual findings · <img src=x> · مراجعة")
+        field(browser, "proposed-action", "Inspect the fictional pipe; approval still required")
+        if scenario == "saved-journey":
+            browser.evaluate(
+                "window.assessmentFetch=window.fetch;window.fetch=async(url,options)=>{const response=await window.assessmentFetch(url,options);if(String(url).endsWith('/assessment')&&options?.method==='POST')throw Error('Synthetic lost assessment response');return response;}"
+            )
+        browser.evaluate(
+            "document.getElementById('assessed-urgency').value='urgent';document.getElementById('assessment-form').requestSubmit()"
+        )
+        if scenario == "saved-journey":
+            browser.wait(
+                "document.getElementById('assessment-status').textContent.includes('save is unconfirmed')"
+            )
+            assert browser.evaluate(
+                "document.getElementById('findings').value.includes('Fictional manual findings') && document.getElementById('assessment-fields').disabled && document.getElementById('saved-assessment').hidden"
+            )
+            browser.evaluate(
+                "window.fetch=window.assessmentFetch;window.confirm=()=>true;document.getElementById('record-status').textContent='Waiting for this fixture reload';document.getElementById('reload-record').click()"
+            )
+            browser.wait(
+                "document.getElementById('record-status').textContent.startsWith('Saved version loaded')"
+            )
+            browser.evaluate("document.getElementById('load-assessment').click()")
+            report["checks"].append(
+                "Lost assessment response retained and disabled the draft; explicit reload/read found the single saved assessment without another submission"
+            )
+        browser.wait("!document.getElementById('saved-assessment').hidden")
+        assert browser.evaluate(
+            "document.getElementById('record-version').textContent==='3' && document.getElementById('assessment-fields').disabled && document.querySelector('#saved-assessment img')===null && document.getElementById('assessment-urgency').textContent.includes('no alert sent')"
+        )
+        browser.evaluate("document.getElementById('assessment-title').scrollIntoView()")
+        browser.screenshot(output / "connected-assessment-desktop.png")
+        cookie(browser, origin, p.f.actor.organization_id, p.token.token)
+        open_workspace(browser, origin)
+        browser.wait("document.getElementById('queue').children.length===1")
+        browser.evaluate("document.querySelector('#queue button').click()")
+        browser.wait("document.getElementById('record-version').textContent==='3'")
+        browser.evaluate("document.getElementById('load-assessment').click()")
+        browser.wait("!document.getElementById('saved-assessment').hidden")
+        assert browser.evaluate(
+            "document.getElementById('assessment-form').hidden && document.getElementById('assessment-action').textContent==='Inspect the fictional pipe; approval still required'"
+        )
+        browser.evaluate("document.getElementById('load-history').click()")
+        browser.wait("document.getElementById('history').children.length===3")
+        report["checks"].append(
+            "Only the explicitly authorized reviewer saved an immutable version-3 manual assessment; the original reporter read it after reload; report version and approval state were unchanged"
+        )
         browser.screenshot(output / "connected-intake-desktop.png")
         browser.call(
             "Emulation.setDeviceMetricsOverride",
@@ -213,6 +266,8 @@ def journey(p, origin, binary, tmp_path, output, loop, scenario, calls):
         browser.screenshot(output / "connected-intake-arabic.png")
         browser.evaluate("document.getElementById('history-title').scrollIntoView()")
         browser.screenshot(output / "connected-history-arabic.png")
+        browser.evaluate("document.getElementById('assessment-title').scrollIntoView()")
+        browser.screenshot(output / "connected-assessment-arabic.png")
         browser.evaluate("window.scrollTo(0,0)")
         browser.evaluate("document.getElementById('language').click()")
         browser.call(
@@ -261,6 +316,7 @@ def journey(p, origin, binary, tmp_path, output, loop, scenario, calls):
             assert (
                 saved.version == 4 and saved.description == "Fictional independent saved correction"
             )
+            assert execute(p.f.store().assessment(p.reporter, id_)).assessment is None
             browser.screenshot(output / "connected-intake-stale.png")
             report["checks"].append(
                 "Stale version 3 submission could not overwrite version 4; local draft retained and further writes disabled"
@@ -277,7 +333,7 @@ def journey(p, origin, binary, tmp_path, output, loop, scenario, calls):
                 "document.getElementById('status').textContent.startsWith('Access is unavailable')"
             )
             assert browser.evaluate(
-                "document.getElementById('saved-description').textContent==='' && document.getElementById('receipt').hidden && document.getElementById('history').children.length===0"
+                "document.getElementById('saved-description').textContent==='' && document.getElementById('receipt').hidden && document.getElementById('history').children.length===0 && document.getElementById('saved-assessment').hidden && document.getElementById('assessment-findings').textContent===''"
             )
             browser.screenshot(output / "connected-intake-denied.png")
             report["checks"].append(

@@ -129,3 +129,43 @@ class FacilitiesIncidentRevision(TenantMixin, Base):
     created_at: Mapped[datetime] = mapped_column(
         sa.DateTime(timezone=True), nullable=False, server_default=sa.func.now()
     )
+
+
+class FacilitiesAssessment(TenantMixin, Base):
+    """One immutable manual assessment of an exact saved incident version."""
+
+    __tablename__ = "facilities_assessments"
+    __table_args__ = (
+        sa.PrimaryKeyConstraint("organization_id", "incident_id", "version"),
+        sa.ForeignKeyConstraint(
+            ["organization_id", "incident_id", "version"],
+            [
+                "facilities_incident_revisions.organization_id",
+                "facilities_incident_revisions.incident_id",
+                "facilities_incident_revisions.version",
+            ],
+            ondelete="RESTRICT",
+            name="fk_facilities_assessment_revision",
+        ),
+        sa.ForeignKeyConstraint(
+            ["organization_id", "actor_id"],
+            ["users.organization_id", "users.id"],
+            ondelete="RESTRICT",
+            name="fk_facilities_assessment_actor",
+        ),
+        sa.CheckConstraint("version > 0", name="version"),
+        sa.CheckConstraint("char_length(findings) BETWEEN 1 AND 3000", name="findings"),
+        sa.CheckConstraint(
+            "char_length(proposed_action) BETWEEN 1 AND 1000", name="proposed_action"
+        ),
+        sa.CheckConstraint("urgency IN ('routine','urgent')", name="urgency"),
+    )
+    incident_id: Mapped[UUID] = mapped_column(sa.Uuid(), nullable=False)
+    version: Mapped[int] = mapped_column(sa.Integer(), nullable=False)
+    actor_id: Mapped[UUID] = mapped_column(sa.Uuid(), nullable=False)
+    findings: Mapped[str] = mapped_column(sa.Text(), nullable=False)
+    proposed_action: Mapped[str] = mapped_column(sa.Text(), nullable=False)
+    urgency: Mapped[str] = mapped_column(sa.String(16), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        sa.DateTime(timezone=True), nullable=False, server_default=sa.func.now()
+    )
