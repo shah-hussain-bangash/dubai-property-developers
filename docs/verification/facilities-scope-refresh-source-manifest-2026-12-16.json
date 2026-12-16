@@ -1,0 +1,41 @@
+{
+  "base_revision": "25223310763d0fdefa6185e25c341b8e7f212b86",
+  "files": [
+    {
+      "path": "apps/api/app/facilities_grant_form.py",
+      "sha256": "7f5e797357df015fca3d697e603aef1a3173d8d60f37ea37bb415d461479fcf4"
+    },
+    {
+      "path": "tests/browser/test_facilities_access_browser.py",
+      "sha256": "5cfc41340111714f91de9deb27a13dabc88a1367cb92c6cf23829aed8b027bc2"
+    },
+    {
+      "path": "README.md",
+      "sha256": "440bf6be60341ebf18c7b376cd12eed16284a36da5818478df4ee96852dd19b9"
+    },
+    {
+      "path": "docs/facilities/README.md",
+      "sha256": "fda97faffb04db135ef11e934b2e6d1fd6cec7dc4ac101bd276a4a8c30a37d6b"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-STATE.json",
+      "sha256": "c54d0228f433567ec24a620ad4bfba4df4d14356cf4c6599d6684e21e622d327"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-MATRIX.json",
+      "sha256": "b527b506e317b0f833675397eff400c4b652b3c6a1f91dc2d85428a183ee5afb"
+    },
+    {
+      "path": "docs/verification/facilities-scope-refresh-local-2026-12-16.md",
+      "sha256": "a924a008cb398aab6205466675bd1ad31387b1cafa1467fed3fe50ce82269913"
+    },
+    {
+      "path": "docs/verification/facilities-scope-refresh-local-2026-12-16.json",
+      "sha256": "0c577b246eb878bffd2c29980f19e24e72f070e4df3c6ba23d5903488f087bce"
+    },
+    {
+      "path": "docs/verification/assets/facilities-scope-refresh-2026-12-16/membership-changed.png",
+      "sha256": "fe794ca445a74841ac3bfd1b2dcf426f90ce504a89d272d615b05e38fd565e1b"
+    }
+  ]
+}

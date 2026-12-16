@@ -1,5 +1,7 @@
 # Facilities Operations delivery
 
+16 December 2026: [F12 stale-member scope guard](../verification/facilities-scope-refresh-local-2026-12-16.md) requires a current member snapshot and available explanation before enabling permission changes. Runtime activation and remaining Facilities delivery are pending.
+
 14 December 2026: [F11 inherited location grants](../verification/facilities-access-local-2026-12-14.md) locally verifies shared canonical scope, parent-source inspection, retained reporting after direct revocation, denial after final parent revocation and failed-read recovery. All twenty browser regressions passed. Current sessions, record rules, activation and remaining Facilities workflows are still required.
 
 14 December 2026: [F10 direct member permissions](../verification/facilities-permissions-local-2026-12-14.md) locally verifies owner inspection, explicit report/review grant controls, effective reporter grant/revoke behavior and GET-only reconciliation after a lost response. All eighteen browser regressions passed. Direct revocation does not remove inherited parent grants; activation and remaining workflows are pending.

@@ -1868,6 +1868,19 @@
         "Remaining authorized workspaces and work-order lifecycle",
         "External and domain acceptance"
       ]
+    },
+    {
+      "id": "F12",
+      "name": "Stale-member scope UI guard",
+      "status": "Locally verified stale membership and unavailable explanation disable changes; explicit refreshed inspection restores review",
+      "evidence": [
+        "docs/verification/facilities-scope-refresh-local-2026-12-16.md"
+      ],
+      "remaining": [
+        "Persistent activation",
+        "Remaining workspaces and work-order lifecycle",
+        "External acceptance"
+      ]
     }
   ]
 }

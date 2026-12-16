@@ -18,6 +18,7 @@ from apps.api.app.facilities_http import create_mock_facilities_routes
 from database.models.facilities import FacilitiesGrant as Grant
 from database.models.facilities import FacilitiesIncident as Incident
 from database.models.governance import AuditLog
+from database.models.organization_membership import OrganizationMembership as Member
 from tests.browser.browser_runtime import isolated_chromium, loopback_tls
 from tests.browser.test_facilities_browser import cookie, field, open_workspace
 from tests.browser.test_facilities_grant_browser import open_permission
@@ -98,10 +99,33 @@ def journey(p, origin, binary, tmp_path, output, scenario, state):
                 "document.getElementById('access-state').dataset.allowed==='unknown' && !document.getElementById('recheck').disabled"
             )
             assert browser.evaluate("document.querySelectorAll('#access-sources li').length") == 0
+            assert browser.evaluate(
+                "document.getElementById('reviewed').disabled && document.getElementById('allow').disabled && document.getElementById('revoke').disabled"
+            )
             browser.screenshot(output / "explanation-unavailable.png")
             browser.evaluate("document.getElementById('recheck').click()")
             browser.wait("document.getElementById('access-state').dataset.allowed==='true'")
             assert browser.evaluate("document.querySelectorAll('#access-sources li').length") == 1
+            state["advance_member"] = True
+            browser.evaluate("document.getElementById('recheck').click()")
+            browser.wait(
+                "document.getElementById('access-state').textContent.startsWith('This member changed') && !document.getElementById('recheck').disabled"
+            )
+            assert browser.evaluate(
+                "document.getElementById('reviewed').disabled && document.getElementById('allow').disabled && document.getElementById('revoke').disabled"
+            )
+            browser.evaluate(
+                "document.getElementById('access-title').scrollIntoView({block:'center'})"
+            )
+            browser.screenshot(output / "membership-changed.png")
+            browser.evaluate("document.getElementById('another').click()")
+            browser.wait("!document.getElementById('fields').disabled")
+            browser.evaluate("document.getElementById('form').requestSubmit()")
+            browser.wait("!document.getElementById('reviewed').disabled")
+            assert (
+                browser.evaluate("document.getElementById('access-state').dataset.allowed")
+                == "true"
+            )
             incident_id = None
         browser.evaluate("document.getElementById('language').click()")
         browser.call(
@@ -164,6 +188,17 @@ async def test_facilities_inherited_access_browser(provision_case, tmp_path, sce
 
     @app.middleware("http")
     async def fail_one_explanation(request, call_next):
+        if state.get("advance_member") and "/facilities/setup/access/" in request.url.path:
+            state["advance_member"] = False
+            async with p.f.c.factory() as session, session.begin():
+                await session.execute(
+                    sa.update(Member)
+                    .where(
+                        Member.organization_id == p.f.actor.organization_id,
+                        Member.user_id == p.user,
+                    )
+                    .values(version=2)
+                )
         if state["fail_read"] and "/facilities/setup/access/" in request.url.path:
             state["fail_read"] = False
             return JSONResponse({"detail": "Synthetic failed explanation read"}, status_code=503)

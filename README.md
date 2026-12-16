@@ -1,5 +1,7 @@
 # Dubai Property Developers
 
+Facilities scope refresh · 16 December 2026: [stale-member UI guard](docs/verification/facilities-scope-refresh-local-2026-12-16.md) now disables permission changes until member choices are refreshed after a version change. All 20 browser journeys passed locally.
+
 Facilities access update · 14 December 2026: [inherited location-grant explanations](docs/verification/facilities-access-local-2026-12-14.md) now show why a parent grant can retain permission after direct revocation. Reporting and the explanation share the same bounded location rule. All twenty browser journeys passed locally; valid sessions, record rules and runtime activation remain separate requirements.
 
 Facilities permissions update · 14 December 2026: [owner permission management](docs/verification/facilities-permissions-local-2026-12-14.md) now inspects and explicitly changes direct report/review grants. Local checks confirm reporter access and revocation, unchanged commercial roles, and read-only reconciliation after an uncertain save. Parent grants may still provide access; runtime activation remains pending.

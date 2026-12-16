@@ -21,7 +21,7 @@
     "Complete and inspect UI before broad backend integration",
     "Synthetic identity/provider setup; external and domain acceptance remain pending"
   ],
-  "current_milestone": "F11 matching direct/parent location-grant explanations locally verified against shared operational scope; current sessions/record rules, persistent activation, remaining workspaces and work-order lifecycle still required",
+  "current_milestone": "F12 stale-member permission UI guard locally verified; persistent activation, remaining authorized workspaces and work-order lifecycle pending",
   "foundation_evidence": "docs/verification/facilities-intake-local-2026-12-14.md",
   "http_bridge_evidence": "docs/verification/facilities-http-local-2026-12-14.md",
   "provisioning_evidence": "docs/verification/facilities-provisioning-local-2026-12-14.md",
@@ -39,5 +39,6 @@
   "owner_permissions_evidence": "docs/verification/facilities-permissions-local-2026-12-14.md",
   "owner_permissions_connected": true,
   "location_grant_explanation_evidence": "docs/verification/facilities-access-local-2026-12-14.md",
-  "location_grant_explanation_connected": true
+  "location_grant_explanation_connected": true,
+  "scope_refresh_evidence": "docs/verification/facilities-scope-refresh-local-2026-12-16.md"
 }
