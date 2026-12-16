@@ -1,0 +1,49 @@
+{
+  "base_revision": "1b47d60e0a220224c4faef7425e6567b4904f044",
+  "files": [
+    {
+      "path": "apps/api/app/facilities_workspace.py",
+      "sha256": "217119cb0c76b9b03dab4e4fdd833eba86f6dafba36fe6ccb1040786b86a4716"
+    },
+    {
+      "path": "apps/api/app/facilities_assets/workspace.js",
+      "sha256": "802632f32c852eb70f8e0230f0220a8bb2b1af4c8b6a7e774b2ad1faac4b5b21"
+    },
+    {
+      "path": "apps/api/app/facilities_assets/workspace.css",
+      "sha256": "628794c4727a9983110679227529c6b816f9b953888214c1d9e0efb7f26f52be"
+    },
+    {
+      "path": "tests/browser/test_facilities_signin_browser.py",
+      "sha256": "ae5b2ffc656868add7a160f0762e286c1279faf059349f3056e248e0fa51d185"
+    },
+    {
+      "path": "README.md",
+      "sha256": "92d3ca165d888d674958fe213882800ce1768992da436ded7475edb4cb70f228"
+    },
+    {
+      "path": "docs/facilities/README.md",
+      "sha256": "69068b0a27190e3908e19ebd2b6940520408a9294e0c82e8d0f5f4e8fc3c5c69"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-STATE.json",
+      "sha256": "55eb3e22222cf0b0b43d84336950c74f54774a0d6c033d8c8071b00a12b9e13f"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-MATRIX.json",
+      "sha256": "4974cf8bcae877bd9187c59ced0397504a30109cefc55d11c379ff2f0278a3e7"
+    },
+    {
+      "path": "docs/verification/facilities-signout-local-2026-12-16.md",
+      "sha256": "28b7d7ac78d8d037a353d77932108c53030e8424a5096a2049c6274399cb584c"
+    },
+    {
+      "path": "docs/verification/facilities-signout-local-2026-12-16.json",
+      "sha256": "bbc054ae889bf189f852d6973fabeceff77585590ae593251ccbc6d28f524c8e"
+    },
+    {
+      "path": "docs/verification/assets/facilities-signout-2026-12-16/facilities-signed-out.png",
+      "sha256": "1abb9489dd1335dad0007403ece0840d0bd0c1b544e9d82fea99b2510a1527c7"
+    }
+  ]
+}

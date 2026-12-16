@@ -1,5 +1,7 @@
 # Facilities Operations delivery
 
+16 December 2026: [F13 Facilities member sign-out](../verification/facilities-signout-local-2026-12-16.md) connects the existing CSRF/revocation API and verifies protected-read denial with saved report retention. Runtime activation and remaining workflows are pending.
+
 16 December 2026: [F12 stale-member scope guard](../verification/facilities-scope-refresh-local-2026-12-16.md) requires a current member snapshot and available explanation before enabling permission changes. Runtime activation and remaining Facilities delivery are pending.
 
 14 December 2026: [F11 inherited location grants](../verification/facilities-access-local-2026-12-14.md) locally verifies shared canonical scope, parent-source inspection, retained reporting after direct revocation, denial after final parent revocation and failed-read recovery. All twenty browser regressions passed. Current sessions, record rules, activation and remaining Facilities workflows are still required.

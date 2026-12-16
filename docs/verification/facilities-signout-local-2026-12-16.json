@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-16",
+  "base_revision": "1b47d60e0a220224c4faef7425e6567b4904f044",
+  "passed": 26,
+  "failed": 0,
+  "skipped": 0,
+  "warnings": 2,
+  "seconds": 55.41,
+  "browser_cases": 20,
+  "workspace_integration_cases": 6,
+  "ruff": "two Python files check/format passed",
+  "mypy": "one API module passed",
+  "javascript_syntax": "passed",
+  "credential_scan": "passed without new exceptions",
+  "full_backend_frontend_rerun": false,
+  "base_ci_blocker": "Frontend npm audit: semver GHSA-rfgr-cjwv-66j6; workflow run 49722991151, job 153170759349; dependency correction pending",
+  "runtime_activated": false,
+  "external_provider_acceptance": false,
+  "fresh_signin_report": {
+    "passed": true,
+    "outcome": "approved",
+    "report_id": "e33ca8a0-19b6-4d5d-bba4-da960fee4414",
+    "sql_verified": true,
+    "member_cookie_injected": false,
+    "external_provider_acceptance": false
+  },
+  "cases": [
+    {
+      "name": "test_facilities_inherited_access_browser[inherited-retained]",
+      "class": "tests.browser.test_facilities_access_browser"
+    },
+    {
+      "name": "test_facilities_inherited_access_browser[read-failure]",
+      "class": "tests.browser.test_facilities_access_browser"
+    },
+    {
+      "name": "test_facilities_browser_saved_intake_and_stale_draft[saved-journey]",
+      "class": "tests.browser.test_facilities_browser"
+    },
+    {
+      "name": "test_facilities_browser_saved_intake_and_stale_draft[stale-draft]",
+      "class": "tests.browser.test_facilities_browser"
+    },
+    {
+      "name": "test_facilities_owner_permissions_browser[grant-revoke]",
+      "class": "tests.browser.test_facilities_grant_browser"
+    },
+    {
+      "name": "test_facilities_owner_permissions_browser[lost-ack]",
+      "class": "tests.browser.test_facilities_grant_browser"
+    },
+    {
+      "name": "test_facilities_owner_creates_location_browser[saved-hierarchy]",
+      "class": "tests.browser.test_facilities_location_browser"
+    },
+    {
+      "name": "test_facilities_owner_creates_location_browser[lost-ack]",
+      "class": "tests.browser.test_facilities_location_browser"
+    },
+    {
+      "name": "test_facilities_owner_registry_browser[pagination-revocation]",
+      "class": "tests.browser.test_facilities_registry_browser"
+    },
+    {
+      "name": "test_facilities_owner_registry_browser[empty-recovery]",
+      "class": "tests.browser.test_facilities_registry_browser"
+    },
+    {
+      "name": "test_facilities_fresh_browser_signin[approved]",
+      "class": "tests.browser.test_facilities_signin_browser"
+    },
+    {
+      "name": "test_facilities_fresh_browser_signin[unknown_identity]",
+      "class": "tests.browser.test_facilities_signin_browser"
+    },
+    {
+      "name": "test_facilities_fresh_browser_signin[no_grant]",
+      "class": "tests.browser.test_facilities_signin_browser"
+    },
+    {
+      "name": "test_durable_operator_inspects_lost_acknowledgement_without_retry[revoked]",
+      "class": "tests.browser.test_operator_outcome_browser"
+    },
+    {
+      "name": "test_durable_operator_inspects_lost_acknowledgement_without_retry[expired]",
+      "class": "tests.browser.test_operator_outcome_browser"
+    },
+    {
+      "name": "test_durable_browser_enforces_revocation_suspension_and_interruption[revoked-invitation]",
+      "class": "tests.browser.test_recipient_durable_access"
+    },
+    {
+      "name": "test_durable_browser_enforces_revocation_suspension_and_interruption[suspended-member]",
+      "class": "tests.browser.test_recipient_durable_access"
+    },
+    {
+      "name": "test_durable_browser_enforces_revocation_suspension_and_interruption[interrupted-acceptance]",
+      "class": "tests.browser.test_recipient_durable_access"
+    },
+    {
+      "name": "test_browser_acceptance_requires_fresh_durable_owned_member_session[agent-organization]",
+      "class": "tests.browser.test_recipient_durable_browser"
+    },
+    {
+      "name": "test_browser_acceptance_requires_fresh_durable_owned_member_session[auditor-organization]",
+      "class": "tests.browser.test_recipient_durable_browser"
+    },
+    {
+      "name": "test_direct_document_navigation_is_allowed_only_for_the_opted_in_workspace",
+      "class": "tests.integration.test_facilities_workspace"
+    },
+    {
+      "name": "test_workspace_has_private_csp_and_no_embedded_identity_credentials",
+      "class": "tests.integration.test_facilities_workspace"
+    },
+    {
+      "name": "test_workspace_rejects_unsupported_request_or_lost_authority[query-400]",
+      "class": "tests.integration.test_facilities_workspace"
+    },
+    {
+      "name": "test_workspace_rejects_unsupported_request_or_lost_authority[body-400]",
+      "class": "tests.integration.test_facilities_workspace"
+    },
+    {
+      "name": "test_workspace_rejects_unsupported_request_or_lost_authority[missing_session-401]",
+      "class": "tests.integration.test_facilities_workspace"
+    },
+    {
+      "name": "test_workspace_rejects_unsupported_request_or_lost_authority[revoked_session-401]",
+      "class": "tests.integration.test_facilities_workspace"
+    }
+  ]
+}

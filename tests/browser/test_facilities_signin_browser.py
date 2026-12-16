@@ -248,6 +248,20 @@ def journey(origin, provider_origin, binary, tmp_path, output, outcome, location
             == 200
         )
         browser.screenshot(output / "fresh-member-saved-report.png")
+        # Accept any synthetic unsaved-draft confirmation in this sign-out journey.
+        browser.evaluate("window.confirm=()=>true;document.getElementById('signout').click()")
+        browser.wait(
+            "document.getElementById('start') && !document.getElementById('start').hidden && !document.getElementById('start').disabled"
+        )
+        assert browser.evaluate("location.pathname") == ENTRY
+        assert browser.evaluate("document.getElementById('queue')===null")
+        assert (
+            browser.evaluate("(async()=> (await fetch('" + PREFIX + "/session/me')).status)()")
+            == 401
+        )
+        assert browser.evaluate("(async()=> (await fetch('" + WORKSPACE + "')).status)()") == 401
+        browser.evaluate("window.scrollTo(0,0)")
+        browser.screenshot(output / "facilities-signed-out.png")
         assert not browser.errors
         assert all(urlsplit(url).hostname in {"127.0.0.1", "localhost"} for url in browser.urls)
         return {"passed": True, "outcome": outcome, "report_id": report_id}
@@ -311,6 +325,16 @@ async def test_facilities_fresh_browser_signin(entry_case, tmp_path, outcome):
                 incident = reports[0]
                 assert str(incident.id) == report["report_id"]
                 assert incident.reporter_id == c.d.c.e.reviews[0].user_id and incident.version == 1
+                durable_session = (
+                    (
+                        await session.execute(
+                            sa.select(sessions).where(sessions.c.organization_id == org)
+                        )
+                    )
+                    .mappings()
+                    .one()
+                )
+                assert durable_session["revoked_at"] is not None
                 assert (
                     await session.scalar(
                         sa.select(sa.func.count())

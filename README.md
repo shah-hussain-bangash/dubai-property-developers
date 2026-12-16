@@ -1,5 +1,7 @@
 # Dubai Property Developers
 
+Facilities sign-out · 16 December 2026: [local member sign-out](docs/verification/facilities-signout-local-2026-12-16.md) now revokes the existing session, returns to member entry and preserves saved reports. All twenty browser journeys passed locally.
+
 Facilities scope refresh · 16 December 2026: [stale-member UI guard](docs/verification/facilities-scope-refresh-local-2026-12-16.md) now disables permission changes until member choices are refreshed after a version change. All 20 browser journeys passed locally.
 
 Facilities access update · 14 December 2026: [inherited location-grant explanations](docs/verification/facilities-access-local-2026-12-14.md) now show why a parent grant can retain permission after direct revocation. Reporting and the explanation share the same bounded location rule. All twenty browser journeys passed locally; valid sessions, record rules and runtime activation remain separate requirements.

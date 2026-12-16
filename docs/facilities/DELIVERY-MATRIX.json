@@ -1881,6 +1881,19 @@
         "Remaining workspaces and work-order lifecycle",
         "External acceptance"
       ]
+    },
+    {
+      "id": "F13",
+      "name": "Facilities member sign-out",
+      "status": "Locally verified existing scoped logout, member-entry transition, protected-read denial and report retention",
+      "evidence": [
+        "docs/verification/facilities-signout-local-2026-12-16.md"
+      ],
+      "remaining": [
+        "Persistent activation",
+        "Remaining workspaces and work-order lifecycle",
+        "External acceptance"
+      ]
     }
   ]
 }
