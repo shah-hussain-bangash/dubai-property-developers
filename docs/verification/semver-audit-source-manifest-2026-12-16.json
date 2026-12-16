@@ -1,0 +1,29 @@
+{
+  "base_revision": "32318a259f8a6a355a8f5e390045db088cb37eb8",
+  "files": [
+    {
+      "path": "apps/dashboard/package-lock.json",
+      "sha256": "7f509497282bfd65263f40e2e1d6399cec8a0821229144d3bc0250d91e1335f7"
+    },
+    {
+      "path": "README.md",
+      "sha256": "38ce6fd5ee9673059dad38cc16e8e7b948d5673915736268fc844db41b6ac4bc"
+    },
+    {
+      "path": "docs/facilities/README.md",
+      "sha256": "4a7e3fc47ed1a1a5c8a2754ec758f14140eb67ae6face603850f18300a149a08"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-STATE.json",
+      "sha256": "c611e3ef5b7369db7d991322fefd144608f15cd362b2bead683a4ad67a209025"
+    },
+    {
+      "path": "docs/verification/semver-audit-local-2026-12-16.md",
+      "sha256": "6f99334127ee88bc057490eb14f507f750c04c6dd1a8b5f3588824816130c025"
+    },
+    {
+      "path": "docs/verification/semver-audit-local-2026-12-16.json",
+      "sha256": "09d95a647003fe0f61403c979c5e32104f701eeef16fbcae6640bbe105840451"
+    }
+  ]
+}

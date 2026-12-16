@@ -1,5 +1,7 @@
 # Facilities Operations delivery
 
+16 December 2026: [dashboard semver audit correction](../verification/semver-audit-local-2026-12-16.md) passed clean installation, zero-vulnerability audit and the full frontend checks locally. Facilities runtime/workspace/lifecycle delivery remains pending.
+
 16 December 2026: [F13 Facilities member sign-out](../verification/facilities-signout-local-2026-12-16.md) connects the existing CSRF/revocation API and verifies protected-read denial with saved report retention. Runtime activation and remaining workflows are pending.
 
 16 December 2026: [F12 stale-member scope guard](../verification/facilities-scope-refresh-local-2026-12-16.md) requires a current member snapshot and available explanation before enabling permission changes. Runtime activation and remaining Facilities delivery are pending.

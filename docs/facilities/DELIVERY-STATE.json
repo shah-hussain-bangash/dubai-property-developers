@@ -42,5 +42,6 @@
   "location_grant_explanation_connected": true,
   "scope_refresh_evidence": "docs/verification/facilities-scope-refresh-local-2026-12-16.md",
   "member_signout_evidence": "docs/verification/facilities-signout-local-2026-12-16.md",
-  "known_ci_blocker": "Frontend npm audit: semver GHSA-rfgr-cjwv-66j6; correction pending"
+  "dependency_audit_evidence": "docs/verification/semver-audit-local-2026-12-16.md",
+  "dependency_audit_github_verification": "pending on new revision"
 }
