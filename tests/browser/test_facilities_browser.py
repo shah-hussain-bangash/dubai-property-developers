@@ -303,6 +303,44 @@ def journey(p, origin, binary, tmp_path, output, loop, scenario, calls):
             )
             browser.evaluate("document.getElementById('draft-title').scrollIntoView()")
             browser.screenshot(output / "connected-work-draft-desktop.png")
+            browser.evaluate("document.getElementById('load-assignment').click()")
+            browser.wait("!document.getElementById('assignment-form').hidden")
+            field(
+                browser,
+                "assignment-note",
+                "Fictional assignment review · <img src=x> · مراجعة التكليف",
+            )
+            browser.evaluate("document.getElementById('assignment-form').requestSubmit()")
+            browser.wait(
+                "document.getElementById('assignment-status').textContent.startsWith('Approval needs both explicit fictional checks')"
+            )
+            assert browser.evaluate(
+                "!document.getElementById('assignment-fields').disabled && document.getElementById('saved-assignment').hidden"
+            )
+            browser.evaluate(
+                "for(const id of ['assignment-availability','assignment-skills']){document.getElementById(id).checked=true;document.getElementById(id).dispatchEvent(new Event('input',{bubbles:true}));}window.assignmentFetch=window.fetch;window.fetch=async(url,options)=>{const response=await window.assignmentFetch(url,options);if(String(url).endsWith('/assignment-review')&&options?.method==='POST')throw Error('Synthetic lost assignment response');return response;};document.getElementById('assignment-form').requestSubmit()"
+            )
+            browser.wait(
+                "document.getElementById('assignment-status').textContent.startsWith('Assignment review save is unconfirmed')"
+            )
+            assert browser.evaluate(
+                "document.getElementById('assignment-fields').disabled && document.getElementById('assignment-note').value.includes('Fictional assignment review')"
+            )
+            browser.evaluate(
+                "window.fetch=window.assignmentFetch;window.confirm=()=>true;document.getElementById('record-status').textContent='Waiting for assignment fixture reload';document.getElementById('reload-record').click()"
+            )
+            browser.wait(
+                "document.getElementById('record-status').textContent.startsWith('Saved version loaded')"
+            )
+            browser.evaluate("document.getElementById('load-draft').click()")
+            browser.wait("!document.getElementById('saved-draft').hidden")
+            browser.evaluate("document.getElementById('load-assignment').click()")
+            browser.wait("!document.getElementById('saved-assignment').hidden")
+            assert browser.evaluate(
+                "document.getElementById('assignment-outcome').textContent==='Local assignment review approved' && document.getElementById('assignment-form').hidden && document.querySelector('#saved-assignment img')===null && document.getElementById('assignment-status').textContent.includes('Nothing was dispatched')"
+            )
+            browser.evaluate("document.getElementById('assignment-title').scrollIntoView()")
+            browser.screenshot(output / "connected-assignment-desktop.png")
         cookie(browser, origin, p.f.actor.organization_id, p.token.token)
         open_workspace(browser, origin)
         browser.wait("document.getElementById('queue').children.length===1")
@@ -323,6 +361,14 @@ def journey(p, origin, binary, tmp_path, output, loop, scenario, calls):
             )
             report["checks"].append(
                 "Current review prepared one durable work-order draft for an explicitly work-permitted candidate; lost acknowledgement reconciled by read; original reporter read it without candidate-directory access; assignment approval and dispatch remain pending"
+            )
+            browser.evaluate("document.getElementById('load-assignment').click()")
+            browser.wait("!document.getElementById('saved-assignment').hidden")
+            assert browser.evaluate(
+                "document.getElementById('assignment-form').hidden && document.getElementById('assignment-outcome').textContent==='Local assignment review approved'"
+            )
+            report["checks"].append(
+                "Local assignment approval required both explicit fictional checks; lost response reconciled by reload/read; original reporter read the exact assignment review; no dispatch or technician access was authorized"
             )
         assert browser.evaluate(
             "document.getElementById('decision-form').hidden && document.getElementById('decision-outcome').textContent.includes("
@@ -373,6 +419,8 @@ def journey(p, origin, binary, tmp_path, output, loop, scenario, calls):
         if outcome == "approved":
             browser.evaluate("document.getElementById('draft-title').scrollIntoView()")
             browser.screenshot(output / "connected-work-draft-arabic.png")
+            browser.evaluate("document.getElementById('assignment-title').scrollIntoView()")
+            browser.screenshot(output / "connected-assignment-arabic.png")
         browser.evaluate("window.scrollTo(0,0)")
         browser.evaluate("document.getElementById('language').click()")
         browser.call(
@@ -581,6 +629,8 @@ async def test_facilities_browser_saved_intake_and_stale_draft(
                 actions.count("facilities.reported") == 1
                 and actions.count("facilities.details_requested") == 1
                 and actions.count("facilities.decision_recorded") == 1
+                and actions.count("facilities.assignment_reviewed")
+                == (1 if scenario == "saved-journey" else 0)
             )
         report["checks"].append(
             "Independent SQL read confirmed one report, original reporter, exact revision count and atomic report/detail-request audits"

@@ -136,7 +136,9 @@ async def facilities_case(session_case):
             await session.execute(
                 sa.delete(ApprovalRequestRecord).where(
                     ApprovalRequestRecord.organization_id.in_(c.orgs),
-                    ApprovalRequestRecord.tool_name == "facilities.manual_review",
+                    ApprovalRequestRecord.tool_name.in_(
+                        ["facilities.manual_review", "facilities.assignment_review"]
+                    ),
                 )
             )
             for model in (FacilitiesAssessment, Revision, Incident, Grant):

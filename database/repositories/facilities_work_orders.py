@@ -1,7 +1,8 @@
-"""Local preparation only; assignment approval, availability and dispatch remain pending."""
+"""Local draft preparation and assignment review; no dispatch or technician access."""
 
+import json
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import datetime, timedelta
 from hashlib import sha256
 from uuid import UUID, uuid4
 
@@ -9,6 +10,7 @@ import sqlalchemy as sa
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from core.exceptions.errors import AuthorizationError, ConflictError
+from core.policies.approvals import ApprovalRequest, ApprovalStatus
 from core.security.organization_membership import SessionMembershipActor, valid_id
 from database.models.facilities import (
     FacilitiesAssessment,
@@ -21,7 +23,7 @@ from database.models.identity import User
 from database.models.organization_membership import OrganizationMembership
 from database.repositories.account_sessions import users
 from database.repositories.facilities_intake import FacilitiesIntake
-from schemas.facilities.work_orders import PrepareWorkOrder
+from schemas.facilities.work_orders import PrepareWorkOrder, ReviewAssignment
 
 
 @dataclass(frozen=True, slots=True)
@@ -57,6 +59,35 @@ class WorkOrderSnapshot:
     created_at: datetime
     approval_current: bool
     assignee_scope_current: bool
+    draft_proof: str
+
+
+@dataclass(frozen=True, slots=True)
+class AssignmentSnapshot:
+    id: UUID
+    work_order_id: UUID
+    incident_id: UUID
+    organization_id: UUID
+    location_id: UUID
+    version: int
+    assignee_id: UUID
+    actor_id: UUID
+    status: str
+    reason: str = field(repr=False)
+    availability_confirmed: bool
+    skills_confirmed: bool
+    decided_at: datetime
+    expires_at: datetime
+    current: bool
+
+
+@dataclass(frozen=True, slots=True)
+class AssignmentView:
+    incident_id: UUID
+    organization_id: UUID
+    current_version: int
+    work_order_id: UUID | None
+    assignment_review: AssignmentSnapshot | None
 
 
 @dataclass(frozen=True, slots=True)
@@ -68,6 +99,274 @@ class WorkOrderView:
 
 
 class FacilitiesWorkOrders(FacilitiesIntake):
+    @staticmethod
+    def _draft_proof(row: FacilitiesIncident, order: FacilitiesWorkOrder, action: str) -> str:
+        payload = {
+            "organization_id": str(row.organization_id),
+            "incident_id": str(row.id),
+            "version": row.version,
+            "location_id": str(row.location_id),
+            "work_order_id": str(order.id),
+            "approval_id": str(order.approval_id),
+            "assignee_id": str(order.assignee_id),
+            "membership_version": order.assignee_membership_version,
+            "work_grant_id": str(order.work_grant_id),
+            "work_grant_version": order.work_grant_version,
+            "action_digest": sha256(action.encode()).hexdigest(),
+            "input_digest": order.input_digest,
+        }
+        return sha256(
+            json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()
+        ).hexdigest()
+
+    @staticmethod
+    def _assignment_key(view: WorkOrderSnapshot) -> str:
+        return f"facilities:assignment:{view.organization_id.hex}:{view.id.hex}"
+
+    @staticmethod
+    def _assignment_binding(
+        view: WorkOrderSnapshot, availability: bool, skills: bool
+    ) -> dict[str, object]:
+        return {
+            "work_order_id": str(view.id),
+            "incident_id": str(view.incident_id),
+            "version": view.incident_version,
+            "location_id": str(view.location_id),
+            "source_approval_id": str(view.approval_id),
+            "assignee_id": str(view.assignee_id),
+            "draft_proof": view.draft_proof,
+            "availability_confirmed": availability,
+            "skills_confirmed": skills,
+        }
+
+    def _assignment_snapshot(
+        self,
+        view: WorkOrderSnapshot,
+        saved: ApprovalRequestRecord,
+        now: datetime,
+        reviewer_current: bool,
+    ) -> AssignmentSnapshot:
+        availability = saved.payload.get("availability_confirmed")
+        skills = saved.payload.get("skills_confirmed")
+        if (
+            type(availability) is not bool
+            or type(skills) is not bool
+            or saved.tool_name != "facilities.assignment_review"
+            or saved.action_category != "facilities"
+            or saved.organization_id != view.organization_id
+            or saved.idempotency_key != self._assignment_key(view)
+            or saved.requested_by != str(view.created_by)
+            or saved.payload != self._assignment_binding(view, availability, skills)
+            or saved.status not in {ApprovalStatus.APPROVED, ApprovalStatus.REJECTED}
+            or saved.decided_by_user_id is None
+            or saved.decided_at is None
+            or not saved.decision_note
+            or (saved.status == ApprovalStatus.APPROVED and not (availability and skills))
+        ):
+            raise ConflictError("Saved assignment review binding unavailable")
+        status = (
+            ApprovalStatus.EXPIRED
+            if saved.status == ApprovalStatus.APPROVED and saved.expires_at <= now
+            else saved.status
+        )
+        current = (
+            status == ApprovalStatus.APPROVED
+            and view.approval_current
+            and view.assignee_scope_current
+            and reviewer_current
+        )
+        return AssignmentSnapshot(
+            saved.id,
+            view.id,
+            view.incident_id,
+            view.organization_id,
+            view.location_id,
+            view.incident_version,
+            view.assignee_id,
+            saved.decided_by_user_id,
+            status,
+            saved.decision_note,
+            availability,
+            skills,
+            saved.decided_at,
+            saved.expires_at,
+            current,
+        )
+
+    async def _assignment_reviewer_current(
+        self, session: AsyncSession, view: WorkOrderSnapshot, user: UUID | None
+    ) -> bool:
+        if user is None:
+            return False
+        try:
+            await self._member(session, view.organization_id, user)
+            await self._location_grants(
+                session, view.organization_id, user, view.location_id, "review"
+            )
+        except AuthorizationError:
+            return False
+        return True
+
+    @staticmethod
+    async def _order(session: AsyncSession, row: FacilitiesIncident) -> FacilitiesWorkOrder | None:
+        return await session.scalar(
+            sa.select(FacilitiesWorkOrder).where(
+                FacilitiesWorkOrder.organization_id == row.organization_id,
+                FacilitiesWorkOrder.incident_id == row.id,
+                FacilitiesWorkOrder.incident_version == row.version,
+            )
+        )
+
+    async def assignment(self, actor: SessionMembershipActor, incident_id: UUID) -> AssignmentView:
+        async with self._transaction(actor) as session:
+            row = await self._incident(session, actor, incident_id)
+            await self._scope(
+                session,
+                actor,
+                row.location_id,
+                "report" if row.reporter_id == actor.user_id else "review",
+            )
+            order = await self._order(session, row)
+            if order is None:
+                return AssignmentView(row.id, row.organization_id, row.version, None, None)
+            view = await self._view(session, actor, row, order)
+            saved = await session.scalar(
+                sa.select(ApprovalRequestRecord).where(
+                    ApprovalRequestRecord.organization_id == row.organization_id,
+                    ApprovalRequestRecord.idempotency_key == self._assignment_key(view),
+                )
+            )
+            snapshot = None
+            if saved is not None:
+                current = await self._assignment_reviewer_current(
+                    session, view, saved.decided_by_user_id
+                )
+                snapshot = self._assignment_snapshot(
+                    view, saved, await self._decision_now(session), current
+                )
+            return AssignmentView(row.id, row.organization_id, row.version, order.id, snapshot)
+
+    async def review_assignment(
+        self, actor: SessionMembershipActor, incident_id: UUID, command: ReviewAssignment
+    ) -> AssignmentSnapshot:
+        if not isinstance(command, ReviewAssignment):
+            raise ValueError("Validated assignment review required")
+        command = ReviewAssignment.model_validate(command.model_dump())
+        async with self._transaction(actor) as session:
+            row = await self._incident(session, actor, incident_id)
+            await self._scope(session, actor, row.location_id, "review")
+            order = await self._order(session, row)
+            if (
+                row.version != command.version
+                or row.status != "reported"
+                or order is None
+                or order.id != command.work_order_id
+            ):
+                raise ConflictError("Reload the current report and draft before assignment review")
+            view = await self._view(session, actor, row, order)
+            if view.draft_proof != command.draft_proof:
+                raise ConflictError("The reviewed draft changed")
+            if command.decision == "approved" and not (
+                view.approval_current and view.assignee_scope_current
+            ):
+                raise ConflictError("Current source approval and assignee scope required")
+            saved = await session.scalar(
+                sa.select(ApprovalRequestRecord).where(
+                    ApprovalRequestRecord.organization_id == row.organization_id,
+                    ApprovalRequestRecord.idempotency_key == self._assignment_key(view),
+                )
+            )
+            now = await self._decision_now(session)
+            if saved is not None:
+                current = await self._assignment_reviewer_current(
+                    session, view, saved.decided_by_user_id
+                )
+                snapshot = self._assignment_snapshot(view, saved, now, current)
+                if (
+                    snapshot.actor_id != actor.user_id
+                    or snapshot.status != command.decision
+                    or snapshot.reason != command.reason
+                    or snapshot.availability_confirmed != command.availability_confirmed
+                    or snapshot.skills_confirmed != command.skills_confirmed
+                    or (command.decision == "approved" and not snapshot.current)
+                ):
+                    raise ConflictError(
+                        "Draft already has an immutable or outdated assignment review"
+                    )
+                return snapshot
+            source = await session.get(ApprovalRequestRecord, order.approval_id)
+            if source is None:
+                raise ConflictError("Source approval unavailable")
+            expiry = (
+                min(now + timedelta(hours=48), source.expires_at)
+                if command.decision == "approved"
+                else now + timedelta(hours=48)
+            )
+            request = ApprovalRequest(
+                tenant_id=str(row.organization_id),
+                tool_name="facilities.assignment_review",
+                action_category="facilities",
+                requested_by=str(order.created_by),
+                reason="Local assignment review",
+                payload=self._assignment_binding(
+                    view, command.availability_confirmed, command.skills_confirmed
+                ),
+                idempotency_key=self._assignment_key(view),
+                correlation_id=str(row.id),
+                status=ApprovalStatus(command.decision),
+                created_at=now,
+                expires_at=expiry,
+                decided_by=str(actor.user_id),
+                decided_at=now,
+                decision_note=command.reason,
+            )
+            saved = ApprovalRequestRecord(
+                id=UUID(request.approval_id),
+                organization_id=row.organization_id,
+                tool_name=request.tool_name,
+                action_category=request.action_category,
+                requested_by=request.requested_by,
+                requested_by_agent=None,
+                reason=request.reason,
+                payload=request.payload,
+                idempotency_key=request.idempotency_key,
+                correlation_id=request.correlation_id,
+                status=request.status,
+                expires_at=request.expires_at,
+                decided_by_user_id=actor.user_id,
+                decided_at=now,
+                decision_note=command.reason,
+            )
+            session.add(saved)
+            session.add(
+                AuditLog(
+                    organization_id=row.organization_id,
+                    actor=str(actor.user_id),
+                    action="facilities.assignment_reviewed",
+                    resource_type="facilities_incident",
+                    resource_id=str(row.id),
+                    outcome=command.decision,
+                    details={
+                        "work_order_id": str(order.id),
+                        "assignment_review_id": str(saved.id),
+                        "version": row.version,
+                        "assignee_id": str(order.assignee_id),
+                        "dispatch_authorized": False,
+                    },
+                )
+            )
+            await session.flush()
+            fresh = await self._view(session, actor, row, order)
+            current = await self._assignment_reviewer_current(
+                session, fresh, saved.decided_by_user_id
+            )
+            snapshot = self._assignment_snapshot(
+                fresh, saved, await self._decision_now(session), current
+            )
+            if command.decision == "approved" and not snapshot.current:
+                raise ConflictError("Assignment scope changed before commit")
+            return snapshot
+
     @staticmethod
     async def _member(session: AsyncSession, org: UUID, user: UUID) -> OrganizationMembership:
         target = (
@@ -221,6 +520,7 @@ class FacilitiesWorkOrders(FacilitiesIntake):
             saved.created_at,
             approval_current,
             scope_current,
+            self._draft_proof(row, saved, review.proposed_action),
         )
 
     async def get_draft(self, actor: SessionMembershipActor, incident_id: UUID) -> WorkOrderView:

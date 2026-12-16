@@ -1948,6 +1948,20 @@
         "Reliable dispatch and repair lifecycle",
         "Persistent activation and external/domain acceptance"
       ]
+    },
+    {
+      "id": "F18",
+      "name": "Exact-draft local assignment review",
+      "status": "Locally verified reused approval storage, current source/candidate/reviewer checks, fictional confirmations, expiry, atomic audits and lost-response reconciliation; no dispatch or technician access authority",
+      "evidence": [
+        "docs/verification/facilities-assignment-local-2026-12-16.md"
+      ],
+      "remaining": [
+        "External skills/availability and domain acceptance",
+        "Review renewal/amendment and versioned reassignment",
+        "Assigned technician access and reliable dispatch",
+        "Repair lifecycle and persistent activation"
+      ]
     }
   ]
 }
