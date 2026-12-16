@@ -21,7 +21,7 @@
     "Complete and inspect UI before broad backend integration",
     "Synthetic identity/provider setup; external and domain acceptance remain pending"
   ],
-  "current_milestone": "F15 immutable version-bound manual assessment locally verified; activation, approval/work-order lifecycle and remaining workspaces pending",
+  "current_milestone": "F16 immutable exact-version local approval/rejection locally verified; no dispatch authority; assignment/work-order lifecycle, activation and remaining workspaces pending",
   "foundation_evidence": "docs/verification/facilities-intake-local-2026-12-14.md",
   "http_bridge_evidence": "docs/verification/facilities-http-local-2026-12-14.md",
   "provisioning_evidence": "docs/verification/facilities-provisioning-local-2026-12-14.md",
@@ -48,5 +48,8 @@
   "report_history_connected": true,
   "manual_assessment_evidence": "docs/verification/facilities-assessment-local-2026-12-16.md",
   "manual_assessment_connected": true,
-  "report_history_github_verification": "CI 49731972749 and Dependency Review 49731972779 passed on b2df5addb4d9789c8b8eaeb7693a8206f636e149"
+  "report_history_github_verification": "CI 49731972749 and Dependency Review 49731972779 passed on b2df5addb4d9789c8b8eaeb7693a8206f636e149",
+  "local_decision_evidence": "docs/verification/facilities-decision-local-2026-12-16.md",
+  "local_decision_connected": true,
+  "manual_assessment_github_verification": "CI 49735557075 and Dependency Review 49735557063 passed on 77191e4f0d4df4493e6cb130315b26685eb1a6f9"
 }

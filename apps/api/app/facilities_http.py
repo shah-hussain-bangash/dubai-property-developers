@@ -23,7 +23,12 @@ from core.security.organization_membership import SessionMembershipActor, valid_
 from database.repositories.facilities_directory import FacilitiesDirectory
 from database.repositories.facilities_intake import FacilitiesIntake, IncidentSnapshot
 from database.repositories.facilities_provisioning import FacilitiesProvisioning
-from schemas.facilities.models import DetailsRequest, ManualAssessment, WaterLeakReport
+from schemas.facilities.models import (
+    DetailsRequest,
+    ManualAssessment,
+    ReviewDecision,
+    WaterLeakReport,
+)
 from schemas.facilities.provisioning import ChangeGrant, CreateLocation
 
 
@@ -49,6 +54,12 @@ class AssessmentBody(BaseModel):
     model_config = ConfigDict(extra="forbid")
     version: StrictInt = Field(ge=1, le=2147483647)
     assessment: ManualAssessment
+
+
+class DecisionBody(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    version: StrictInt = Field(ge=1, le=2147483647)
+    decision: ReviewDecision
 
 
 class PrivateFacilitiesRoute(APIRoute):
@@ -290,6 +301,46 @@ def create_mock_facilities_routes(
                     "organization_id": str(saved.organization_id),
                     "current_version": saved.version,
                     "assessment": jsonable_encoder(asdict(saved)),
+                },
+            }
+        )
+
+    @router.get("/incidents/{incident_id}/decision")
+    async def read_decision(
+        incident_id: str, request: Request, current: SessionMembershipActor = Depends(actor)
+    ) -> Response:
+        if request.query_params:
+            raise HTTPException(400)
+        async with asyncio.timeout(2):
+            async for chunk in request.stream():
+                if chunk:
+                    raise HTTPException(400)
+        saved = await store.decision(current, _id(incident_id))
+        return JSONResponse(
+            {
+                "mode": "mock",
+                "dispatch_connected": False,
+                "dispatch_authorized": False,
+                "decision_review": jsonable_encoder(asdict(saved)),
+            }
+        )
+
+    @router.post("/incidents/{incident_id}/decision")
+    async def save_decision(
+        incident_id: str, request: Request, current: SessionMembershipActor = Depends(actor)
+    ) -> Response:
+        body = await parse_mock_json(request, DecisionBody, max_bytes=8192)
+        saved = await store.decide(current, _id(incident_id), body.version, body.decision)
+        return JSONResponse(
+            {
+                "mode": "mock",
+                "dispatch_connected": False,
+                "dispatch_authorized": False,
+                "decision_review": {
+                    "incident_id": str(saved.incident_id),
+                    "organization_id": str(saved.organization_id),
+                    "current_version": saved.version,
+                    "decision": jsonable_encoder(asdict(saved)),
                 },
             }
         )

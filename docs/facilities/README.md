@@ -1,5 +1,7 @@
 # Facilities Operations delivery
 
+16 December 2026: [F16 connected local review decisions](../verification/facilities-decision-local-2026-12-16.md) records approval/rejection against the saved assessment, report version, location and proposed action. Work-order assignment, dispatch and remaining workflows are pending.
+
 16 December 2026: [F15 connected manual assessment](../verification/facilities-assessment-local-2026-12-16.md) records an authorized review of a saved incident version and verifies uncertainty recovery. Approval, work orders and remaining workflows are pending.
 
 16 December 2026: [F14 connected report history](../verification/facilities-history-local-2026-12-16.md) exposes saved descriptions, questions and saving-account references without changing the report. Local browser/API verification passed; remaining lifecycle work is pending.

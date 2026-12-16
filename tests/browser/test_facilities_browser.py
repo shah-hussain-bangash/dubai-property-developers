@@ -231,6 +231,43 @@ def journey(p, origin, binary, tmp_path, output, loop, scenario, calls):
         )
         browser.evaluate("document.getElementById('assessment-title').scrollIntoView()")
         browser.screenshot(output / "connected-assessment-desktop.png")
+        browser.evaluate("document.getElementById('load-decision').click()")
+        browser.wait("!document.getElementById('decision-form').hidden")
+        outcome = "approved" if scenario == "saved-journey" else "rejected"
+        field(browser, "decision-note", "Fictional reviewed decision · <img src=x> · قرار")
+        if scenario == "saved-journey":
+            browser.evaluate(
+                "window.decisionFetch=window.fetch;window.fetch=async(url,options)=>{const response=await window.decisionFetch(url,options);if(String(url).endsWith('/decision')&&options?.method==='POST')throw Error('Synthetic lost decision response');return response;}"
+            )
+        browser.evaluate(
+            "document.getElementById('decision-choice').value="
+            + json.dumps(outcome)
+            + ";document.getElementById('decision-form').requestSubmit()"
+        )
+        if scenario == "saved-journey":
+            browser.wait(
+                "document.getElementById('decision-status').textContent.startsWith('Decision save is unconfirmed')"
+            )
+            assert browser.evaluate(
+                "document.getElementById('decision-note').value.includes('Fictional reviewed decision') && document.getElementById('decision-fields').disabled"
+            )
+            browser.evaluate(
+                "window.fetch=window.decisionFetch;window.confirm=()=>true;document.getElementById('record-status').textContent='Waiting for decision fixture reload';document.getElementById('reload-record').click()"
+            )
+            browser.wait(
+                "document.getElementById('record-status').textContent.startsWith('Saved version loaded')"
+            )
+            browser.evaluate("document.getElementById('load-decision').click()")
+        browser.wait("!document.getElementById('saved-decision').hidden")
+        if outcome == "rejected":
+            assert browser.evaluate(
+                "!document.getElementById('decision-expiry').textContent.includes('approval expiry')"
+            )
+        assert browser.evaluate(
+            "document.getElementById('decision-form').hidden && document.getElementById('record-version').textContent==='3' && document.querySelector('#saved-decision img')===null && document.getElementById('decision-status').textContent.includes('No dispatch is authorized')"
+        )
+        browser.evaluate("document.getElementById('decision-title').scrollIntoView()")
+        browser.screenshot(output / "connected-decision-desktop.png")
         cookie(browser, origin, p.f.actor.organization_id, p.token.token)
         open_workspace(browser, origin)
         browser.wait("document.getElementById('queue').children.length===1")
@@ -240,6 +277,25 @@ def journey(p, origin, binary, tmp_path, output, loop, scenario, calls):
         browser.wait("!document.getElementById('saved-assessment').hidden")
         assert browser.evaluate(
             "document.getElementById('assessment-form').hidden && document.getElementById('assessment-action').textContent==='Inspect the fictional pipe; approval still required'"
+        )
+        browser.evaluate("document.getElementById('load-decision').click()")
+        browser.wait("!document.getElementById('saved-decision').hidden")
+        assert browser.evaluate(
+            "document.getElementById('decision-form').hidden && document.getElementById('decision-outcome').textContent.includes("
+            + json.dumps(
+                "Recorded local approval" if outcome == "approved" else "Rejected with reason"
+            )
+            + ")"
+        )
+        report["checks"].append(
+            "Reviewer recorded "
+            + outcome
+            + " for assessed version 3; reporter read it after reload; markup stayed literal and no dispatch authorization was issued"
+            + (
+                "; lost response reconciled by explicit read without resubmission"
+                if scenario == "saved-journey"
+                else ""
+            )
         )
         browser.evaluate("document.getElementById('load-history').click()")
         browser.wait("document.getElementById('history').children.length===3")
@@ -268,6 +324,8 @@ def journey(p, origin, binary, tmp_path, output, loop, scenario, calls):
         browser.screenshot(output / "connected-history-arabic.png")
         browser.evaluate("document.getElementById('assessment-title').scrollIntoView()")
         browser.screenshot(output / "connected-assessment-arabic.png")
+        browser.evaluate("document.getElementById('decision-title').scrollIntoView()")
+        browser.screenshot(output / "connected-decision-arabic.png")
         browser.evaluate("window.scrollTo(0,0)")
         browser.evaluate("document.getElementById('language').click()")
         browser.call(
@@ -317,6 +375,7 @@ def journey(p, origin, binary, tmp_path, output, loop, scenario, calls):
                 saved.version == 4 and saved.description == "Fictional independent saved correction"
             )
             assert execute(p.f.store().assessment(p.reporter, id_)).assessment is None
+            assert execute(p.f.store().decision(p.reporter, id_)).decision is None
             browser.screenshot(output / "connected-intake-stale.png")
             report["checks"].append(
                 "Stale version 3 submission could not overwrite version 4; local draft retained and further writes disabled"
@@ -333,7 +392,7 @@ def journey(p, origin, binary, tmp_path, output, loop, scenario, calls):
                 "document.getElementById('status').textContent.startsWith('Access is unavailable')"
             )
             assert browser.evaluate(
-                "document.getElementById('saved-description').textContent==='' && document.getElementById('receipt').hidden && document.getElementById('history').children.length===0 && document.getElementById('saved-assessment').hidden && document.getElementById('assessment-findings').textContent===''"
+                "document.getElementById('saved-description').textContent==='' && document.getElementById('receipt').hidden && document.getElementById('history').children.length===0 && document.getElementById('saved-assessment').hidden && document.getElementById('assessment-findings').textContent==='' && document.getElementById('saved-decision').hidden && document.getElementById('decision-reason').textContent===''"
             )
             browser.screenshot(output / "connected-intake-denied.png")
             report["checks"].append(
@@ -471,6 +530,7 @@ async def test_facilities_browser_saved_intake_and_stale_draft(
             assert (
                 actions.count("facilities.reported") == 1
                 and actions.count("facilities.details_requested") == 1
+                and actions.count("facilities.decision_recorded") == 1
             )
         report["checks"].append(
             "Independent SQL read confirmed one report, original reporter, exact revision count and atomic report/detail-request audits"

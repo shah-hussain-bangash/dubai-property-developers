@@ -51,3 +51,15 @@ class ManualAssessment(BaseModel):
     @classmethod
     def readable_text(cls, value: str) -> str:
         return WaterLeakReport.readable_text(value)
+
+
+class ReviewDecision(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True, str_strip_whitespace=True)
+
+    decision: Literal["approved", "rejected"]
+    reason: str = Field(min_length=1, max_length=1000)
+
+    @field_validator("reason")
+    @classmethod
+    def readable_text(cls, value: str) -> str:
+        return WaterLeakReport.readable_text(value)

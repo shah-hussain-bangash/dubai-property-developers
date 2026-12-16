@@ -1920,6 +1920,20 @@
         "Approval and work-order lifecycle",
         "Persistent activation and external acceptance"
       ]
+    },
+    {
+      "id": "F16",
+      "name": "Version-bound local approval and rejection",
+      "status": "Locally verified reused approval storage, current explicit review grant, exact assessment binding, expiry, idempotence and lost-response reconciliation; dispatch is never authorized",
+      "evidence": [
+        "docs/verification/facilities-decision-local-2026-12-16.md"
+      ],
+      "remaining": [
+        "Decision amendment/renewal/history UI",
+        "Assignments and pre-dispatch authorization",
+        "Work-order lifecycle",
+        "Persistent activation and external/domain acceptance"
+      ]
     }
   ]
 }

@@ -30,7 +30,7 @@ from database.models.facilities import (
 from database.models.facilities import (
     FacilitiesLocation as Location,
 )
-from database.models.governance import AuditLog
+from database.models.governance import ApprovalRequestRecord, AuditLog
 from database.models.organization_membership import OrganizationMembership
 from database.repositories.facilities_intake import FacilitiesIntake
 from schemas.facilities.models import DetailsRequest, WaterLeakReport
@@ -127,6 +127,12 @@ async def facilities_case(session_case):
         )
     finally:
         async with c.factory() as session, session.begin():
+            await session.execute(
+                sa.delete(ApprovalRequestRecord).where(
+                    ApprovalRequestRecord.organization_id.in_(c.orgs),
+                    ApprovalRequestRecord.tool_name == "facilities.manual_review",
+                )
+            )
             for model in (FacilitiesAssessment, Revision, Incident, Grant):
                 await session.execute(sa.delete(model).where(model.organization_id.in_(c.orgs)))
             for location in (asset, unit, second_unit, building):

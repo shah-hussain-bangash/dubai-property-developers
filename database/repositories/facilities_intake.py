@@ -9,7 +9,7 @@ import json
 from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import datetime, timedelta
 from hashlib import sha256
 from uuid import UUID, uuid4
 
@@ -18,6 +18,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from core.exceptions.errors import AuthorizationError, ConflictError, NotFoundError
+from core.policies.approvals import ApprovalRequest, ApprovalStatus
 from core.security.account_contracts import SessionFactory
 from core.security.organization_membership import SessionMembershipActor, valid_id, valid_version
 from database.models.facilities import (
@@ -27,9 +28,14 @@ from database.models.facilities import (
     FacilitiesIncidentRevision,
     FacilitiesLocation,
 )
-from database.models.governance import AuditLog
+from database.models.governance import ApprovalRequestRecord, AuditLog
 from database.models.identity import Organization
-from schemas.facilities.models import DetailsRequest, ManualAssessment, WaterLeakReport
+from schemas.facilities.models import (
+    DetailsRequest,
+    ManualAssessment,
+    ReviewDecision,
+    WaterLeakReport,
+)
 
 SessionAuthority = Callable[[AsyncSession, SessionMembershipActor], Awaitable[None]]
 
@@ -85,6 +91,29 @@ class AssessmentView:
     organization_id: UUID
     current_version: int
     assessment: AssessmentSnapshot | None
+
+
+@dataclass(frozen=True, slots=True)
+class DecisionSnapshot:
+    id: UUID
+    incident_id: UUID
+    organization_id: UUID
+    location_id: UUID
+    version: int
+    actor_id: UUID
+    status: str
+    reason: str = field(repr=False)
+    proposed_action: str = field(repr=False)
+    decided_at: datetime
+    expires_at: datetime
+
+
+@dataclass(frozen=True, slots=True)
+class DecisionView:
+    incident_id: UUID
+    organization_id: UUID
+    current_version: int
+    decision: DecisionSnapshot | None
 
 
 class FacilitiesIntake:
@@ -470,6 +499,197 @@ class FacilitiesIntake:
             )
             await session.flush()
             return self._assessment(saved, row.location_id)
+
+    @staticmethod
+    async def _decision_now(session: AsyncSession) -> datetime:
+        now = await session.scalar(sa.select(sa.func.clock_timestamp()))
+        if not isinstance(now, datetime) or now.tzinfo is None:
+            raise ConflictError("Database decision time unavailable")
+        return now
+
+    @staticmethod
+    def _decision_key(row: FacilitiesIncident) -> str:
+        return f"facilities:decision:{row.organization_id.hex}:{row.id.hex}:{row.version}"
+
+    @staticmethod
+    def _decision_binding(
+        row: FacilitiesIncident, review: FacilitiesAssessment
+    ) -> dict[str, object]:
+        digest = sha256(
+            json.dumps(
+                {
+                    "actor_id": str(review.actor_id),
+                    "findings": review.findings,
+                    "proposed_action": review.proposed_action,
+                    "urgency": review.urgency,
+                },
+                sort_keys=True,
+                separators=(",", ":"),
+            ).encode()
+        ).hexdigest()
+        return {
+            "incident_id": str(row.id),
+            "version": row.version,
+            "location_id": str(row.location_id),
+            "assessment_digest": digest,
+        }
+
+    def _decision(
+        self,
+        saved: ApprovalRequestRecord,
+        row: FacilitiesIncident,
+        review: FacilitiesAssessment,
+        now: datetime,
+    ) -> DecisionSnapshot:
+        if (
+            saved.tool_name != "facilities.manual_review"
+            or saved.action_category != "facilities"
+            or saved.organization_id != row.organization_id
+            or saved.idempotency_key != self._decision_key(row)
+            or saved.payload != self._decision_binding(row, review)
+            or saved.requested_by != str(review.actor_id)
+            or saved.status not in {ApprovalStatus.APPROVED, ApprovalStatus.REJECTED}
+            or saved.decided_by_user_id is None
+            or saved.decided_at is None
+            or not saved.decision_note
+        ):
+            raise ConflictError("Saved Facilities decision binding is unavailable")
+        status = (
+            ApprovalStatus.EXPIRED
+            if saved.status == ApprovalStatus.APPROVED and saved.expires_at <= now
+            else saved.status
+        )
+        return DecisionSnapshot(
+            saved.id,
+            row.id,
+            row.organization_id,
+            row.location_id,
+            row.version,
+            saved.decided_by_user_id,
+            status,
+            saved.decision_note,
+            review.proposed_action,
+            saved.decided_at,
+            saved.expires_at,
+        )
+
+    async def decision(self, actor: SessionMembershipActor, incident_id: UUID) -> DecisionView:
+        async with self._transaction(actor) as session:
+            row = await self._incident(session, actor, incident_id)
+            await self._scope(
+                session,
+                actor,
+                row.location_id,
+                "report" if row.reporter_id == actor.user_id else "review",
+            )
+            saved = await session.scalar(
+                sa.select(ApprovalRequestRecord).where(
+                    ApprovalRequestRecord.organization_id == row.organization_id,
+                    ApprovalRequestRecord.idempotency_key == self._decision_key(row),
+                )
+            )
+            review = await session.get(
+                FacilitiesAssessment, (row.organization_id, row.id, row.version)
+            )
+            if saved is not None and review is None:
+                raise ConflictError("Assessment binding unavailable")
+            now = await self._decision_now(session)
+            return DecisionView(
+                row.id,
+                row.organization_id,
+                row.version,
+                self._decision(saved, row, review, now)
+                if saved is not None and review is not None
+                else None,
+            )
+
+    async def decide(
+        self,
+        actor: SessionMembershipActor,
+        incident_id: UUID,
+        version: int,
+        decision: ReviewDecision,
+    ) -> DecisionSnapshot:
+        valid_version(version)
+        if not isinstance(decision, ReviewDecision):
+            raise ValueError("Validated Facilities decision required")
+        decision = ReviewDecision.model_validate(decision.model_dump())
+        async with self._transaction(actor) as session:
+            row = await self._incident(session, actor, incident_id)
+            await self._scope(session, actor, row.location_id, "review")
+            if row.version != version or row.status != "reported":
+                raise ConflictError("Reload the current reported version before deciding")
+            review = await session.get(FacilitiesAssessment, (row.organization_id, row.id, version))
+            if review is None:
+                raise ConflictError("A saved manual assessment is required")
+            now = await self._decision_now(session)
+            saved = await session.scalar(
+                sa.select(ApprovalRequestRecord).where(
+                    ApprovalRequestRecord.organization_id == row.organization_id,
+                    ApprovalRequestRecord.idempotency_key == self._decision_key(row),
+                )
+            )
+            if saved is not None:
+                snapshot = self._decision(saved, row, review, now)
+                if (
+                    snapshot.actor_id != actor.user_id
+                    or snapshot.status != decision.decision
+                    or snapshot.reason != decision.reason
+                ):
+                    raise ConflictError("This version already has an immutable or expired decision")
+                return snapshot
+            request = ApprovalRequest(
+                tenant_id=str(row.organization_id),
+                tool_name="facilities.manual_review",
+                action_category="facilities",
+                requested_by=str(review.actor_id),
+                reason="Manual Facilities assessment decision",
+                payload=self._decision_binding(row, review),
+                idempotency_key=self._decision_key(row),
+                correlation_id=str(row.id),
+                status=ApprovalStatus(decision.decision),
+                created_at=now,
+                expires_at=now + timedelta(hours=48),
+                decided_by=str(actor.user_id),
+                decided_at=now,
+                decision_note=decision.reason,
+            )
+            saved = ApprovalRequestRecord(
+                id=UUID(request.approval_id),
+                organization_id=row.organization_id,
+                tool_name=request.tool_name,
+                action_category=request.action_category,
+                requested_by=request.requested_by,
+                requested_by_agent=None,
+                reason=request.reason,
+                payload=request.payload,
+                idempotency_key=request.idempotency_key,
+                correlation_id=request.correlation_id,
+                status=request.status,
+                expires_at=request.expires_at,
+                decided_by_user_id=actor.user_id,
+                decided_at=now,
+                decision_note=decision.reason,
+            )
+            session.add(saved)
+            session.add(
+                AuditLog(
+                    organization_id=row.organization_id,
+                    actor=str(actor.user_id),
+                    action="facilities.decision_recorded",
+                    resource_type="facilities_incident",
+                    resource_id=str(row.id),
+                    outcome=decision.decision,
+                    details={
+                        "version": version,
+                        "location_id": str(row.location_id),
+                        "approval_id": str(saved.id),
+                        "dispatch_authorized": False,
+                    },
+                )
+            )
+            await session.flush()
+            return self._decision(saved, row, review, now)
 
     async def _revise(
         self,

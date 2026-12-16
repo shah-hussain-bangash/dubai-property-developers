@@ -1,5 +1,7 @@
 # Dubai Property Developers
 
+Facilities decisions · 16 December 2026: [F16 version-bound local approval/rejection](docs/verification/facilities-decision-local-2026-12-16.md) reuses approval storage with explicit review access, expiry, atomic audits and uncertainty recovery. 143 focused checks, including all 20 browser journeys, passed locally. Dispatch remains unauthorized.
+
 Facilities manual review · 16 December 2026: [F15 version-bound assessments](docs/verification/facilities-assessment-local-2026-12-16.md) connects immutable human findings and proposed actions with current location permissions and atomic audits. 125 selected checks, including all 20 browser journeys, passed locally; approval and dispatch remain pending.
 
 Facilities history · 16 December 2026: [F14 saved report versions](docs/verification/facilities-history-local-2026-12-16.md) connects read-only, access-checked history in English and Arabic. All 20 browser journeys and 96 selected checks passed locally; remaining Facilities workflows are pending.

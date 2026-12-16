@@ -1,0 +1,81 @@
+{
+  "base_revision": "77191e4f0d4df4493e6cb130315b26685eb1a6f9",
+  "files": [
+    {
+      "path": "schemas/facilities/models.py",
+      "sha256": "8d748cf2be9337c95e5772480d23a3fba7fc7704e5d6b20a26ba95404a44a14e"
+    },
+    {
+      "path": "database/repositories/facilities_intake.py",
+      "sha256": "08ee1210c0b55c246c7bb82c1e5a339f009c3bc0ee7976b660150648e93ae382"
+    },
+    {
+      "path": "apps/api/app/facilities_http.py",
+      "sha256": "8fe5955efff6d4cf3798a0c6e25035b200309626ec8583beb259f27f985d29c5"
+    },
+    {
+      "path": "apps/api/app/facilities_workspace.py",
+      "sha256": "eed0678f4ff91116d5c822029562b9e364e2c0c4c07bf66e2823a73d82ef3734"
+    },
+    {
+      "path": "apps/api/app/facilities_assets/workspace.js",
+      "sha256": "bd652ab181c147cd55c2e9dc4c7dc5f262f199d6c13a36a60f023984fa48975b"
+    },
+    {
+      "path": "tests/integration/test_facilities_intake.py",
+      "sha256": "38ea1b61db82347ab03e647d4de08d6cb8ad57f3e1368bc36fd8e4c7063a1ac9"
+    },
+    {
+      "path": "tests/integration/test_facilities_provisioning.py",
+      "sha256": "81eb81569e64ffddad1354cf4bae7f2c8fcf9cdae5cea82519fa92e8f1044f31"
+    },
+    {
+      "path": "tests/integration/test_facilities_decision.py",
+      "sha256": "7938b8fe99a8a4f29c6c833ab92e3702541e85a1111c5dac6bc603a87d547f6d"
+    },
+    {
+      "path": "tests/unit/test_facilities_http_composition.py",
+      "sha256": "1e232c12a6cfe373f3329c95c15e39077cd9785343b599f51549c7d44d05a9c5"
+    },
+    {
+      "path": "tests/browser/test_facilities_browser.py",
+      "sha256": "580659fa51de22fa50e5af860fbe95ae7352aa028e315ea3c9c428199fc4d426"
+    },
+    {
+      "path": "README.md",
+      "sha256": "31037c6d8f4c4d82ae754f97e7cc590da54e78600d55697a2a88604486eeedbc"
+    },
+    {
+      "path": "docs/facilities/README.md",
+      "sha256": "56a120d76033bc9d44b778aa446c7a9e4dfd73d8c25eaa250026ce0c8d3922c4"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-STATE.json",
+      "sha256": "34059dec19162cf44ebd42624c7f7e3812556dcd15afc55e301ad8bc560771c9"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-MATRIX.json",
+      "sha256": "15f447c4b9f88590bf3451d3dbfd9135688febf294382810faa92f2f24798013"
+    },
+    {
+      "path": "docs/verification/facilities-decision-local-2026-12-16.md",
+      "sha256": "70c62e173d71eb7052f3315bae35e082015a1de2638a4fbb5e0bc6db5de83701"
+    },
+    {
+      "path": "docs/verification/facilities-decision-local-2026-12-16.json",
+      "sha256": "e097cf1a9e1663948f32783d31f2e7c0686de5bde2dede1385480cc7188e1d06"
+    },
+    {
+      "path": "docs/verification/assets/facilities-decision-2026-12-16/approved-desktop.png",
+      "sha256": "4b3c5f9766ae5e12b01677f68272a4a92850e93eb325ef68457c6496f8be0eb7"
+    },
+    {
+      "path": "docs/verification/assets/facilities-decision-2026-12-16/approved-arabic.png",
+      "sha256": "3ec130cfb9579c27bd8e1fd59c24b9aecd78c27e4a507ad507a3dc5b4628289f"
+    },
+    {
+      "path": "docs/verification/assets/facilities-decision-2026-12-16/rejected-desktop.png",
+      "sha256": "2cdf368fcee48f0de848519a229e959f081d181f3b6b25243e2c4c0a2f72323b"
+    }
+  ]
+}

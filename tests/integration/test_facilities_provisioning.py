@@ -17,7 +17,7 @@ from database.models.facilities import FacilitiesGrant as Grant
 from database.models.facilities import FacilitiesIncident as Incident
 from database.models.facilities import FacilitiesIncidentRevision as Revision
 from database.models.facilities import FacilitiesLocation as Location
-from database.models.governance import AuditLog
+from database.models.governance import ApprovalRequestRecord, AuditLog
 from database.models.identity import User
 from database.models.organization_membership import OrganizationMembership as Member
 from database.repositories.account_registration import identities
@@ -97,6 +97,12 @@ async def provision_case(facilities_case):
         )
     finally:
         async with f.c.factory() as session, session.begin():
+            await session.execute(
+                sa.delete(ApprovalRequestRecord).where(
+                    ApprovalRequestRecord.organization_id == f.actor.organization_id,
+                    ApprovalRequestRecord.tool_name == "facilities.manual_review",
+                )
+            )
             for model in (FacilitiesAssessment, Revision, Incident, Grant):
                 await session.execute(
                     sa.delete(model).where(model.organization_id == f.actor.organization_id)
