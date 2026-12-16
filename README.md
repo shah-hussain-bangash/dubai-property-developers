@@ -1,5 +1,7 @@
 # Dubai Property Developers
 
+Facilities drafts · 16 December 2026: [F17 permission-scoped work-order preparation](docs/verification/facilities-work-draft-local-2026-12-16.md) connects explicit work permission, candidate discovery and a durable draft tied to a reviewed version. All 274 Facilities/browser checks passed locally. Assignment approval, availability and dispatch remain pending.
+
 Facilities decisions · 16 December 2026: [F16 version-bound local approval/rejection](docs/verification/facilities-decision-local-2026-12-16.md) reuses approval storage with explicit review access, expiry, atomic audits and uncertainty recovery. 143 focused checks, including all 20 browser journeys, passed locally. Dispatch remains unauthorized.
 
 Facilities manual review · 16 December 2026: [F15 version-bound assessments](docs/verification/facilities-assessment-local-2026-12-16.md) connects immutable human findings and proposed actions with current location permissions and atomic audits. 125 selected checks, including all 20 browser journeys, passed locally; approval and dispatch remain pending.

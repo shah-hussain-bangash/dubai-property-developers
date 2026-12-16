@@ -12,7 +12,7 @@ import sqlalchemy as sa
 from core.exceptions.errors import AuthenticationError, AuthorizationError, ConflictError
 from core.security.membership_sessions import VerifiedOrganizationIdentity
 from core.security.organization_membership import SessionMembershipActor
-from database.models.facilities import FacilitiesAssessment
+from database.models.facilities import FacilitiesAssessment, FacilitiesWorkOrder
 from database.models.facilities import FacilitiesGrant as Grant
 from database.models.facilities import FacilitiesIncident as Incident
 from database.models.facilities import FacilitiesIncidentRevision as Revision
@@ -97,6 +97,11 @@ async def provision_case(facilities_case):
         )
     finally:
         async with f.c.factory() as session, session.begin():
+            await session.execute(
+                sa.delete(FacilitiesWorkOrder).where(
+                    FacilitiesWorkOrder.organization_id == f.actor.organization_id
+                )
+            )
             await session.execute(
                 sa.delete(ApprovalRequestRecord).where(
                     ApprovalRequestRecord.organization_id == f.actor.organization_id,

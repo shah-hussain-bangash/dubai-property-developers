@@ -80,7 +80,7 @@ class FacilitiesProvisioning(FacilitiesIntake):
     ) -> AccessExplanation:
         valid_id(user_id)
         valid_id(location_id)
-        if permission not in {"report", "review"}:
+        if permission not in {"report", "review", "work"}:
             raise ValueError("Known Facilities permission required")
         async with self._transaction(actor) as session:
             await self._admin(session, actor)
@@ -191,7 +191,7 @@ class FacilitiesProvisioning(FacilitiesIntake):
     ) -> GrantSnapshot | None:
         valid_id(user_id)
         valid_id(location_id)
-        if permission not in {"report", "review"}:
+        if permission not in {"report", "review", "work"}:
             raise ValueError("Known Facilities permission required")
         async with self._transaction(actor) as session:
             await self._admin(session, actor)

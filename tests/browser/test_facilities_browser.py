@@ -20,6 +20,7 @@ from database.models.facilities import FacilitiesIncident, FacilitiesIncidentRev
 from database.models.governance import AuditLog
 from database.repositories.facilities_intake import FacilitiesIntake
 from schemas.facilities.models import WaterLeakReport
+from schemas.facilities.provisioning import ChangeGrant
 from tests.browser.browser_runtime import isolated_chromium, loopback_tls
 from tests.browser.test_recipient_durable_access import output_directory
 from tests.browser.test_recipient_durable_browser import ReadyServer, check_environment
@@ -268,6 +269,40 @@ def journey(p, origin, binary, tmp_path, output, loop, scenario, calls):
         )
         browser.evaluate("document.getElementById('decision-title').scrollIntoView()")
         browser.screenshot(output / "connected-decision-desktop.png")
+        if outcome == "approved":
+            browser.evaluate(
+                "document.getElementById('load-draft').click();document.getElementById('load-workers').click()"
+            )
+            browser.wait(
+                "document.getElementById('draft-assignee').options.length===2 && !document.getElementById('draft-form').hidden"
+            )
+            browser.evaluate(
+                "document.getElementById('draft-assignee').value="
+                + json.dumps(str(p.user))
+                + ";document.getElementById('draft-assignee').dispatchEvent(new Event('input',{bubbles:true}));"
+            )
+            browser.evaluate(
+                "window.draftFetch=window.fetch;window.fetch=async(url,options)=>{const response=await window.draftFetch(url,options);if(String(url).endsWith('/work-order')&&options?.method==='POST')throw Error('Synthetic lost draft response');return response;};document.getElementById('draft-form').requestSubmit()"
+            )
+            browser.wait(
+                "document.getElementById('draft-status').textContent.startsWith('Draft save is unconfirmed')"
+            )
+            assert browser.evaluate(
+                "document.getElementById('draft-fields').disabled && !document.getElementById('saved-draft').hidden===false"
+            )
+            browser.evaluate(
+                "window.fetch=window.draftFetch;window.confirm=()=>true;document.getElementById('record-status').textContent='Waiting for draft fixture reload';document.getElementById('reload-record').click()"
+            )
+            browser.wait(
+                "document.getElementById('record-status').textContent.startsWith('Saved version loaded')"
+            )
+            browser.evaluate("document.getElementById('load-draft').click()")
+            browser.wait("!document.getElementById('saved-draft').hidden")
+            assert browser.evaluate(
+                "document.getElementById('draft-form').hidden && document.getElementById('draft-status').textContent.includes('Nothing was dispatched')"
+            )
+            browser.evaluate("document.getElementById('draft-title').scrollIntoView()")
+            browser.screenshot(output / "connected-work-draft-desktop.png")
         cookie(browser, origin, p.f.actor.organization_id, p.token.token)
         open_workspace(browser, origin)
         browser.wait("document.getElementById('queue').children.length===1")
@@ -280,6 +315,15 @@ def journey(p, origin, binary, tmp_path, output, loop, scenario, calls):
         )
         browser.evaluate("document.getElementById('load-decision').click()")
         browser.wait("!document.getElementById('saved-decision').hidden")
+        browser.evaluate("document.getElementById('load-draft').click()")
+        if outcome == "approved":
+            browser.wait("!document.getElementById('saved-draft').hidden")
+            assert browser.evaluate(
+                "document.getElementById('candidate-tools').hidden && document.getElementById('draft-form').hidden"
+            )
+            report["checks"].append(
+                "Current review prepared one durable work-order draft for an explicitly work-permitted candidate; lost acknowledgement reconciled by read; original reporter read it without candidate-directory access; assignment approval and dispatch remain pending"
+            )
         assert browser.evaluate(
             "document.getElementById('decision-form').hidden && document.getElementById('decision-outcome').textContent.includes("
             + json.dumps(
@@ -326,6 +370,9 @@ def journey(p, origin, binary, tmp_path, output, loop, scenario, calls):
         browser.screenshot(output / "connected-assessment-arabic.png")
         browser.evaluate("document.getElementById('decision-title').scrollIntoView()")
         browser.screenshot(output / "connected-decision-arabic.png")
+        if outcome == "approved":
+            browser.evaluate("document.getElementById('draft-title').scrollIntoView()")
+            browser.screenshot(output / "connected-work-draft-arabic.png")
         browser.evaluate("window.scrollTo(0,0)")
         browser.evaluate("document.getElementById('language').click()")
         browser.call(
@@ -418,6 +465,9 @@ async def test_facilities_browser_saved_intake_and_stale_draft(
     binary = check_environment()
     p = provision_case
     await p.store.change_grant(p.f.actor, command(p))
+    await p.store.change_grant(
+        p.f.actor, ChangeGrant(**{**command(p).model_dump(), "permission": "work"})
+    )
     output = output_directory(tmp_path, "facilities-" + scenario)
     listener = socket.socket()
     listener.bind(("127.0.0.1", 0))

@@ -11,6 +11,7 @@ from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from hashlib import sha256
+from typing import TYPE_CHECKING
 from uuid import UUID, uuid4
 
 import sqlalchemy as sa
@@ -36,6 +37,9 @@ from schemas.facilities.models import (
     ReviewDecision,
     WaterLeakReport,
 )
+
+if TYPE_CHECKING:
+    from database.repositories.facilities_work_orders import FacilitiesWorkOrders
 
 SessionAuthority = Callable[[AsyncSession, SessionMembershipActor], Awaitable[None]]
 
@@ -122,8 +126,16 @@ class FacilitiesIntake:
     ) -> None:
         if environment not in {"test", "development"} or not callable(session_authority):
             raise ValueError("Explicit local session authority is required")
+        self._environment = environment
         self._factory = factory
         self._authority = session_authority
+
+    def work_orders(self) -> "FacilitiesWorkOrders":
+        from database.repositories.facilities_work_orders import FacilitiesWorkOrders
+
+        return FacilitiesWorkOrders(
+            self._factory, environment=self._environment, session_authority=self._authority
+        )
 
     @asynccontextmanager
     async def _transaction(self, actor: SessionMembershipActor) -> AsyncIterator[AsyncSession]:
@@ -170,8 +182,35 @@ class FacilitiesIntake:
         """Canonical bounded location policy; caller must hold current request authority."""
         for value in (organization_id, user_id, location_id):
             valid_id(value)
-        if permission not in {"report", "review"}:
+        if permission not in {"report", "review", "work"}:
             raise ValueError("Known Facilities permission required")
+        chain = await self._location_chain(session, organization_id, location_id)
+        grants = list(
+            (
+                await session.scalars(
+                    sa.select(FacilitiesGrant)
+                    .where(
+                        FacilitiesGrant.organization_id == organization_id,
+                        FacilitiesGrant.user_id == user_id,
+                        FacilitiesGrant.location_id.in_(chain),
+                        FacilitiesGrant.permission == permission,
+                        FacilitiesGrant.active.is_(True),
+                    )
+                    .order_by(FacilitiesGrant.location_id)
+                    .with_for_update()
+                )
+            ).all()
+        )
+        if not grants:
+            raise AuthorizationError("Explicit facilities permission required")
+        return grants
+
+    @staticmethod
+    async def _location_chain(
+        session: AsyncSession, organization_id: UUID, location_id: UUID
+    ) -> list[UUID]:
+        valid_id(organization_id)
+        valid_id(location_id)
         chain: list[UUID] = []
         kinds: list[str] = []
         current: UUID | None = location_id
@@ -199,25 +238,7 @@ class FacilitiesIntake:
             ["asset", "unit", "building"],
         ):
             raise AuthorizationError("Facilities location unavailable")
-        grants = list(
-            (
-                await session.scalars(
-                    sa.select(FacilitiesGrant)
-                    .where(
-                        FacilitiesGrant.organization_id == organization_id,
-                        FacilitiesGrant.user_id == user_id,
-                        FacilitiesGrant.location_id.in_(chain),
-                        FacilitiesGrant.permission == permission,
-                        FacilitiesGrant.active.is_(True),
-                    )
-                    .order_by(FacilitiesGrant.location_id)
-                    .with_for_update()
-                )
-            ).all()
-        )
-        if not grants:
-            raise AuthorizationError("Explicit facilities permission required")
-        return grants
+        return chain
 
     @staticmethod
     async def _incident(

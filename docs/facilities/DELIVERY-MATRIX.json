@@ -1934,6 +1934,20 @@
         "Work-order lifecycle",
         "Persistent activation and external/domain acceptance"
       ]
+    },
+    {
+      "id": "F17",
+      "name": "Explicit work permission and durable draft preparation",
+      "status": "Locally verified current candidate scope, source review binding, one draft per version, atomic audit and uncertain-response reconciliation; assignment approval and dispatch pending",
+      "evidence": [
+        "docs/verification/facilities-work-draft-local-2026-12-16.md"
+      ],
+      "remaining": [
+        "Assignment approval and availability/skills policy",
+        "Reassignment and assigned technician access",
+        "Reliable dispatch and repair lifecycle",
+        "Persistent activation and external/domain acceptance"
+      ]
     }
   ]
 }

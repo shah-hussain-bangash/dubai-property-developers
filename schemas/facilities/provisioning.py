@@ -50,7 +50,7 @@ class ChangeGrant(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
     user_id: UUID
     location_id: UUID
-    permission: Literal["report", "review"]
+    permission: Literal["report", "review", "work"]
     active: StrictBool
     membership_version: StrictInt = Field(ge=1)
     version: StrictInt = Field(ge=0)

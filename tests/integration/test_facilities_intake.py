@@ -17,6 +17,7 @@ from core.exceptions.errors import AuthenticationError, AuthorizationError, Conf
 from core.security.organization_membership import SessionMembershipActor
 from database.models.facilities import (
     FacilitiesAssessment,
+    FacilitiesWorkOrder,
 )
 from database.models.facilities import (
     FacilitiesGrant as Grant,
@@ -127,6 +128,11 @@ async def facilities_case(session_case):
         )
     finally:
         async with c.factory() as session, session.begin():
+            await session.execute(
+                sa.delete(FacilitiesWorkOrder).where(
+                    FacilitiesWorkOrder.organization_id.in_(c.orgs)
+                )
+            )
             await session.execute(
                 sa.delete(ApprovalRequestRecord).where(
                     ApprovalRequestRecord.organization_id.in_(c.orgs),
@@ -379,7 +385,7 @@ async def test_populated_facilities_migration_refuses_destructive_rollback(facil
     async with c.c.factory() as session:
         assert (
             await session.scalar(sa.text("SELECT version_num FROM alembic_version"))
-            == "0019_facilities_assessments"
+            == "0020_facilities_work_drafts"
         )
         assert (
             await session.scalar(

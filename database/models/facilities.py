@@ -59,7 +59,7 @@ class FacilitiesGrant(UUIDPrimaryKeyMixin, TenantMixin, TimestampMixin, Base):
             ondelete="RESTRICT",
             name="fk_facilities_grant_location",
         ),
-        sa.CheckConstraint("permission IN ('report','review')", name="permission"),
+        sa.CheckConstraint("permission IN ('report','review','work')", name="permission"),
         sa.CheckConstraint("version > 0", name="version"),
     )
     user_id: Mapped[UUID] = mapped_column(sa.Uuid(), nullable=False)
@@ -168,4 +168,63 @@ class FacilitiesAssessment(TenantMixin, Base):
     urgency: Mapped[str] = mapped_column(sa.String(16), nullable=False)
     created_at: Mapped[datetime] = mapped_column(
         sa.DateTime(timezone=True), nullable=False, server_default=sa.func.now()
+    )
+
+
+class FacilitiesWorkOrder(UUIDPrimaryKeyMixin, TenantMixin, TimestampMixin, Base):
+    """Prepared draft only: proposed assignee still requires assignment review."""
+
+    __tablename__ = "facilities_work_orders"
+    __table_args__ = (
+        sa.UniqueConstraint(
+            "organization_id", "incident_id", "incident_version", name="uq_facilities_order_version"
+        ),
+        sa.UniqueConstraint(
+            "organization_id", "created_by", "request_id", name="uq_facilities_order_request"
+        ),
+        sa.ForeignKeyConstraint(
+            ["organization_id", "incident_id", "incident_version"],
+            [
+                "facilities_assessments.organization_id",
+                "facilities_assessments.incident_id",
+                "facilities_assessments.version",
+            ],
+            ondelete="RESTRICT",
+            name="fk_facilities_order_assessment",
+        ),
+        sa.ForeignKeyConstraint(
+            ["organization_id", "assignee_id"],
+            ["organization_memberships.organization_id", "organization_memberships.user_id"],
+            ondelete="RESTRICT",
+            name="fk_facilities_order_assignee",
+        ),
+        sa.ForeignKeyConstraint(
+            ["organization_id", "created_by"],
+            ["users.organization_id", "users.id"],
+            ondelete="RESTRICT",
+            name="fk_facilities_order_creator",
+        ),
+        sa.CheckConstraint("status = 'draft_requires_assignment_review'", name="status"),
+        sa.CheckConstraint(
+            "incident_version > 0 AND assignee_membership_version > 0 AND work_grant_version > 0",
+            name="versions",
+        ),
+        sa.CheckConstraint("input_digest ~ '^[0-9a-f]{64}$'", name="digest"),
+    )
+    incident_id: Mapped[UUID] = mapped_column(sa.Uuid(), nullable=False)
+    incident_version: Mapped[int] = mapped_column(sa.Integer(), nullable=False)
+    approval_id: Mapped[UUID] = mapped_column(
+        sa.Uuid(), sa.ForeignKey("approval_requests.id", ondelete="RESTRICT"), nullable=False
+    )
+    assignee_id: Mapped[UUID] = mapped_column(sa.Uuid(), nullable=False)
+    assignee_membership_version: Mapped[int] = mapped_column(sa.Integer(), nullable=False)
+    work_grant_id: Mapped[UUID] = mapped_column(
+        sa.Uuid(), sa.ForeignKey("facilities_grants.id", ondelete="RESTRICT"), nullable=False
+    )
+    work_grant_version: Mapped[int] = mapped_column(sa.Integer(), nullable=False)
+    created_by: Mapped[UUID] = mapped_column(sa.Uuid(), nullable=False)
+    request_id: Mapped[UUID] = mapped_column(sa.Uuid(), nullable=False)
+    input_digest: Mapped[str] = mapped_column(sa.String(64), nullable=False)
+    status: Mapped[str] = mapped_column(
+        sa.String(40), nullable=False, default="draft_requires_assignment_review"
     )

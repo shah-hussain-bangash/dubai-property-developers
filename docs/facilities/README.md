@@ -1,5 +1,7 @@
 # Facilities Operations delivery
 
+16 December 2026: [F17 connected work-order drafts](../verification/facilities-work-draft-local-2026-12-16.md) preserves the source review and proposed candidate with current membership/grant checks. Every Facilities integration file and all twenty browser journeys passed locally. This is draft preparation only; assignment approval and dispatch are pending.
+
 16 December 2026: [F16 connected local review decisions](../verification/facilities-decision-local-2026-12-16.md) records approval/rejection against the saved assessment, report version, location and proposed action. Work-order assignment, dispatch and remaining workflows are pending.
 
 16 December 2026: [F15 connected manual assessment](../verification/facilities-assessment-local-2026-12-16.md) records an authorized review of a saved incident version and verifies uncertainty recovery. Approval, work orders and remaining workflows are pending.

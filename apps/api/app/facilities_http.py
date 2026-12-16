@@ -30,6 +30,7 @@ from schemas.facilities.models import (
     WaterLeakReport,
 )
 from schemas.facilities.provisioning import ChangeGrant, CreateLocation
+from schemas.facilities.work_orders import PrepareWorkOrder
 
 
 class ReportBody(BaseModel):
@@ -155,6 +156,7 @@ def create_mock_facilities_routes(
     if type(workspace_enabled) is not bool or (workspace_enabled and directory is None):
         raise ValueError("Workspace requires explicit local directory opt-in")
     router = APIRouter(prefix="/facilities", route_class=PrivateFacilitiesRoute)
+    orders = store.work_orders()
 
     async def actor(current: SessionMembershipActor = Depends(get_actor)) -> SessionMembershipActor:
         if not isinstance(current, SessionMembershipActor):
@@ -341,6 +343,61 @@ def create_mock_facilities_routes(
                     "organization_id": str(saved.organization_id),
                     "current_version": saved.version,
                     "decision": jsonable_encoder(asdict(saved)),
+                },
+            }
+        )
+
+    @router.get("/incidents/{incident_id}/workers")
+    async def workers(
+        incident_id: str, request: Request, current: SessionMembershipActor = Depends(actor)
+    ) -> Response:
+        limit, after, _ = await _page_query(request)
+        page = await orders.workers(current, _id(incident_id), limit=limit, after=after)
+        return JSONResponse(
+            {
+                "mode": "mock",
+                "dispatch_connected": False,
+                "dispatch_authorized": False,
+                "candidates": jsonable_encoder(asdict(page)),
+            }
+        )
+
+    @router.get("/incidents/{incident_id}/work-order")
+    async def read_work_order(
+        incident_id: str, request: Request, current: SessionMembershipActor = Depends(actor)
+    ) -> Response:
+        if request.query_params:
+            raise HTTPException(400)
+        async with asyncio.timeout(2):
+            async for chunk in request.stream():
+                if chunk:
+                    raise HTTPException(400)
+        view = await orders.get_draft(current, _id(incident_id))
+        return JSONResponse(
+            {
+                "mode": "mock",
+                "dispatch_connected": False,
+                "dispatch_authorized": False,
+                "draft_review": jsonable_encoder(asdict(view)),
+            }
+        )
+
+    @router.post("/incidents/{incident_id}/work-order")
+    async def prepare_work_order(
+        incident_id: str, request: Request, current: SessionMembershipActor = Depends(actor)
+    ) -> Response:
+        command = await parse_mock_json(request, PrepareWorkOrder, max_bytes=8192)
+        saved = await orders.prepare(current, _id(incident_id), command)
+        return JSONResponse(
+            {
+                "mode": "mock",
+                "dispatch_connected": False,
+                "dispatch_authorized": False,
+                "draft_review": {
+                    "incident_id": str(saved.incident_id),
+                    "organization_id": str(saved.organization_id),
+                    "current_version": saved.incident_version,
+                    "work_order": jsonable_encoder(asdict(saved)),
                 },
             }
         )
