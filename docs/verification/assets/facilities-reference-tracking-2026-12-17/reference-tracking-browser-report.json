@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "mode": "local saved read-only reference tracking with synthetic member identity",
+  "receipt_id": "3d0c232b-1e77-4f74-b53b-cb064d5d11ff",
+  "checks": [
+    "Durable member session opened saved report and verified receipt",
+    "Desktop and Arabic RTL 320px screenshots; no horizontal overflow",
+    "Wrong-organization response rejected and prior receipt cleared",
+    "Delayed response after access/report refresh discarded",
+    "No browser runtime exceptions"
+  ],
+  "operational_dispatch": false
+}

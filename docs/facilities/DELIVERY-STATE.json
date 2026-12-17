@@ -21,7 +21,7 @@
     "Complete and inspect UI before broad backend integration",
     "Synthetic identity/provider setup; external and domain acceptance remain pending"
   ],
-  "current_milestone": "F22 local reference attempt/receipt tracking locally verified; portal controls, operational approval consumption and technician lifecycle remain pending",
+  "current_milestone": "F23 staff-only read-only saved reference receipt panel locally verified; reference delivery controls, operational approval consumption and technician lifecycle pending",
   "foundation_evidence": "docs/verification/facilities-intake-local-2026-12-14.md",
   "http_bridge_evidence": "docs/verification/facilities-http-local-2026-12-14.md",
   "provisioning_evidence": "docs/verification/facilities-provisioning-local-2026-12-14.md",
@@ -66,5 +66,7 @@
   "dashboard_capability_map_evidence": "docs/verification/facilities-capabilities-local-2026-12-17.md",
   "ci_type_compatibility_evidence": "docs/verification/ci-types-compatibility-local-2026-12-17.md",
   "local_reference_delivery_evidence": "docs/verification/facilities-reference-delivery-local-2026-12-17.md",
-  "local_reference_delivery_verified": true
+  "local_reference_delivery_verified": true,
+  "saved_reference_tracking_evidence": "docs/verification/facilities-reference-tracking-local-2026-12-17.md",
+  "saved_reference_tracking_connected": true
 }

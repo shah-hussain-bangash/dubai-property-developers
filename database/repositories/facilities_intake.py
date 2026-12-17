@@ -39,6 +39,8 @@ from schemas.facilities.models import (
 )
 
 if TYPE_CHECKING:
+    from core.security.job_encryption import JobEnvelopeCipher
+    from database.repositories.facilities_reference_tracking import FacilitiesReferenceTracking
     from database.repositories.facilities_work_orders import FacilitiesWorkOrders
 
 SessionAuthority = Callable[[AsyncSession, SessionMembershipActor], Awaitable[None]]
@@ -135,6 +137,18 @@ class FacilitiesIntake:
 
         return FacilitiesWorkOrders(
             self._factory, environment=self._environment, session_authority=self._authority
+        )
+
+    def reference_tracking(
+        self, *, cipher: "JobEnvelopeCipher | None" = None
+    ) -> "FacilitiesReferenceTracking":
+        from database.repositories.facilities_reference_tracking import FacilitiesReferenceTracking
+
+        return FacilitiesReferenceTracking(
+            self._factory,
+            environment=self._environment,
+            session_authority=self._authority,
+            cipher=cipher,
         )
 
     @asynccontextmanager

@@ -1,5 +1,7 @@
 # Facilities Operations delivery
 
+17 December 2026: [F23 saved receipt tracking panel](../verification/facilities-reference-tracking-local-2026-12-17.md) adds staff-only, read-only current-version reference status, private receipt display and stale-response clearing in the saved-report workspace. All 114 focused and 60 database/browser checks passed, including 21 browser regressions. Send/retry controls and real dispatch remain disabled.
+
 17 December 2026: [F22 local reference delivery tracking](../verification/facilities-reference-delivery-local-2026-12-17.md) adds a durable one-shot attempt and encrypted receipt, with read-only reconciliation after uncertainty. All 91 focused and 32 PostgreSQL checks passed. Only the fictional loopback receiver is exercised; portal controls and operational dispatch remain pending.
 
 17 December 2026: [CI dependency/type compatibility repair](../verification/ci-types-compatibility-local-2026-12-17.md) fixes six errors exposed by fresh CI tools, without disabling checks. 407-module type checks passed with both tool combinations; all 83 database regressions passed. Facilities delivery tracking remains the next feature.

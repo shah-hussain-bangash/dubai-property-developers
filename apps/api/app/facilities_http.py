@@ -19,6 +19,7 @@ from apps.api.app.facilities_workspace import workspace_page
 from apps.api.app.membership_http import parse_mock_json, private
 from core.exceptions.errors import PlatformError
 from core.security.account_contracts import Dependency
+from core.security.job_encryption import JobEnvelopeCipher
 from core.security.organization_membership import SessionMembershipActor, valid_id
 from database.repositories.facilities_directory import FacilitiesDirectory
 from database.repositories.facilities_intake import FacilitiesIntake, IncidentSnapshot
@@ -146,6 +147,7 @@ def create_mock_facilities_routes(
     setup: FacilitiesProvisioning | None = None,
     directory: FacilitiesDirectory | None = None,
     workspace_enabled: bool = False,
+    reference_cipher: JobEnvelopeCipher | None = None,
 ) -> APIRouter:
     if not isinstance(store, FacilitiesIntake) or not callable(get_actor):
         raise ValueError("Durable session-bound Facilities store required")
@@ -157,6 +159,7 @@ def create_mock_facilities_routes(
         raise ValueError("Workspace requires explicit local directory opt-in")
     router = APIRouter(prefix="/facilities", route_class=PrivateFacilitiesRoute)
     orders = store.work_orders()
+    tracking = store.reference_tracking(cipher=reference_cipher)
 
     async def actor(current: SessionMembershipActor = Depends(get_actor)) -> SessionMembershipActor:
         if not isinstance(current, SessionMembershipActor):
@@ -379,6 +382,29 @@ def create_mock_facilities_routes(
                 "dispatch_connected": False,
                 "dispatch_authorized": False,
                 "draft_review": jsonable_encoder(asdict(view)),
+            }
+        )
+
+    @router.get("/incidents/{incident_id}/reference-tracking")
+    async def reference_tracking(
+        incident_id: str, request: Request, current: SessionMembershipActor = Depends(actor)
+    ) -> Response:
+        if request.query_params:
+            raise HTTPException(400)
+        async with asyncio.timeout(2):
+            async for chunk in request.stream():
+                if chunk:
+                    raise HTTPException(400)
+        view = await tracking.tracking(current, _id(incident_id))
+        return JSONResponse(
+            {
+                "mode": "mock",
+                "reference_mode": "reference",
+                "read_only": True,
+                "dispatch_connected": False,
+                "dispatch_authorized": False,
+                "operational_dispatch": False,
+                "tracking": jsonable_encoder(asdict(view)),
             }
         )
 

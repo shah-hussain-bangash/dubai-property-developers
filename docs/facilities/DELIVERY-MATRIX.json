@@ -2017,6 +2017,19 @@
         "Webhooks and technician repair lifecycle",
         "Provider/domain and operations acceptance"
       ]
+    },
+    {
+      "id": "F23",
+      "name": "Staff-only read-only current-version reference receipt panel",
+      "status": "Locally verified GET projection, configured private receipt decoding and stale-response-safe saved-report UI; no send/retry actions",
+      "evidence": [
+        "docs/verification/facilities-reference-tracking-local-2026-12-17.md"
+      ],
+      "remaining": [
+        "Historical-version investigation and controlled local actions",
+        "Operational approval consumption and webhooks",
+        "Technician lifecycle and provider/domain acceptance"
+      ]
     }
   ]
 }

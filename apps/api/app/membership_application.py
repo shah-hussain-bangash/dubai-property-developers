@@ -23,6 +23,7 @@ from apps.api.app.facilities_http import create_mock_facilities_routes
 from apps.api.app.membership_http import PrivateMockAuthRoute
 from apps.api.app.membership_management import create_mock_membership_management
 from core.security.account_contracts import Dependency
+from core.security.job_encryption import JobEnvelopeCipher
 from core.security.oidc_callback import MockOIDCCallbackFlow, trusted_endpoint
 from core.security.oidc_verification import nonce_digest
 from core.security.organization_membership import valid_id
@@ -47,6 +48,7 @@ def install_mock_membership_auth(
     facilities_routes_enabled: bool = False,
     facilities_setup_routes_enabled: bool = False,
     facilities_workspace_enabled: bool = False,
+    facilities_reference_cipher: JobEnvelopeCipher | None = None,
     sessions: MembershipBrowserSessions | None = None,
     csrf_secret: bytes | None = None,
     clock: Callable[[], datetime] | None = None,
@@ -128,6 +130,8 @@ def install_mock_membership_auth(
         raise ValueError("Explicit local Facilities workspace setting required")
     if facilities_workspace_enabled and not facilities_routes_enabled:
         raise ValueError("Facilities workspace requires explicit intake route opt-in")
+    if facilities_reference_cipher is not None and not facilities_routes_enabled:
+        raise ValueError("Receipt decryption requires explicit Facilities route opt-in")
     if facilities_workspace_enabled:
         if post_login_path not in {
             "/",
@@ -146,6 +150,7 @@ def install_mock_membership_auth(
             store=sessions.facilities_intake(environment=environment),
             directory=sessions.facilities_directory(environment=environment),
             workspace_enabled=facilities_workspace_enabled,
+            reference_cipher=facilities_reference_cipher,
             get_actor=transport["get_actor"],
             setup=sessions.facilities_provisioning(environment=environment)
             if facilities_setup_routes_enabled

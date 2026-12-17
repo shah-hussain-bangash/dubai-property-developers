@@ -8,6 +8,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from apps.worker.jobs.envelope import JobEnvelope
 from core.exceptions.errors import ConflictError
+from core.security.job_encryption import JobEnvelopeCipher
 from core.security.organization_membership import SessionMembershipActor
 from database.models.governance import AuditLog
 from database.models.identity import Organization
@@ -25,6 +26,32 @@ from integrations.maintenance.delivery import ReferenceAttempt
 from schemas.facilities.reference_delivery import PrepareReferenceIntent
 
 TOOL = "facilities.maintenance_reference_delivery.v1"
+
+
+def decode_reference_receipt(
+    cipher: JobEnvelopeCipher,
+    row: ToolExecutionLedger,
+    order: ReferenceOrder,
+    slug: str,
+) -> ReferenceReceipt | None:
+    if row.state != "completed":
+        if row.result_json is not None:
+            raise ConflictError("Unconfirmed reference receipt unavailable")
+        return None
+    data = row.result_json
+    if not isinstance(data, dict) or set(data) != {"ciphertext", "key_id"}:
+        raise ConflictError("Saved reference receipt unavailable")
+    job = cipher.decrypt(
+        base64.b64decode(data["ciphertext"], validate=True),
+        data["key_id"],
+        tenant_id=slug,
+        job_id=str(order.source_reference),
+    )
+    if job.job_type != "facilities.maintenance_reference_receipt.v1":
+        raise ConflictError("Saved reference receipt purpose unavailable")
+    receipt = ReferenceReceipt.model_validate(job.payload)
+    validate_receipt(order, receipt)
+    return receipt
 
 
 class FacilitiesReferenceDelivery(FacilitiesReferenceIntents):
@@ -101,24 +128,7 @@ class BoundReferenceAttempts:
     def _receipt(
         self, row: ToolExecutionLedger, order: ReferenceOrder, slug: str
     ) -> ReferenceReceipt | None:
-        if row.state != "completed":
-            if row.result_json is not None:
-                raise ConflictError("Unconfirmed reference receipt unavailable")
-            return None
-        data = row.result_json
-        if not isinstance(data, dict) or set(data) != {"ciphertext", "key_id"}:
-            raise ConflictError("Saved reference receipt unavailable")
-        job = self.store._publisher.cipher.decrypt(
-            base64.b64decode(data["ciphertext"], validate=True),
-            data["key_id"],
-            tenant_id=slug,
-            job_id=str(order.source_reference),
-        )
-        if job.job_type != "facilities.maintenance_reference_receipt.v1":
-            raise ConflictError("Saved reference receipt purpose unavailable")
-        receipt = ReferenceReceipt.model_validate(job.payload)
-        validate_receipt(order, receipt)
-        return receipt
+        return decode_reference_receipt(self.store._publisher.cipher, row, order, slug)
 
     def _audit(
         self, session: AsyncSession, row: ToolExecutionLedger, order: ReferenceOrder

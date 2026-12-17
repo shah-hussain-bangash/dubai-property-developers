@@ -66,6 +66,7 @@ def test_explicit_durable_composition_installs_only_intake_routes(route_case, se
         "/api/v1/membership-auth/facilities/incidents/{incident_id}/workers",
         "/api/v1/membership-auth/facilities/incidents/{incident_id}/work-order",
         "/api/v1/membership-auth/facilities/incidents/{incident_id}/assignment-review",
+        "/api/v1/membership-auth/facilities/incidents/{incident_id}/reference-tracking",
         "/api/v1/membership-auth/facilities/incidents/{incident_id}/details",
         "/api/v1/membership-auth/facilities/directory/locations",
     }
@@ -83,6 +84,11 @@ def test_explicit_durable_composition_installs_only_intake_routes(route_case, se
             "/api/v1/membership-auth/facilities/setup/grants/{user_id}/{location_id}/{permission}",
         }
     assert paths == expected
+    assert set(
+        app.openapi()["paths"][
+            "/api/v1/membership-auth/facilities/incidents/{incident_id}/reference-tracking"
+        ]
+    ) == {"get"}
     with pytest.raises(ValueError, match="Install once"):
         install_mock_membership_auth(app, **c.options)
 
