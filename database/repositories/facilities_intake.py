@@ -40,6 +40,7 @@ from schemas.facilities.models import (
 
 if TYPE_CHECKING:
     from core.security.job_encryption import JobEnvelopeCipher
+    from database.repositories.facilities_reference_delivery import FacilitiesReferenceDelivery
     from database.repositories.facilities_reference_tracking import FacilitiesReferenceTracking
     from database.repositories.facilities_work_orders import FacilitiesWorkOrders
 
@@ -145,6 +146,16 @@ class FacilitiesIntake:
         from database.repositories.facilities_reference_tracking import FacilitiesReferenceTracking
 
         return FacilitiesReferenceTracking(
+            self._factory,
+            environment=self._environment,
+            session_authority=self._authority,
+            cipher=cipher,
+        )
+
+    def reference_delivery(self, *, cipher: "JobEnvelopeCipher") -> "FacilitiesReferenceDelivery":
+        from database.repositories.facilities_reference_delivery import FacilitiesReferenceDelivery
+
+        return FacilitiesReferenceDelivery(
             self._factory,
             environment=self._environment,
             session_authority=self._authority,

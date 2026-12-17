@@ -1,8 +1,9 @@
 """Explicit local mock-auth Facilities API; no runtime activation or grant provisioning."""
 
 import asyncio
-from collections.abc import Callable, Coroutine
+from collections.abc import Callable, Coroutine, Mapping
 from dataclasses import asdict
+from types import MappingProxyType
 from typing import Any
 from uuid import UUID
 
@@ -24,6 +25,8 @@ from core.security.organization_membership import SessionMembershipActor, valid_
 from database.repositories.facilities_directory import FacilitiesDirectory
 from database.repositories.facilities_intake import FacilitiesIntake, IncidentSnapshot
 from database.repositories.facilities_provisioning import FacilitiesProvisioning
+from integrations.maintenance.client import ReferenceMaintenanceClient
+from integrations.maintenance.delivery import deliver_reference
 from schemas.facilities.models import (
     DetailsRequest,
     ManualAssessment,
@@ -31,6 +34,7 @@ from schemas.facilities.models import (
     WaterLeakReport,
 )
 from schemas.facilities.provisioning import ChangeGrant, CreateLocation
+from schemas.facilities.reference_delivery import PrepareReferenceIntent
 from schemas.facilities.work_orders import PrepareWorkOrder, ReviewAssignment
 
 
@@ -148,6 +152,7 @@ def create_mock_facilities_routes(
     directory: FacilitiesDirectory | None = None,
     workspace_enabled: bool = False,
     reference_cipher: JobEnvelopeCipher | None = None,
+    reference_receivers: Mapping[UUID, ReferenceMaintenanceClient] | None = None,
 ) -> APIRouter:
     if not isinstance(store, FacilitiesIntake) or not callable(get_actor):
         raise ValueError("Durable session-bound Facilities store required")
@@ -160,6 +165,21 @@ def create_mock_facilities_routes(
     router = APIRouter(prefix="/facilities", route_class=PrivateFacilitiesRoute)
     orders = store.work_orders()
     tracking = store.reference_tracking(cipher=reference_cipher)
+    if reference_receivers is not None and not isinstance(reference_receivers, Mapping):
+        raise ValueError("Explicit local reference receiver map required")
+    checked_receivers = dict(reference_receivers or {})
+    for org, receiver in checked_receivers.items():
+        valid_id(org)
+        if not isinstance(receiver, ReferenceMaintenanceClient) or receiver.org != org:
+            raise ValueError("Organization-bound local reference client required")
+    if checked_receivers and not isinstance(reference_cipher, JobEnvelopeCipher):
+        raise ValueError("Reference actions require the existing receipt/outbox cipher")
+    receivers = MappingProxyType(checked_receivers)
+    delivery = (
+        store.reference_delivery(cipher=reference_cipher)
+        if receivers and reference_cipher
+        else None
+    )
 
     async def actor(current: SessionMembershipActor = Depends(get_actor)) -> SessionMembershipActor:
         if not isinstance(current, SessionMembershipActor):
@@ -401,12 +421,42 @@ def create_mock_facilities_routes(
                 "mode": "mock",
                 "reference_mode": "reference",
                 "read_only": True,
+                "reference_action_available": current.organization_id in receivers,
                 "dispatch_connected": False,
                 "dispatch_authorized": False,
                 "operational_dispatch": False,
                 "tracking": jsonable_encoder(asdict(view)),
             }
         )
+
+    if receivers:
+
+        @router.post("/incidents/{incident_id}/reference-delivery")
+        async def reference_delivery(
+            incident_id: str, request: Request, current: SessionMembershipActor = Depends(actor)
+        ) -> Response:
+            receiver = receivers.get(current.organization_id)
+            if receiver is None or receiver.org != current.organization_id:
+                raise HTTPException(403)
+            command = await parse_mock_json(request, PrepareReferenceIntent, max_bytes=4096)
+            assert delivery is not None
+            outcome = await deliver_reference(
+                delivery.attempts(current, _id(incident_id), command), receiver
+            )
+            view = await tracking.tracking(current, _id(incident_id))
+            return JSONResponse(
+                {
+                    "mode": "mock",
+                    "reference_mode": "reference",
+                    "read_only": False,
+                    "reference_action_available": True,
+                    "operational_dispatch": False,
+                    "dispatch_connected": False,
+                    "dispatch_authorized": False,
+                    "outcome": outcome.state,
+                    "tracking": jsonable_encoder(asdict(view)),
+                }
+            )
 
     @router.post("/incidents/{incident_id}/work-order")
     async def prepare_work_order(

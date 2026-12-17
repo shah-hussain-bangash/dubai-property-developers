@@ -36,7 +36,7 @@ pytestmark = [
 ]
 
 
-def application(d, origin=ORIGIN, *, cipher=True, workspace=False):
+def application(d, origin=ORIGIN, *, cipher=True, workspace=False, receiver=None):
     f = d.c.f
 
     async def organization():
@@ -63,6 +63,9 @@ def application(d, origin=ORIGIN, *, cipher=True, workspace=False):
             directory=f.s.store.facilities_directory(environment="test") if workspace else None,
             workspace_enabled=workspace,
             reference_cipher=d.c.cipher if cipher else None,
+            reference_receivers={f.actor.organization_id: receiver}
+            if receiver is not None
+            else None,
         ),
         prefix=PREFIX,
     )

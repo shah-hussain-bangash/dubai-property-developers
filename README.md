@@ -1,5 +1,9 @@
 # Dubai Property Developers
 
+17 December 2026: [F24 confirmed fictional reference action](docs/verification/facilities-reference-action-local-2026-12-17.md) connects explicit local submission and read-only reconciliation to saved reports. All 120 focused and 73 database/browser checks passed, including 22 browser regressions. Real maintenance dispatch remains disabled.
+
+![Facilities fictional-reference receipt](docs/verification/assets/facilities-reference-action-2026-12-17/reference-action-receipt.png)
+
 17 December 2026: [F23 saved receipt tracking panel](docs/verification/facilities-reference-tracking-local-2026-12-17.md) adds staff-only, read-only current-version reference status, private receipt display and stale-response clearing in the saved-report workspace. All 114 focused and 60 database/browser checks passed, including 21 browser regressions. Send/retry controls and real dispatch remain disabled.
 
 ![Saved Facilities reference receipt](docs/verification/assets/facilities-reference-tracking-2026-12-17/reference-receipt-desktop.png)

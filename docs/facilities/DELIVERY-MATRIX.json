@@ -2030,6 +2030,19 @@
         "Operational approval consumption and webhooks",
         "Technician lifecycle and provider/domain acceptance"
       ]
+    },
+    {
+      "id": "F24",
+      "name": "Explicit fictional local-reference action and read-only reconciliation",
+      "status": "Locally verified; default-disabled trusted receiver configuration and unchecked confirmation; held queue and real dispatch disabled",
+      "evidence": [
+        "docs/verification/facilities-reference-action-local-2026-12-17.md"
+      ],
+      "remaining": [
+        "Historical-version investigation",
+        "Operational approval consumption and webhooks",
+        "Technician lifecycle and provider/domain acceptance"
+      ]
     }
   ]
 }
