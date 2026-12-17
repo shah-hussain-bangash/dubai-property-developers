@@ -21,7 +21,7 @@
     "Complete and inspect UI before broad backend integration",
     "Synthetic identity/provider setup; external and domain acceptance remain pending"
   ],
-  "current_milestone": "F21 dashboard capability map locally verified; connected functionality remains through F20 held intents; delivery and repair lifecycle pending",
+  "current_milestone": "F22 local reference attempt/receipt tracking locally verified; portal controls, operational approval consumption and technician lifecycle remain pending",
   "foundation_evidence": "docs/verification/facilities-intake-local-2026-12-14.md",
   "http_bridge_evidence": "docs/verification/facilities-http-local-2026-12-14.md",
   "provisioning_evidence": "docs/verification/facilities-provisioning-local-2026-12-14.md",
@@ -64,5 +64,7 @@
   "held_reference_intent_evidence": "docs/verification/facilities-reference-intent-local-2026-12-16.md",
   "held_reference_intent_locally_verified": true,
   "dashboard_capability_map_evidence": "docs/verification/facilities-capabilities-local-2026-12-17.md",
-  "ci_type_compatibility_evidence": "docs/verification/ci-types-compatibility-local-2026-12-17.md"
+  "ci_type_compatibility_evidence": "docs/verification/ci-types-compatibility-local-2026-12-17.md",
+  "local_reference_delivery_evidence": "docs/verification/facilities-reference-delivery-local-2026-12-17.md",
+  "local_reference_delivery_verified": true
 }

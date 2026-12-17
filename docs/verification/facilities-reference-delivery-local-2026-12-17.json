@@ -1,0 +1,276 @@
+{
+  "date": "2026-12-17",
+  "base_revision": "71451d4efe989f83552f9dcc33cd2230be5607da",
+  "scope": "F22 one-shot local reference delivery attempt and encrypted receipt, reusing held outbox and execution ledger; portal/worker/operational dispatch not activated",
+  "unit": {
+    "passed": 91,
+    "warnings": 1,
+    "failed": 0,
+    "cases": [
+      "test_committed_reference_receipt_replays_without_another_http_request",
+      "test_receipt_record_failure_and_restart_only_reconciles",
+      "test_interrupted_claim_without_receiver_order_is_uncertain_not_a_new_send",
+      "test_completion_between_claim_and_authorization_never_sends_again",
+      "test_invalid_attempt_or_receipt_fails_before_network[identity]",
+      "test_invalid_attempt_or_receipt_fails_before_network[owner]",
+      "test_invalid_attempt_or_receipt_fails_before_network[flag]",
+      "test_invalid_attempt_or_receipt_fails_before_network[organization]",
+      "test_invalid_attempt_or_receipt_fails_before_network[cached_binding]",
+      "test_invalid_provider_outcomes_are_never_saved_as_confirmed[confirmed_without_receipt]",
+      "test_invalid_provider_outcomes_are_never_saved_as_confirmed[uncertain_with_receipt]",
+      "test_invalid_provider_outcomes_are_never_saved_as_confirmed[conflict_with_receipt]",
+      "test_invalid_provider_outcomes_are_never_saved_as_confirmed[wrong_binding]",
+      "test_denied_authorization_or_cancellation_does_not_save_an_outcome",
+      "test_reference_attempt_metadata_cannot_be_rebound[tool]",
+      "test_reference_attempt_metadata_cannot_be_rebound[fingerprint]",
+      "test_reference_attempt_metadata_cannot_be_rebound[state]",
+      "test_reference_attempt_metadata_cannot_be_rebound[missing]",
+      "test_reference_attempt_metadata_cannot_be_rebound[owner]",
+      "test_reference_attempt_metadata_cannot_be_rebound[identity]",
+      "test_reference_attempt_metadata_cannot_be_rebound[order]",
+      "test_saved_reference_receipts_require_authenticated_purpose_and_request_binding[valid]",
+      "test_saved_reference_receipts_require_authenticated_purpose_and_request_binding[pending]",
+      "test_saved_reference_receipts_require_authenticated_purpose_and_request_binding[unexpected_result]",
+      "test_saved_reference_receipts_require_authenticated_purpose_and_request_binding[missing_result]",
+      "test_saved_reference_receipts_require_authenticated_purpose_and_request_binding[corrupt]",
+      "test_saved_reference_receipts_require_authenticated_purpose_and_request_binding[purpose]",
+      "test_saved_reference_receipts_require_authenticated_purpose_and_request_binding[binding]",
+      "test_delivery_binding_requires_typed_confirmed_command",
+      "test_reference_attempt_audit_excludes_proposed_action_and_owner_secret",
+      "test_reference_contract_rejects_live_claims_and_private_extra_data[mode-live]",
+      "test_reference_contract_rejects_live_claims_and_private_extra_data[operational_dispatch-True]",
+      "test_reference_contract_rejects_live_claims_and_private_extra_data[operational_dispatch-0]",
+      "test_reference_contract_rejects_live_claims_and_private_extra_data[incident_version-True]",
+      "test_reference_contract_rejects_live_claims_and_private_extra_data[incident_version-0]",
+      "test_reference_contract_rejects_live_claims_and_private_extra_data[draft_proof-invalid]",
+      "test_reference_contract_rejects_live_claims_and_private_extra_data[organization_id-value6]",
+      "test_reference_contract_rejects_live_claims_and_private_extra_data[source_reference-value7]",
+      "test_reference_contract_rejects_live_claims_and_private_extra_data[proposed_action-  ]",
+      "test_reference_contract_rejects_live_claims_and_private_extra_data[resident_email-not-accepted@example.com]",
+      "test_protocol_rejects_ambiguous_or_unbounded_json[{\"id\":1,\"id\":2}]",
+      "test_protocol_rejects_ambiguous_or_unbounded_json[{\"n\":NaN}]",
+      "test_protocol_rejects_ambiguous_or_unbounded_json[raw2]",
+      "test_protocol_rejects_ambiguous_or_unbounded_json[\\xff]",
+      "test_receiver_preserves_encrypted_receipt_across_explicit_reopen",
+      "test_receiver_wrong_key_unknown_file_and_missing_file_fail_closed",
+      "test_corrupt_receipt_cannot_be_confirmed_or_overwritten",
+      "test_concurrent_reference_retries_create_one_receipt",
+      "test_signed_receiver_requires_auth_binds_method_path_and_replays_across_restart",
+      "test_receiver_rejects_invalid_authenticated_reads[stale]",
+      "test_receiver_rejects_invalid_authenticated_reads[wrong_key]",
+      "test_receiver_rejects_invalid_authenticated_reads[changed_nonce]",
+      "test_receiver_rejects_invalid_authenticated_reads[duplicate_nonce]",
+      "test_receiver_rejects_invalid_authenticated_reads[query]",
+      "test_receiver_rejects_invalid_authenticated_reads[body]",
+      "test_receiver_rejects_invalid_authenticated_reads[public_peer]",
+      "test_sender_first_reads_then_sends_once_and_reconciles_without_repeated_write",
+      "test_uncertain_post_is_not_repeated_when_reconciliation_is_absent",
+      "test_unavailable_reads_are_bounded_and_never_authorize_a_write",
+      "test_sender_never_confirms_invalid_or_redirected_receipts[foreign_receipt]",
+      "test_sender_never_confirms_invalid_or_redirected_receipts[live_claim]",
+      "test_sender_never_confirms_invalid_or_redirected_receipts[duplicate_json]",
+      "test_sender_never_confirms_invalid_or_redirected_receipts[redirect]",
+      "test_sender_never_confirms_invalid_or_redirected_receipts[oversized]",
+      "test_sender_never_confirms_invalid_or_redirected_receipts[wrong_type]",
+      "test_sender_rejects_non_reference_destinations_before_network[https://example.com/]",
+      "test_sender_rejects_non_reference_destinations_before_network[http://localhost:9087/]",
+      "test_sender_rejects_non_reference_destinations_before_network[http://203.0.113.10:9087/]",
+      "test_sender_rejects_non_reference_destinations_before_network[http://127.0.0.1/]",
+      "test_sender_rejects_non_reference_destinations_before_network[http://user:private@127.0.0.1:9087/]",
+      "test_sender_rejects_non_reference_destinations_before_network[http://127.0.0.1:9087/?x=1]",
+      "test_production_activation_is_not_supported",
+      "test_receipt_cannot_claim_completion_or_operational_dispatch",
+      "test_org_keys_and_same_source_reference_do_not_cross_organization",
+      "test_lookup_retry_has_fresh_signed_context_after_consumed_first_request",
+      "test_sender_org_mismatch_and_unknown_lookup_never_write",
+      "test_launcher_refuses_incomplete_or_nonlocal_activation_without_creating_file[missing_keys]",
+      "test_launcher_refuses_incomplete_or_nonlocal_activation_without_creating_file[bad_port]",
+      "test_launcher_refuses_incomplete_or_nonlocal_activation_without_creating_file[production]",
+      "test_launcher_uses_fixed_loopback_and_never_registers_main_runtime",
+      "test_reference_intent_requires_explicit_strict_current_binding[change0]",
+      "test_reference_intent_requires_explicit_strict_current_binding[change1]",
+      "test_reference_intent_requires_explicit_strict_current_binding[change2]",
+      "test_reference_intent_requires_explicit_strict_current_binding[change3]",
+      "test_reference_intent_requires_explicit_strict_current_binding[change4]",
+      "test_reference_intent_requires_explicit_strict_current_binding[change5]",
+      "test_reference_intent_requires_explicit_strict_current_binding[change6]",
+      "test_reference_intent_requires_explicit_strict_current_binding[change7]",
+      "test_reference_intent_requires_explicit_strict_current_binding[change8]",
+      "test_reserved_reference_type_cannot_use_normal_publication",
+      "test_held_reference_requires_caller_transaction_and_typed_preparation"
+    ]
+  },
+  "database": {
+    "passed": 32,
+    "warnings": 2,
+    "skipped": 0,
+    "failed": 0,
+    "cases": [
+      {
+        "name": "test_actual_http_receipt_persistence_failure_reconciles_after_repository_restart",
+        "class": "tests.integration.test_facilities_reference_delivery"
+      },
+      {
+        "name": "test_interrupted_claim_only_reads_even_when_reference_does_not_exist",
+        "class": "tests.integration.test_facilities_reference_delivery"
+      },
+      {
+        "name": "test_post_commit_receiver_failure_recovers_with_single_post",
+        "class": "tests.integration.test_facilities_reference_delivery"
+      },
+      {
+        "name": "test_revocation_before_io_blocks_send_and_after_io_preserves_unresolved_claim[before_io]",
+        "class": "tests.integration.test_facilities_reference_delivery"
+      },
+      {
+        "name": "test_revocation_before_io_blocks_send_and_after_io_preserves_unresolved_claim[after_io]",
+        "class": "tests.integration.test_facilities_reference_delivery"
+      },
+      {
+        "name": "test_concurrent_reference_attempts_never_repeat_post",
+        "class": "tests.integration.test_facilities_reference_delivery"
+      },
+      {
+        "name": "test_changed_persisted_attempt_or_receipt_fails_without_new_network[fingerprint]",
+        "class": "tests.integration.test_facilities_reference_delivery"
+      },
+      {
+        "name": "test_changed_persisted_attempt_or_receipt_fails_without_new_network[ciphertext]",
+        "class": "tests.integration.test_facilities_reference_delivery"
+      },
+      {
+        "name": "test_changed_persisted_attempt_or_receipt_fails_without_new_network[owner]",
+        "class": "tests.integration.test_facilities_reference_delivery"
+      },
+      {
+        "name": "test_claim_and_audit_rollback_prevents_any_provider_call",
+        "class": "tests.integration.test_facilities_reference_delivery"
+      },
+      {
+        "name": "test_intent_concurrent_retry_reopen_ciphertext_and_dispatcher_exclusion",
+        "class": "tests.integration.test_facilities_reference_intents"
+      },
+      {
+        "name": "test_reference_intent_denies_stale_or_unowned_requests_without_records[source_expired]",
+        "class": "tests.integration.test_facilities_reference_intents"
+      },
+      {
+        "name": "test_reference_intent_denies_stale_or_unowned_requests_without_records[assignment_expired]",
+        "class": "tests.integration.test_facilities_reference_intents"
+      },
+      {
+        "name": "test_reference_intent_denies_stale_or_unowned_requests_without_records[work_revoked]",
+        "class": "tests.integration.test_facilities_reference_intents"
+      },
+      {
+        "name": "test_reference_intent_denies_stale_or_unowned_requests_without_records[review_revoked]",
+        "class": "tests.integration.test_facilities_reference_intents"
+      },
+      {
+        "name": "test_reference_intent_denies_stale_or_unowned_requests_without_records[wrong_proof]",
+        "class": "tests.integration.test_facilities_reference_intents"
+      },
+      {
+        "name": "test_reference_intent_denies_stale_or_unowned_requests_without_records[wrong_review]",
+        "class": "tests.integration.test_facilities_reference_intents"
+      },
+      {
+        "name": "test_reference_intent_denies_stale_or_unowned_requests_without_records[wrong_version]",
+        "class": "tests.integration.test_facilities_reference_intents"
+      },
+      {
+        "name": "test_reference_intent_denies_stale_or_unowned_requests_without_records[wrong_order]",
+        "class": "tests.integration.test_facilities_reference_intents"
+      },
+      {
+        "name": "test_reference_intent_denies_stale_or_unowned_requests_without_records[other_org]",
+        "class": "tests.integration.test_facilities_reference_intents"
+      },
+      {
+        "name": "test_reference_intent_denies_stale_or_unowned_requests_without_records[revoked_session]",
+        "class": "tests.integration.test_facilities_reference_intents"
+      },
+      {
+        "name": "test_reference_intent_failure_rolls_back_or_preserves_original[failure_after_outbox]",
+        "class": "tests.integration.test_facilities_reference_intents"
+      },
+      {
+        "name": "test_reference_intent_failure_rolls_back_or_preserves_original[authority_before_commit]",
+        "class": "tests.integration.test_facilities_reference_intents"
+      },
+      {
+        "name": "test_reference_intent_failure_rolls_back_or_preserves_original[wrong_key]",
+        "class": "tests.integration.test_facilities_reference_intents"
+      },
+      {
+        "name": "test_reference_intent_failure_rolls_back_or_preserves_original[tampered_ciphertext]",
+        "class": "tests.integration.test_facilities_reference_intents"
+      },
+      {
+        "name": "test_publish_creates_both_records",
+        "class": "tests.integration.test_postgres_job_outbox_store"
+      },
+      {
+        "name": "test_payload_is_encrypted_at_rest",
+        "class": "tests.integration.test_postgres_job_outbox_store"
+      },
+      {
+        "name": "test_identical_publish_is_idempotent",
+        "class": "tests.integration.test_postgres_job_outbox_store"
+      },
+      {
+        "name": "test_conflicting_payload_is_rejected",
+        "class": "tests.integration.test_postgres_job_outbox_store"
+      },
+      {
+        "name": "test_unknown_tenant_creates_no_records",
+        "class": "tests.integration.test_postgres_job_outbox_store"
+      },
+      {
+        "name": "test_transaction_rolls_back_on_error",
+        "class": "tests.integration.test_postgres_job_outbox_store"
+      },
+      {
+        "name": "test_concurrent_identical_publication",
+        "class": "tests.integration.test_postgres_job_outbox_store"
+      }
+    ],
+    "storage": "owned disposable PostgreSQL, fictional reference receiver SQLite and loopback HTTP; owned servers and database stopped",
+    "migration": "existing empty Facilities downgrade/re-upgrade passed; no new migration"
+  },
+  "backend": {
+    "passed": 3761,
+    "skipped": 664,
+    "xfailed": 4,
+    "warnings": 10,
+    "seconds": 335.96,
+    "line_coverage_percent": 80.18,
+    "expected_failure_cases": [
+      "test_existing_ungated_takeover_must_be_rejected",
+      "test_redis_gate_loss_must_not_reauthorize_old_owner",
+      "test_required_stale_rejection_during_publication_gap",
+      "test_stale_coordinator_cannot_mutate_redis"
+    ]
+  },
+  "static_checks": {
+    "ruff": "repository passed; 988 files formatted",
+    "mypy": "409 source modules passed with existing and isolated CI-version tools"
+  },
+  "credential_scan": "passed existing rules without new exceptions",
+  "http_evidence": "docs/verification/assets/facilities-reference-delivery-2026-12-17/reference-delivery-http-report.json",
+  "parent_ci": {
+    "ci": 49985432929,
+    "dependency_review": 49985432972,
+    "conclusion": "success"
+  },
+  "new_revision_ci": "pending separate verification after publication",
+  "browser_frontend": "not rerun: no UI source changed; previous dashboard evidence remains historical",
+  "authorization_limit": "Current scope is checked before I/O and receipt recording. Revocation during an in-flight reference request cannot retract receiver acceptance; recording fails closed and the durable claim stays unresolved.",
+  "operational_dispatch": false,
+  "queue_released": false,
+  "operational_approval_consumed": false,
+  "process_restart_verified": false,
+  "external_acceptance": false,
+  "merged": false,
+  "deployed": false
+}

@@ -2003,6 +2003,20 @@
         "Complete durable capability backends",
         "Provider/domain and operational acceptance"
       ]
+    },
+    {
+      "id": "F22",
+      "name": "Durable local reference attempts and encrypted receipts",
+      "status": "Locally verified PostgreSQL ledger, reference HTTP delivery/reconciliation and atomic audits; no portal or operational dispatch activation",
+      "evidence": [
+        "docs/verification/facilities-reference-delivery-local-2026-12-17.md"
+      ],
+      "remaining": [
+        "Portal/API investigation and receipt controls",
+        "Operational authority/approval consumption and recovery policy",
+        "Webhooks and technician repair lifecycle",
+        "Provider/domain and operations acceptance"
+      ]
     }
   ]
 }
