@@ -73,11 +73,10 @@ class OrganizationSetupStore:
 
     @staticmethod
     async def _approved(session: AsyncSession, user_id: UUID) -> bool:
-        return (
-            await session.scalar(
-                select(approval_users.c.approval_status).where(approval_users.c.id == user_id)
-            )
-        ) == "approved"
+        status: object = await session.scalar(
+            select(approval_users.c.approval_status).where(approval_users.c.id == user_id)
+        )
+        return status == "approved"
 
     @staticmethod
     def _audit(session: AsyncSession, plan: ReviewedOrganizationSetup) -> None:

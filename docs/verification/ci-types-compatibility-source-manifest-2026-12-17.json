@@ -1,0 +1,49 @@
+{
+  "base_revision": "01a7ab8447d4b5b6cf91a6844c59490a3b5e7751",
+  "files": [
+    {
+      "path": "database/repositories/postgres_background_job_store.py",
+      "sha256": "04cf4aa1cbbee04ba1b7cefecdf7bc6ab384bd63ce5774e82f7255d397ed3419"
+    },
+    {
+      "path": "database/repositories/postgres_background_job_store_before_recovery_guard.py",
+      "sha256": "2a73f43e4121a138f51450462da05bc7c17c520bdd3458def04e0c3b09bbfc82"
+    },
+    {
+      "path": "database/repositories/postgres_workflow_run_store.py",
+      "sha256": "1ce17c51a4cae8d2fb83c03ed8189208ce380a3bf81dd00fd7c1bfaa0a28e6e4"
+    },
+    {
+      "path": "database/repositories/organization_setup.py",
+      "sha256": "2716dfdf4fee14df9bbb827b63716a2211c13858b77cefb0952eed83c50d6334"
+    },
+    {
+      "path": "database/repositories/membership_sessions.py",
+      "sha256": "b776b69656aa1827d8cc0eca9fe28d7234bd35039790b54443bdeae234cfb137"
+    },
+    {
+      "path": "database/repositories/operator_session_recovery.py",
+      "sha256": "b1bf8e7c1b97d854dc9540cd086523f6e46d902bf807ab660271f2cfb6ebc122"
+    },
+    {
+      "path": "README.md",
+      "sha256": "0bc906cb9d00a2f29a0c400a5ae6e4a1a85454db78a176a832ead28403b97cba"
+    },
+    {
+      "path": "docs/facilities/README.md",
+      "sha256": "a95300fe5546bbdfbbcaa7b12626b159a4fad5781dde855a30f44b2420521a3a"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-STATE.json",
+      "sha256": "e6e4469f9345024d5eb9bbd78c8b514b09023436004927498029082e15cb8191"
+    },
+    {
+      "path": "docs/verification/ci-types-compatibility-local-2026-12-17.md",
+      "sha256": "32ffe5fb6d4e864c68d4ec00fe9584e5414d60adc4d21662731f34d2e553dff9"
+    },
+    {
+      "path": "docs/verification/ci-types-compatibility-local-2026-12-17.json",
+      "sha256": "0b14d11e4b1d400c63e853ba8b4637917dae5e6715b19e1a59e8074dd2ce71c5"
+    }
+  ]
+}

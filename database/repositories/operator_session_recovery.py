@@ -153,7 +153,12 @@ class ReviewedOperatorRecovery:
                     raise AuthenticationError("Reviewed operator replacement unavailable")
                 active = old["revoked_at"] is None and now < old["expires_at"]
                 if review.mode == OperatorReplacementMode.REAUTHENTICATE:
-                    if not active or not secrets.compare_digest(prior_digest, old["token_digest"]):
+                    if (
+                        not active
+                        or prior_digest is None
+                        or not isinstance(old["token_digest"], str)
+                        or not secrets.compare_digest(prior_digest, old["token_digest"])
+                    ):
                         raise AuthenticationError("Reviewed operator replacement unavailable")
                 elif active:
                     raise AuthenticationError("Reviewed operator replacement unavailable")

@@ -63,5 +63,6 @@
   "local_maintenance_reference_verified": true,
   "held_reference_intent_evidence": "docs/verification/facilities-reference-intent-local-2026-12-16.md",
   "held_reference_intent_locally_verified": true,
-  "dashboard_capability_map_evidence": "docs/verification/facilities-capabilities-local-2026-12-17.md"
+  "dashboard_capability_map_evidence": "docs/verification/facilities-capabilities-local-2026-12-17.md",
+  "ci_type_compatibility_evidence": "docs/verification/ci-types-compatibility-local-2026-12-17.md"
 }

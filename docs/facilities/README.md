@@ -1,5 +1,7 @@
 # Facilities Operations delivery
 
+17 December 2026: [CI dependency/type compatibility repair](../verification/ci-types-compatibility-local-2026-12-17.md) fixes six errors exposed by fresh CI tools, without disabling checks. 407-module type checks passed with both tool combinations; all 83 database regressions passed. Facilities delivery tracking remains the next feature.
+
 17 December 2026: [F21 dashboard capability map](../verification/facilities-capabilities-local-2026-12-17.md) adds 13 discoverable sections with local/preview labels, remaining-work details, scoped preview navigation, filtering and Arabic RTL. All 37 focused checks, production build and desktop/mobile browser checks passed. This exposes the roadmap; unfinished operational workflows remain pending.
 
 16 December 2026: [F20 held reference delivery intent](../verification/facilities-reference-intent-local-2026-12-16.md) rechecks current approved work-order scope and saves one encrypted, non-claimable reservation with an atomic audit. 11 unit and 44 PostgreSQL checks passed locally. Transmission, approval consumption and technician lifecycle remain pending.

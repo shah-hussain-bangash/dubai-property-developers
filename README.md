@@ -1,5 +1,7 @@
 # Dubai Property Developers
 
+17 December 2026: [CI dependency/type compatibility repair](docs/verification/ci-types-compatibility-local-2026-12-17.md) fixes six errors exposed by fresh CI tools, without disabling checks. 407-module type checks passed with both tool combinations; all 83 database regressions passed. Facilities delivery tracking remains the next feature.
+
 17 December 2026: [F21 dashboard capability map](docs/verification/facilities-capabilities-local-2026-12-17.md) adds 13 discoverable sections with local/preview labels, remaining-work details, scoped preview navigation, filtering and Arabic RTL. All 37 focused checks, production build and desktop/mobile browser checks passed. This exposes the roadmap; unfinished operational workflows remain pending.
 
 ![Facilities capability map](docs/verification/assets/facilities-capabilities-2026-12-17/capabilities-desktop.png)

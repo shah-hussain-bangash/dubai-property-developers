@@ -351,5 +351,5 @@ class MembershipSessions:
                 .first()
             )
             if row is not None:
-                self._audit(session, row, "membership.session.revoked")
+                self._audit(session, dict(row), "membership.session.revoked")
         return row is not None
