@@ -1,5 +1,9 @@
 # Dubai Property Developers
 
+17 December 2026: [F29 supervisor repair-review discovery](docs/verification/facilities-repair-review-list-local-2026-12-17.md) adds a private latest-submission list within current review permissions, bounded paging and direct scoped open with heading focus. All 83 focused and 154 database/browser checks passed, including 23 browser journeys. File evidence and incident closure remain pending.
+
+![Supervisor repair review list](docs/verification/assets/facilities-repair-review-list-2026-12-17/repair-review-list-desktop.png)
+
 17 December 2026: [F28 assigned fictional repair discovery](docs/verification/facilities-assigned-repairs-local-2026-12-17.md) adds a private current-assignee list with direct open, bounded paging and context-change clearing. All 74 focused and 140 database/browser checks passed, including 23 browser journeys; the final privacy subset also passed. File uploads and incident closure remain pending.
 
 ![Assigned Facilities repair list](docs/verification/assets/facilities-assigned-repairs-2026-12-17/repair-assigned-desktop.png)

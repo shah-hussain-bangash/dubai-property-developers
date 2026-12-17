@@ -53,7 +53,38 @@ def journey(c, origin, binary, tmp_path, output):
             b.wait(
                 "document.getElementById('repair-session').textContent.startsWith('Current member') && !document.getElementById('repair-load').disabled"
             )
-            read()
+            if token == c.d.c.f.issued.token:
+                b.wait(
+                    "document.querySelectorAll('#review-queue-list button').length===1 && !document.getElementById('review-queue-load').disabled"
+                )
+                b.evaluate(
+                    "document.getElementById('review-queue-title').scrollIntoView({block:'start'})"
+                )
+                b.screenshot(output / "repair-review-list-desktop.png")
+                b.evaluate("document.getElementById('repair-language').click()")
+                b.call(
+                    "Emulation.setDeviceMetricsOverride",
+                    dict(width=320, height=900, deviceScaleFactor=1, mobile=True),
+                )
+                b.evaluate(
+                    "document.getElementById('review-queue-title').scrollIntoView({block:'start'})"
+                )
+                assert b.evaluate(
+                    "document.documentElement.dir==='rtl' && document.documentElement.scrollWidth<=innerWidth"
+                )
+                b.screenshot(output / "repair-review-list-arabic-mobile.png")
+                b.evaluate("document.getElementById('repair-language').click()")
+                b.call(
+                    "Emulation.setDeviceMetricsOverride",
+                    dict(width=1440, height=1100, deviceScaleFactor=1, mobile=False),
+                )
+                b.evaluate("document.querySelector('#review-queue-list button').click()")
+                b.wait(
+                    "document.getElementById('repair-status').textContent.startsWith('Saved repair read')"
+                )
+                assert b.evaluate("document.activeElement.id==='repair-record-title'")
+            else:
+                read()
 
         def save(review=False, lose_ack=False):
             name = "review" if review else "submit"
@@ -134,6 +165,17 @@ def journey(c, origin, binary, tmp_path, output):
         assert b.evaluate("document.getElementById('repair-notes').textContent") == c.command.notes
         assert b.evaluate("document.getElementById('repair-notes').children.length===0")
         refresh(c.d.c.f.issued.token)
+        b.evaluate(
+            "window.reviewNativeFetch=window.fetch;window.fetch=async(...args)=>{const r=await reviewNativeFetch(...args);if(String(args[0]).includes('/repairs/pending-reviews?')){const data=await r.json();data.actor_id='11111111-1111-1111-1111-111111111111';return new Response(JSON.stringify(data),{status:200,headers:{'Content-Type':'application/json'}});}return r;};document.getElementById('review-queue-load').click()"
+        )
+        b.wait(
+            "document.getElementById('repair-session').textContent.startsWith('Access is unavailable')"
+        )
+        assert b.evaluate(
+            "document.querySelectorAll('#review-queue-list button').length===0 && document.querySelectorAll('#assigned-list button').length===0 && document.getElementById('repair-notes').textContent===''"
+        )
+        b.evaluate("window.fetch=window.reviewNativeFetch")
+        refresh(c.d.c.f.issued.token)
         assert b.evaluate(
             "!document.getElementById('repair-review-section').hidden && document.getElementById('repair-submit-section').hidden && document.getElementById('repair-review').disabled"
         )
@@ -213,6 +255,8 @@ def journey(c, origin, binary, tmp_path, output):
             "checks": [
                 "Worker-only form and unchecked confirmation",
                 "Assigned repair discovery opens the authorized report",
+                "Supervisor list opens the current submission and focuses its heading",
+                "Wrong-actor supervisor list clears both lists and private record",
                 "Wrong-actor assigned-list response clears cached entries",
                 "Native keyboard field order",
                 "Private notes rendered as text",

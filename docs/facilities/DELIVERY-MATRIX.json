@@ -2095,6 +2095,19 @@
         "Assignment lifecycle and closure/reopening",
         "Operational controls and provider/domain acceptance"
       ]
+    },
+    {
+      "id": "F29",
+      "name": "Scoped current supervisor repair-review discovery",
+      "status": "Locally verified latest submitted notes within explicit review scope, minimal private paging and direct current-record open; no verdict or closure from the list",
+      "evidence": [
+        "docs/verification/facilities-repair-review-list-local-2026-12-17.md"
+      ],
+      "remaining": [
+        "Private file/photo evidence",
+        "Assignment lifecycle and closure/reopening",
+        "Operational controls and provider/domain acceptance"
+      ]
     }
   ]
 }

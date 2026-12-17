@@ -73,7 +73,92 @@ class AssignedRepairPage:
     next_after: UUID | None
 
 
+@dataclass(frozen=True, slots=True)
+class PendingRepairReview:
+    incident_id: UUID
+    current_version: int
+    work_order_id: UUID
+    submission_id: UUID
+    sequence: int
+
+
+@dataclass(frozen=True, slots=True)
+class PendingRepairReviewPage:
+    organization_id: UUID
+    items: list[PendingRepairReview]
+    next_after: UUID | None
+
+
 class FacilitiesRepairs(FacilitiesReferenceTracking):
+    async def pending_reviews(
+        self, actor: SessionMembershipActor, *, limit: int = 10, after: UUID | None = None
+    ) -> PendingRepairReviewPage:
+        if type(limit) is not int or not 1 <= limit <= 10:
+            raise ValueError("Repair review page size must be between 1 and 10")
+        if after is not None:
+            valid_id(after)
+        async with self._transaction(actor) as session:
+            newer = aliased(FacilitiesRepair)
+            query = (
+                sa.select(FacilitiesRepair)
+                .join(
+                    FacilitiesWorkOrder,
+                    sa.and_(
+                        FacilitiesWorkOrder.organization_id == FacilitiesRepair.organization_id,
+                        FacilitiesWorkOrder.id == FacilitiesRepair.work_order_id,
+                    ),
+                )
+                .join(
+                    FacilitiesIncident,
+                    sa.and_(
+                        FacilitiesIncident.organization_id == FacilitiesWorkOrder.organization_id,
+                        FacilitiesIncident.id == FacilitiesWorkOrder.incident_id,
+                        FacilitiesIncident.version == FacilitiesWorkOrder.incident_version,
+                        FacilitiesIncident.version == FacilitiesRepair.incident_version,
+                    ),
+                )
+                .where(
+                    FacilitiesRepair.organization_id == actor.organization_id,
+                    FacilitiesRepair.status == "submitted",
+                    FacilitiesRepair.submitted_by != actor.user_id,
+                    FacilitiesWorkOrder.assignee_id != actor.user_id,
+                    FacilitiesIncident.location_id.in_(permitted_locations(actor, "review")),
+                    ~sa.exists()
+                    .where(
+                        newer.organization_id == FacilitiesRepair.organization_id,
+                        newer.work_order_id == FacilitiesRepair.work_order_id,
+                        newer.sequence > FacilitiesRepair.sequence,
+                    )
+                    .correlate(FacilitiesRepair),
+                )
+            )
+            if after is not None:
+                query = query.where(FacilitiesRepair.id > after)
+            rows = list(
+                (await session.scalars(query.order_by(FacilitiesRepair.id).limit(limit + 1))).all()
+            )
+            items = []
+            for row in rows[:limit]:
+                order = await session.get(FacilitiesWorkOrder, row.work_order_id)
+                assert order is not None
+                try:
+                    view = await self._workspace_view(session, actor, order.incident_id)
+                except (AuthorizationError, ConflictError):
+                    continue
+                if view.may_verify and view.latest is not None and view.latest.id == row.id:
+                    items.append(
+                        PendingRepairReview(
+                            view.incident_id,
+                            view.current_version,
+                            view.work_order_id,
+                            row.id,
+                            row.sequence,
+                        )
+                    )
+            return PendingRepairReviewPage(
+                actor.organization_id, items, rows[limit - 1].id if len(rows) > limit else None
+            )
+
     async def assigned(
         self, actor: SessionMembershipActor, *, limit: int = 10, after: UUID | None = None
     ) -> AssignedRepairPage:

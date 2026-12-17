@@ -28,6 +28,25 @@ async def read_only(request: Request) -> None:
 def repair_routes(*, store: FacilitiesRepairs, get_actor: Dependency) -> APIRouter:
     router = APIRouter(route_class=PrivateFacilitiesRoute)
 
+    @router.get("/repairs/pending-reviews")
+    async def pending_reviews(
+        request: Request, actor: SessionMembershipActor = Depends(get_actor)
+    ) -> Response:
+        limit, after, _ = await _page_query(request)
+        if "limit" not in request.query_params:
+            limit = 10
+        page = await store.pending_reviews(actor, limit=limit, after=after)
+        return JSONResponse(
+            {
+                "mode": "mock",
+                "reference_only": True,
+                "operational_dispatch": False,
+                "incident_closed": False,
+                "actor_id": str(actor.user_id),
+                "page": jsonable_encoder(asdict(page)),
+            }
+        )
+
     @router.get("/repairs/assigned")
     async def assigned(
         request: Request, actor: SessionMembershipActor = Depends(get_actor)

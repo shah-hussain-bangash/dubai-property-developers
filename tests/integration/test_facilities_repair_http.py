@@ -1,6 +1,7 @@
 """Connected fictional repair HTTP journey with actual sessions, grants and PostgreSQL."""
 
 import os
+from datetime import timedelta
 from types import SimpleNamespace
 from uuid import UUID, uuid4
 
@@ -15,9 +16,11 @@ from database.models.facilities import (
     FacilitiesWorkOrder,
 )
 from database.models.facilities_repair import FacilitiesRepair
+from database.models.governance import ApprovalRequestRecord
 from database.repositories.facilities_repairs import FacilitiesRepairs
 from integrations.maintenance.delivery import deliver_reference
 from schemas.facilities.reference_delivery import PrepareReferenceIntent
+from schemas.facilities.repairs import SubmitRepair
 from tests.integration.test_facilities_assignment import assignment_case as assignment_case
 from tests.integration.test_facilities_http import ORIGIN, PREFIX, private
 from tests.integration.test_facilities_http import http_case as http_case
@@ -230,11 +233,7 @@ async def test_assigned_repairs_are_minimal_read_only_and_openable(repair_http_c
     assert (await h.c.repository().assigned(h.c.d.c.f.other)).items == []
 
 
-@pytest.mark.parametrize("second_receipt", [True, False])
-async def test_real_assigned_pagination_preserves_jobs_and_skips_unreceived_drafts(
-    repair_http_case, second_receipt
-):
-    h = repair_http_case
+async def second_assignment(h, second_receipt):
     headers = await authenticate(h.wire, h.c.reviewer.organization_id, h.c.d.c.f.issued.token)
     root = PREFIX + "/facilities/incidents"
 
@@ -308,6 +307,15 @@ async def test_real_assigned_pagination_preserves_jobs_and_skips_unreceived_draf
             assert outcome.state == "confirmed_reference"
         finally:
             await sender.aclose()
+    return row, draft
+
+
+@pytest.mark.parametrize("second_receipt", [True, False])
+async def test_real_assigned_pagination_preserves_jobs_and_skips_unreceived_drafts(
+    repair_http_case, second_receipt
+):
+    h = repair_http_case
+    row, _ = await second_assignment(h, second_receipt)
     await authenticate(h.wire, h.c.worker.organization_id, h.c.d.c.a.d.p.token.token)
     methods = list(h.c.d.methods)
     after, seen, pages = None, [], 0
@@ -326,6 +334,143 @@ async def test_real_assigned_pagination_preserves_jobs_and_skips_unreceived_draf
     assert pages == 2 and len(seen) == len(set(seen))
     assert set(seen) == ({str(h.c.incident), row["id"]} if second_receipt else {str(h.c.incident)})
     assert h.c.d.methods == methods
+
+
+async def test_supervisor_review_list_is_minimal_current_and_excludes_self(repair_http_case):
+    h = repair_http_case
+    path = PREFIX + "/facilities/repairs/pending-reviews"
+    saved = await h.c.repository().submit(h.c.worker, h.c.incident, h.c.command)
+    assert (await h.wire.get(path)).json()["page"]["items"] == []
+    await authenticate(h.wire, h.c.reviewer.organization_id, h.c.d.c.f.issued.token)
+    response = await h.wire.get(path)
+    assert response.status_code == 200, response.text
+    private(response)
+    assert response.json()["page"] == {
+        "organization_id": str(h.c.reviewer.organization_id),
+        "items": [
+            {
+                "incident_id": str(h.c.incident),
+                "current_version": 1,
+                "work_order_id": str(saved.work_order_id),
+                "submission_id": str(saved.id),
+                "sequence": 1,
+            }
+        ],
+        "next_after": None,
+    }
+    assert all(
+        key not in response.text
+        for key in ["notes", "evidence_note", "receipt_id", "reason", "submitted_by", "description"]
+    )
+    assert (await h.c.repository().pending_reviews(h.c.d.c.f.other)).items == []
+    assert h.c.d.methods == ["GET", "POST"]
+
+
+@pytest.mark.parametrize(
+    "kind",
+    [
+        "revoked_review",
+        "inactive_location",
+        "expired_assignment",
+        "revoked_work",
+        "changed_report",
+        "already_verified",
+        "rejected",
+    ],
+)
+async def test_review_list_excludes_noncurrent_or_decided_submissions(repair_http_case, kind):
+    h = repair_http_case
+    saved = await h.c.repository().submit(h.c.worker, h.c.incident, h.c.command)
+    if kind in {"already_verified", "rejected"}:
+        from tests.integration.test_facilities_repairs import verdict
+
+        await h.c.repository().verify(
+            h.c.reviewer,
+            h.c.incident,
+            verdict(h.c, saved, "verified" if kind == "already_verified" else "rejected"),
+        )
+    else:
+        async with h.c.d.c.f.c.factory() as session, session.begin():
+            if kind in {"revoked_review", "revoked_work"}:
+                await session.execute(
+                    sa.update(FacilitiesGrant)
+                    .where(
+                        FacilitiesGrant.organization_id == h.c.worker.organization_id,
+                        FacilitiesGrant.permission
+                        == ("review" if kind == "revoked_review" else "work"),
+                    )
+                    .values(active=False, version=2)
+                )
+            elif kind == "expired_assignment":
+                approval = await session.get(
+                    ApprovalRequestRecord, h.c.d.c.command.assignment_review_id
+                )
+                approval.expires_at = approval.decided_at - timedelta(seconds=1)
+            elif kind == "changed_report":
+                incident = await session.get(FacilitiesIncident, h.c.incident)
+                incident.version += 1
+            else:
+                incident = await session.get(FacilitiesIncident, h.c.incident)
+                location = await session.get(FacilitiesLocation, incident.location_id)
+                location.active = False
+    await authenticate(h.wire, h.c.reviewer.organization_id, h.c.d.c.f.issued.token)
+    response = await h.wire.get(PREFIX + "/facilities/repairs/pending-reviews")
+    assert response.status_code == 200, response.text
+    assert response.json()["page"]["items"] == []
+
+
+async def test_supervisor_two_record_pagination_and_verdict_removal(repair_http_case):
+    h = repair_http_case
+    row, draft = await second_assignment(h, True)
+    first = await h.c.repository().submit(h.c.worker, h.c.incident, h.c.command)
+    view = await h.c.repository().workspace_view(h.c.worker, UUID(row["id"]))
+    second = await h.c.repository().submit(
+        h.c.worker,
+        UUID(row["id"]),
+        SubmitRepair(
+            **{
+                **h.c.command.model_dump(),
+                "work_order_id": UUID(draft["id"]),
+                "receipt_id": view.receipt_id,
+                "request_id": uuid4(),
+            }
+        ),
+    )
+    path = PREFIX + "/facilities/repairs/pending-reviews"
+    after, found = None, []
+    for _ in range(2):
+        response = await h.wire.get(path + "?limit=1" + ("&after=" + after if after else ""))
+        assert response.status_code == 200, response.text
+        page = response.json()["page"]
+        found.extend(item["submission_id"] for item in page["items"])
+        after = page["next_after"]
+    assert after is None and set(found) == {str(first.id), str(second.id)} and len(found) == 2
+    from tests.integration.test_facilities_repairs import verdict
+
+    await h.c.repository().verify(h.c.reviewer, h.c.incident, verdict(h.c, first))
+    assert [item["submission_id"] for item in (await h.wire.get(path)).json()["page"]["items"]] == [
+        str(second.id)
+    ]
+
+
+@pytest.mark.parametrize(
+    "suffix,body,expected",
+    [
+        ("?limit=11", None, 422),
+        ("?limit=1&limit=2", None, 400),
+        ("?after=bad", None, 422),
+        ("?actor=other", None, 400),
+        ("", b"{}", 400),
+    ],
+)
+async def test_review_list_rejects_unreviewed_query_and_body(
+    repair_http_case, suffix, body, expected
+):
+    response = await repair_http_case.wire.request(
+        "GET", PREFIX + "/facilities/repairs/pending-reviews" + suffix, content=body
+    )
+    assert response.status_code == expected, response.text
+    private(response)
 
 
 @pytest.mark.parametrize(
