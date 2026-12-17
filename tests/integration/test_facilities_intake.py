@@ -387,7 +387,7 @@ async def test_populated_facilities_migration_refuses_destructive_rollback(facil
     async with c.c.factory() as session:
         assert (
             await session.scalar(sa.text("SELECT version_num FROM alembic_version"))
-            == "0020_facilities_work_drafts"
+            == "0021_facilities_repairs"
         )
         assert (
             await session.scalar(

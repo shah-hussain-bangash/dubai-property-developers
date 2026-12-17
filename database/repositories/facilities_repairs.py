@@ -38,7 +38,44 @@ class RepairSnapshot:
     reason: str | None = field(repr=False)
 
 
+@dataclass(frozen=True, slots=True)
+class RepairWorkspaceView:
+    incident_id: UUID
+    organization_id: UUID
+    current_version: int
+    work_order_id: UUID
+    receipt_id: UUID
+    may_submit: bool
+    may_verify: bool
+    latest: RepairSnapshot | None
+
+
 class FacilitiesRepairs(FacilitiesReferenceTracking):
+    async def workspace_view(
+        self, actor: SessionMembershipActor, incident_id: UUID
+    ) -> RepairWorkspaceView:
+        async with self._transaction(actor) as session:
+            order, tracking = await self._repair_context(
+                session, actor, incident_id, worker=None, write=False
+            )
+            incident = await self._incident(session, actor, incident_id)
+            latest = await self._latest_repair(session, actor.organization_id, order.id)
+            current = tracking.source_current and incident.status == "reported"
+            worker = order.assignee_id == actor.user_id
+            assert tracking.receipt_id is not None
+            return RepairWorkspaceView(
+                incident_id,
+                actor.organization_id,
+                order.incident_version,
+                order.id,
+                tracking.receipt_id,
+                current
+                and worker
+                and (latest is None or (latest.status == "rejected" and latest.sequence < 50)),
+                current and not worker and latest is not None and latest.status == "submitted",
+                self._repair_view(latest) if latest is not None else None,
+            )
+
     @staticmethod
     def _repair_view(row: FacilitiesRepair) -> RepairSnapshot:
         return RepairSnapshot(

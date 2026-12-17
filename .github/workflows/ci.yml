@@ -133,7 +133,8 @@ jobs:
           expected |= {"test_facilities_inherited_access_browser[" + name + "]" for name in ("inherited-retained", "read-failure")}
           expected.add("test_facilities_reference_tracking_browser")
           expected.add("test_facilities_reference_action_browser")
-          assert {case.attrib["name"] for case in cases} == expected and len(cases) == 22 and not root.findall(".//skipped"), "All twenty-two named durable browser cases must execute"
+          expected.add("test_facilities_repairs_browser")
+          assert {case.attrib["name"] for case in cases} == expected and len(cases) == 23 and not root.findall(".//skipped"), "All twenty-three named durable browser cases must execute"
           PY
       - name: Upload durable browser evidence
         if: always() && matrix.python == '3.12'

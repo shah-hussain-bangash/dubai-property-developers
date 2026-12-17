@@ -153,6 +153,7 @@ def create_mock_facilities_routes(
     workspace_enabled: bool = False,
     reference_cipher: JobEnvelopeCipher | None = None,
     reference_receivers: Mapping[UUID, ReferenceMaintenanceClient] | None = None,
+    repairs_enabled: bool = False,
 ) -> APIRouter:
     if not isinstance(store, FacilitiesIntake) or not callable(get_actor):
         raise ValueError("Durable session-bound Facilities store required")
@@ -162,6 +163,10 @@ def create_mock_facilities_routes(
         raise ValueError("Durable local Facilities directory required")
     if type(workspace_enabled) is not bool or (workspace_enabled and directory is None):
         raise ValueError("Workspace requires explicit local directory opt-in")
+    if type(repairs_enabled) is not bool or (
+        repairs_enabled and not isinstance(reference_cipher, JobEnvelopeCipher)
+    ):
+        raise ValueError("Repairs require explicit local opt-in and the existing receipt cipher")
     router = APIRouter(prefix="/facilities", route_class=PrivateFacilitiesRoute)
     orders = store.work_orders()
     tracking = store.reference_tracking(cipher=reference_cipher)
@@ -186,6 +191,14 @@ def create_mock_facilities_routes(
             raise HTTPException(401)
         return current
 
+    if repairs_enabled:
+        from apps.api.app.facilities_repair_http import repair_routes
+
+        assert reference_cipher is not None
+        router.include_router(
+            repair_routes(store=store.repairs(cipher=reference_cipher), get_actor=actor)
+        )
+
     if workspace_enabled:
 
         @router.get("/workspace")
@@ -199,7 +212,7 @@ def create_mock_facilities_routes(
                     if chunk:
                         raise HTTPException(400)
             # Server-owned session dependency is the same one used by all Facilities reads/writes.
-            return workspace_page(setup_enabled=setup is not None)
+            return workspace_page(setup_enabled=setup is not None, repairs_enabled=repairs_enabled)
 
         if setup is not None:
 

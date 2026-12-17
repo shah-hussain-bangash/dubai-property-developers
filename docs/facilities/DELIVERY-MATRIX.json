@@ -2069,6 +2069,19 @@
         "Private attachments and assignment lifecycle",
         "Closure/reopening, operational authority and provider/domain acceptance"
       ]
+    },
+    {
+      "id": "F27",
+      "name": "Connected fictional technician and supervisor repair forms",
+      "status": "Locally verified explicit opt-in; session-bound transport, private current-version read, submission/rejection/resubmission/verification and saved-read recovery; no closure",
+      "evidence": [
+        "docs/verification/facilities-repair-forms-local-2026-12-17.md"
+      ],
+      "remaining": [
+        "Private uploads and assigned-job discovery",
+        "Assignment lifecycle and incident closure/reopening",
+        "Operational controls and provider/domain acceptance"
+      ]
     }
   ]
 }

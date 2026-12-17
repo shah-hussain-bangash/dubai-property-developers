@@ -51,6 +51,7 @@ def install_mock_membership_auth(
     facilities_workspace_enabled: bool = False,
     facilities_reference_cipher: JobEnvelopeCipher | None = None,
     facilities_reference_receivers: Mapping[UUID, ReferenceMaintenanceClient] | None = None,
+    facilities_repairs_enabled: bool = False,
     sessions: MembershipBrowserSessions | None = None,
     csrf_secret: bytes | None = None,
     clock: Callable[[], datetime] | None = None,
@@ -136,6 +137,10 @@ def install_mock_membership_auth(
         raise ValueError("Receipt decryption requires explicit Facilities route opt-in")
     if facilities_reference_receivers is not None and not facilities_routes_enabled:
         raise ValueError("Reference actions require explicit Facilities route opt-in")
+    if type(facilities_repairs_enabled) is not bool or (
+        facilities_repairs_enabled and not facilities_routes_enabled
+    ):
+        raise ValueError("Repairs require explicit Facilities route opt-in")
     if facilities_workspace_enabled:
         if post_login_path not in {
             "/",
@@ -156,6 +161,7 @@ def install_mock_membership_auth(
             workspace_enabled=facilities_workspace_enabled,
             reference_cipher=facilities_reference_cipher,
             reference_receivers=facilities_reference_receivers,
+            repairs_enabled=facilities_repairs_enabled,
             get_actor=transport["get_actor"],
             setup=sessions.facilities_provisioning(environment=environment)
             if facilities_setup_routes_enabled

@@ -1,5 +1,6 @@
 """Explicit Facilities HTTP opt-in; existing mock-auth composition stays unchanged."""
 
+import os
 from unittest.mock import Mock
 
 import pytest
@@ -7,9 +8,47 @@ from fastapi import FastAPI
 
 from apps.api.app.facilities_http import create_mock_facilities_routes
 from apps.api.app.membership_application import install_mock_membership_auth
+from core.security.job_encryption import JobEnvelopeCipher
 from database.repositories.membership_sessions import MembershipSessions
 from tests.test_oidc_callback import callback_case as callback_case
 from tests.test_oidc_callback import route_case as route_case
+
+
+@pytest.mark.parametrize("flag", [True, 1, "true", None])
+def test_repairs_cannot_be_enabled_without_explicit_facilities_composition(route_case, flag):
+    with pytest.raises(ValueError, match="Repairs"):
+        install_mock_membership_auth(
+            FastAPI(), **route_case.options, facilities_repairs_enabled=flag
+        )
+
+
+def test_explicit_repair_composition_forwards_existing_cipher_and_registers_only_local_forms(
+    route_case,
+):
+    c = route_case
+    sessions = MembershipSessions(
+        Mock(), trusted_issuers={c.org: frozenset({c.flow.exchanges[c.org].config.provider.issuer})}
+    )
+    c.flow._sessions = sessions
+    app = FastAPI()
+    assert install_mock_membership_auth(
+        app,
+        **c.options,
+        session_routes_enabled=True,
+        facilities_routes_enabled=True,
+        facilities_workspace_enabled=True,
+        facilities_repairs_enabled=True,
+        facilities_reference_cipher=JobEnvelopeCipher({"test": os.urandom(32)}, "test"),
+        sessions=sessions,
+        csrf_secret=b"synthetic-test-csrf-secret-32bytes",
+    )
+    paths = app.openapi()["paths"]
+    prefix = "/api/v1/membership-auth/facilities"
+    assert paths[prefix + "/repairs/workspace"].keys() == {"get"}
+    assert paths[prefix + "/incidents/{incident_id}/repair-view"].keys() == {"get"}
+    assert paths[prefix + "/incidents/{incident_id}/repair-submissions"].keys() == {"post"}
+    assert paths[prefix + "/incidents/{incident_id}/repair-verdicts"].keys() == {"post"}
+    assert prefix + "/incidents/{incident_id}/reference-delivery" not in paths
 
 
 def test_disabled_does_not_install_routes():

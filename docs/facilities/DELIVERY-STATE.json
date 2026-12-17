@@ -21,7 +21,7 @@
     "Complete and inspect UI before broad backend integration",
     "Synthetic identity/provider setup; external and domain acceptance remain pending"
   ],
-  "current_milestone": "F26 durable fictional repair narrative and supervisor verdict locally verified at repository layer; transport/forms, uploads and incident closure pending",
+  "current_milestone": "F27 explicitly enabled fictional technician/supervisor forms locally verified; uploads, assigned-job queue and incident closure/reopening pending",
   "foundation_evidence": "docs/verification/facilities-intake-local-2026-12-14.md",
   "http_bridge_evidence": "docs/verification/facilities-http-local-2026-12-14.md",
   "provisioning_evidence": "docs/verification/facilities-provisioning-local-2026-12-14.md",
@@ -75,5 +75,6 @@
   "reference_api_failure_cases_verified_locally": true,
   "repair_repository_evidence": "docs/verification/facilities-repairs-local-2026-12-17.md",
   "repair_repository_verified_locally": true,
-  "repair_forms_connected": false
+  "repair_forms_connected": true,
+  "repair_forms_evidence": "docs/verification/facilities-repair-forms-local-2026-12-17.md"
 }

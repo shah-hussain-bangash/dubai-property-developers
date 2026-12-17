@@ -13,7 +13,7 @@ STYLE = SHARED_STYLE + "\n" + (ASSETS / "workspace.css").read_text(encoding="utf
 SCRIPT = (ASSETS / "workspace.js").read_text(encoding="utf-8")
 
 
-def workspace_page(*, setup_enabled: bool = False) -> HTMLResponse:
+def workspace_page(*, setup_enabled: bool = False, repairs_enabled: bool = False) -> HTMLResponse:
     html = """<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Facilities · Saved reports · Dubai Property Developers</title><style>STYLE_VALUE</style></head><body><main>
 <header><div><div class="brand">DUBAI PROPERTY DEVELOPERS</div><div class="sub" data-en="Facilities · Saved reports" data-ar="المرافق · البلاغات المحفوظة">Facilities · Saved reports</div></div><button id="language" type="button" class="secondary" lang="ar">العربية</button></header>
 <span class="badge" data-en="Local fictional workspace" data-ar="مساحة عمل محلية تجريبية">Local fictional workspace</span>
@@ -46,6 +46,12 @@ def workspace_page(*, setup_enabled: bool = False) -> HTMLResponse:
 <footer data-en="This local intake screen saves reports and detail requests. Notifications, maintenance dispatch and repair closure are not connected. Identity-provider assertions are synthetic for this exercise." data-ar="تحفظ شاشة الإبلاغ المحلية البلاغات وطلبات التفاصيل. لم يتم ربط الإشعارات أو تكليف الصيانة أو إغلاق الإصلاح. بيانات إثبات الهوية تجريبية لهذا الاختبار.">This local intake screen saves reports and detail requests. Notifications, maintenance dispatch and repair closure are not connected. Identity-provider assertions are synthetic for this exercise.</footer>
 </main><script>SCRIPT_VALUE</script></body></html>"""
     html = html.replace("STYLE_VALUE", STYLE).replace("SCRIPT_VALUE", SCRIPT)
+    if repairs_enabled:
+        html = html.replace(
+            '<div class="tools">',
+            '<nav><a id="repair-workspace" href="/api/v1/membership-auth/facilities/repairs/workspace" data-en="Fictional repair workspace" data-ar="مساحة الإصلاح التجريبي">Fictional repair workspace</a></nav><div class="tools">',
+            1,
+        )
 
     if setup_enabled:
         html = html.replace(
