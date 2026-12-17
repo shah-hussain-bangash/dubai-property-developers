@@ -38,7 +38,11 @@ class Tests(unittest.TestCase):
         grants = "0018_facilities_grant_versions"
         assessments = "0019_facilities_assessments"
         orders = "0020_facilities_work_drafts"
-        self.assertEqual(result["active_heads"], [orders])
+        repairs = "0021_facilities_repairs"
+        self.assertEqual(result["active_heads"], [repairs])
+        self.assertEqual(
+            readiness["_migration_metadata"](VERSIONS / (repairs + ".py")), (repairs, orders)
+        )
         self.assertEqual(
             readiness["_migration_metadata"](VERSIONS / (orders + ".py")), (orders, assessments)
         )

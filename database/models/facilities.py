@@ -176,6 +176,7 @@ class FacilitiesWorkOrder(UUIDPrimaryKeyMixin, TenantMixin, TimestampMixin, Base
 
     __tablename__ = "facilities_work_orders"
     __table_args__ = (
+        sa.UniqueConstraint("organization_id", "id", name="uq_facilities_order_org_id"),
         sa.UniqueConstraint(
             "organization_id", "incident_id", "incident_version", name="uq_facilities_order_version"
         ),

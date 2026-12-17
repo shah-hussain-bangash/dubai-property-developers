@@ -16,6 +16,7 @@ from database.models.facilities import (
     FacilitiesLocation,
     FacilitiesWorkOrder,
 )
+from database.models.facilities_repair import FacilitiesRepair
 from database.models.governance import ApprovalRequestRecord, AuditLog
 from database.models.identity import Organization, Role, User, UserRole
 from database.models.integration import (
@@ -53,6 +54,7 @@ __all__ = [
     "FacilitiesIncident",
     "FacilitiesIncidentRevision",
     "FacilitiesLocation",
+    "FacilitiesRepair",
     "FacilitiesWorkOrder",
     "IntegrationConnection",
     "JobOutbox",

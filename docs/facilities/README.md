@@ -1,5 +1,7 @@
 # Facilities Operations delivery
 
+17 December 2026: [F26 durable fictional repair attestations](../verification/facilities-repairs-local-2026-12-17.md) adds assigned-worker notes, rejected resubmissions and separate immutable supervisor verdicts. All 35 unit and 75 database/browser checks passed. Repository foundation only: connected forms, file uploads and incident closure remain pending.
+
 17 December 2026: [F25 API delivery recovery verification](../verification/facilities-reference-recovery-local-2026-12-17.md) adds five overlapping-request, interruption and in-flight revocation regressions. All 56 focused database checks passed. Tests/evidence only; operational dispatch and remaining Facilities functions stay pending.
 
 17 December 2026: [F24 confirmed fictional reference action](../verification/facilities-reference-action-local-2026-12-17.md) connects explicit local submission and read-only reconciliation to saved reports. All 120 focused and 73 database/browser checks passed, including 22 browser regressions. Real maintenance dispatch remains disabled.
