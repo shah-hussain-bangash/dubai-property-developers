@@ -1,0 +1,12 @@
+{
+  "url": "http://127.0.0.1:64197/facilities-preview",
+  "mode": "isolated fictional UI preview",
+  "cards": 13,
+  "checks": [
+    "Filter shows three partial foundations without marking them fully operational",
+    "Card opens work-order section, moves heading focus and preserves approval gate",
+    "Arabic RTL labels and 320px layout without document overflow",
+    "No observed browser runtime exceptions"
+  ],
+  "passed": true
+}

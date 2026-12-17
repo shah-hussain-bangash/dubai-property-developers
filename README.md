@@ -1,5 +1,9 @@
 # Dubai Property Developers
 
+17 December 2026: [F21 dashboard capability map](docs/verification/facilities-capabilities-local-2026-12-17.md) adds 13 discoverable sections with local/preview labels, remaining-work details, scoped preview navigation, filtering and Arabic RTL. All 37 focused checks, production build and desktop/mobile browser checks passed. This exposes the roadmap; unfinished operational workflows remain pending.
+
+![Facilities capability map](docs/verification/assets/facilities-capabilities-2026-12-17/capabilities-desktop.png)
+
 16 December 2026: [F20 held reference delivery intent](docs/verification/facilities-reference-intent-local-2026-12-16.md) rechecks current approved work-order scope and saves one encrypted, non-claimable reservation with an atomic audit. 11 unit and 44 PostgreSQL checks passed locally. Transmission, approval consumption and technician lifecycle remain pending.
 
 16 December 2026: [F19 local maintenance reference protocol](docs/verification/maintenance-reference-local-2026-12-16.md) adds an isolated signed receiver and encrypted receipts, with read reconciliation before any repeated write. 50 focused checks and a real loopback HTTP/server-store restart passed. Portal dispatch, durable sender intent and external acceptance remain pending.

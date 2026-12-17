@@ -1990,6 +1990,19 @@
         "Technician authorization, reassignment and repair lifecycle",
         "Provider/domain acceptance and persistent activation"
       ]
+    },
+    {
+      "id": "F21",
+      "name": "Dashboard capability discovery and remaining-work labels",
+      "status": "Locally verified UI; no new operational workflow completion",
+      "evidence": [
+        "docs/verification/facilities-capabilities-local-2026-12-17.md"
+      ],
+      "remaining": [
+        "Connect delivery and technician lifecycle",
+        "Complete durable capability backends",
+        "Provider/domain and operational acceptance"
+      ]
     }
   ]
 }
