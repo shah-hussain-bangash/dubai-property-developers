@@ -1,5 +1,9 @@
 # Dubai Property Developers
 
+17 December 2026: [F28 assigned fictional repair discovery](docs/verification/facilities-assigned-repairs-local-2026-12-17.md) adds a private current-assignee list with direct open, bounded paging and context-change clearing. All 74 focused and 140 database/browser checks passed, including 23 browser journeys; the final privacy subset also passed. File uploads and incident closure remain pending.
+
+![Assigned Facilities repair list](docs/verification/assets/facilities-assigned-repairs-2026-12-17/repair-assigned-desktop.png)
+
 17 December 2026: [F27 connected fictional repair forms](docs/verification/facilities-repair-forms-local-2026-12-17.md) adds assigned-technician notes and independent supervisor rejection/verification, with explicit confirmation and saved-read recovery. All 58 focused and 105 database/browser checks passed, including 23 browser journeys; the populated rollback regression also passed. File uploads and incident closure remain pending.
 
 ![Connected Facilities technician form](docs/verification/assets/facilities-repair-forms-2026-12-17/repair-technician-desktop.png)

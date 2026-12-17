@@ -7,12 +7,19 @@ from uuid import UUID, uuid4
 
 import sqlalchemy as sa
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import aliased
 
 from core.exceptions.errors import AuthorizationError, ConflictError
-from core.security.organization_membership import SessionMembershipActor
-from database.models.facilities import FacilitiesWorkOrder
+from core.security.organization_membership import SessionMembershipActor, valid_id
+from database.models.facilities import (
+    FacilitiesGrant,
+    FacilitiesIncident,
+    FacilitiesLocation,
+    FacilitiesWorkOrder,
+)
 from database.models.facilities_repair import FacilitiesRepair
 from database.models.governance import AuditLog
+from database.repositories.facilities_directory import permitted_locations
 from database.repositories.facilities_reference_tracking import (
     FacilitiesReferenceTracking,
     ReferenceTracking,
@@ -50,31 +57,138 @@ class RepairWorkspaceView:
     latest: RepairSnapshot | None
 
 
+@dataclass(frozen=True, slots=True)
+class AssignedRepair:
+    incident_id: UUID
+    current_version: int
+    work_order_id: UUID
+    repair_state: str
+    may_submit: bool
+
+
+@dataclass(frozen=True, slots=True)
+class AssignedRepairPage:
+    organization_id: UUID
+    items: list[AssignedRepair]
+    next_after: UUID | None
+
+
 class FacilitiesRepairs(FacilitiesReferenceTracking):
+    async def assigned(
+        self, actor: SessionMembershipActor, *, limit: int = 10, after: UUID | None = None
+    ) -> AssignedRepairPage:
+        if type(limit) is not int or not 1 <= limit <= 10:
+            raise ValueError("Assigned repair page size must be between 1 and 10")
+        if after is not None:
+            valid_id(after)
+        async with self._transaction(actor) as session:
+            location, parent, root = (aliased(FacilitiesLocation) for _ in range(3))
+            query = (
+                sa.select(FacilitiesWorkOrder)
+                .join(
+                    FacilitiesIncident,
+                    sa.and_(
+                        FacilitiesIncident.organization_id == FacilitiesWorkOrder.organization_id,
+                        FacilitiesIncident.id == FacilitiesWorkOrder.incident_id,
+                        FacilitiesIncident.version == FacilitiesWorkOrder.incident_version,
+                    ),
+                )
+                .join(
+                    location,
+                    sa.and_(
+                        location.organization_id == FacilitiesIncident.organization_id,
+                        location.id == FacilitiesIncident.location_id,
+                    ),
+                )
+                .outerjoin(
+                    parent,
+                    sa.and_(
+                        parent.organization_id == location.organization_id,
+                        parent.id == location.parent_id,
+                    ),
+                )
+                .outerjoin(
+                    root,
+                    sa.and_(
+                        root.organization_id == location.organization_id,
+                        root.id == parent.parent_id,
+                    ),
+                )
+                .join(
+                    FacilitiesGrant,
+                    sa.and_(
+                        FacilitiesGrant.organization_id == FacilitiesWorkOrder.organization_id,
+                        FacilitiesGrant.id == FacilitiesWorkOrder.work_grant_id,
+                        FacilitiesGrant.version == FacilitiesWorkOrder.work_grant_version,
+                        FacilitiesGrant.permission == "work",
+                        FacilitiesGrant.active.is_(True),
+                        FacilitiesGrant.user_id == actor.user_id,
+                        FacilitiesGrant.location_id.in_([location.id, parent.id, root.id]),
+                    ),
+                )
+                .where(
+                    FacilitiesWorkOrder.organization_id == actor.organization_id,
+                    FacilitiesWorkOrder.assignee_id == actor.user_id,
+                    FacilitiesWorkOrder.assignee_membership_version == actor.membership_version,
+                    FacilitiesIncident.location_id.in_(permitted_locations(actor, "work")),
+                )
+            )
+            if after is not None:
+                query = query.where(FacilitiesWorkOrder.id > after)
+            rows = list(
+                (
+                    await session.scalars(query.order_by(FacilitiesWorkOrder.id).limit(limit + 1))
+                ).all()
+            )
+            items = []
+            for row in rows[:limit]:
+                try:
+                    view = await self._workspace_view(session, actor, row.incident_id)
+                except (AuthorizationError, ConflictError):
+                    # A pending/missing receipt is not permission to show a repair record.
+                    continue
+                items.append(
+                    AssignedRepair(
+                        view.incident_id,
+                        view.current_version,
+                        view.work_order_id,
+                        view.latest.status if view.latest is not None else "not_submitted",
+                        view.may_submit,
+                    )
+                )
+            return AssignedRepairPage(
+                actor.organization_id, items, rows[limit - 1].id if len(rows) > limit else None
+            )
+
     async def workspace_view(
         self, actor: SessionMembershipActor, incident_id: UUID
     ) -> RepairWorkspaceView:
         async with self._transaction(actor) as session:
-            order, tracking = await self._repair_context(
-                session, actor, incident_id, worker=None, write=False
-            )
-            incident = await self._incident(session, actor, incident_id)
-            latest = await self._latest_repair(session, actor.organization_id, order.id)
-            current = tracking.source_current and incident.status == "reported"
-            worker = order.assignee_id == actor.user_id
-            assert tracking.receipt_id is not None
-            return RepairWorkspaceView(
-                incident_id,
-                actor.organization_id,
-                order.incident_version,
-                order.id,
-                tracking.receipt_id,
-                current
-                and worker
-                and (latest is None or (latest.status == "rejected" and latest.sequence < 50)),
-                current and not worker and latest is not None and latest.status == "submitted",
-                self._repair_view(latest) if latest is not None else None,
-            )
+            return await self._workspace_view(session, actor, incident_id)
+
+    async def _workspace_view(
+        self, session: AsyncSession, actor: SessionMembershipActor, incident_id: UUID
+    ) -> RepairWorkspaceView:
+        order, tracking = await self._repair_context(
+            session, actor, incident_id, worker=None, write=False
+        )
+        incident = await self._incident(session, actor, incident_id)
+        latest = await self._latest_repair(session, actor.organization_id, order.id)
+        current = tracking.source_current and incident.status == "reported"
+        worker = order.assignee_id == actor.user_id
+        assert tracking.receipt_id is not None
+        return RepairWorkspaceView(
+            incident_id,
+            actor.organization_id,
+            order.incident_version,
+            order.id,
+            tracking.receipt_id,
+            current
+            and worker
+            and (latest is None or (latest.status == "rejected" and latest.sequence < 50)),
+            current and not worker and latest is not None and latest.status == "submitted",
+            self._repair_view(latest) if latest is not None else None,
+        )
 
     @staticmethod
     def _repair_view(row: FacilitiesRepair) -> RepairSnapshot:

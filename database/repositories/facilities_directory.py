@@ -42,7 +42,7 @@ def page_arguments(limit: int, after: UUID | None) -> None:
 
 def permitted_locations(actor: SessionMembershipActor, permission: str) -> sa.Select[UUID]:
     """Match intake's bounded active ancestry and explicit-grant policy in SQL."""
-    if permission not in {"report", "review"}:
+    if permission not in {"report", "review", "work"}:
         raise ValueError("Known Facilities permission required")
     location = aliased(FacilitiesLocation)
     parent = aliased(FacilitiesLocation)

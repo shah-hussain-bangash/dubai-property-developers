@@ -2082,6 +2082,19 @@
         "Assignment lifecycle and incident closure/reopening",
         "Operational controls and provider/domain acceptance"
       ]
+    },
+    {
+      "id": "F28",
+      "name": "Current-assignee fictional repair discovery",
+      "status": "Locally verified minimal private list, bounded continuation and direct scoped open; no new permissions, dispatch or closure",
+      "evidence": [
+        "docs/verification/facilities-assigned-repairs-local-2026-12-17.md"
+      ],
+      "remaining": [
+        "Private attachments and supervisor-wide discovery",
+        "Assignment lifecycle and closure/reopening",
+        "Operational controls and provider/domain acceptance"
+      ]
     }
   ]
 }

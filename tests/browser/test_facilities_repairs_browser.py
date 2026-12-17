@@ -96,10 +96,16 @@ def journey(c, origin, binary, tmp_path, output):
             "Emulation.setDeviceMetricsOverride",
             dict(width=1440, height=1100, deviceScaleFactor=1, mobile=False),
         )
-        b.evaluate(
-            "document.getElementById('repair-incident').value=" + json.dumps(str(c.incident))
+        b.wait(
+            "document.querySelectorAll('#assigned-list button').length===1 && !document.getElementById('assigned-load').disabled"
         )
-        read()
+        b.evaluate("document.getElementById('assigned-title').scrollIntoView({block:'start'})")
+        b.screenshot(output / "repair-assigned-desktop.png")
+        b.evaluate("document.querySelector('#assigned-list button').click()")
+        b.wait(
+            "document.getElementById('repair-status').textContent.startsWith('Saved repair read')"
+        )
+        assert b.evaluate("document.getElementById('repair-incident').value") == str(c.incident)
         assert b.evaluate(
             "!document.getElementById('repair-submit-section').hidden && document.getElementById('repair-review-section').hidden && document.getElementById('repair-submit').disabled"
         )
@@ -166,6 +172,25 @@ def journey(c, origin, binary, tmp_path, output):
         )
         b.evaluate("window.fetch=window.repairNativeFetch")
         read()
+        refresh(c.d.c.a.d.p.token.token)
+        b.wait("document.querySelectorAll('#assigned-list button').length===1")
+        b.evaluate(
+            "window.repairNativeFetch=window.fetch;window.fetch=async(...args)=>{const r=await repairNativeFetch(...args);if(String(args[0]).includes('/repairs/assigned?')){const data=await r.json();data.actor_id='11111111-1111-1111-1111-111111111111';return new Response(JSON.stringify(data),{status:200,headers:{'Content-Type':'application/json'}});}return r;};document.getElementById('assigned-load').click()"
+        )
+        b.wait(
+            "document.getElementById('repair-session').textContent.startsWith('Access is unavailable')"
+        )
+        assert b.evaluate("document.querySelectorAll('#assigned-list button').length===0")
+        assert b.evaluate(
+            "document.getElementById('repair-record').hidden && document.getElementById('repair-notes').textContent===''"
+        )
+        b.evaluate(
+            "window.fetch=window.repairNativeFetch;document.getElementById('repair-refresh').click()"
+        )
+        b.wait(
+            "document.querySelectorAll('#assigned-list button').length===1 && !document.getElementById('assigned-load').disabled"
+        )
+        read()
         b.evaluate("document.getElementById('repair-language').click()")
         b.call(
             "Emulation.setDeviceMetricsOverride",
@@ -176,6 +201,8 @@ def journey(c, origin, binary, tmp_path, output):
             "document.documentElement.dir==='rtl' && document.documentElement.scrollWidth<=innerWidth"
         )
         b.screenshot(output / "repair-verified-arabic-mobile.png")
+        b.evaluate("document.getElementById('assigned-title').scrollIntoView({block:'start'})")
+        b.screenshot(output / "repair-assigned-arabic-mobile.png")
         assert not b.errors, b.errors
         report = {
             "passed": True,
@@ -185,6 +212,8 @@ def journey(c, origin, binary, tmp_path, output):
             "receipt_id": str(c.command.receipt_id),
             "checks": [
                 "Worker-only form and unchecked confirmation",
+                "Assigned repair discovery opens the authorized report",
+                "Wrong-actor assigned-list response clears cached entries",
                 "Native keyboard field order",
                 "Private notes rendered as text",
                 "Supervisor rejection and worker resubmission",

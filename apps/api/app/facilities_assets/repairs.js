@@ -1,11 +1,14 @@
 (()=>{'use strict';
  const base='/api/v1/membership-auth',api=base+'/facilities',el=id=>document.getElementById(id);
  let ar=false,member=null,view=null,busy=false,epoch=0,pending=null,verdict=null,writeReady=false;
+ let assignedAfter=null,assignedEpoch=0;
  const t=(en,arabic)=>ar?arabic:en;
  const uuid=x=>typeof x==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(x)&&x!=='00000000-0000-0000-0000-000000000000';
  const say=(id,en,arabic)=>{el(id).dataset.en=en;el(id).dataset.ar=arabic;el(id).textContent=t(en,arabic);};
  function language(){document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';document.querySelectorAll('[data-en][data-ar]').forEach(n=>n.textContent=t(n.dataset.en,n.dataset.ar));el('repair-language').textContent=ar?'English':'العربية';}
  function actions(){
+  el('assigned-load').disabled=busy||!member;el('assigned-more').disabled=busy||!member;
+  el('assigned-list').querySelectorAll('button').forEach(b=>b.disabled=busy||!member);
   el('repair-load').disabled=busy||!member;el('repair-refresh').disabled=busy;el('repair-incident').disabled=busy;
   el('repair-submit-fields').disabled=busy||!writeReady;el('repair-review-fields').disabled=busy||!writeReady;
   for(const id of ['repair-note-input','repair-evidence-input'])el(id).disabled=busy||Boolean(pending);
@@ -15,7 +18,8 @@
  }
  function hide(){view=null;writeReady=false;epoch++;for(const id of ['repair-record','repair-submit-section','repair-review-section'])el(id).hidden=true;for(const id of ['repair-notes','repair-evidence','repair-verdict','repair-binding'])el(id).textContent='';el('repair-submit-confirm').checked=false;el('repair-review-confirm').checked=false;actions();}
  function clear(){pending=null;verdict=null;el('repair-submit-form').reset();el('repair-review-form').reset();hide();}
- function denied(){member=null;clear();say('repair-session','Access is unavailable. Sign in again or refresh current access.','الوصول غير متاح. سجّل الدخول مجدداً أو حدّث صلاحياتك.');}
+ function clearAssigned(){assignedAfter=null;assignedEpoch++;el('assigned-list').replaceChildren();el('assigned-more').hidden=true;el('assigned-status').textContent='';}
+ function denied(){member=null;clear();clearAssigned();say('repair-session','Access is unavailable. Sign in again or refresh current access.','الوصول غير متاح. سجّل الدخول مجدداً أو حدّث صلاحياتك.');}
  async function request(path,body){
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
   try{let headers={},method='GET';if(body){const response=await fetch(base+'/session/csrf',{credentials:'same-origin',cache:'no-store',redirect:'error',signal:controller.signal});if(!response.ok)throw Object.assign(Error(),{status:response.status});const token=await response.json();if(typeof token.csrf_token!=='string')throw Error('csrf');headers={'Content-Type':'application/json','X-CSRF-Token':token.csrf_token};method='POST';}
@@ -49,7 +53,26 @@
   el('repair-submit-section').hidden=!v.may_submit;el('repair-review-section').hidden=!v.may_verify;
   el('repair-submit-confirm').checked=false;el('repair-review-confirm').checked=false;actions();
  }
- async function refresh(){if(busy)return;busy=true;member=null;clear();actions();try{const data=await request(base+'/session/me');if(!uuid(data.user_id)||!uuid(data.organization_id))throw Error('member');member=data;say('repair-session','Current member access confirmed. Fictional local work only.','تم تأكيد صلاحيات العضو الحالية. عمل محلي تجريبي فقط.');}catch{denied();}finally{busy=false;actions();}}
+ async function assigned(reset){
+  if(busy||!member)return;if(reset)clearAssigned();
+  const generation=assignedEpoch,org=member.organization_id,user=member.user_id,after=assignedAfter;
+  busy=true;actions();say('assigned-status','Reading current assignments…','جارٍ قراءة التكليفات الحالية…');
+  try{const data=await request(api+'/repairs/assigned?limit=10'+(!reset&&after?'&after='+after:''));if(generation!==assignedEpoch||member?.organization_id!==org||member?.user_id!==user)return;if(data.actor_id!==user||data.page?.organization_id!==org)throw Object.assign(Error('assignment context'),{status:403});flags(data);const page=data.page;
+   if(!page||page.organization_id!==org||!Array.isArray(page.items)||page.items.length>10||(page.next_after!==null&&!uuid(page.next_after))||(after&&page.next_after!==null&&page.next_after<=after))throw Error('assigned page');
+   const seen=new Set();for(const row of page.items){if(!uuid(row.incident_id)||!uuid(row.work_order_id)||seen.has(row.work_order_id)||!Number.isInteger(row.current_version)||row.current_version<1||!['not_submitted','submitted','rejected','verified'].includes(row.repair_state)||typeof row.may_submit!=='boolean'||(row.may_submit&&['submitted','verified'].includes(row.repair_state)))throw Error('assignment');seen.add(row.work_order_id);}
+   for(const row of page.items){if(el('assigned-list').querySelector('[data-assigned-order="'+row.work_order_id+'"]'))continue;const li=document.createElement('li'),button=document.createElement('button');button.type='button';button.dataset.assignedIncident=row.incident_id;button.dataset.assignedOrder=row.work_order_id;
+    const names={not_submitted:['Ready for fictional notes','جاهز للملاحظات التجريبية'],submitted:['Awaiting supervisor','بانتظار المشرف'],rejected:['New submission requested','مطلوب تسليم جديد'],verified:['Fictional notes verified','تم توثيق الملاحظات التجريبية']};
+    sayLabel(button,names[row.repair_state][0]+(row.may_submit?'':' · Read only')+' · v'+row.current_version+' · '+row.incident_id,names[row.repair_state][1]+(row.may_submit?'':' · للقراءة فقط')+' · v'+row.current_version+' · '+row.incident_id);
+    button.addEventListener('click',()=>{if(busy)return;if((pending||verdict||el('repair-note-input').value||el('repair-reason-input').value)&&!confirm(t('Replace unsaved or pending repair notes? Read saved state before starting a new submission.','استبدال الملاحظات غير المحفوظة أو المعلّقة؟ اقرأ الحالة المحفوظة قبل بدء تسليم جديد.')))return;clear();el('repair-incident').value=row.incident_id;load();});li.append(button);el('assigned-list').append(li);}
+   assignedAfter=page.next_after;el('assigned-more').hidden=!assignedAfter;
+   if(el('assigned-list').children.length)say('assigned-status','Current receipt-backed assignments. Opening a record rechecks access.','تكليفات حالية ذات إيصالات موثّقة. يُفحص الوصول مجدداً عند فتح السجل.');
+   else if(assignedAfter)say('assigned-status','No eligible repairs on this page. Read the next page to continue.','لا توجد إصلاحات مؤهلة في هذه الصفحة. اقرأ الصفحة التالية للمتابعة.');
+   else say('assigned-status','No eligible assigned repairs are available. Current work permission and a fictional receipt are required.','لا توجد إصلاحات مكلّف بها مؤهلة. تلزم صلاحية عمل حالية وإيصال تجريبي.');
+  }catch(error){if(generation!==assignedEpoch)return;clearAssigned();if([401,403].includes(error.status))denied();else say('assigned-status','Assignments are unavailable or changed. Refresh this read; no repair was submitted.','التكليفات غير متاحة أو تغيّرت. حدّث القراءة؛ لم يتم تسليم إصلاح.');}
+  finally{busy=false;actions();}
+ }
+ function sayLabel(node,en,arabic){node.dataset.en=en;node.dataset.ar=arabic;node.textContent=t(en,arabic);}
+ async function refresh(){if(busy)return;busy=true;member=null;clear();clearAssigned();actions();try{const data=await request(base+'/session/me');if(!uuid(data.user_id)||!uuid(data.organization_id))throw Error('member');member=data;say('repair-session','Current member access confirmed. Fictional local work only.','تم تأكيد صلاحيات العضو الحالية. عمل محلي تجريبي فقط.');}catch{denied();}finally{busy=false;actions();}if(member)assigned(true);}
  async function load(){if(busy||!member)return;const id=el('repair-incident').value.trim();if(!uuid(id)){say('repair-status','Enter the canonical saved report reference.','أدخل مرجع البلاغ المحفوظ الصحيح.');return;}
   if(view&&view.incident_id!==id)clear();hide();const generation=epoch,org=member.organization_id;busy=true;actions();say('repair-status','Reading saved repair…','جارٍ قراءة الإصلاح المحفوظ…');
   try{const data=await request(api+'/incidents/'+id+'/repair-view');if(generation!==epoch||member?.organization_id!==org)return;show(data,id);say('repair-status','Saved repair read. No repair was submitted or verified.','تمت قراءة الإصلاح المحفوظ. لم يتم تسليم إصلاح أو توثيقه.');}
@@ -71,9 +94,10 @@
  }
  el('repair-language').addEventListener('click',()=>{ar=!ar;language();});
  el('repair-refresh').addEventListener('click',refresh);el('repair-load-form').addEventListener('submit',e=>{e.preventDefault();load();});
+ el('assigned-load').addEventListener('click',()=>assigned(true));el('assigned-more').addEventListener('click',()=>assigned(false));
  el('repair-submit-form').addEventListener('submit',e=>{e.preventDefault();save(false);});el('repair-review-form').addEventListener('submit',e=>{e.preventDefault();save(true);});
  for(const id of ['repair-submit-confirm','repair-review-confirm'])el(id).addEventListener('change',actions);
  el('repair-incident').addEventListener('input',()=>{clear();say('repair-status','Read the selected report before editing repair notes.','اقرأ البلاغ المحدد قبل تحرير ملاحظات الإصلاح.');});
- window.addEventListener('pagehide',()=>{member=null;clear();});window.addEventListener('pageshow',e=>{if(e.persisted)refresh();});
+ window.addEventListener('pagehide',()=>{member=null;clear();clearAssigned();});window.addEventListener('pageshow',e=>{if(e.persisted)refresh();});
  language();refresh();
 })();

@@ -2,14 +2,22 @@
 
 import os
 from types import SimpleNamespace
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 import httpx
 import pytest
 import sqlalchemy as sa
 
+from database.models.facilities import (
+    FacilitiesGrant,
+    FacilitiesIncident,
+    FacilitiesLocation,
+    FacilitiesWorkOrder,
+)
 from database.models.facilities_repair import FacilitiesRepair
 from database.repositories.facilities_repairs import FacilitiesRepairs
+from integrations.maintenance.delivery import deliver_reference
+from schemas.facilities.reference_delivery import PrepareReferenceIntent
 from tests.integration.test_facilities_assignment import assignment_case as assignment_case
 from tests.integration.test_facilities_http import ORIGIN, PREFIX, private
 from tests.integration.test_facilities_http import http_case as http_case
@@ -189,3 +197,188 @@ async def test_lost_submission_response_is_recovered_by_saved_read_and_exact_rep
     replay = await h.wire.post(h.url + "/repair-submissions", headers=h.headers, json=h.body)
     assert replay.status_code == 200 and replay.json()["submission"]["id"] == str(calls[0])
     assert calls[0] == calls[1] and h.c.d.methods == ["GET", "POST"]
+
+
+async def test_assigned_repairs_are_minimal_read_only_and_openable(repair_http_case):
+    h = repair_http_case
+    response = await h.wire.get(PREFIX + "/facilities/repairs/assigned")
+    assert response.status_code == 200, response.text
+    private(response)
+    data = response.json()
+    assert data["actor_id"] == str(h.c.worker.user_id) and data["page"]["next_after"] is None
+    assert data["page"]["items"] == [
+        {
+            "incident_id": str(h.c.incident),
+            "current_version": 1,
+            "work_order_id": h.body["work_order_id"],
+            "repair_state": "not_submitted",
+            "may_submit": True,
+        }
+    ]
+    assert all(
+        key not in response.text
+        for key in ["notes", "evidence_note", "receipt_id", "reason", "input_digest", "description"]
+    )
+    before = list(h.c.d.methods)
+    assert (await h.wire.get(h.url + "/repair-view")).status_code == 200
+    assert (
+        await h.wire.get(PREFIX + "/facilities/repairs/assigned?after=" + h.body["work_order_id"])
+    ).json()["page"]["items"] == []
+    await authenticate(h.wire, h.c.reviewer.organization_id, h.c.d.c.f.issued.token)
+    assert (await h.wire.get(PREFIX + "/facilities/repairs/assigned")).json()["page"]["items"] == []
+    assert h.c.d.methods == before
+    assert (await h.c.repository().assigned(h.c.d.c.f.other)).items == []
+
+
+@pytest.mark.parametrize("second_receipt", [True, False])
+async def test_real_assigned_pagination_preserves_jobs_and_skips_unreceived_drafts(
+    repair_http_case, second_receipt
+):
+    h = repair_http_case
+    headers = await authenticate(h.wire, h.c.reviewer.organization_id, h.c.d.c.f.issued.token)
+    root = PREFIX + "/facilities/incidents"
+
+    async def post(path, body):
+        response = await h.wire.post(path, headers=headers, json=body)
+        assert response.status_code == 200, response.text
+        return response.json()
+
+    async with h.c.d.c.f.c.factory() as session:
+        incident = await session.get(FacilitiesIncident, h.c.incident)
+        location = incident.location_id
+    row = (
+        await post(
+            root,
+            {
+                "request_id": str(uuid4()),
+                "report": {
+                    "location_id": str(location),
+                    "description": "Fictional second assignment",
+                    "reported_urgent": False,
+                },
+            },
+        )
+    )["incident"]
+    url = root + "/" + row["id"]
+    await post(
+        url + "/assessment",
+        {
+            "version": 1,
+            "assessment": {
+                "findings": "Fictional fixture",
+                "proposed_action": "Fictional inspection",
+                "urgency": "routine",
+            },
+        },
+    )
+    approval = (
+        await post(
+            url + "/decision",
+            {"version": 1, "decision": {"decision": "approved", "reason": "Fictional fixture"}},
+        )
+    )["decision_review"]["decision"]
+    draft = (
+        await post(
+            url + "/work-order",
+            {**h.c.d.c.a.d.body, "request_id": str(uuid4()), "approval_id": approval["id"]},
+        )
+    )["draft_review"]["work_order"]
+    review = (
+        await post(
+            url + "/assignment-review",
+            {**h.c.d.c.a.body, "work_order_id": draft["id"], "draft_proof": draft["draft_proof"]},
+        )
+    )["assignment_view"]["assignment_review"]
+    if second_receipt:
+        command = PrepareReferenceIntent(
+            work_order_id=draft["id"],
+            assignment_review_id=review["id"],
+            version=1,
+            draft_proof=draft["draft_proof"],
+            reference_only_confirmed=True,
+        )
+        sender = h.c.d.client()
+        try:
+            outcome = await deliver_reference(
+                h.c.d.c.f.store()
+                .reference_delivery(cipher=h.c.d.c.cipher)
+                .attempts(h.c.reviewer, UUID(row["id"]), command),
+                sender,
+            )
+            assert outcome.state == "confirmed_reference"
+        finally:
+            await sender.aclose()
+    await authenticate(h.wire, h.c.worker.organization_id, h.c.d.c.a.d.p.token.token)
+    methods = list(h.c.d.methods)
+    after, seen, pages = None, [], 0
+    while True:
+        response = await h.wire.get(
+            PREFIX + "/facilities/repairs/assigned?limit=1" + ("&after=" + after if after else "")
+        )
+        assert response.status_code == 200, response.text
+        page = response.json()["page"]
+        seen.extend(item["incident_id"] for item in page["items"])
+        after = page["next_after"]
+        pages += 1
+        assert pages <= 2
+        if after is None:
+            break
+    assert pages == 2 and len(seen) == len(set(seen))
+    assert set(seen) == ({str(h.c.incident), row["id"]} if second_receipt else {str(h.c.incident)})
+    assert h.c.d.methods == methods
+
+
+@pytest.mark.parametrize(
+    "kind",
+    [
+        "revoked_grant",
+        "changed_grant_version",
+        "inactive_location",
+        "changed_membership_snapshot",
+        "changed_report_version",
+    ],
+)
+async def test_assigned_repairs_exclude_outdated_scope(repair_http_case, kind):
+    h = repair_http_case
+    async with h.c.d.c.f.c.factory() as session, session.begin():
+        order = await session.get(FacilitiesWorkOrder, h.c.command.work_order_id)
+        if kind in {"revoked_grant", "changed_grant_version"}:
+            grant = await session.get(FacilitiesGrant, order.work_grant_id)
+            grant.version += 1
+            if kind == "revoked_grant":
+                grant.active = False
+        elif kind == "inactive_location":
+            incident = await session.get(FacilitiesIncident, h.c.incident)
+            location = await session.get(FacilitiesLocation, incident.location_id)
+            location.active = False
+        elif kind == "changed_membership_snapshot":
+            order.assignee_membership_version += 1
+        else:
+            incident = await session.get(FacilitiesIncident, h.c.incident)
+            incident.version += 1
+    response = await h.wire.get(PREFIX + "/facilities/repairs/assigned")
+    assert response.status_code == 200, response.text
+    assert response.json()["page"] == {
+        "organization_id": str(h.c.worker.organization_id),
+        "items": [],
+        "next_after": None,
+    }
+
+
+@pytest.mark.parametrize(
+    "suffix,body,expected",
+    [
+        ("?limit=11", None, 422),
+        ("?limit=1&limit=2", None, 400),
+        ("?after=bad", None, 422),
+        ("?actor=other", None, 400),
+        ("", b"{}", 400),
+    ],
+)
+async def test_assigned_page_rejects_unreviewed_input(repair_http_case, suffix, body, expected):
+    h = repair_http_case
+    response = await h.wire.request(
+        "GET", PREFIX + "/facilities/repairs/assigned" + suffix, content=body
+    )
+    assert response.status_code == expected, response.text
+    private(response)

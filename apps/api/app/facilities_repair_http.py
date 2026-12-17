@@ -7,7 +7,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from fastapi.encoders import jsonable_encoder
 from fastapi.responses import JSONResponse
 
-from apps.api.app.facilities_http import PrivateFacilitiesRoute, _id
+from apps.api.app.facilities_http import PrivateFacilitiesRoute, _id, _page_query
 from apps.api.app.facilities_repair_workspace import repair_workspace_page
 from apps.api.app.membership_http import parse_mock_json
 from core.security.account_contracts import Dependency
@@ -27,6 +27,25 @@ async def read_only(request: Request) -> None:
 
 def repair_routes(*, store: FacilitiesRepairs, get_actor: Dependency) -> APIRouter:
     router = APIRouter(route_class=PrivateFacilitiesRoute)
+
+    @router.get("/repairs/assigned")
+    async def assigned(
+        request: Request, actor: SessionMembershipActor = Depends(get_actor)
+    ) -> Response:
+        limit, after, _ = await _page_query(request)
+        if "limit" not in request.query_params:
+            limit = 10
+        page = await store.assigned(actor, limit=limit, after=after)
+        return JSONResponse(
+            {
+                "mode": "mock",
+                "reference_only": True,
+                "operational_dispatch": False,
+                "incident_closed": False,
+                "actor_id": str(actor.user_id),
+                "page": jsonable_encoder(asdict(page)),
+            }
+        )
 
     def saved(actor: SessionMembershipActor, incident_id: str, row: RepairSnapshot) -> Response:
         return JSONResponse(
