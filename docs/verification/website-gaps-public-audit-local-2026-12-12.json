@@ -1,0 +1,233 @@
+{
+  "date": "2026-12-12",
+  "environment": "isolated local production build",
+  "checks": [
+    {
+      "path": "/",
+      "http": 200,
+      "h1": 1,
+      "h1_inside_main": 1,
+      "main": 1,
+      "header": true,
+      "footer": true,
+      "title": "Dubai Property Developers | Invest. Build. Grow Together.",
+      "description": true,
+      "canonical": true,
+      "noindex": true,
+      "decoded_html_bytes": 71985,
+      "local_response_ms_samples": [
+        39.83,
+        4.78,
+        5.0
+      ],
+      "local_response_ms_median": 5.0
+    },
+    {
+      "path": "/catalogue",
+      "http": 200,
+      "h1": 1,
+      "h1_inside_main": 1,
+      "main": 1,
+      "header": true,
+      "footer": true,
+      "title": "Property catalogue \u00b7 Dubai Property Developers",
+      "description": true,
+      "canonical": true,
+      "noindex": true,
+      "decoded_html_bytes": 35097,
+      "local_response_ms_samples": [
+        27.98,
+        18.13,
+        15.39
+      ],
+      "local_response_ms_median": 18.13
+    },
+    {
+      "path": "/current-offers",
+      "http": 200,
+      "h1": 1,
+      "h1_inside_main": 1,
+      "main": 1,
+      "header": true,
+      "footer": true,
+      "title": "Current opportunities \u00b7 Dubai Property Developers",
+      "description": true,
+      "canonical": true,
+      "noindex": true,
+      "decoded_html_bytes": 41999,
+      "local_response_ms_samples": [
+        11.34,
+        4.3,
+        4.86
+      ],
+      "local_response_ms_median": 4.86
+    },
+    {
+      "path": "/about",
+      "http": 200,
+      "h1": 1,
+      "h1_inside_main": 1,
+      "main": 1,
+      "header": true,
+      "footer": true,
+      "title": "About the project \u00b7 Dubai Property Developers",
+      "description": true,
+      "canonical": true,
+      "noindex": true,
+      "decoded_html_bytes": 25707,
+      "local_response_ms_samples": [
+        13.19,
+        4.5,
+        5.18
+      ],
+      "local_response_ms_median": 5.18
+    },
+    {
+      "path": "/contact",
+      "http": 200,
+      "h1": 1,
+      "h1_inside_main": 1,
+      "main": 1,
+      "header": true,
+      "footer": true,
+      "title": "Contact and support \u00b7 Dubai Property Developers",
+      "description": true,
+      "canonical": true,
+      "noindex": true,
+      "decoded_html_bytes": 27713,
+      "local_response_ms_samples": [
+        14.41,
+        5.95,
+        5.32
+      ],
+      "local_response_ms_median": 5.95
+    },
+    {
+      "path": "/privacy",
+      "http": 200,
+      "h1": 1,
+      "h1_inside_main": 1,
+      "main": 1,
+      "header": true,
+      "footer": true,
+      "title": "Privacy and data use \u00b7 Dubai Property Developers",
+      "description": true,
+      "canonical": true,
+      "noindex": true,
+      "decoded_html_bytes": 26433,
+      "local_response_ms_samples": [
+        11.83,
+        5.08,
+        5.95
+      ],
+      "local_response_ms_median": 5.95
+    },
+    {
+      "path": "/terms",
+      "http": 200,
+      "h1": 1,
+      "h1_inside_main": 1,
+      "main": 1,
+      "header": true,
+      "footer": true,
+      "title": "Portfolio terms \u00b7 Dubai Property Developers",
+      "description": true,
+      "canonical": true,
+      "noindex": true,
+      "decoded_html_bytes": 25462,
+      "local_response_ms_samples": [
+        13.36,
+        5.44,
+        3.75
+      ],
+      "local_response_ms_median": 5.44
+    },
+    {
+      "path": "/case-study",
+      "http": 200,
+      "h1": 1,
+      "h1_inside_main": 1,
+      "main": 1,
+      "header": true,
+      "footer": true,
+      "title": "Local portfolio case studies \u00b7 Dubai Property Developers",
+      "description": true,
+      "canonical": true,
+      "noindex": true,
+      "decoded_html_bytes": 26761,
+      "local_response_ms_samples": [
+        12.39,
+        3.72,
+        4.69
+      ],
+      "local_response_ms_median": 4.69
+    },
+    {
+      "path": "/demo-properties/cedar-marina-apartment",
+      "http": 200,
+      "h1": 1,
+      "h1_inside_main": 1,
+      "main": 1,
+      "header": true,
+      "footer": true,
+      "title": "Cedar Marina Apartment \u00b7 Fictional example \u00b7 Dubai Property Developers",
+      "description": true,
+      "canonical": true,
+      "noindex": true,
+      "decoded_html_bytes": 28212,
+      "local_response_ms_samples": [
+        28.43,
+        14.76,
+        15.0
+      ],
+      "local_response_ms_median": 15.0
+    },
+    {
+      "path": "/enquire",
+      "http": 200,
+      "h1": 1,
+      "h1_inside_main": 1,
+      "main": 1,
+      "header": true,
+      "footer": true,
+      "title": "Property enquiry \u00b7 Dubai Property Developers",
+      "description": true,
+      "canonical": true,
+      "noindex": true,
+      "decoded_html_bytes": 29290,
+      "local_response_ms_samples": [
+        14.81,
+        14.75,
+        11.82
+      ],
+      "local_response_ms_median": 14.75
+    },
+    {
+      "path": "/robots.txt",
+      "http": 200,
+      "bytes": 80,
+      "content_type": "text/plain; charset=UTF-8"
+    },
+    {
+      "path": "/sitemap.xml",
+      "http": 200,
+      "bytes": 543,
+      "content_type": "application/xml"
+    },
+    {
+      "path": "/opengraph-image",
+      "http": 200,
+      "bytes": 35036,
+      "content_type": "image/png"
+    },
+    {
+      "path": "/guides/dubai-property-investor-checklist.txt",
+      "http": 200,
+      "bytes": 3357,
+      "content_type": "text/plain; charset=UTF-8"
+    }
+  ],
+  "unknown_example_status": 404,
+  "performance_scope": "Local HTTP total response latency and decoded HTML size, three sequential samples per page. Not LCP, CLS, INP, TTFB, network transfer size, Lighthouse or real-user performance.",
+  "accessibility_scope": "HTTP document structure and metadata only; keyboard/mobile/contrast checks are separately recorded manual observations."
+}

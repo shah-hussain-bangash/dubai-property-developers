@@ -1,0 +1,144 @@
+{
+  "verification": "local API only",
+  "date": "2026-11-30",
+  "parent_revision": "4b85679a2ca38466c6c6da0e0b34a0e7c2da205b",
+  "cases": [
+    {
+      "audience": "staff",
+      "fixture": 0,
+      "question_code_points_after_trim": 3,
+      "excerpt_code_points_after_trim": 7,
+      "status": 200,
+      "sent": false
+    },
+    {
+      "audience": "staff",
+      "fixture": 1,
+      "question_code_points_after_trim": 1000,
+      "excerpt_code_points_after_trim": 7,
+      "status": 200,
+      "sent": false
+    },
+    {
+      "audience": "staff",
+      "fixture": 2,
+      "question_code_points_after_trim": 17,
+      "excerpt_code_points_after_trim": 1000,
+      "status": 200,
+      "sent": false
+    },
+    {
+      "audience": "staff",
+      "fixture": 3,
+      "question_code_points_after_trim": 1000,
+      "excerpt_code_points_after_trim": 1000,
+      "status": 200,
+      "sent": false
+    },
+    {
+      "audience": "staff",
+      "fixture": 4,
+      "question_code_points_after_trim": 1000,
+      "excerpt_code_points_after_trim": 7,
+      "status": 200,
+      "sent": false
+    },
+    {
+      "audience": "staff",
+      "fixture": 5,
+      "question_code_points_after_trim": 2,
+      "excerpt_code_points_after_trim": 7,
+      "status": 422
+    },
+    {
+      "audience": "staff",
+      "fixture": 6,
+      "question_code_points_after_trim": 2,
+      "excerpt_code_points_after_trim": 7,
+      "status": 422
+    },
+    {
+      "audience": "staff",
+      "fixture": 7,
+      "question_code_points_after_trim": 1001,
+      "excerpt_code_points_after_trim": 7,
+      "status": 422
+    },
+    {
+      "audience": "staff",
+      "fixture": 8,
+      "question_code_points_after_trim": 17,
+      "excerpt_code_points_after_trim": 1001,
+      "status": 422
+    },
+    {
+      "audience": "customer",
+      "fixture": 0,
+      "question_code_points_after_trim": 3,
+      "excerpt_code_points_after_trim": 7,
+      "status": 200,
+      "sent": false
+    },
+    {
+      "audience": "customer",
+      "fixture": 1,
+      "question_code_points_after_trim": 1000,
+      "excerpt_code_points_after_trim": 7,
+      "status": 200,
+      "sent": false
+    },
+    {
+      "audience": "customer",
+      "fixture": 2,
+      "question_code_points_after_trim": 17,
+      "excerpt_code_points_after_trim": 1000,
+      "status": 200,
+      "sent": false
+    },
+    {
+      "audience": "customer",
+      "fixture": 3,
+      "question_code_points_after_trim": 1000,
+      "excerpt_code_points_after_trim": 1000,
+      "status": 200,
+      "sent": false
+    },
+    {
+      "audience": "customer",
+      "fixture": 4,
+      "question_code_points_after_trim": 1000,
+      "excerpt_code_points_after_trim": 7,
+      "status": 200,
+      "sent": false
+    },
+    {
+      "audience": "customer",
+      "fixture": 5,
+      "question_code_points_after_trim": 2,
+      "excerpt_code_points_after_trim": 7,
+      "status": 422
+    },
+    {
+      "audience": "customer",
+      "fixture": 6,
+      "question_code_points_after_trim": 2,
+      "excerpt_code_points_after_trim": 7,
+      "status": 422
+    },
+    {
+      "audience": "customer",
+      "fixture": 7,
+      "question_code_points_after_trim": 1001,
+      "excerpt_code_points_after_trim": 7,
+      "status": 422
+    },
+    {
+      "audience": "customer",
+      "fixture": 8,
+      "question_code_points_after_trim": 17,
+      "excerpt_code_points_after_trim": 1001,
+      "status": 422
+    }
+  ],
+  "owned_and_foreign_sources_unchanged_empty": true
+}

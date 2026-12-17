@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-16",
+  "base_revision": "32318a259f8a6a355a8f5e390045db088cb37eb8",
+  "advisory": "GHSA-rfgr-cjwv-66j6",
+  "changes": [
+    {
+      "path": "node_modules/semver",
+      "before": "6.3.1",
+      "after": "6.3.2"
+    },
+    {
+      "path": "node_modules/is-bun-module/node_modules/semver",
+      "before": "7.8.5",
+      "after": "7.8.6"
+    }
+  ],
+  "clean_install": "passed in isolated directory",
+  "audit_vulnerabilities": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "frontend": {
+    "passed": 1572,
+    "files": 160,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 103.02
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 11
+  },
+  "typecheck": "passed",
+  "production_build": "passed with task-owned TEMP/TMP",
+  "credential_scan": "passed without new exceptions",
+  "backend_browser_rerun": false,
+  "merged": false,
+  "deployed": false,
+  "github_verification": "pending on new revision"
+}

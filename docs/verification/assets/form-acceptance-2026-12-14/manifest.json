@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-14",
+  "timezone": "Asia/Dubai",
+  "application_revision": "d34497f794e639f4f6a1bebb0940d2bdbcaf6001",
+  "change_scope": "Two stale test expectations corrected; no application or palette change",
+  "frontend": {
+    "files_passed": 159,
+    "tests_passed": 1555,
+    "whole_typescript": "passed",
+    "scoped_eslint": "passed"
+  },
+  "browser": {
+    "desktop": "visually inspected reference-style form; background loaded and Send enabled",
+    "mobile": {
+      "width": 320,
+      "horizontal_overflow": false,
+      "field_width": 235,
+      "field_x": 35
+    },
+    "keyboard_disclosure": "Enter opened preferences",
+    "phone_preference": {
+      "phone_required": true,
+      "email_required": false
+    },
+    "unchecked_consent": "blocked Send, focused required consent input; no receipt",
+    "receipt": {
+      "reference": "DPD-E-BE2FD730",
+      "source": "website",
+      "page": "home",
+      "permission": "enquiry",
+      "preference": "Email",
+      "status": "New"
+    },
+    "receipt_heading_colour": "rgb(16, 39, 68)",
+    "receipt_background": "rgb(255, 255, 255)",
+    "external_deliveries": 0
+  },
+  "historical_ci": {
+    "revision": "d34497f794e639f4f6a1bebb0940d2bdbcaf6001",
+    "run": 48961769532,
+    "database_cases_312_passed": 410,
+    "database_expected_failures_312": 1,
+    "durable_browser_passed": 7,
+    "frontend": "1553 passed / 2 failed due to previous label/default-area expectations; corrected locally in this follow-up"
+  },
+  "images": [
+    {
+      "file": "desktop-form.jpg",
+      "pixels": [
+        1265,
+        712
+      ],
+      "bytes": 93146,
+      "sha256": "da5a40b6b89a37a5425a87f37cbcfa5df8ea66cd77d3530d3ed0c0af1afc9751",
+      "method": "Unmodified CUA browser JPEG capture",
+      "environment": "Regular local preview, no submission"
+    },
+    {
+      "file": "mobile-form.jpg",
+      "pixels": [
+        305,
+        858
+      ],
+      "bytes": 40514,
+      "sha256": "09d4c92f531b1fe3bc4d70a1c8a65ca7c5798679e0bc297b49500b88bebd5b59",
+      "method": "Unmodified CUA browser JPEG capture",
+      "environment": "Isolated local synthetic fixture"
+    },
+    {
+      "file": "saved-receipt.jpg",
+      "pixels": [
+        1265,
+        712
+      ],
+      "bytes": 106427,
+      "sha256": "afc8afc46e884ec52a4f0372730c2bcdbc562999f8204aff67a1d38802686b23",
+      "method": "Unmodified CUA browser JPEG capture",
+      "environment": "Isolated local synthetic fixture"
+    }
+  ]
+}

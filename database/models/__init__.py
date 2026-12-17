@@ -8,6 +8,15 @@ from database.models.agent import (
 from database.models.background_job import BackgroundJob
 from database.models.conversation import Conversation, Message
 from database.models.crm import Contact, Lead, Opportunity, Task
+from database.models.facilities import (
+    FacilitiesAssessment,
+    FacilitiesGrant,
+    FacilitiesIncident,
+    FacilitiesIncidentRevision,
+    FacilitiesLocation,
+    FacilitiesWorkOrder,
+)
+from database.models.facilities_repair import FacilitiesRepair
 from database.models.governance import ApprovalRequestRecord, AuditLog
 from database.models.identity import Organization, Role, User, UserRole
 from database.models.integration import (
@@ -21,6 +30,7 @@ from database.models.knowledge import (
     KnowledgeChunk,
     KnowledgeDocument,
 )
+from database.models.organization_membership import OrganizationInvitation, OrganizationMembership
 from database.models.property import (
     PaymentPlan,
     Project,
@@ -39,6 +49,13 @@ __all__ = [
     "Contact",
     "Conversation",
     "ExternalSyncRecord",
+    "FacilitiesAssessment",
+    "FacilitiesGrant",
+    "FacilitiesIncident",
+    "FacilitiesIncidentRevision",
+    "FacilitiesLocation",
+    "FacilitiesRepair",
+    "FacilitiesWorkOrder",
     "IntegrationConnection",
     "JobOutbox",
     "JobRecoveryOperation",
@@ -48,6 +65,8 @@ __all__ = [
     "Message",
     "Opportunity",
     "Organization",
+    "OrganizationInvitation",
+    "OrganizationMembership",
     "PaymentPlan",
     "Project",
     "Property",

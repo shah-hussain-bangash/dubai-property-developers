@@ -1,0 +1,81 @@
+{
+  "base_revision": "ac2c6bea59598e378941be4d90e1f90b3d3feec2",
+  "files": [
+    {
+      "path": "database/repositories/facilities_work_orders.py",
+      "sha256": "21e6e9ce9d14d788af807b6583769a76a232b6c6f32b9b5fc68f031481483826"
+    },
+    {
+      "path": "schemas/facilities/work_orders.py",
+      "sha256": "5d90770592bdb0541edf60d4bc8006619b11b0119c129b900b5af5be0403e105"
+    },
+    {
+      "path": "apps/api/app/facilities_http.py",
+      "sha256": "08f3b422138df2515fa20579bb780ae7f7a2787d1fa724b15b41b2a768269f82"
+    },
+    {
+      "path": "apps/api/app/facilities_workspace.py",
+      "sha256": "c107ad96545b296bfc0253654a42c465b71e9e7801a108fc7a4512f27f7d3088"
+    },
+    {
+      "path": "apps/api/app/facilities_assets/workspace.js",
+      "sha256": "42b9ae1aa94237672af5099fdedf1b8584015712d92291100bb2c0bfc9fab4c0"
+    },
+    {
+      "path": "tests/integration/test_facilities_intake.py",
+      "sha256": "2ae81d93a7cc15dca9023b57acd13c81e426e8d2f68b5e66fe93061b0c0cf492"
+    },
+    {
+      "path": "tests/integration/test_facilities_provisioning.py",
+      "sha256": "d013b3e33057d2517edb2689932b729c42a2425dfd1869bc3989d96727146a33"
+    },
+    {
+      "path": "tests/integration/test_facilities_assignment.py",
+      "sha256": "c602f38b15c0ac6b2c53c083ceae158425388916efa3a36ff90244644218bfb0"
+    },
+    {
+      "path": "tests/unit/test_facilities_assignment_contracts.py",
+      "sha256": "a5c9e5e3b291a0e23a862824831fcf7b595c01b366b9699cebc952d65708b873"
+    },
+    {
+      "path": "tests/unit/test_facilities_http_composition.py",
+      "sha256": "366c80cb87d26d148d8e2e9b5ed260ba874a8082d72df2c22b8077054d0c5619"
+    },
+    {
+      "path": "tests/browser/test_facilities_browser.py",
+      "sha256": "b5207b85ef859615546050227eac56c7503363a541da499820840ea9487cab8f"
+    },
+    {
+      "path": "README.md",
+      "sha256": "fef53d18854e33e32332aa3adf82c8d37f1ab1a268be9add6d86067843fa2576"
+    },
+    {
+      "path": "docs/facilities/README.md",
+      "sha256": "7570dd89eb9ffeac603b03ff8db8bc6de2871b5e481dc5a2d16b2315cd162377"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-STATE.json",
+      "sha256": "ed4a162d3af02985e9991a188d3546e55185403541804c1346624d5eb2dbc93c"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-MATRIX.json",
+      "sha256": "bfda19dcc4ac9427c405f1423e63f00e1a24aa6523d7e44afaf84d14a9889bd8"
+    },
+    {
+      "path": "docs/verification/facilities-assignment-local-2026-12-16.md",
+      "sha256": "c13048a5e3e3b5cbe68e74c93533a0d6269ed8add7e120cbf6b4dbb6cfa8beb6"
+    },
+    {
+      "path": "docs/verification/facilities-assignment-local-2026-12-16.json",
+      "sha256": "96d0eb3096dfc72058190cd055f5362885ed01b9a55d04bea708dd9aee37e251"
+    },
+    {
+      "path": "docs/verification/assets/facilities-assignment-2026-12-16/assignment-desktop.png",
+      "sha256": "cbf1d7999b9ae453a654e538ddaeb9f57d3af8707daa9e7c55e10ff9bb464c76"
+    },
+    {
+      "path": "docs/verification/assets/facilities-assignment-2026-12-16/assignment-arabic.png",
+      "sha256": "f3a9306a15ef63772e1d7056e3f09c6f4a3b74c0bac0a5202830065b97f6a737"
+    }
+  ]
+}

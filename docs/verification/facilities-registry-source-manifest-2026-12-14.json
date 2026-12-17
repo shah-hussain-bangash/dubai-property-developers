@@ -1,0 +1,73 @@
+{
+  "base_revision": "d65c8211e2b3940d8262cbe42e95dc3d3f7b27fd",
+  "files": [
+    {
+      "path": "apps/api/app/facilities_registry.py",
+      "sha256": "c4b47ce3f3dd5097ea6d8ab02c78a46cfbc1670d173cedf9a1eaf56f3c0bf09a"
+    },
+    {
+      "path": "apps/api/app/facilities_http.py",
+      "sha256": "90728c28eaaa2ab28aaad00533a30303cce74e35973b48e3f1f2911c2d1774f6"
+    },
+    {
+      "path": "apps/api/app/facilities_workspace.py",
+      "sha256": "8948fd02763803d7bc4e936baeff922b1bfe938445863ff7bb988e5fb3b6410b"
+    },
+    {
+      "path": "apps/api/app/facilities_assets/workspace.js",
+      "sha256": "6687575087bb4ea8549377fd66a2a6e99c7e9698af6b73e242223a5a7327979f"
+    },
+    {
+      "path": "apps/api/app/facilities_assets/workspace.css",
+      "sha256": "0290bbf39b35963afbc81cf540944b8e0c00c16135a30cd219415dbc9643c6e0"
+    },
+    {
+      "path": "tests/browser/test_facilities_registry_browser.py",
+      "sha256": "6c9ef7cbb91f13c12d36509da54898b9915c0f299df289f52732c51b2f891687"
+    },
+    {
+      "path": "tests/integration/test_facilities_setup_http.py",
+      "sha256": "467f8e80c7b7134fb7caf4db60349b814f37981c5a62badb53fe4f6154e5fd71"
+    },
+    {
+      "path": "tests/unit/test_facilities_http_composition.py",
+      "sha256": "45b5fdee4bbd1afff519720c6efe350e3fc4b06550154f2ebf981dfb5dd7edb5"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "f9d43ef005b9799ee36a07bb59fc08c28e1d75a657354bdd1c78f78d545b6b85"
+    },
+    {
+      "path": "README.md",
+      "sha256": "173f711493722fa9d018523b022b1780725f1418cd5997f1d5003c717a5ff3e5"
+    },
+    {
+      "path": "docs/facilities/README.md",
+      "sha256": "f242875a6a6eaad61ecd4b574aa74a76c919035d481413b44dd6e83618555e18"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-STATE.json",
+      "sha256": "e2494a6a4a0b015c768df8816dab613ee2097bb11ecae6b1afe2e9ec25835957"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-MATRIX.json",
+      "sha256": "89110da5a280b1d0fdc8c823421a1208e387e29eb66ea5fa016f612fb86496f3"
+    },
+    {
+      "path": "docs/verification/facilities-registry-local-2026-12-14.md",
+      "sha256": "a9b12ed34f4b53dc6d4c6708d7e00474c40c15c053d8d7e1b69e0b63b6d233ee"
+    },
+    {
+      "path": "docs/verification/facilities-registry-local-2026-12-14.json",
+      "sha256": "6abb0362725b3bb9a15fb468b549b317d7d665a5deb80f72aff54ed0ac8ce7de"
+    },
+    {
+      "path": "docs/verification/assets/facilities-registry-2026-12-14/owner-registry.png",
+      "sha256": "d3ba2cd75a4b2a84313c486ad4e8bd08103a1ab1574e9d602ceefb07cc8d843a"
+    },
+    {
+      "path": "docs/verification/assets/facilities-registry-2026-12-14/owner-registry-arabic-mobile.png",
+      "sha256": "7733ea5dd1cdb10fd2cd26cf52374b4337be40d3ceab60431627e87663a84553"
+    }
+  ]
+}

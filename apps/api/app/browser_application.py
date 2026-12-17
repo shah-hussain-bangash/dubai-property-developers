@@ -42,6 +42,10 @@ def install_browser_auth(
         raise ValueError("explicit browser authentication setting required")
     if not enabled:
         return False
+    if getattr(app.state, "membership_mock_auth_installed", False) or any(
+        getattr(route, "path", "").startswith("/api/v1/membership-auth") for route in app.routes
+    ):
+        raise ValueError("Membership mock routes require explicit legacy authentication cutover")
     if app.middleware_stack is not None:
         raise ValueError("install browser authentication before startup")
     if getattr(app.state, "browser_auth_installed", False):

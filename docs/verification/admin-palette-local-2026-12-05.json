@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-05",
+  "scope": "Admin theme; styles only",
+  "palette": {
+    "canvas": "#071a24",
+    "sidebar": "#08212d",
+    "surface": "#102e3a",
+    "teal_action": "#096a63",
+    "teal_highlight": "#85d8cd",
+    "gold_highlight": "#e9c37a",
+    "primary_text": "#f1f5fb"
+  },
+  "changes": [
+    "Coordinated navy canvas and teal-tinted cards, fields, borders and top bar",
+    "Teal primary actions and chart bars with warm gold selected/priority accents",
+    "Consistent Sidebar and Knowledge workspace colors",
+    "Existing waterfront image retained; no new remote assets",
+    "Readable typography and bright text preserved"
+  ],
+  "contrast_measurements": [
+    {
+      "role": "Body",
+      "text": "#f1f5fb",
+      "background": "#102e3a",
+      "contrast_ratio": 13.02
+    },
+    {
+      "role": "Secondary",
+      "text": "#c3d2e3",
+      "background": "#163b47",
+      "contrast_ratio": 7.8
+    },
+    {
+      "role": "Placeholder",
+      "text": "#adc0d5",
+      "background": "#081f2b",
+      "contrast_ratio": 9.09
+    },
+    {
+      "role": "Primary action",
+      "text": "#ffffff",
+      "background": "#096a63",
+      "contrast_ratio": 6.45
+    },
+    {
+      "role": "Gold action",
+      "text": "#102638",
+      "background": "#e6bd7b",
+      "contrast_ratio": 8.8
+    },
+    {
+      "role": "Sidebar",
+      "text": "#d8e4f1",
+      "background": "#163b47",
+      "contrast_ratio": 9.3
+    },
+    {
+      "role": "Knowledge helper",
+      "text": "#c8d7e7",
+      "background": "#102d39",
+      "contrast_ratio": 9.84
+    },
+    {
+      "role": "Navigation accent",
+      "text": "#85d8cd",
+      "background": "#153b47",
+      "contrast_ratio": 7.26
+    }
+  ],
+  "build": "passed Next compilation, type validation and route generation; existing isolated Windows dependency-junction standalone warning may remain",
+  "verification_limits": [
+    "Solid-color contrast measurements for eight declared pairs, not full rendered accessibility certification.",
+    "Visual browser check remains outstanding after earlier browser-process startup failures.",
+    "No tests rerun for these stylesheet-only changes; prior functional results remain separately recorded."
+  ],
+  "application_logic_or_data_changes": false,
+  "public_signin_and_website": "Root theme unchanged; new shared tokens scoped to the Admin shell",
+  "deployed": false
+}

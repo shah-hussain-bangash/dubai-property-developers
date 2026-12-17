@@ -20,6 +20,7 @@ Successful actions return cached results on subsequent replays.
 
 from __future__ import annotations
 
+import asyncio
 from copy import deepcopy
 from dataclasses import dataclass, field
 from enum import StrEnum
@@ -57,6 +58,14 @@ from core.security.rbac import Permission, Principal
 logger = get_logger(__name__)
 
 IDEMPOTENCY_TTL_SECONDS = 7 * 24 * 3600
+
+
+class DurableExecutionTracker(Protocol):
+    async def claim(
+        self, tenant: str, key: str, tool: str, agent: str | None, payload: dict[str, Any]
+    ) -> str | None: ...
+    async def complete(self, key: str, owner: str, result: dict[str, Any]) -> None: ...
+    async def uncertain(self, key: str, owner: str, error_code: str) -> None: ...
 
 
 class ToolSpec(BaseModel):
@@ -140,8 +149,15 @@ class ToolRegistry:
 
 
 @runtime_checkable
+class ContextAuthorizingTool(Protocol):
+    """Optional ownership check before approval creation or cached replay."""
+
+    def authorize_context(self, ctx: ToolCallContext) -> None: ...
+
+
+@runtime_checkable
 class ContextualTool(Protocol):
-    """Optional read-tool entry point that receives trusted caller identity."""
+    """Optional tool entry point that receives trusted caller identity."""
 
     async def execute_with_context(
         self, payload: dict[str, Any], ctx: ToolCallContext
@@ -156,6 +172,7 @@ class ToolGateway:
         approval_policy: ApprovalPolicy | None = None,
         approvals: ApprovalStore | None = None,
         idempotency: IdempotencyStore | None = None,
+        execution_tracker: DurableExecutionTracker | None = None,
         audit: AuditSink | None = None,
         tracer: Tracer | None = None,
     ) -> None:
@@ -165,6 +182,7 @@ class ToolGateway:
         self.approvals: ApprovalStore = approvals or InMemoryApprovalStore()
 
         self.idempotency: IdempotencyStore = idempotency or InMemoryIdempotencyStore()
+        self.execution_tracker = execution_tracker
 
         self.audit: AuditSink = audit or InMemoryAuditSink()
         self.tracer: Tracer = tracer or NoopTracer()
@@ -178,7 +196,7 @@ class ToolGateway:
     ) -> None:
         await self.audit.record(
             AuditEvent(
-                tenant_id=ctx.tenant_id,
+                tenant_id=ctx.principal.tenant_id,
                 actor=(
                     f"{ctx.principal.subject}" + (f"/agent:{ctx.agent_id}" if ctx.agent_id else "")
                 ),
@@ -214,6 +232,14 @@ class ToolGateway:
 
             raise AuthorizationError(f"principal lacks permission {spec.permission.value}")
 
+    async def _authorize_context(self, ctx: ToolCallContext, tool: Tool) -> None:
+        if isinstance(tool, ContextAuthorizingTool):
+            try:
+                tool.authorize_context(ctx)
+            except AuthorizationError:
+                await self._audit(ctx, tool.spec.name, "denied", {"why": "tool ownership"})
+                raise
+
     async def invoke(
         self,
         ctx: ToolCallContext,
@@ -242,6 +268,8 @@ class ToolGateway:
 
             raise ToolPermissionError(f"agent '{ctx.agent_id}' may not use tool '{tool_name}'")
 
+        await self._authorize_context(ctx, tool)
+
         # 2. Validate one payload snapshot throughout approval and execution.
         payload = deepcopy(payload)
         tool.validate(payload)
@@ -253,6 +281,7 @@ class ToolGateway:
             tool_name,
             payload,
             scope=ctx.tenant_id,
+            agent_id=ctx.agent_id,
         )
 
         # 4. Check cached results.
@@ -349,8 +378,10 @@ class ToolGateway:
             principal=approver,
             tenant_id=request.tenant_id,
             correlation_id=request.correlation_id or "",
+            agent_id=request.requested_by_agent,
         )
 
+        await self._authorize_context(ctx, tool)
         tool.validate(request.payload)
 
         # RBAC must pass before cached results are returned.
@@ -398,6 +429,38 @@ class ToolGateway:
                     data=cached,
                     idempotency_key=key,
                 )
+
+            if self.execution_tracker is not None:
+                token = await self.execution_tracker.claim(
+                    ctx.tenant_id, key, tool.spec.name, ctx.agent_id, payload
+                )
+                if token is None:
+                    # A different process may have completed after the first read.
+                    completed = await self.idempotency.get(key)
+                    if completed is not None:
+                        return ToolResult(
+                            tool=tool.spec.name,
+                            status=ToolResultStatus.REPLAYED,
+                            data=completed,
+                            idempotency_key=key,
+                        )
+                    raise ConflictError(
+                        "This action has an unresolved durable attempt. Check its status; automatic retry is blocked."
+                    )
+                try:
+                    result = await self._execute_once(ctx, tool, payload, None)
+                    await self.execution_tracker.complete(key, token, result.data)
+                    return result.model_copy(update={"idempotency_key": key})
+                except BaseException as exc:
+                    try:
+                        await asyncio.shield(
+                            self.execution_tracker.uncertain(key, token, type(exc).__name__)
+                        )
+                    except BaseException:
+                        logger.error(
+                            "Durable action completion is unconfirmed; manual review required"
+                        )
+                    raise
 
             # Keep the shared lock until execution and cache storage finish.
             return await self._execute_once(ctx, tool, payload, key)

@@ -1,0 +1,89 @@
+{
+  "base_revision": "85af0dd4a5e08fddd4b8267ef6cdafb567ac23fa",
+  "files": [
+    {
+      "path": "database/repositories/facilities_reference_tracking.py",
+      "sha256": "8c98f6eaaae1702cab671cc4e4d2d6441cfa2cab91cdeba204f7aa8aa65d1ce4"
+    },
+    {
+      "path": "database/repositories/facilities_reference_delivery.py",
+      "sha256": "a8254c5fa642d78277ca5f2eb1e8c64bdd2f0c64a62729fc4e187be975a97ae2"
+    },
+    {
+      "path": "database/repositories/facilities_intake.py",
+      "sha256": "9f81ceba73ac59359dc217e7d933abe4af304dd60cbc5290f120178f0aa2d9b7"
+    },
+    {
+      "path": "apps/api/app/facilities_http.py",
+      "sha256": "be2d9ffba2fa1a897c1d2e3805976462594ccf72770d03d3afa655bc53530256"
+    },
+    {
+      "path": "apps/api/app/membership_application.py",
+      "sha256": "d4b9eb6a94bb02cb0d9737b6c07b125162965da34f6dfdaf2a9346727df5c371"
+    },
+    {
+      "path": "apps/api/app/facilities_workspace.py",
+      "sha256": "8e8d8332f8ff149ca4448e6d8d01a66ca048128e04addbc650ebf6db51e2e64f"
+    },
+    {
+      "path": "apps/api/app/facilities_assets/workspace.js",
+      "sha256": "a76311f959e924996bd5550013e3d512d67874e81a3e365f991c6d33c27a0eca"
+    },
+    {
+      "path": "tests/unit/test_facilities_reference_tracking.py",
+      "sha256": "2cfa53107645d254aeb7f58c22c23f4899fb3951e0197a5c54ed5e24eeda08d4"
+    },
+    {
+      "path": "tests/unit/test_facilities_http_composition.py",
+      "sha256": "1426b5413194fd9f76044bbf6bea70d75886f86a7840905fc14e30b1f98a0384"
+    },
+    {
+      "path": "tests/integration/test_facilities_reference_tracking.py",
+      "sha256": "fe12a78542ad97dc8635adbc6fa4f8f70c198998dbb3cbe56d71d6d577a89881"
+    },
+    {
+      "path": "tests/browser/test_facilities_reference_tracking.py",
+      "sha256": "5d03862bf6f8b5ed8c9b41504e83c313baddecb36ae0cadab23978eaa442fd4a"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "671df1724ab92984675f3fd24accc16e072668acb80717bdd960ee711263fec6"
+    },
+    {
+      "path": "README.md",
+      "sha256": "5ff2cb36edd2266238315540369d171dbf2af99471465f9145a379e7d2542638"
+    },
+    {
+      "path": "docs/facilities/README.md",
+      "sha256": "3d6d66381c415f36595d08ff7d1a718acafc2cdc497f5e7f27bdb6baa3efebb9"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-STATE.json",
+      "sha256": "d55ec58650a33580a963f44a740405e5f6d1181384682b85adf702f2229c490b"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-MATRIX.json",
+      "sha256": "5dd95911a0bdaad25f318ffce01686b64956631d623b75b3fd12509f8938a662"
+    },
+    {
+      "path": "docs/verification/facilities-reference-tracking-local-2026-12-17.md",
+      "sha256": "b703d977fb754d9f8ac52d8b810d71596fd05a2d693382e378c31192d63beec7"
+    },
+    {
+      "path": "docs/verification/facilities-reference-tracking-local-2026-12-17.json",
+      "sha256": "43d98a4a4a992cad725d91216a22992b13ebd4c77ddc43016fb2b13c7178f374"
+    },
+    {
+      "path": "docs/verification/assets/facilities-reference-tracking-2026-12-17/reference-receipt-desktop.png",
+      "sha256": "4618e84ea37d715ca1d5e6fd7cd2c6113ba615c9a0cfc50784d2b11949f4987e"
+    },
+    {
+      "path": "docs/verification/assets/facilities-reference-tracking-2026-12-17/reference-receipt-arabic-mobile.png",
+      "sha256": "e6b6ac3345403dd1f28c1bcef1998906ec8b20fc138080b1d9b1ad95e2ed7c48"
+    },
+    {
+      "path": "docs/verification/assets/facilities-reference-tracking-2026-12-17/reference-tracking-browser-report.json",
+      "sha256": "c131b8e8673b4236f04ee2fb27c1465faaf33c6cc38ea46e823018adf1030535"
+    }
+  ]
+}

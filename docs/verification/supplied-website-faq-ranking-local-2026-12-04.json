@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-04",
+  "environment": "local-only",
+  "parent_revision": "70ebedf6a999d792351a91ef83394806691be94a",
+  "source_url": "https://dubaipropertydevelopers.com/dubai-real-estate-agents/",
+  "agent": "supervisor",
+  "saved_sources": 1,
+  "source_characters": 11959,
+  "customer_approved": false,
+  "new_test_before": {
+    "failed": 7,
+    "passed": 1
+  },
+  "focused_after": {
+    "passed": 94,
+    "new_cases": 8
+  },
+  "full_backend": {
+    "passed": 2790,
+    "skipped": 156,
+    "xfailed": 4,
+    "passing_subtests": 662,
+    "warnings": 6,
+    "seconds": 193.14,
+    "line_coverage_percent": 84.29
+  },
+  "static_checks": {
+    "ruff": "passed",
+    "format": "passed",
+    "mypy_backend_files": 346
+  },
+  "browser_checks": {
+    "supervisor_faq_citation": "passed",
+    "document_agent_no_borrowing": "passed",
+    "unsupported_question_abstention": "passed",
+    "customer_approval_exclusion": "passed",
+    "source_survived_api_restart": true
+  },
+  "code_fix": "Tie-break equal lexical scores using an exact FAQ question with following text; source/citation chunks unchanged.",
+  "hosted_or_live_delivery_tested": false
+}

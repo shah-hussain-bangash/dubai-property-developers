@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException, Response
 from pydantic import BaseModel, Field
 
 from apps.api.app.dependencies.auth import require_permission
@@ -15,7 +15,14 @@ from core.security.rbac import Permission, Principal
 from tools.base import ToolResult
 from workflows.runtime import PlatformRuntime
 
-router = APIRouter(prefix="/approvals", tags=["approvals"])
+
+def private_response(response: Response) -> None:
+    response.headers["Cache-Control"] = "no-store, private"
+
+
+router = APIRouter(
+    prefix="/approvals", tags=["approvals"], dependencies=[Depends(private_response)]
+)
 
 
 class ApprovalView(BaseModel):
@@ -37,6 +44,29 @@ class DecisionRequest(BaseModel):
 class DecisionResponse(BaseModel):
     approval: ApprovalView
     execution: ToolResult | None = None
+
+
+@router.get("/tracked")
+async def tracked_approvals(
+    runtime: PlatformRuntime = Depends(get_runtime),
+    principal: Principal = Depends(require_permission(Permission.APPROVALS_DECIDE)),
+) -> dict[str, Any]:
+    store = runtime.action_store
+    if store is None:
+        return {"configured": False, "mock_only": False, "items": [], "limit": 100}
+    requests = await store.approvals.list_recent(principal.tenant_id)
+    items = []
+    for request in requests:
+        item = _view(request).model_dump(mode="json", exclude={"payload_preview"})
+        item.update(
+            created_at=request.created_at.isoformat(),
+            expires_at=request.expires_at.isoformat(),
+            decided_by=request.decided_by,
+            decided_at=request.decided_at.isoformat() if request.decided_at else None,
+            execution=await store.executions.status(principal.tenant_id, request.idempotency_key),
+        )
+        items.append(item)
+    return {"configured": True, "mock_only": True, "items": items, "limit": 100}
 
 
 @router.get("/pending", response_model=list[ApprovalView])
@@ -79,3 +109,40 @@ def _view(request: Any) -> ApprovalView:
         status=request.status,
         payload_preview=request.display_payload(),
     )
+
+
+@router.get("/{approval_id}")
+async def approval_detail(
+    approval_id: str,
+    runtime: PlatformRuntime = Depends(get_runtime),
+    principal: Principal = Depends(require_permission(Permission.APPROVALS_DECIDE)),
+) -> dict[str, Any]:
+    request = await runtime.approvals.get(approval_id)
+    if request.tenant_id != principal.tenant_id:
+        raise NotFoundError("Approval not found in this organization.")
+    execution = (
+        await runtime.action_store.executions.status(principal.tenant_id, request.idempotency_key)
+        if runtime.action_store
+        else {"state": "not_tracked", "updated_at": None, "error_code": None}
+    )
+    return {
+        "approval": _view(request).model_dump(mode="json"),
+        "execution": execution,
+        "mock_only": runtime.action_store is not None,
+    }
+
+
+@router.post("/{approval_id}/execute", response_model=ToolResult)
+async def execute_tracked_approval(
+    approval_id: str,
+    runtime: PlatformRuntime = Depends(get_runtime),
+    principal: Principal = Depends(require_permission(Permission.APPROVALS_DECIDE)),
+) -> ToolResult:
+    if runtime.action_store is None:
+        raise HTTPException(
+            503, "Enable encrypted mock action storage before using durable execution."
+        )
+    request = await runtime.approvals.get(approval_id)
+    if request.tenant_id != principal.tenant_id:
+        raise NotFoundError("Approval not found in this organization.")
+    return await runtime.gateway.execute_approved(approval_id, principal)

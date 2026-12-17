@@ -34,6 +34,7 @@ from apps.worker.jobs.envelope import (
     reserve_job,
     transition_job,
 )
+from apps.worker.tasks.followup_scheduler import run_scheduler
 from apps.worker.tasks.handlers import get_handler
 from core.cache.redis import create_redis_client
 from core.config.settings import get_settings
@@ -164,6 +165,7 @@ async def run_worker() -> None:
     runtime = build_runtime(settings)
 
     redis = None
+    scheduler: asyncio.Task[None] | None = None
 
     stop = asyncio.Event()
     loop = asyncio.get_running_loop()
@@ -183,6 +185,9 @@ async def run_worker() -> None:
             extra={"queue": QUEUE_KEY},
         )
 
+        if settings.followup_scheduler_enabled:
+            scheduler = asyncio.create_task(run_scheduler(runtime, stop))
+
         while not stop.is_set():
             raw = await reserve_job(
                 redis,
@@ -199,6 +204,11 @@ async def run_worker() -> None:
             )
 
     finally:
+        stop.set()
+        if scheduler is not None:
+            scheduler.cancel()
+            with contextlib.suppress(asyncio.CancelledError):
+                await scheduler
         try:
             if redis is not None:
                 await redis.aclose()

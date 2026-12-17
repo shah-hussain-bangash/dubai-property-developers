@@ -1,0 +1,174 @@
+{
+  "date": "2026-12-04",
+  "environment": "local only",
+  "change": "Use MiniLM sentence similarity to order existing source FAQ questions instead of a QNLI answerability classifier. Worker receives the draft and source question headings only, not source answer text.",
+  "fictional_multichoice_benchmark": {
+    "agents": 13,
+    "choices_per_agent": 4,
+    "queries": 52,
+    "first_choice_before": 28,
+    "first_choice_after": 46,
+    "top_three_before": 52,
+    "top_three_after": 51,
+    "guided_answers_passed": 52,
+    "owner_isolation_passed": 52,
+    "customer_exclusion_agent_checks_passed": 13,
+    "live_demo_knowledge_modified": false
+  },
+  "tests": {
+    "unit-tests.xml": {
+      "tests": 102,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "model-tests.xml": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "focused_tests_passed": 104,
+  "lint": "passed",
+  "type_check": "passed",
+  "live_demo": {
+    "preserved_staff_only_sources": 14,
+    "guided_flows_passed": 13,
+    "original_checks_passed": 26,
+    "automatic_paraphrases_passed": 5,
+    "automatic_paraphrases_total": 13,
+    "results": [
+      {
+        "agent": "supervisor",
+        "guided_flow_passed": true,
+        "original_checks_passed": 2,
+        "expected_source_question_rank": 1,
+        "automatic_paraphrase_passed": false
+      },
+      {
+        "agent": "lead_intake",
+        "guided_flow_passed": true,
+        "original_checks_passed": 2,
+        "expected_source_question_rank": 1,
+        "automatic_paraphrase_passed": false
+      },
+      {
+        "agent": "qualification",
+        "guided_flow_passed": true,
+        "original_checks_passed": 2,
+        "expected_source_question_rank": 1,
+        "automatic_paraphrase_passed": true
+      },
+      {
+        "agent": "property_recommendation",
+        "guided_flow_passed": true,
+        "original_checks_passed": 2,
+        "expected_source_question_rank": 1,
+        "automatic_paraphrase_passed": false
+      },
+      {
+        "agent": "sales_conversation",
+        "guided_flow_passed": true,
+        "original_checks_passed": 2,
+        "expected_source_question_rank": 1,
+        "automatic_paraphrase_passed": false
+      },
+      {
+        "agent": "followup",
+        "guided_flow_passed": true,
+        "original_checks_passed": 2,
+        "expected_source_question_rank": 1,
+        "automatic_paraphrase_passed": true
+      },
+      {
+        "agent": "crm",
+        "guided_flow_passed": true,
+        "original_checks_passed": 2,
+        "expected_source_question_rank": 1,
+        "automatic_paraphrase_passed": true
+      },
+      {
+        "agent": "email",
+        "guided_flow_passed": true,
+        "original_checks_passed": 2,
+        "expected_source_question_rank": 1,
+        "automatic_paraphrase_passed": true
+      },
+      {
+        "agent": "whatsapp",
+        "guided_flow_passed": true,
+        "original_checks_passed": 2,
+        "expected_source_question_rank": 1,
+        "automatic_paraphrase_passed": true
+      },
+      {
+        "agent": "voice",
+        "guided_flow_passed": true,
+        "original_checks_passed": 2,
+        "expected_source_question_rank": 1,
+        "automatic_paraphrase_passed": false
+      },
+      {
+        "agent": "marketing",
+        "guided_flow_passed": true,
+        "original_checks_passed": 2,
+        "expected_source_question_rank": 1,
+        "automatic_paraphrase_passed": false
+      },
+      {
+        "agent": "documents",
+        "guided_flow_passed": true,
+        "original_checks_passed": 2,
+        "expected_source_question_rank": 1,
+        "automatic_paraphrase_passed": false
+      },
+      {
+        "agent": "analytics",
+        "guided_flow_passed": true,
+        "original_checks_passed": 2,
+        "expected_source_question_rank": 1,
+        "automatic_paraphrase_passed": false
+      }
+    ]
+  },
+  "automatic_semantic_answers_enabled": false,
+  "limits": [
+    "This is a fixed fictional development benchmark, not general ranking accuracy.",
+    "Six queries did not rank the intended question first. One intended question ranked fourth; all four choices remain available.",
+    "Automatic answer matching remains a separate limited workflow. Ranking scores are not answerability guarantees."
+  ],
+  "github_updated": false,
+  "deployed": false,
+  "changed_files": [
+    "knowledge/retrieval/question_suggestions.py",
+    "knowledge/retrieval/question_suggestion_worker.py",
+    "knowledge/retrieval/question_similarity_worker.py",
+    "tests/unit/test_local_question_suggestions.py",
+    "tests/evaluations/test_question_suggestions_multichoice.py",
+    "tests/fixtures/question_suggestions/sources.json",
+    "tests/evaluations/data/question_suggestions_cases.json",
+    "docs/development/local-question-suggestions.md"
+  ],
+  "implementation_sha256": {
+    "knowledge/retrieval/question_suggestions.py": "73a2a67448533eba26d3c9174967db962866c1babf93b68f597ceee06442fb5a",
+    "knowledge/retrieval/question_similarity_worker.py": "96cd112bcf0ba1c474c0bd2c59eb21e0fe047c19992e31636e6865165599fc4c",
+    "tests/unit/test_local_question_suggestions.py": "9ecdfecf652fb283eac0e948234ebd15f503d6fcffc7fcad12090c1863e92565",
+    "tests/evaluations/test_question_suggestions_multichoice.py": "ce4b1f0f577a64f4adaff5638baa07f31d8f57ac3d583cccb448cf9c6b1074fc",
+    "tests/fixtures/question_suggestions/sources.json": "59cc4e62509f8b300b7c9f5b84ee14bffb424218c39ab032557a92854882295f",
+    "tests/evaluations/data/question_suggestions_cases.json": "d88b4da49f9bf893c1304bd554bc27c09b41fc53d4a636094f51a78918f468ef",
+    "docs/development/local-question-suggestions.md": "5ef0ca60b014f0e5d5bbe2fda866d157449bc66749d9299982ae6c679388b02b"
+  },
+  "patch_sha256": "3ad62231e3628e2f3166fcb0abd0ab93a60405d3b61cc3b0b60b76887908b90b",
+  "model_revision": "Qdrant/all-MiniLM-L6-v2-onnx @ d13954661f83248295ba75c1ed411eef3b7b936e",
+  "reproduction": {
+    "fixture_file": "tests/fixtures/question_suggestions/sources.json",
+    "evaluation_file": "tests/evaluations/data/question_suggestions_cases.json",
+    "test_file": "tests/evaluations/test_question_suggestions_multichoice.py",
+    "command": "Set LOCAL_FAQ_RANKING_TEST_PYTHON and LOCAL_FAQ_RANKING_TEST_MODEL, then python -m pytest tests/evaluations/test_question_suggestions_multichoice.py -q",
+    "default_behavior": "The real model check is skipped unless both local paths are configured. It was explicitly enabled and passed in this run."
+  },
+  "test_scope_note": "102 focused checks plus two new evaluation checks passed. The real-model evaluation check contains 52 ranking and guided-answer cases; those are not 52 separate pytest tests.",
+  "frontend_note": "No frontend files changed in this step. The prior 42 frontend checks were not repeated.",
+  "retired_worker": "The prior QNLI worker was removed only after the local API switched to MiniLM. Its exact prior source is retained in the local before/ backup and review patch."
+}

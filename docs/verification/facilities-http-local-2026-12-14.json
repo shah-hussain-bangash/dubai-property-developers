@@ -1,0 +1,1136 @@
+{
+  "date": "2026-12-14",
+  "base_revision": "3edde6449e704b29285bcbe5293294da1e1737ff",
+  "environment": "local disposable PostgreSQL and synthetic membership/provider assertions",
+  "normal_runtime_enabled": false,
+  "facilities_ui_connected": false,
+  "facilities_complete": false,
+  "external_acceptance": "pending",
+  "source_mypy": {
+    "passed": true,
+    "files": 390
+  },
+  "focused_database": {
+    "junit": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "51",
+      "time": "9.448",
+      "timestamp": "2026-12-14T10:54:15.142992+04:00"
+    },
+    "test_cases": [
+      {
+        "class": "tests.integration.test_facilities_http",
+        "name": "test_http_report_retry_details_revision_and_persisted_read",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.integration.test_facilities_http",
+        "name": "test_csrf_failures_do_not_store_a_report[headers0]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.integration.test_facilities_http",
+        "name": "test_csrf_failures_do_not_store_a_report[headers1]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.integration.test_facilities_http",
+        "name": "test_csrf_failures_do_not_store_a_report[headers2]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.integration.test_facilities_http",
+        "name": "test_csrf_failures_do_not_store_a_report[headers3]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.integration.test_facilities_http",
+        "name": "test_csrf_failures_do_not_store_a_report[headers4]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.integration.test_facilities_http",
+        "name": "test_current_session_and_explicit_facilities_access_required[no_cookie]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.integration.test_facilities_http",
+        "name": "test_current_session_and_explicit_facilities_access_required[bearer]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.integration.test_facilities_http",
+        "name": "test_current_session_and_explicit_facilities_access_required[legacy_cookie]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.integration.test_facilities_http",
+        "name": "test_current_session_and_explicit_facilities_access_required[other_org]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.integration.test_facilities_http",
+        "name": "test_current_session_and_explicit_facilities_access_required[revoked]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.integration.test_facilities_http",
+        "name": "test_current_session_and_explicit_facilities_access_required[no_grant]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.integration.test_facilities_http",
+        "name": "test_malformed_and_out_of_scope_requests_leave_no_incident[injected_actor]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.integration.test_facilities_http",
+        "name": "test_malformed_and_out_of_scope_requests_leave_no_incident[bool_version]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.integration.test_facilities_http",
+        "name": "test_malformed_and_out_of_scope_requests_leave_no_incident[duplicates]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.integration.test_facilities_http",
+        "name": "test_malformed_and_out_of_scope_requests_leave_no_incident[oversized]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.integration.test_facilities_http",
+        "name": "test_malformed_and_out_of_scope_requests_leave_no_incident[wrong_type]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.integration.test_facilities_http",
+        "name": "test_malformed_and_out_of_scope_requests_leave_no_incident[unknown_query]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.integration.test_facilities_http",
+        "name": "test_malformed_and_out_of_scope_requests_leave_no_incident[foreign_location]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.integration.test_facilities_http",
+        "name": "test_maximum_arabic_description_survives_http_byte_bound",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.integration.test_facilities_http",
+        "name": "test_conflicts_private_errors_and_read_request_validation",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.integration.test_facilities_intake",
+        "name": "test_intake_is_idempotent_durable_and_audited_without_copying_report_text",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.integration.test_facilities_intake",
+        "name": "test_changed_payload_cannot_reuse_an_intake_request",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.integration.test_facilities_intake",
+        "name": "test_unit_organization_and_forged_identity_are_rejected",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.integration.test_facilities_intake",
+        "name": "test_owner_membership_has_no_implicit_facilities_permission",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.integration.test_facilities_intake",
+        "name": "test_details_request_and_reporter_revision_preserve_each_version",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.integration.test_facilities_intake",
+        "name": "test_concurrent_reviews_have_one_winner_and_one_version_conflict",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.integration.test_facilities_intake",
+        "name": "test_grant_revocation_and_session_revocation_apply_to_saved_records",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.integration.test_facilities_intake",
+        "name": "test_membership_version_change_invalidates_existing_request_actor",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.integration.test_facilities_intake",
+        "name": "test_audit_failure_rolls_back_the_incident_and_revision",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.integration.test_facilities_intake",
+        "name": "test_authority_is_rechecked_before_commit_and_failure_rolls_back",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.integration.test_facilities_intake",
+        "name": "test_database_rejects_a_cross_organization_location_grant",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.integration.test_facilities_intake",
+        "name": "test_invalid_location_hierarchy_is_denied",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.integration.test_facilities_intake",
+        "name": "test_populated_facilities_migration_refuses_destructive_rollback",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_facilities_intake_contracts",
+        "name": "test_untrusted_intake_cannot_supply_scope_roles_or_invalid_content[change0]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_facilities_intake_contracts",
+        "name": "test_untrusted_intake_cannot_supply_scope_roles_or_invalid_content[change1]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_facilities_intake_contracts",
+        "name": "test_untrusted_intake_cannot_supply_scope_roles_or_invalid_content[change2]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_facilities_intake_contracts",
+        "name": "test_untrusted_intake_cannot_supply_scope_roles_or_invalid_content[change3]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_facilities_intake_contracts",
+        "name": "test_untrusted_intake_cannot_supply_scope_roles_or_invalid_content[change4]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_facilities_intake_contracts",
+        "name": "test_untrusted_intake_cannot_supply_scope_roles_or_invalid_content[change5]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_facilities_intake_contracts",
+        "name": "test_untrusted_intake_cannot_supply_scope_roles_or_invalid_content[change6]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_facilities_intake_contracts",
+        "name": "test_untrusted_intake_cannot_supply_scope_roles_or_invalid_content[change7]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_facilities_intake_contracts",
+        "name": "test_arabic_english_and_multiline_report_are_preserved",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_facilities_intake_contracts",
+        "name": "test_detail_questions_are_bounded[ ]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_facilities_intake_contracts",
+        "name": "test_detail_questions_are_bounded[question1]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_facilities_intake_contracts",
+        "name": "test_detail_questions_are_bounded[text\\x01]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_facilities_intake_contracts",
+        "name": "test_foundation_requires_explicit_local_environment[production]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_facilities_intake_contracts",
+        "name": "test_foundation_requires_explicit_local_environment[staging]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_facilities_intake_contracts",
+        "name": "test_foundation_requires_explicit_local_environment[]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_facilities_intake_contracts",
+        "name": "test_ui_or_legacy_membership_actor_is_not_a_session_authority",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_facilities_intake_contracts",
+        "name": "test_constructed_invalid_model_is_revalidated_before_storage",
+        "outcome": "passed"
+      }
+    ]
+  },
+  "auth_regressions": {
+    "junit": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "161",
+      "time": "5.333",
+      "timestamp": "2026-12-14T10:54:56.490830+04:00"
+    },
+    "test_cases": [
+      {
+        "class": "tests.unit.test_facilities_http_composition",
+        "name": "test_disabled_does_not_install_routes",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_facilities_http_composition",
+        "name": "test_facilities_remains_absent_without_additional_opt_in",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_facilities_http_composition",
+        "name": "test_non_boolean_opt_in_rejected[1]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_facilities_http_composition",
+        "name": "test_non_boolean_opt_in_rejected[true]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_facilities_http_composition",
+        "name": "test_non_boolean_opt_in_rejected[None]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_facilities_http_composition",
+        "name": "test_facilities_cannot_use_mock_or_missing_session_store",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_facilities_http_composition",
+        "name": "test_explicit_durable_composition_installs_only_intake_routes",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_facilities_http_composition",
+        "name": "test_router_requires_durable_repository",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_browser",
+        "name": "test_callback_to_current_member_csrf_protected_actor_and_logout",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_browser",
+        "name": "test_csrf_failures_do_not_verify_mutate_or_revoke[changes0]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_browser",
+        "name": "test_csrf_failures_do_not_verify_mutate_or_revoke[changes1]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_browser",
+        "name": "test_csrf_failures_do_not_verify_mutate_or_revoke[changes2]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_browser",
+        "name": "test_csrf_failures_do_not_verify_mutate_or_revoke[changes3]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_browser",
+        "name": "test_csrf_failures_do_not_verify_mutate_or_revoke[changes4]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_browser",
+        "name": "test_csrf_failures_do_not_verify_mutate_or_revoke[changes5]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_browser",
+        "name": "test_duplicate_security_headers_are_refused[origin]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_browser",
+        "name": "test_duplicate_security_headers_are_refused[x-csrf-token]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_browser",
+        "name": "test_duplicate_security_headers_are_refused[sec-fetch-site]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_browser",
+        "name": "test_missing_or_noncanonical_session_never_reaches_service[]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_browser",
+        "name": "test_missing_or_noncanonical_session_never_reaches_service[garbage]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_browser",
+        "name": "test_missing_or_noncanonical_session_never_reaches_service[legacy-token]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_browser",
+        "name": "test_missing_or_noncanonical_session_never_reaches_service[AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_browser",
+        "name": "test_missing_or_noncanonical_session_never_reaches_service[AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_browser",
+        "name": "test_missing_or_noncanonical_session_never_reaches_service[\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_browser",
+        "name": "test_duplicate_cookie_fields_and_bearer_transport_are_refused",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_browser",
+        "name": "test_mixed_legacy_cookies_are_not_adapted[__Host-account_session]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_browser",
+        "name": "test_mixed_legacy_cookies_are_not_adapted[account_session_local]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_browser",
+        "name": "test_mixed_legacy_cookies_are_not_adapted[dubai_portal_session]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_browser",
+        "name": "test_untrusted_or_stale_membership_results_never_become_actors[wrong_org]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_browser",
+        "name": "test_untrusted_or_stale_membership_results_never_become_actors[legacy_principal]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_browser",
+        "name": "test_untrusted_or_stale_membership_results_never_become_actors[suspended]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_browser",
+        "name": "test_untrusted_or_stale_membership_results_never_become_actors[string_role]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_browser",
+        "name": "test_untrusted_or_stale_membership_results_never_become_actors[bad_version]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_browser",
+        "name": "test_untrusted_or_stale_membership_results_never_become_actors[expired]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_browser",
+        "name": "test_revocation_failure_is_not_acknowledged_or_cookie_cleared",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_browser",
+        "name": "test_logout_is_idempotent_and_available_after_membership_becomes_invalid",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_browser",
+        "name": "test_session_service_outage_is_redacted",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_browser",
+        "name": "test_csrf_cannot_be_reused_with_different_session",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_browser",
+        "name": "test_session_routes_reject_query_and_body_payloads[/me]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_browser",
+        "name": "test_session_routes_reject_query_and_body_payloads[/csrf]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_browser",
+        "name": "test_session_routes_reject_query_and_body_payloads[/logout]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_browser",
+        "name": "test_unsafe_host_and_cross_site_reads_are_refused",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_browser",
+        "name": "test_invalid_transport_configuration_does_not_mutate_application[changes0]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_browser",
+        "name": "test_invalid_transport_configuration_does_not_mutate_application[changes1]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_browser",
+        "name": "test_invalid_transport_configuration_does_not_mutate_application[changes2]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_browser",
+        "name": "test_invalid_transport_configuration_does_not_mutate_application[changes3]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_browser",
+        "name": "test_invalid_transport_configuration_does_not_mutate_application[changes4]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_browser",
+        "name": "test_callback_only_installation_keeps_session_routes_disabled",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_browser",
+        "name": "test_uncertain_logout_keeps_cookie_and_retry_is_idempotent",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_browser",
+        "name": "test_rate_limit_errors_are_private_before_session_access",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_exchange_sends_exact_pkce_form_and_client_authentication[False]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_exchange_sends_exact_pkce_form_and_client_authentication[True]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_exchange_rejects_untrusted_response_without_retry_or_disclosure[302-headers0-private-response]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_exchange_rejects_untrusted_response_without_retry_or_disclosure[500-headers1-private-response]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_exchange_rejects_untrusted_response_without_retry_or_disclosure[400-headers2-private-response]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_exchange_rejects_untrusted_response_without_retry_or_disclosure[200-headers3-private-response]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_exchange_rejects_untrusted_response_without_retry_or_disclosure[200-headers4-{}]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_exchange_rejects_untrusted_response_without_retry_or_disclosure[200-headers5-body5]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_exchange_rejects_untrusted_response_without_retry_or_disclosure[200-headers6-{\"id_token\":\"first\",\"id_token\":\"second\"}]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_exchange_rejects_untrusted_response_without_retry_or_disclosure[200-headers7-{\"id_token\":\"x\",\"extra\":NaN}]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_exchange_rejects_untrusted_response_without_retry_or_disclosure[200-headers8-{\"id_token\":null}]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_exchange_rejects_untrusted_response_without_retry_or_disclosure[200-headers9-{\"id_token\":\"\"}]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_exchange_rejects_untrusted_response_without_retry_or_disclosure[200-headers10-{\"error\":\"private-response\",\"id_token\":\"x\"}]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_exchange_rejects_untrusted_response_without_retry_or_disclosure[200-headers11-{\"id_token\":\"x\",\"token_type\":\"MAC\"}]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_exchange_rejects_untrusted_response_without_retry_or_disclosure[200-headers12-[]]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_exchange_timeout_is_not_retried",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_network_transport_is_never_accepted",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_invalid_code_never_reaches_transport[]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_invalid_code_never_reaches_transport[has space]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_invalid_code_never_reaches_transport[line\\nbreak]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_invalid_code_never_reaches_transport[code3]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_invalid_code_never_reaches_transport[\\xe9]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_mock_callback_issues_cookie_for_verified_identity_once",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_start_requires_same_origin_empty_explicit_post[headers0---403]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_start_requires_same_origin_empty_explicit_post[headers1---403]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_start_requires_same_origin_empty_explicit_post[headers2---403]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_start_requires_same_origin_empty_explicit_post[headers3---403]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_start_requires_same_origin_empty_explicit_post[headers4-{}--400]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_start_requires_same_origin_empty_explicit_post[headers5--?return_to=//evil.example.com-403]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_callback_invalid_context_does_not_consume_or_exchange[extra0]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_callback_invalid_context_does_not_consume_or_exchange[extra1]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_callback_invalid_context_does_not_consume_or_exchange[extra2]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_callback_invalid_context_does_not_consume_or_exchange[extra3]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_duplicate_query_and_missing_or_duplicate_binding_are_refused",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_failed_callback_cannot_retry_or_issue_session[timeout]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_failed_callback_cannot_retry_or_issue_session[bad_signature]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_failed_callback_cannot_retry_or_issue_session[reject_subject]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_disabled_installer_and_live_environments_are_refused",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_rate_guard_failures_are_private",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_provider_endpoints_must_be_exact_reviewed_https[http://identity.example.com/token]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_provider_endpoints_must_be_exact_reviewed_https[https://user:password@identity.example.com/token]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_provider_endpoints_must_be_exact_reviewed_https[https://identity.example.com/token?target=x]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_provider_endpoints_must_be_exact_reviewed_https[https://identity.example.com/token#fragment]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_provider_endpoints_must_be_exact_reviewed_https[https://identity.example.com/\\\\token]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_claimed_provider_mismatch_cannot_send_code",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_missing_issuer_wrong_state_and_wrong_binding_never_exchange",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_wrong_host_and_plain_http_do_not_create_attempt",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_legacy_routes_and_mismatched_origin_block_installation",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.test_oidc_callback",
+        "name": "test_cleanup_failure_is_redacted_and_cannot_revive_attempt",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_management",
+        "name": "test_owner_can_create_list_and_revoke_without_redisplaying_invitation_token",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_management",
+        "name": "test_nonowners_cannot_manage_staff_but_can_read_their_onboarding_status[manager]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_management",
+        "name": "test_nonowners_cannot_manage_staff_but_can_read_their_onboarding_status[agent]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_management",
+        "name": "test_nonowners_cannot_manage_staff_but_can_read_their_onboarding_status[auditor]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_management",
+        "name": "test_strict_request_contract_refuses_client_authority_and_unbounded_input[payload0]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_management",
+        "name": "test_strict_request_contract_refuses_client_authority_and_unbounded_input[payload1]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_management",
+        "name": "test_strict_request_contract_refuses_client_authority_and_unbounded_input[payload2]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_management",
+        "name": "test_strict_request_contract_refuses_client_authority_and_unbounded_input[payload3]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_management",
+        "name": "test_strict_request_contract_refuses_client_authority_and_unbounded_input[payload4]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_management",
+        "name": "test_strict_request_contract_refuses_client_authority_and_unbounded_input[payload5]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_management",
+        "name": "test_strict_request_contract_refuses_client_authority_and_unbounded_input[payload6]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_management",
+        "name": "test_strict_request_contract_refuses_client_authority_and_unbounded_input[payload7]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_management",
+        "name": "test_ambiguous_or_oversized_json_is_not_processed[{\"email\":\"fictional@example.com\",\"role\":\"agent\",\"role\":\"owner\"}]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_management",
+        "name": "test_ambiguous_or_oversized_json_is_not_processed[{\"email\":\"fictional@example.com\",\"role\":\"agent\",\"extra\":NaN}]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_management",
+        "name": "test_ambiguous_or_oversized_json_is_not_processed[raw2]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_management",
+        "name": "test_ambiguous_or_oversized_json_is_not_processed[not-json]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_management",
+        "name": "test_csrf_and_content_type_are_required_before_management_work",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_management",
+        "name": "test_invitation_listing_is_bounded_and_cannot_select_organization[?limit=0]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_management",
+        "name": "test_invitation_listing_is_bounded_and_cannot_select_organization[?limit=101]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_management",
+        "name": "test_invitation_listing_is_bounded_and_cannot_select_organization[?limit=1&limit=2]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_management",
+        "name": "test_invitation_listing_is_bounded_and_cannot_select_organization[?organization_id=untrusted]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_management",
+        "name": "test_invitation_listing_is_bounded_and_cannot_select_organization[?limit=-1]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_management",
+        "name": "test_invitation_listing_is_bounded_and_cannot_select_organization[?limit=abc]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_management",
+        "name": "test_change_uses_trusted_actor_and_version_but_cannot_change_self",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_management",
+        "name": "test_store_failures_are_private_and_keep_their_relevant_status[failure0-403]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_management",
+        "name": "test_store_failures_are_private_and_keep_their_relevant_status[failure1-409]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_management",
+        "name": "test_store_failures_are_private_and_keep_their_relevant_status[failure2-404]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_management",
+        "name": "test_store_failures_are_private_and_keep_their_relevant_status[failure3-503]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_management",
+        "name": "test_redemption_and_registration_are_not_exposed",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_management",
+        "name": "test_member_roster_is_owner_only_and_returns_no_session_credentials",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_sessions",
+        "name": "test_provider_identity_values_are_exact_bounded_and_not_normalized[http://accounts.google.com-s]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_sessions",
+        "name": "test_provider_identity_values_are_exact_bounded_and_not_normalized[https://example.com?x=1-s]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_sessions",
+        "name": "test_provider_identity_values_are_exact_bounded_and_not_normalized[https://user:pass@example.com-s]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_sessions",
+        "name": "test_provider_identity_values_are_exact_bounded_and_not_normalized[https://example.com#x-s]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_sessions",
+        "name": "test_provider_identity_values_are_exact_bounded_and_not_normalized[https://-s]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_sessions",
+        "name": "test_provider_identity_values_are_exact_bounded_and_not_normalized[https://accounts.google.com-]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_sessions",
+        "name": "test_provider_identity_values_are_exact_bounded_and_not_normalized[https://accounts.google.com- s]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_sessions",
+        "name": "test_provider_identity_values_are_exact_bounded_and_not_normalized[https://accounts.google.com-a\\nb]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_sessions",
+        "name": "test_provider_identity_values_are_exact_bounded_and_not_normalized[https://accounts.google.com-subject8]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_sessions",
+        "name": "test_provider_identity_values_are_exact_bounded_and_not_normalized[https://accounts.google.com-None]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_sessions",
+        "name": "test_identity_assertion_requires_consistent_aware_authentication_times[authenticated0-None]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_sessions",
+        "name": "test_identity_assertion_requires_consistent_aware_authentication_times[authenticated1-mfa1]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_sessions",
+        "name": "test_identity_assertion_requires_consistent_aware_authentication_times[authenticated2-mfa2]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_sessions",
+        "name": "test_provider_identifiers_are_hidden_and_fingerprint_is_unambiguous",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_sessions",
+        "name": "test_noncanonical_or_malformed_session_secrets_are_refused[None]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_sessions",
+        "name": "test_noncanonical_or_malformed_session_secrets_are_refused[]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_sessions",
+        "name": "test_noncanonical_or_malformed_session_secrets_are_refused[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_sessions",
+        "name": "test_noncanonical_or_malformed_session_secrets_are_refused[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_sessions",
+        "name": "test_noncanonical_or_malformed_session_secrets_are_refused[!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_sessions",
+        "name": "test_noncanonical_or_malformed_session_secrets_are_refused[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_sessions",
+        "name": "test_session_and_privileged_assurance_lifetimes_are_bounded[kwargs0]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_sessions",
+        "name": "test_session_and_privileged_assurance_lifetimes_are_bounded[kwargs1]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_sessions",
+        "name": "test_session_and_privileged_assurance_lifetimes_are_bounded[kwargs2]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_sessions",
+        "name": "test_session_and_privileged_assurance_lifetimes_are_bounded[kwargs3]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_sessions",
+        "name": "test_session_and_privileged_assurance_lifetimes_are_bounded[kwargs4]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_sessions",
+        "name": "test_session_and_privileged_assurance_lifetimes_are_bounded[kwargs5]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_sessions",
+        "name": "test_untrusted_or_stale_assertion_never_opens_storage[no_issuer]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_sessions",
+        "name": "test_untrusted_or_stale_assertion_never_opens_storage[other_issuer]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_sessions",
+        "name": "test_untrusted_or_stale_assertion_never_opens_storage[expired]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_sessions",
+        "name": "test_untrusted_or_stale_assertion_never_opens_storage[future]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_sessions",
+        "name": "test_untrusted_or_stale_assertion_never_opens_storage[raw_body]",
+        "outcome": "passed"
+      },
+      {
+        "class": "tests.unit.test_membership_sessions",
+        "name": "test_trusted_issuer_configuration_is_copied_and_requires_canonical_org",
+        "outcome": "passed"
+      }
+    ]
+  },
+  "backend": {
+    "junit": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "438",
+      "tests": "4678",
+      "time": "196.691",
+      "timestamp": "2026-12-14T10:55:16.067136+04:00"
+    }
+  },
+  "coverage_line_rate": "0.8259",
+  "limitations": [
+    "No browser acceptance",
+    "No reviewed grant management UI",
+    "No distinct-persona Facilities acceptance",
+    "No work orders, dispatch or verified repair closure",
+    "No process restart or backup/restore acceptance"
+  ],
+  "backend_console_summary": {
+    "passed": 3578,
+    "skipped": 434,
+    "xfailed": 4,
+    "failed": 0,
+    "warnings": 7,
+    "seconds": 196.88,
+    "note": "JUnit counts include pytest subtests; JUnit skipped includes expected failures."
+  },
+  "scoped_ruff": "passed; six Python files already formatted",
+  "scoped_credential_scan": "passed; no leaks",
+  "focused_counts": {
+    "new_http_postgres_cases": 21,
+    "existing_intake_postgres_cases": 13,
+    "existing_contract_cases": 17,
+    "new_composition_cases": 8,
+    "existing_auth_cases": 153
+  }
+}

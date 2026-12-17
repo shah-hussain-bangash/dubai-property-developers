@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-11",
+  "baseline_revision": "5e2cdd1780d2dd61b01590fd63a1992c401223aa",
+  "scope": "M1m explicitly enabled local mock recipient review HTML; actual Chromium with memory/fake persistence, separate durable ASGI database case",
+  "implemented": [
+    "Optional review_page_enabled=True requires explicitly enabled dev/test transport; fixed local landing path rejects root/API/occupied paths before mounting.",
+    "Private same-origin status read and explicit token/CSRF acceptance; labelled fictional scope, required masked input, expiry and visible focus/live status.",
+    "Synchronous one-submit guard and fail-closed uncertain result, cleared field, no automatic retry or session, separate fresh member sign-in required.",
+    "Exact script/style CSP hashes, same-origin connections, no framing/form navigation/base URL changes, no-store/no-referrer/nosniff and restricted permissions.",
+    "Standalone reproducible Chromium loopback TLS check; separate ephemeral profile/certificate, signed mock token exchange, memory store/fake redemption, no external tab requests."
+  ],
+  "automated_local": {
+    "focused_command": "python -m pytest tests/unit/test_recipient_review.py tests/unit/test_recipient_flow.py tests/unit/test_membership_browser.py -q",
+    "focused": {
+      "passed": 89,
+      "failed": 0,
+      "warnings": 2,
+      "seconds": 3.86,
+      "new_unit_cases": 12
+    },
+    "full_backend_command": "python -m pytest --cov --cov-report=term --cov-report=xml:../durable-actions-dec5/portfolio-finish/m1m-review-coverage-dec11.xml --junitxml=../durable-actions-dec5/portfolio-finish/m1m-review-backend-dec11.xml",
+    "full_backend": {
+      "python": "3.14.8",
+      "passed": 3412,
+      "skipped": 341,
+      "expected_failures": 4,
+      "failed": 0,
+      "warnings": 7,
+      "seconds": 266.91,
+      "line_coverage_percent": 83.32,
+      "covered_lines": 11946,
+      "valid_lines": 14338
+    },
+    "static": "Ruff, format and mypy checks passed; exact final output recorded in PR #87.",
+    "fixture_preflight": "All eleven recipient integration cases register the existing nested durable fixtures; no database execution locally."
+  },
+  "browser_automated": {
+    "command": "python -m scripts.maintenance.check_recipient_browser --browser-executable /absolute/path/to/chrome --output-dir /new/evidence/directory",
+    "browser": "Chrome/159.0.8154.6",
+    "passed": true,
+    "scenarios": [
+      "No intent: page denies acceptance without starting or exchanging anything",
+      "Ready state: callback grants no access; secure HttpOnly cookies, masked required token, focused field, desktop/mobile layout",
+      "Double submission: one signed mock exchange/redemption, cleared token/cookies, no session or browser storage",
+      "Uncertain provider response: no automatic retry, no redemption/session, operator reconciliation shown",
+      "Client expiry: acceptance disabled and token cleared without exchange",
+      "No external tab requests, script exceptions, invitation tokens in URLs, local storage or session storage"
+    ],
+    "report": "recipient-review-browser-local-2026-12-11.json",
+    "screenshots": [
+      {
+        "path": "docs/verification/screenshots/recipient-review-dec11/recipient-ready-desktop.png",
+        "sha256": "fda858d81e2c78c411231d983a3d8adde27a55e613f85a2af1151470de507eab"
+      },
+      {
+        "path": "docs/verification/screenshots/recipient-review-dec11/recipient-ready-mobile.png",
+        "sha256": "335bf91b3c85022325a53bb3fbb137c2fdbab37b4c3a7bb69a8ca01ece8c1b30"
+      },
+      {
+        "path": "docs/verification/screenshots/recipient-review-dec11/recipient-accepted-desktop.png",
+        "sha256": "330626465d3816699268d9908ee82b9bfd54122a73f87e0506c1ed7562af1bc7"
+      }
+    ],
+    "provenance": "Actual Chromium, HTML/JS, HTTPS requests, secure cookies and signed verification. Persistence and redemption are simulated; this is not browser-plus-PostgreSQL acceptance.",
+    "initial_environment_failure": "Two restricted-runtime Chromium launches failed (GPU/network process startup and a DevTools timeout). Repeated the unchanged application in an approved isolated browser process; six scenarios passed. No global browser settings or personal profile used."
+  },
+  "database_acceptance": {
+    "local": "The new durable-page case is skipped locally; all database skips remain skips. No primary storage migration or fixture writes.",
+    "ci": "PR #87 disposable PostgreSQL/Redis integration jobs run the new case and retained recipient/migration suite on Python 3.12/3.15, rejecting unexpected skips. Exact revision/results recorded in PR after execution.",
+    "new_case": "Page read with real durable ready intent leaves invitation pending and performs no exchange; explicit acceptance creates scoped member/identity/audit, clears cookies and requires fresh sign-in.",
+    "mfa": "Platform/operator MFA remains a direct trusted synthetic fixture, not real provider acceptance."
+  },
+  "manual_checks": {
+    "visual": "Inspected desktop ready, 375px mobile ready and accepted screenshots. Labelled scope and text are readable; controls fit without horizontal overflow. This is not a full screen-reader/accessibility audit.",
+    "source": "Reviewed optional mounting, request/response bounds, synchronous submit guard, timeout/unknown outcome, CSP hashes and no storage/URL token transport."
+  },
+  "planned_tests": [
+    "One actual local browser journey with durable PostgreSQL acceptance and fresh normal member sign-in, separate profiles and explicit operator review.",
+    "Approved provider/email/MFA, ingress/access-log/rate policy, secret custody and independent restore.",
+    "Legacy shared-identity/session/request/job cutover and organization lifecycle acceptance."
+  ],
+  "remaining_gates": [
+    "Main/public page mounting stays disabled; no complete onboarding or production browser acceptance claimed.",
+    "Four local recovery/fencing xfails and existing database publication-gap xfail remain release blockers.",
+    "Uncertain acceptance requires operator reconciliation; a transaction may finish after browser timeout. No repeated exchange/session issuance."
+  ],
+  "pull_request": "https://github.com/shah-hussain-bangash/dubai-property-developers/pull/87",
+  "pr_merged": false,
+  "deployed": false,
+  "primary_database_changed": false,
+  "real_provider_calls": false,
+  "preservation": "No paid provisioning, real messages/payments, primary migration, merge or deployment. Existing preview, credentials, knowledge and unrelated work preserved."
+}

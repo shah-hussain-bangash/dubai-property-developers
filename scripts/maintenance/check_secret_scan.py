@@ -4,10 +4,19 @@ from __future__ import annotations
 
 import json
 import secrets
+import string
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+
+def synthetic_token() -> str:
+    """Keep the probe above entropy thresholds and out of dictionary stopwords."""
+    random = secrets.SystemRandom()
+    letters = random.sample(string.ascii_lowercase, 26)
+    digits = random.sample((string.digits * 3)[:26], 26)
+    return "".join(letter + digit for letter, digit in zip(letters, digits, strict=True))
 
 
 def check(binary: Path, config: Path) -> None:
@@ -17,6 +26,15 @@ def check(binary: Path, config: Path) -> None:
         root = parent / "source"
         fixture = root / "apps/dashboard/src/__tests__/PortalSecurityViews.test.tsx"
         catalogue = root / "database/project_knowledge/047_commit_registration_batch13.sql"
+        evidence_path = "docs/verification/readiness-indicator-local-2026-12-04.json"
+        evidence = root / evidence_path
+        evidence.parent.mkdir(parents=True)
+        reviewed = Path(__file__).resolve().parents[2] / evidence_path
+        evidence.write_text(reviewed.read_text(encoding="utf-8"), encoding="utf-8")
+        photo_evidence_path = "docs/verification/private-photo-previews-local-2026-12-07.json"
+        photo_evidence = root / photo_evidence_path
+        photo_reviewed = Path(__file__).resolve().parents[2] / photo_evidence_path
+        photo_evidence.write_text(photo_reviewed.read_text(encoding="utf-8"), encoding="utf-8")
         fixture.parent.mkdir(parents=True)
         catalogue.parent.mkdir(parents=True)
         current = "Fictional" + "Current-647"
@@ -61,16 +79,17 @@ def check(binary: Path, config: Path) -> None:
         result, findings, _ = scan()
         if result.returncode != 0 or findings:
             raise AssertionError("Reviewed fictional values and checksums must be accepted")
-        for path in [fixture, catalogue, root / "unlisted-source.ts"]:
+        for path in [fixture, catalogue, evidence, photo_evidence, root / "unlisted-source.ts"]:
             # Generated for this check only; never registered with any service.
-            token = secrets.token_hex(32)
+            token = synthetic_token()
             original = path.read_text(encoding="utf-8") if path.exists() else ""
             try:
                 path.write_text(original + f'const api_key = "{token}";\n', encoding="utf-8")
                 result, findings, report = scan()
                 if result.returncode != 1 or not findings:
                     raise AssertionError(
-                        "A new credential must be detected even in an exception path"
+                        "A new credential must be detected even in an exception path: "
+                        + path.relative_to(root).as_posix()
                     )
                 if token in report or token in result.stdout or token in result.stderr:
                     raise AssertionError("Scanner output must redact the generated credential")

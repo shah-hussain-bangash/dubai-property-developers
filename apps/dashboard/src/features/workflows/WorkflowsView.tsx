@@ -17,6 +17,7 @@ import { getWorkflows } from '@/services/api';
 import { IMPLEMENTATION_STATUSES, type WorkflowListResponse } from '@/types/api';
 import { DemoScenarioForm } from './DemoScenarioForm';
 import { WorkflowPipeline } from './WorkflowPipeline';
+import { FollowUpTasksPanel } from './FollowUpTasksPanel';
 import styles from './workflows.module.css';
 
 const fetchWorkflows = (signal: AbortSignal): Promise<WorkflowListResponse> => getWorkflows({ signal });
@@ -103,6 +104,7 @@ export function WorkflowsView() {
           </ul>
         )
       ) : null}
+      <FollowUpTasksPanel />
     </>
   );
 }

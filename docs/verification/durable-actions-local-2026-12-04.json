@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-04",
+  "timezone": "Asia/Dubai",
+  "environment": "local-only",
+  "parent_revision": "8a4576f7eb9f289867511e4d9f28b766fabe478c",
+  "pull_request": 87,
+  "scope": "Optional encrypted mock approval/outcome persistence; not full SaaS acceptance",
+  "automated": {
+    "final_focused": {
+      "passed": 45,
+      "files": [
+        "tests/unit/test_durable_actions.py",
+        "tests/unit/test_durable_action_routes.py"
+      ],
+      "includes_separate_process_api_and_restored_backup": true
+    },
+    "full_backend": {
+      "passed": 2780,
+      "skipped": 156,
+      "xfailed": 4,
+      "passing_subtests": 662,
+      "warnings": 6,
+      "seconds": 206.62,
+      "line_coverage_percent": 84.25,
+      "new_store_line_coverage_percent": 95.26,
+      "new_tests_collected": 43,
+      "note": "Two further focused checks were added after this full run."
+    },
+    "dashboard_companions": {
+      "passed": 36,
+      "files": 2,
+      "manual_browser_run": false
+    },
+    "static_checks": {
+      "ruff": "passed",
+      "format": "passed",
+      "mypy_backend_files": 346,
+      "mypy_smoke_helper": "passed",
+      "compose_configuration": "passed"
+    }
+  },
+  "container_smoke": {
+    "api_python": "3.15",
+    "worker_python": "3.12",
+    "image_builds": "passed",
+    "network": "none",
+    "replacement_result": "replayed",
+    "replacement_tool_calls": 0,
+    "unfinished_attempt_retry": "blocked",
+    "foreign_tenant_listing": "empty",
+    "private_permissions_checked": true,
+    "temporary_volume_removed": true
+  },
+  "hosted_probe": {
+    "url": "https://dubai-property-test.duckdns.org/health",
+    "outcome": "ConnectTimeout",
+    "timeout_seconds": 8,
+    "revision_confirmed": false
+  },
+  "not_performed": [
+    "deployment",
+    "merge",
+    "live CRM writes",
+    "customer communications",
+    "hosted acceptance",
+    "provider sandbox acceptance"
+  ],
+  "remaining": [
+    "hosted enquiry/account/knowledge acceptance",
+    "provider sandbox identities",
+    "production identity integration",
+    "full-system recovery and monitoring",
+    "existing Redis/PostgreSQL recovery fencing expected failures"
+  ],
+  "report": "durable-actions-local-2026-12-04.md",
+  "product_scope": "portfolio/demo SaaS; paid subscriptions optional"
+}

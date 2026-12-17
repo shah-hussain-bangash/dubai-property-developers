@@ -1,0 +1,57 @@
+{
+  "base_revision": "180c8c5d661a283dffa3b3ef03528e5dd4b731bc",
+  "files": [
+    {
+      "path": "apps/dashboard/src/features/facilities/FacilitiesCapabilities.tsx",
+      "sha256": "ae3a7b1c0846ab8154d6a5f5d7c632452a96fbb01b4673f84f02c8fe8767bea8"
+    },
+    {
+      "path": "apps/dashboard/src/features/facilities/FacilitiesCapabilities.module.css",
+      "sha256": "2946189cefe82ab304f4838e7f14b2ccc474e48e4648a82c4f01bcbcfb2b0398"
+    },
+    {
+      "path": "apps/dashboard/src/features/facilities/FacilitiesWorkspace.tsx",
+      "sha256": "b58912d86d61af871ec18268c505796543fc45c31778cd03bb1bf217065f84b0"
+    },
+    {
+      "path": "apps/dashboard/src/__tests__/FacilitiesCapabilities.test.tsx",
+      "sha256": "9fd5d3e539fdf63b2f8253caf36a302e210da97e8060115730f4ec41b510df54"
+    },
+    {
+      "path": "README.md",
+      "sha256": "fda999f3ef42fa5efdad3464e822f1601ddf88d4a1fc8fdc2164996bc56ddbc3"
+    },
+    {
+      "path": "docs/facilities/README.md",
+      "sha256": "46a6a981a2ab0f3d01e110f8c1954972c3e5bd3e17d44b11563b43c4fbd8c258"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-STATE.json",
+      "sha256": "8a0885d0ddaa673848760e8ef30d3441a487b848f3717985d0fc4d9909ef4ede"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-MATRIX.json",
+      "sha256": "f37ba811f3ac74e1f48a0d0ab4e3bc25841c6a471d9207327c5750d8dc9005f6"
+    },
+    {
+      "path": "docs/verification/facilities-capabilities-local-2026-12-17.md",
+      "sha256": "e3cd1828403f0b2db01aeae100260ad31e42b36c55d8d3c9dd5195135b395ba2"
+    },
+    {
+      "path": "docs/verification/facilities-capabilities-local-2026-12-17.json",
+      "sha256": "248dee0f6f3647c5ef534676a7d8f694e4449df3c6aaad94acb8928cf3d4adb7"
+    },
+    {
+      "path": "docs/verification/assets/facilities-capabilities-2026-12-17/capabilities-desktop.png",
+      "sha256": "517c2f8eb528afdcff2689633d9d4d4957b4265995a3f28f449148337d5c3cb7"
+    },
+    {
+      "path": "docs/verification/assets/facilities-capabilities-2026-12-17/capabilities-arabic-mobile.png",
+      "sha256": "4e8e55f733856e4ee99fb11b74c3dc36a7278a24bb5184a1276fc7a20c2e27a3"
+    },
+    {
+      "path": "docs/verification/assets/facilities-capabilities-2026-12-17/browser-report.json",
+      "sha256": "1238592d217d1470f55eee3c10a71e275216adeb9fa4ea764e9fb5a688c9a95f"
+    }
+  ]
+}

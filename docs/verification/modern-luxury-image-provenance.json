@@ -1,0 +1,9 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-12-12",
+  "prompt": "Create a premium photorealistic architectural concept photograph for a modern luxury Dubai property website hero, ultra-wide landscape 16:9 composition. Fictional contemporary waterfront residential towers and low-rise resort residences with stepped terraces, limestone and bronze fins, large warm-lit windows, elegant palms, sculpted tropical planting, a calm reflecting pool and bay in foreground. Blue-hour twilight, deep midnight-navy sky, subtle champagne-gold architectural lighting, refined understated luxury, realistic material texture, editorial architectural photography, believable scale and meticulous straight structural lines. Main architecture on right two-thirds; left third calmer darker sky and water with open negative space for a website headline. Camera from slightly elevated landscaped terrace, wide shot, no recognizable trademark landmark, no brands, no text, no people, no logos, no watermark. This is clearly a fictional architecture concept, not a depiction of an actual marketed development.",
+  "asset": "apps/dashboard/public/images/developers/luxury-waterfront-concept.webp",
+  "fictional": true,
+  "encoding": "Sharp WebP quality86",
+  "bytes": 291930
+}

@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-12",
+  "timezone": "Asia/Dubai",
+  "application_revision": "82b782aa7e5be4622faa2a86ffab7f69a19e0fb5",
+  "source_review_revision": "633e8ad322d0da35fd6d6c279f4d4256f15ccf12",
+  "scope": "Local captures only, not hosted acceptance. Existing palette preserved. No real customer records or credentials included.",
+  "portal_receipt": "DPD-E-05842A5B",
+  "api_status": "Separate AI API offline in portal fixture",
+  "facilities_status": "Synthetic UI preview only; browser memory and simulated personas",
+  "files": [
+    {
+      "file": "website-home.jpg",
+      "route": "/",
+      "environment": "existing local website preview",
+      "pixels": [
+        1287,
+        996
+      ],
+      "bytes": 174207,
+      "sha256": "df68c56e0bb946e37c1880c904b063713a4da37c4397b50afe0710df97e71e1b",
+      "method": "Unmodified CUA browser JPEG capture; no generated UI or screenshot compositing"
+    },
+    {
+      "file": "website-properties.jpg",
+      "route": "/catalogue",
+      "environment": "existing local website preview",
+      "pixels": [
+        1287,
+        3308
+      ],
+      "bytes": 487754,
+      "sha256": "85ec826e2e4a51c4a8b2b962aac8c3aa33db8cecb3b1b1eac1f1092604e12093",
+      "method": "Unmodified CUA browser JPEG capture; no generated UI or screenshot compositing"
+    },
+    {
+      "file": "admin-sign-in.jpg",
+      "route": "/admin/login",
+      "environment": "existing local website preview; empty fields",
+      "pixels": [
+        1302,
+        1008
+      ],
+      "bytes": 119248,
+      "sha256": "205c879c0722fa3a06e7a0b0c1094ea1ab848a16b5ee864194d9a2b6d6ca1e3d",
+      "method": "Unmodified CUA browser JPEG capture; no generated UI or screenshot compositing"
+    },
+    {
+      "file": "admin-overview.jpg",
+      "route": "/overview",
+      "environment": "isolated synthetic authenticated admin",
+      "pixels": [
+        1265,
+        712
+      ],
+      "bytes": 105575,
+      "sha256": "836ec07dedbf1619aa2cd6b3f48a92d1f997e3b77855ddd48c376f55d9fa8e65",
+      "method": "Unmodified CUA browser JPEG capture; no generated UI or screenshot compositing"
+    },
+    {
+      "file": "admin-enquiry.jpg",
+      "route": "/enquiries",
+      "environment": "isolated synthetic authenticated admin",
+      "pixels": [
+        1265,
+        1265
+      ],
+      "bytes": 141998,
+      "sha256": "7435c574075974bc4079f6ce588986ed97ac859e2a98521e45b47af9931e3d33",
+      "method": "Unmodified CUA browser JPEG capture; no generated UI or screenshot compositing"
+    },
+    {
+      "file": "agent-client-brief.jpg",
+      "route": "/agent-portal, Client Desk",
+      "environment": "isolated synthetic authenticated approved operator",
+      "pixels": [
+        1265,
+        1264
+      ],
+      "bytes": 115232,
+      "sha256": "6806b7ced248d5625f3fba7de44ab05dddbc08d2f89cf7a9293ec99633c91ccc",
+      "method": "Unmodified CUA browser JPEG capture; no generated UI or screenshot compositing"
+    },
+    {
+      "file": "facilities-preview.jpg",
+      "route": "/facilities-preview",
+      "environment": "browser-memory synthetic UI preview",
+      "pixels": [
+        1265,
+        1906
+      ],
+      "bytes": 236527,
+      "sha256": "50d58851d910f7fa23542f1c256fea98084f1bf5cb6e7fc50c1e73a287989094",
+      "method": "Unmodified CUA browser JPEG capture; no generated UI or screenshot compositing"
+    },
+    {
+      "file": "website-footer.jpg",
+      "route": "/ (footer)",
+      "environment": "existing local website preview; no submission",
+      "pixels": [
+        1251,
+        996
+      ],
+      "bytes": 105141,
+      "sha256": "c9f7920901e295f81f5a079beb2a518c068a3786da3510585f79f0ab18995a34",
+      "method": "Unmodified CUA viewport JPEG capture",
+      "revision_note": "Footer CSS follow-up to fe4fcc8f24c8e99f4aec27c64b896cf315b33ed5; styles SHA256 7d18231acce1a2269c67b0ee4d3bb62fb16bff0cfa581998c40b26181f3253c5"
+    },
+    {
+      "file": "website-footer-reference.jpg",
+      "route": "/ (footer)",
+      "environment": "existing local website preview; no form submission",
+      "pixels": [
+        1375,
+        997
+      ],
+      "bytes": 112579,
+      "sha256": "ca63d6f4630eb6106b5141433a1c38ded866ab8ff0baa8ad9065bf81c9a0cd75",
+      "method": "Unmodified CUA viewport JPEG capture",
+      "revision_note": "Supplied-reference styling follow-up to f39035a8e44ba5d83278293b6be38dddf8302b8e; stylesheet SHA256 ae3cef784f4d91cad0489972b6922bb90855c23e05da859bb382a99b6bee23ed"
+    },
+    {
+      "file": "website-footer-socials.jpg",
+      "route": "/ (footer)",
+      "environment": "local website preview; no submission",
+      "pixels": [
+        1265,
+        712
+      ],
+      "bytes": 85749,
+      "sha256": "e3eda78b504e0a6ab664355225a593226f6ca9b77ce4026cecb8dccb71b6a5aa",
+      "method": "Unmodified CUA viewport JPEG capture",
+      "revision_note": "Social-icon follow-up to a6210da37d46aae021ba6655b1dd89fb72fd53e1; public profile destinations observed in the reference footer https://pool-investment.com/ on 2026-12-12"
+    }
+  ]
+}

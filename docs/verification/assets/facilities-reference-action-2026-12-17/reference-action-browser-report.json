@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "mode": "actual browser/TLS API/PostgreSQL and numeric-loopback HTTP fictional receiver",
+  "receipt_id": "7156a613-fa6b-419a-ac2a-baeea08d9d69",
+  "checks": [
+    "Current saved draft and assignment loaded",
+    "Unchecked confirmation prevented action",
+    "One explicit fictional submission saved its receipt",
+    "Confirmation reset; received state hides action",
+    "Read refresh retained receipt without another send",
+    "Arabic RTL 320px has no horizontal overflow"
+  ],
+  "operational_dispatch": false,
+  "receiver_methods": [
+    "GET",
+    "POST"
+  ]
+}

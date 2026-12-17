@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-07",
+  "baseline_revision": "df504e994e56573e175a7dd082f0c98383e1e792",
+  "scope": "Local portfolio/demo optional pilot CRM storage failure clarity and safe-refusal verification",
+  "observed_failure": {
+    "before": "The upstream cross-brand journey expected CRM reconciliation on Windows but directory fsync returned EPERM, which became a generic HTTP 503. The new injected-failure regression also failed because the raw filesystem error lacked an actionable public storage message.",
+    "after": "Opening or synchronizing a directory failure produces a clear HTTP 503 storage requirement before any CRM create request. Required durability operations are retained and directory handles are closed."
+  },
+  "changes": [
+    "Translate directory open/sync/close failures into an explicit storage error. Do not skip synchronization or silently claim success.",
+    "The shared route test checks the disposable volume's actual capability. Unsupported storage must refuse creates for both organizations, with empty attempt directories; supported storage retains the complete lost-response, simultaneous-request and duplicate-match reconciliation assertions.",
+    "All platforms continue the remaining ownership, viewing, follow-up, opt-out and sign-out checks.",
+    "Document supported-volume requirements and distinguish safe refusal from operational Windows CRM support."
+  ],
+  "automated": {
+    "command": "npm run test -- src/__tests__/PilotCrmDurability.test.ts src/__tests__/SaasSharedDeployment.test.ts src/__tests__/SaasBrandStoreBoundary.test.ts src/__tests__/SaasPilotPortal.test.tsx src/__tests__/PublicEnquiryPreparation.test.tsx src/__tests__/ConnectedEnquiries.test.ts src/__tests__/ConnectedEnquiryViews.test.tsx src/__tests__/PropertyPublication.test.ts src/__tests__/PropertyPublicationViews.test.tsx",
+    "passed": 97,
+    "failed": 0,
+    "new_cases": 4,
+    "new_coverage": ["directory sync failure reports storage requirement, closes handle and sends no create", "directory open failure sends no create", "failed directory flush retains marker and later retry stays lookup-only", "successful directory/file barriers precede the single create request"],
+    "real_windows_route": "Passed the unsupported-storage refusal branch and the subsequent cross-brand journey checks. This does not enable CRM creation on native Windows storage.",
+    "typecheck": {"command": "npm run typecheck -- --incremental false", "result": "passed"},
+    "changed_file_lint": "passed without errors or warnings",
+    "local_production_build": "Not rerun because the shared host disk again reached zero free space. Only this checkout's generated build cache was removed to permit focused checks. GitHub production-build results are recorded separately."
+  },
+  "manual_checks": "No new browser or provider-sandbox rehearsal. Provider calls in tests are synthetic fetch fixtures; no live CRM, email or production writes.",
+  "reproduction": [
+    "Run the focused command above. Injected storage failures run on every platform.",
+    "The shared route case automatically checks its disposable volume. Unsupported directory synchronization must produce a storage error and zero provider creates.",
+    "On supported Linux/container storage, the same route case must create once per organization, recover the original record after a lost reply and stop on duplicate provider matches."
+  ],
+  "limitations": [
+    "Native Windows CRM creation remains unsupported when directory synchronization fails. A passing refusal test is not delivery acceptance.",
+    "Actual provider sandbox delivery, power-loss durability and network/shared-volume behavior require separate authorized acceptance.",
+    "The shared host still needs sustained free disk space for local production builds. No personal files or data stores were removed."
+  ],
+  "data_preservation": "No existing accounts, enquiries, uploaded property images, knowledge or provider settings were changed.",
+  "files": ["apps/dashboard/src/lib/pilotCrm.ts", "apps/dashboard/src/__tests__/PilotCrmDurability.test.ts", "apps/dashboard/src/__tests__/SaasSharedDeployment.test.ts", "docs/saas-pilot/CRM-RECONCILIATION.md"],
+  "pr_merged": false,
+  "deployed": false
+}

@@ -16,8 +16,8 @@ afterEach(() => vi.unstubAllGlobals());
 
 it('uses the scoped enquiry route for the form and receipt', async () => {
   const fetch = vi.fn().mockImplementation(async (_url, options) => options.method === 'POST'
-    ? Response.json({ reference: 'ENQ-EXAMPLE' }, { status: 201 })
-    : Response.json({ ticket: 'synthetic-ticket' }));
+    ? Response.json({ reference: 'DPD-E-AAAAAAAA' }, { status: 201 })
+    : Response.json({ ticket: 't'.repeat(43) }));
   vi.stubGlobal('fetch', fetch);
   render(<PilotPortal />);
   const submit = await screen.findByRole('button', { name: /submit property enquiry/i });
@@ -27,7 +27,7 @@ it('uses the scoped enquiry route for the form and receipt', async () => {
   change('Your enquiry', 'Looking for a two-bedroom apartment.');
   fireEvent.click(screen.getByRole('checkbox'));
   fireEvent.submit(submit.closest('form')!);
-  expect(await screen.findByText('ENQ-EXAMPLE')).toBeInTheDocument();
+  expect(await screen.findByText('DPD-E-AAAAAAAA')).toBeInTheDocument();
   expect(fetch.mock.calls.map(([url]) => url)).toEqual(['/api/saas-pilot/intake', '/api/saas-pilot/intake']);
   expect(JSON.parse(fetch.mock.calls[1][1].body)).toMatchObject({ consent: true, name: 'Cedar Buyer' });
   expect(screen.queryByRole('link', { name: /member account/i })).toBeNull();
@@ -38,7 +38,7 @@ it('keeps sign-in, approval, CRM reconciliation and sign-out inside the brand po
   const lead: PortalEnquiry = {
     id: 'cedar-enquiry', name: 'Cedar Buyer', email: 'buyer@example.com', phone: '',
     interest: 'Dubai Marina apartment', message: 'Fictional enquiry', purpose: 'Sale',
-    budgetMax: 900000, preference: 'Email', permission: 'enquiry', page: 'home', reference: 'ENQ-EXAMPLE',
+    budgetMax: 900000, preference: 'Email', permission: 'enquiry', page: 'home', reference: 'DPD-E-AAAAAAAA',
     source: 'website', sourceLabel: 'Website enquiry', assignedTo: 'cedar-agent', clientId: '',
     status: 'Assigned', notes: '', version: 2, createdAt: 1000, updatedAt: 2000,
   };

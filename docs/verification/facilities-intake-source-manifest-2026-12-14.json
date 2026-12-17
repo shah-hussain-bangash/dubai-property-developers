@@ -1,0 +1,21 @@
+{
+  "base_revision": "cab4f0c2c072d0707e376cbfe03d34c0e5ac87f8",
+  "sha256": {
+    "schemas/facilities/__init__.py": "144aa0c0a92e008316447b21fa3620d64aad6c5f6a97649a588a82fe6a36e94a",
+    "schemas/facilities/models.py": "9420b4bafa0f0fb8655e7dd3c19fc56188d16ca45a8745714b41006dd4dc4759",
+    "database/models/facilities.py": "3924e72474910e22490991672ac22b004b1b7c5ac322b9302120c0837e97ec46",
+    "database/models/__init__.py": "5b00c3cf888fa2aecb9a518b1a9ea333679b683b91204779f585d014eb488352",
+    "database/migrations/versions/0017_facilities_intake.py": "859a2520580a07d8fd2f6f37e48f1e87fef197ff9cf46208950c20d59547fee3",
+    "database/repositories/facilities_intake.py": "9889c6e93448de77cc8b79826414744f1fcffa7cd90ec1fee0735ad295bce243",
+    "tests/unit/test_facilities_intake_contracts.py": "ffebdc7eddef1ae0862da1c2da11cab3b88ba38f8912cc087019394569f3b3af",
+    "tests/integration/test_facilities_intake.py": "5767ce186ee709a2194c9e315e23b51ab474956610038e4c38e0cc6d30f7f0b8",
+    "tests/unit/test_browser_migration_review.py": "b0c5ea7664ee249addb032591e8b9c835a41929bad4a1f43cf7e2ecbb2fa8c2c",
+    "scripts/maintenance/check_recipient_durable_browser.ps1": "3c56017139de55d1dadef7d8666bb06c1ffbfc3359d4c5897dd4ac501420d29c",
+    "README.md": "7c6ab6514e185d800b59aba1adcf3492748a753400ec809fcf4ca5521cf46ef5",
+    "docs/facilities/README.md": "afb9fd85fcb2208012357609cf69d8e52020f67eeb3bdf1660dcdd4e1c35eb79",
+    "docs/facilities/DELIVERY-STATE.json": "bf023f570bbc823397249f6095429c7401f2db6802ac7deb3127577604bfc26c",
+    "docs/facilities/DELIVERY-MATRIX.json": "1ea7e18beaa6189161dffe7cc52c4345bdcf9fe2736924db376e5be5cc65d98f",
+    "docs/verification/facilities-intake-local-2026-12-14.md": "b805be7d8ad56e0b81079f6011452b895e84d8d6d12aa5ebb242b32a821dd1f2",
+    "docs/verification/facilities-intake-local-2026-12-14.json": "0844cfc9afa9d629f21b7d3c74b19272f5edd647116142e8abb4136c8c32da2a"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-07",
+  "baseline_revision": "e9692c99a83a06825431a64fa43a295b584a5f52",
+  "scope": "Local portfolio/demo stalled enquiry submission response recovery",
+  "observed_failure": {
+    "before": "A never-settling submission stayed on Saving your enquiry after 30 seconds without offering original-request recovery. The initial regression failed.",
+    "after": "Each submission response has a 30-second deadline covering fetch and response JSON. A deadline is treated as an uncertain outcome, retaining the original endpoint, serialized body and ticket for explicit manual retry."
+  },
+  "changes": [
+    "Pass an AbortSignal with the existing POST and race cancellation against the complete response, including an abort-ignoring transport or JSON parser.",
+    "Show an explicit took-too-long message with the existing may-already-be-saved recovery guidance; never imply that cancellation undoes a server save.",
+    "Cancel outstanding responses on unmount or endpoint change. Only the current request may update busy/error/receipt state.",
+    "Ignore late responses from old attempts while a manual retry is active or completed.",
+    "Clear deadlines and cancellation listeners when an attempt settles. Add no automatic POST retry.",
+    "Keep the 15-second preparation deadline distinct from the new 30-second submission deadline."
+  ],
+  "automated": {
+    "command": "npm run test -- src/__tests__/PublicEnquirySubmissionTimeout.test.tsx src/__tests__/PublicEnquirySubmissionRecovery.test.tsx src/__tests__/PublicEnquiryPreparationTimeout.test.tsx src/__tests__/PublicEnquiryPreparation.test.tsx src/__tests__/PilotCrmDurability.test.ts src/__tests__/SaasSharedDeployment.test.ts src/__tests__/SaasBrandStoreBoundary.test.ts src/__tests__/SaasPilotPortal.test.tsx src/__tests__/ConnectedEnquiries.test.ts src/__tests__/ConnectedEnquiryViews.test.tsx src/__tests__/PropertyPublication.test.ts src/__tests__/PropertyPublicationViews.test.tsx",
+    "passed": 126,
+    "failed": 0,
+    "new_cases": 8,
+    "new_coverage": ["stalled response offers original-request recovery at 30 seconds without sending again", "default and pilot fetch/body stalls retain exact payload and ignore late responses during a manual retry", "unmount aborts without another submission", "quick receipt clears the deadline", "already-cancelled request sends nothing"],
+    "existing_coverage": "Includes endpoint-change cancellation, malformed acknowledgement refusal, exact original-body recovery, one-record HTTP replay, consent, ownership, publication and CRM durability boundaries.",
+    "typecheck": {"command": "npm run typecheck", "result": "passed"},
+    "changed_file_lint": "passed without errors or warnings",
+    "production_build": {"command": "npm run build", "result": "passed; 11 existing native-image warnings remain"}
+  },
+  "manual_checks": "No new browser or hosted rehearsal. Deadlines, stalls and late responses use controlled component fixtures. The existing real API duplicate-replay case uses temporary storage. No enquiry was submitted to the existing interactive demo.",
+  "reproduction": [
+    "Run the focused command above.",
+    "In a disposable default or pilot form, stall the POST transport or response JSON. Before 30 seconds it remains saving; at the deadline it should show uncertain outcome and Retry original enquiry with no automatic new request.",
+    "Retry explicitly and compare endpoint/body/ticket to the original. Resolve an old response while the retry remains pending: it must not replace the current busy state or display its reference.",
+    "Complete the retry with a valid receipt. The receipt must remain unchanged by any later response from the cancelled attempt."
+  ],
+  "limitations": [
+    "Aborting the client response does not undo or establish the server outcome. Retry depends on retaining server receipt data and uses the original request identity.",
+    "Recovery remains component memory only. Navigation or reload can lose the original request; the UI asks the user to keep the page open.",
+    "A suspended browser event loop can delay the nominal deadline.",
+    "No provider delivery, hosted or physical-device certification is claimed."
+  ],
+  "data_preservation": "Existing accounts, enquiry records, property images, knowledge and provider settings were not changed. Tests use fictional fixtures and disposable stores only.",
+  "files": ["apps/dashboard/src/features/enquiries/PublicEnquiryForm.tsx", "apps/dashboard/src/services/enquirySubmission.ts", "apps/dashboard/src/__tests__/PublicEnquirySubmissionTimeout.test.tsx", "apps/dashboard/src/__tests__/PublicEnquirySubmissionRecovery.test.tsx", "apps/dashboard/src/__tests__/PublicEnquiryPreparationTimeout.test.tsx"],
+  "pr_merged": false,
+  "deployed": false
+}

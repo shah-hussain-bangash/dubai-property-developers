@@ -1,5 +1,237 @@
 # Dubai Property Developers
 
+17 December 2026: [F29 supervisor repair-review discovery](docs/verification/facilities-repair-review-list-local-2026-12-17.md) adds a private latest-submission list within current review permissions, bounded paging and direct scoped open with heading focus. All 83 focused and 154 database/browser checks passed, including 23 browser journeys. File evidence and incident closure remain pending.
+
+![Supervisor repair review list](docs/verification/assets/facilities-repair-review-list-2026-12-17/repair-review-list-desktop.png)
+
+17 December 2026: [F28 assigned fictional repair discovery](docs/verification/facilities-assigned-repairs-local-2026-12-17.md) adds a private current-assignee list with direct open, bounded paging and context-change clearing. All 74 focused and 140 database/browser checks passed, including 23 browser journeys; the final privacy subset also passed. File uploads and incident closure remain pending.
+
+![Assigned Facilities repair list](docs/verification/assets/facilities-assigned-repairs-2026-12-17/repair-assigned-desktop.png)
+
+17 December 2026: [F27 connected fictional repair forms](docs/verification/facilities-repair-forms-local-2026-12-17.md) adds assigned-technician notes and independent supervisor rejection/verification, with explicit confirmation and saved-read recovery. All 58 focused and 105 database/browser checks passed, including 23 browser journeys; the populated rollback regression also passed. File uploads and incident closure remain pending.
+
+![Connected Facilities technician form](docs/verification/assets/facilities-repair-forms-2026-12-17/repair-technician-desktop.png)
+
+17 December 2026: [F26 durable fictional repair attestations](docs/verification/facilities-repairs-local-2026-12-17.md) adds assigned-worker notes, rejected resubmissions and separate immutable supervisor verdicts. All 35 unit and 75 database/browser checks passed. Repository foundation only: connected forms, file uploads and incident closure remain pending.
+
+17 December 2026: [F25 API delivery recovery verification](docs/verification/facilities-reference-recovery-local-2026-12-17.md) adds five overlapping-request, interruption and in-flight revocation regressions. All 56 focused database checks passed. Tests/evidence only; operational dispatch and remaining Facilities functions stay pending.
+
+17 December 2026: [F24 confirmed fictional reference action](docs/verification/facilities-reference-action-local-2026-12-17.md) connects explicit local submission and read-only reconciliation to saved reports. All 120 focused and 73 database/browser checks passed, including 22 browser regressions. Real maintenance dispatch remains disabled.
+
+![Facilities fictional-reference receipt](docs/verification/assets/facilities-reference-action-2026-12-17/reference-action-receipt.png)
+
+17 December 2026: [F23 saved receipt tracking panel](docs/verification/facilities-reference-tracking-local-2026-12-17.md) adds staff-only, read-only current-version reference status, private receipt display and stale-response clearing in the saved-report workspace. All 114 focused and 60 database/browser checks passed, including 21 browser regressions. Send/retry controls and real dispatch remain disabled.
+
+![Saved Facilities reference receipt](docs/verification/assets/facilities-reference-tracking-2026-12-17/reference-receipt-desktop.png)
+
+17 December 2026: [F22 local reference delivery tracking](docs/verification/facilities-reference-delivery-local-2026-12-17.md) adds a durable one-shot attempt and encrypted receipt, with read-only reconciliation after uncertainty. All 91 focused and 32 PostgreSQL checks passed. Only the fictional loopback receiver is exercised; portal controls and operational dispatch remain pending.
+
+17 December 2026: [CI dependency/type compatibility repair](docs/verification/ci-types-compatibility-local-2026-12-17.md) fixes six errors exposed by fresh CI tools, without disabling checks. 407-module type checks passed with both tool combinations; all 83 database regressions passed. Facilities delivery tracking remains the next feature.
+
+17 December 2026: [F21 dashboard capability map](docs/verification/facilities-capabilities-local-2026-12-17.md) adds 13 discoverable sections with local/preview labels, remaining-work details, scoped preview navigation, filtering and Arabic RTL. All 37 focused checks, production build and desktop/mobile browser checks passed. This exposes the roadmap; unfinished operational workflows remain pending.
+
+![Facilities capability map](docs/verification/assets/facilities-capabilities-2026-12-17/capabilities-desktop.png)
+
+16 December 2026: [F20 held reference delivery intent](docs/verification/facilities-reference-intent-local-2026-12-16.md) rechecks current approved work-order scope and saves one encrypted, non-claimable reservation with an atomic audit. 11 unit and 44 PostgreSQL checks passed locally. Transmission, approval consumption and technician lifecycle remain pending.
+
+16 December 2026: [F19 local maintenance reference protocol](docs/verification/maintenance-reference-local-2026-12-16.md) adds an isolated signed receiver and encrypted receipts, with read reconciliation before any repeated write. 50 focused checks and a real loopback HTTP/server-store restart passed. Portal dispatch, durable sender intent and external acceptance remain pending.
+
+Facilities assignment review · 16 December 2026: [F18 local assignment decisions](docs/verification/facilities-assignment-local-2026-12-16.md) binds approval/rejection to the exact draft and proposed assignee, with explicit fictional confirmations and atomic audits. All 332 Facilities/browser checks passed locally. External verification, dispatch and technician access remain pending.
+
+Facilities drafts · 16 December 2026: [F17 permission-scoped work-order preparation](docs/verification/facilities-work-draft-local-2026-12-16.md) connects explicit work permission, candidate discovery and a durable draft tied to a reviewed version. All 274 Facilities/browser checks passed locally. Assignment approval, availability and dispatch remain pending.
+
+Facilities decisions · 16 December 2026: [F16 version-bound local approval/rejection](docs/verification/facilities-decision-local-2026-12-16.md) reuses approval storage with explicit review access, expiry, atomic audits and uncertainty recovery. 143 focused checks, including all 20 browser journeys, passed locally. Dispatch remains unauthorized.
+
+Facilities manual review · 16 December 2026: [F15 version-bound assessments](docs/verification/facilities-assessment-local-2026-12-16.md) connects immutable human findings and proposed actions with current location permissions and atomic audits. 125 selected checks, including all 20 browser journeys, passed locally; approval and dispatch remain pending.
+
+Facilities history · 16 December 2026: [F14 saved report versions](docs/verification/facilities-history-local-2026-12-16.md) connects read-only, access-checked history in English and Arabic. All 20 browser journeys and 96 selected checks passed locally; remaining Facilities workflows are pending.
+
+Dependency audit update · 16 December 2026: [semver patch verification](docs/verification/semver-audit-local-2026-12-16.md) resolves the frontend audit finding locally with two compatible lockfile updates. Zero vulnerabilities, all 1,572 frontend tests, typecheck, lint and production build passed; new GitHub verification is pending.
+
+Facilities sign-out · 16 December 2026: [local member sign-out](docs/verification/facilities-signout-local-2026-12-16.md) now revokes the existing session, returns to member entry and preserves saved reports. All twenty browser journeys passed locally.
+
+Facilities scope refresh · 16 December 2026: [stale-member UI guard](docs/verification/facilities-scope-refresh-local-2026-12-16.md) now disables permission changes until member choices are refreshed after a version change. All 20 browser journeys passed locally.
+
+Facilities access update · 14 December 2026: [inherited location-grant explanations](docs/verification/facilities-access-local-2026-12-14.md) now show why a parent grant can retain permission after direct revocation. Reporting and the explanation share the same bounded location rule. All twenty browser journeys passed locally; valid sessions, record rules and runtime activation remain separate requirements.
+
+Facilities permissions update · 14 December 2026: [owner permission management](docs/verification/facilities-permissions-local-2026-12-14.md) now inspects and explicitly changes direct report/review grants. Local checks confirm reporter access and revocation, unchanged commercial roles, and read-only reconciliation after an uncertain save. Parent grants may still provide access; runtime activation remains pending.
+
+Facilities location update · 14 December 2026: [owner location creation](docs/verification/facilities-location-create-local-2026-12-14.md) now saves buildings, units and assets through the existing scoped API. Local browser checks confirm parent relationships, single audits and same-request recovery after a lost save response; grant-management UI and runtime activation remain pending.
+
+Facilities registry update · 14 December 2026: the [read-only organization-admin location screen](docs/verification/facilities-registry-local-2026-12-14.md) now connects to the existing owner-checked directory. Pagination, reload, empty/recovery states, agent denial and Arabic mobile layout are locally verified; runtime activation and remaining Facilities workflows stay pending.
+
+Facilities verification update · 14 December 2026: [fresh local browser sign-in](docs/verification/facilities-fresh-signin-local-2026-12-14.md) passed without an injected member cookie. All 12 browser journeys and 30 focused integration/unit cases passed; external-provider acceptance and persistent runtime activation remain pending.
+
+Facilities entry update · 14 December 2026: the [portal access panel and member sign-in handoff](docs/verification/facilities-entry-local-2026-12-14.md) now connect configured local navigation to the existing member-session boundary. The connection is opt-in; no runtime activation or external-provider acceptance is claimed.
+
+Facilities connected-screen update · 14 December 2026: the [first local saved-report workspace](docs/verification/facilities-workspace-local-2026-12-14.md) now completes report/reload/review/revision through durable member sessions. The full Facilities preview and normal portal routing remain separate; no deployment is enabled.
+
+Facilities directory update · 14 December 2026: [scoped location discovery and incident queues](docs/verification/facilities-directory-local-2026-12-14.md) now use current session and location grants with bounded pagination. **The Facilities screens remain a synthetic preview until their browser connection is verified.**
+
+Facilities access update · 14 December 2026: [explicit local location and grant setup](docs/verification/facilities-provisioning-local-2026-12-14.md) now supports an administrator-authorized agent reporting journey and versioned revocation. **The Facilities screens remain a synthetic preview.**
+
+Testing update · 14 December 2026: [credential-scanner self-test reliability](docs/verification/scanner-probe-reliability-2026-12-14.md), with repeated detection/redaction checks and unchanged scan rules.
+
+Facilities HTTP update · 14 December 2026: [protected local intake endpoints](docs/verification/facilities-http-local-2026-12-14.md) reuse durable membership sessions and explicit location access. The endpoints are opt-in; **the Facilities screens remain a synthetic preview**.
+
+Facilities update · 14 December 2026: the [durable local intake foundation](docs/verification/facilities-intake-local-2026-12-14.md) now stores fictional water-leak reports with explicit location grants, version history and atomic audits. **The Facilities UI remains a synthetic preview; its API connection and work-order lifecycle are pending.**
+
+## Current website and portal · 12 December 2026
+
+This is a **local portfolio/demo application**. The website and both portals share the existing navy, gold, black and white palette. Screenshots below show the current local UI at application revision `82b782a`; test/documentation revision `633e8ad` retains the same application code. They are not hosted acceptance or real customer records.
+
+### Latest functions
+
+| Area | What is available | Details and evidence |
+|---|---|---|
+| Public website | Image-led homepage, five enquiry routes, FAQs, shared navigation/footer and direct Agent/Admin sign-in links | [Website delivery record](docs/verification/website-gaps-local-2026-12-12.md) |
+| Property discovery | Separate approved catalogue and six explicitly fictional examples; filters, detail pages and property-context enquiries | [Example collection](apps/dashboard/src/features/portal/PortfolioExamples.tsx); example imagery is illustrative and these are not available listings |
+| Investor information | Expandable project references and investor checklist; anchor links reveal nested content | [Research and sources](docs/design/INVESTOR-WEBSITE-RESEARCH-2026-12-12.md) |
+| Enquiry to client brief | Contact permission and website source recorded; Admin assigns an approved operator; the owned brief retains the enquiry reference | [Actual local browser trace](docs/verification/website-gaps-browser-local-2026-12-12.json), receipt `DPD-E-05842A5B` |
+| Account workspaces | Separate Admin/Agent login, icon navigation, operations overview and operator Client Desk | [Palette and layout checks](docs/verification/portal-palette-local-2026-12-12.md) |
+| Agent knowledge | Agent-specific supplied sources and evaluation data, with source-scoped answers | [Capability guide](docs/case-study/PORTFOLIO_CAPABILITIES.md); the separate AI API is offline in the portal screenshots below |
+| Public information | About, Contact, Privacy, portfolio Terms and software case-study pages; consent-adjacent information links | [Delivery matrix](docs/verification/website-gaps-local-2026-12-12.md); case studies replace sample customer testimonials |
+| Search/share metadata | Canonical descriptions, share image, sitemap and robots routes | Local preview deliberately retains `noindex`; this does not certify production SEO |
+| Facilities | Full synthetic operations preview plus an opt-in connected local intake screen | [Saved-report browser evidence](docs/verification/facilities-workspace-local-2026-12-14.md); first intake screen persists reports, while other preview capabilities and main-portal routing remain pending |
+
+
+
+### Local inherited Facilities access · 14 December 2026
+
+A revoked direct unit grant can coexist with an active building grant. The owner screen now shows that source and can inspect its direct grant before a separate explicit change. The explanation does not replace session or record-level authorization.
+
+![Inherited building permission after unit revocation](docs/verification/assets/facilities-access-2026-12-14/inherited-access.png)
+
+[Local reporting proof, Arabic mobile view and reproduction](docs/verification/facilities-access-local-2026-12-14.md)
+
+### Local Facilities member permissions · 14 December 2026
+
+Owners can select an existing member, inspect a direct location grant and explicitly allow or revoke report/review permission. The screen requires scope review and reinspection after uncertain writes. Commercial roles and parent-grant inheritance are preserved.
+
+![Owner direct-permission inspection](docs/verification/assets/facilities-permissions-2026-12-14/inspect-permission.png)
+
+[Local grant/revoke results, Arabic mobile state and reproduction](docs/verification/facilities-permissions-local-2026-12-14.md)
+
+### Local Facilities location creation · 14 December 2026
+
+Organization owners can create a building, unit or asset using the existing audited API. A lost save response retains the same request for an explicit retry; creating a location does not grant member access. The navy/gold theme is unchanged.
+
+![Owner location creation form](docs/verification/assets/facilities-location-create-2026-12-14/location-form.png)
+
+[Saved references, Arabic mobile screenshot and reproduction](docs/verification/facilities-location-create-local-2026-12-14.md)
+
+### Local organization-admin location registry · 14 December 2026
+
+Owners can inspect their organization’s active buildings, units and assets through the configured local member workspace. Agents cannot open this read-only screen. The current navy/gold theme is preserved.
+
+![Read-only Facilities organization registry](docs/verification/assets/facilities-registry-2026-12-14/owner-registry.png)
+
+[Local results, Arabic mobile screenshot and reproduction](docs/verification/facilities-registry-local-2026-12-14.md)
+
+### Fresh local Facilities sign-in · 14 December 2026
+
+A fresh Chromium profile completed the local mock-provider sign-in, saved one owned fictional report and reopened it after reload. The unknown-identity and missing-grant journeys were also verified. This does not activate the preview or establish external-provider acceptance.
+
+![Owned report after fresh local sign-in](docs/verification/assets/facilities-fresh-signin-2026-12-14/fresh-member-saved-report.png)
+
+[Reproduction, results and remaining delivery](docs/verification/facilities-fresh-signin-local-2026-12-14.md)
+
+### Local Facilities member entry · 14 December 2026
+
+The Admin portal Facilities page now includes a guarded local access panel above the unchanged preview. This actual browser screenshot shows the separate member entry with a test-issued durable session. Fresh mock callbacks are verified separately through HTTP; external interactive sign-in remains pending.
+
+![Local Facilities member entry](docs/verification/assets/facilities-entry-2026-12-14/member-entry.png)
+
+[Local setup, checks and remaining scope](docs/verification/facilities-entry-local-2026-12-14.md)
+
+### Connected Facilities intake · 14 December 2026
+
+Actual local browser screenshots using fictional records and durable member sessions. The supplied literal-markup fixture checks safe text rendering. These are not hosted/provider acceptance.
+
+![Connected local Facilities intake](docs/verification/assets/facilities-connected-2026-12-14/desktop.png)
+
+[320px mobile](docs/verification/assets/facilities-connected-2026-12-14/mobile.png) · [Arabic RTL](docs/verification/assets/facilities-connected-2026-12-14/arabic.png) · [Stale-draft protection](docs/verification/assets/facilities-connected-2026-12-14/stale.png) · [Results and remaining scope](docs/verification/facilities-workspace-local-2026-12-14.md)
+
+### Current local links
+
+With this workspace's preview running: [Website](http://localhost:3137/) · [Properties](http://localhost:3137/catalogue) · [Agent sign in](http://localhost:3137/login) · [Admin sign in](http://localhost:3137/admin/login) · [Demo guide](http://localhost:3137/demo-guide). Admin navigation exposes **Facilities · UI preview** at `/facilities`. These loopback links work only on the computer running the app. Fresh checkout startup uses port 3000 by default; see [Quick start](#quick-start-windows). No credentials are published here.
+
+### Current screenshots
+
+**Enquiry form — browser checked 14 December:** reference-style backdrop, six primary fields, preferences, explicit consent and a gold Send button. Desktop/320px layout and a real isolated fictional submission passed; receipt `DPD-E-BE2FD730` retained website/home source and enquiry-only permission. **All 1,555 frontend tests in 159 files passed locally** after updating two stale UI expectations. [Checks, screenshots and limits](docs/verification/compact-enquiry-browser-local-2026-12-14.md).
+
+![Current local compact enquiry form](docs/verification/assets/form-acceptance-2026-12-14/desktop-form.jpg)
+
+**Current footer — supplied reference treatment:** navy-to-black background, aligned white cards, rounded enquiry link and two labelled social rows for Dubai Property Development and Zenith Group. Each has Facebook, Instagram, LinkedIn and YouTube icons using the public destinations observed in the reference. [Social links and checks](docs/verification/footer-socials-local-2026-12-12.md). Earlier gallery captures retain their recorded revision.
+
+![Current footer with both four-icon social rows and aligned white cards](docs/verification/assets/current-ui-2026-12-12/website-footer-socials.jpg)
+
+Captured on 12 December 2026. Public screens use the existing local preview; authenticated portal screens use a separate disposable store containing fictional accounts and one fictional enquiry. The visible **API offline** badge is retained honestly. Facilities is separately labelled as a UI preview. [Capture inventory, routes and hashes](docs/verification/assets/current-ui-2026-12-12/manifest.json).
+
+**Website homepage — current imagery, navigation and enquiry actions**
+
+![Current local website homepage](docs/verification/assets/current-ui-2026-12-12/website-home.jpg)
+
+<details>
+<summary>Property collection and matching Admin sign-in</summary>
+
+The catalogue shows zero approved listings and a separate six-card fictional collection. The sign-in screenshot contains empty credential fields.
+
+![Property catalogue with separate fictional examples](docs/verification/assets/current-ui-2026-12-12/website-properties.jpg)
+
+![Admin sign-in using the website palette and skyline imagery](docs/verification/assets/current-ui-2026-12-12/admin-sign-in.jpg)
+
+</details>
+
+<details>
+<summary>Admin overview, enquiry consent and operator-owned client brief</summary>
+
+These screenshots show the same saved fictional journey, not a new submission: `DPD-E-05842A5B`, assigned to Fictional Operator Alpha. No real message, call or email was sent.
+
+![Admin overview with synthetic local records and API offline status](docs/verification/assets/current-ui-2026-12-12/admin-overview.jpg)
+
+![Admin enquiry showing source, contact permission and assigned fictional operator](docs/verification/assets/current-ui-2026-12-12/admin-enquiry.jpg)
+
+![Operator Client Desk retaining the source enquiry reference](docs/verification/assets/current-ui-2026-12-12/agent-client-brief.jpg)
+
+</details>
+
+<details>
+<summary>Facilities overview — synthetic UI preview</summary>
+
+This image demonstrates the Facilities interface only. Its simulated role selector grants no real permission; backend persistence, real delivery and full Facilities acceptance remain pending.
+
+![Facilities overview with explicit synthetic UI preview banner](docs/verification/assets/current-ui-2026-12-12/facilities-preview.jpg)
+
+</details>
+
+### Validation at the recorded revision
+
+**Browser-startup follow-up (local):** the fixture now allows a bounded thirty-second startup wait. All 14 startup/guard checks and 59 browser/operator checks passed locally, including all seven real browser journeys. [Correction, commands and limits](docs/verification/browser-startup-local-2026-12-12.md). New-head GitHub CI remains separate; the failure below is historical at `633e8ad`.
+
+- **Frontend:** all **1,550 tests in 157 files**, whole-project TypeScript, lint and production build passed at `633e8ad`. [Exact local commands](docs/verification/frontend-query-types-local-2026-12-12.md) · [GitHub run 48954972596](https://github.com/shah-hussain-bangash/dubai-property-developers/actions/runs/48954972596).
+- **Local journey:** browser intake → recorded consent/source → approved operator assignment → owned client brief passed; a second operator saw no enquiries or clients. [Browser evidence](docs/verification/website-gaps-browser-local-2026-12-12.json) · [HTTP recovery evidence](docs/verification/website-gaps-http-local-2026-12-12.json).
+- **Historical CI failure at `633e8ad`:** that run's Python 3.12 database integration tests passed (410 passed, one expected failure), but the subsequent durable-recipient browser group had **six passed and one failed**. `test_durable_operator_inspects_lost_acknowledgement_without_retry[revoked]` failed while starting its disposable server: `Disposable browser port was not readable in time`. [Failed job](https://github.com/shah-hussain-bangash/dubai-property-developers/actions/runs/48954972596/job/150572406163). The runner’s Chromium delay remains unexplained; that historical run is not green. The bounded-wait correction has passed local acceptance as recorded above; new-head CI is required. Python 3.15 integration and both backend jobs passed.
+- **This README/gallery update:** documentation and screenshot assets only; no application tests rerun for these edits. Images and local links were inspected. Earlier milestones below remain historical.
+
+No merge or deployment is implied. External provider acceptance, approved business material, physical-device/screen-reader checks and Core Web Vitals remain separate. The broader Facilities development request is still open.
+
+**Commercial development target (11 December 2026):** [first-release scope, audited capability matrix and acceptance gates](docs/commercial-release/README.md) · [data authority and role contracts](docs/commercial-release/AUTHORITY-AND-PERMISSIONS.md) · [provider and operational decisions](docs/commercial-release/FOUNDATION-DECISIONS.md). Local demo evidence below remains historical; commercial readiness, provider acceptance and deployment are not implied. Approved external sandbox accounts are not yet available.
+
+**Review candidate:** [0.1.0-demo.1 handoff and remaining acceptance](docs/deployment/portfolio-candidate-2026-12-05.json). The application includes a `/demo-guide` walkthrough and clearer Admin/Agent sign-in guidance. [Local visual acceptance passed on 7 December](docs/verification/visual-acceptance-local-2026-12-07.json); this is not a release tag or deployment.
+
+
+**Historical local milestone (4 December):** application revision `d80df4a` passed
+[all 12 GitHub checks](https://github.com/shah-hussain-bangash/dubai-property-developers/actions/runs/47340818817).
+[Fresh-checkout enquiry, account and recovery evidence](docs/verification/fresh-checkout-acceptance-local-2026-12-04.json)
+and the [current completion guide](docs/development/portfolio-completion-guide.md)
+describe the local portfolio scope and remaining production extensions. The PR
+remains unmerged; no hosted update or deployment is claimed.
+
+**Portfolio demonstration:** [Capability guide and local walkthrough instructions](docs/case-study/PORTFOLIO_CAPABILITIES.md) · [Seven-step screenshot walkthrough](docs/case-study/portfolio-demo.html).
+
+**Historical demo scope — local only:** [Start or reproduce the local portfolio demo](docs/development/local-demo.md). The [4 December HTTP journey](docs/verification/portfolio-demo-journey-local-2026-12-04.md) passed fictional intake, consent, assignment, an owned brief, operator isolation, restart and restored backup. [Earlier browser evidence](docs/verification/website-operations-local-2026-11-26.md) retains its own historical revision. Hosted verification was outside that portfolio scope; the commercial target above has its own release gates.
+
 
 
 **Featured case study:** [Dubai Property Developers · From website enquiry to an owned client brief](docs/case-study/DUBAI_PROPERTY_DEVELOPERS_CASE_STUDY.md). A fictional property enquiry illustrates consent, assignment, and client conversion in the operations portal.
@@ -10,7 +242,7 @@ A full-stack real estate website and operations portal with a Python API, a Next
 
 
 
-**Live demo:** [Public portfolio website](https://dubai-property-test.duckdns.org/)
+**Demo access:** [Local startup and verification instructions](docs/development/local-demo.md). No current hosted demo or deployment is claimed.
 
 
 
@@ -74,7 +306,7 @@ Local defaults use mock integrations, a deterministic mock LLM and fictional dem
 
 
 
-The [reference CI run](https://github.com/shah-hussain-bangash/dubai-property-developers/actions/runs/44920345593) for [commit `01359f8`](https://github.com/shah-hussain-bangash/dubai-property-developers/commit/01359f8ca7561be8eaf01e43a6d92fa2bd9f7ea0) reports:
+The **historical** [reference CI run](https://github.com/shah-hussain-bangash/dubai-property-developers/actions/runs/44920345593) for [commit `01359f8`](https://github.com/shah-hussain-bangash/dubai-property-developers/commit/01359f8ca7561be8eaf01e43a6d92fa2bd9f7ea0) reports:
 
 
 
@@ -184,7 +416,7 @@ docker compose up --build      # postgres+pgvector, redis, migrate, api, worker,
 
 
 
-The API works without PostgreSQL or Redis: the agent runtime uses in-memory stores, and `/ready` reports
+The API works without PostgreSQL or Redis: the default runtime uses in-memory stores with optional SQLite conversation memory, and `/ready` reports
 
 `degraded`. The database is needed for migrations, seeding and the integration tests.
 
@@ -276,7 +508,7 @@ docs/             architecture, api, agents, deployment, security, development
 
 | Embeddings | Offline hashing embedder (lexical, not semantic) |
 
-| Persistence | In-memory defaults; PostgreSQL lead and workflow stores are wired through runtime settings |
+| Persistence | PostgreSQL lead/workflow stores and optional SQLite scoped conversation memory; other runtime stores default to memory |
 
 | Auth | API dev principal + RBAC; token mode requires an explicitly registered verifier and fails closed without one. Browser account/OIDC components require separate configuration |
 
@@ -317,4 +549,3 @@ ESLint 9 is a compatibility step for the current Next.js lint configuration and 
 - [docs/security/README.md](docs/security/README.md): security controls and UAE compliance notes
 
 - [docs/development/integrations.md](docs/development/integrations.md): integration setup
-

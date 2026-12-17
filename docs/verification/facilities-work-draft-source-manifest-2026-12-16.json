@@ -1,0 +1,117 @@
+{
+  "base_revision": "23b3a5744c6150656d4f19f59f784cd93d163368",
+  "files": [
+    {
+      "path": "database/models/facilities.py",
+      "sha256": "6e2385e543e97a4787aa44445f617b2979051e0d8a9efd1c73ac2dabf38f4728"
+    },
+    {
+      "path": "database/models/__init__.py",
+      "sha256": "13834b776472a6ddedfb7e445aed2cea83394688fb8aa8087596b1a493c52c32"
+    },
+    {
+      "path": "database/migrations/versions/0020_facilities_work_drafts.py",
+      "sha256": "ac0fbcd7e67ee74129a9398dd285f3c0f5b452ea7cdf7712ac6caacda78689d0"
+    },
+    {
+      "path": "database/repositories/facilities_intake.py",
+      "sha256": "f0a395e4e8fe8718cdd81db07ebf34e427e79418479c2be9ab975e466111627c"
+    },
+    {
+      "path": "database/repositories/facilities_provisioning.py",
+      "sha256": "80b908df704f48ccfb3e9d2dacfc930efafb3b6aa0656c81d8ffb6953b4365eb"
+    },
+    {
+      "path": "database/repositories/facilities_work_orders.py",
+      "sha256": "68eb814b3a56aa1dee5f874a148170117d84525e25a1b3b3d37c8cab651ced1d"
+    },
+    {
+      "path": "schemas/facilities/provisioning.py",
+      "sha256": "00fecace24b4b6852d91625606a4ecd5158f7cffdf4659ad7ca5a7424a86a7eb"
+    },
+    {
+      "path": "schemas/facilities/work_orders.py",
+      "sha256": "0e65d6f1e364aca6841ddc81c283c2a5d843bdf56ed56ad7767477388713751d"
+    },
+    {
+      "path": "apps/api/app/facilities_http.py",
+      "sha256": "a915015814b3bd88a3e32e3b8b4807a3c6dacb5b68e82fee06a4107973c0ebe2"
+    },
+    {
+      "path": "apps/api/app/facilities_workspace.py",
+      "sha256": "2b2ea391bf52e80cd5c5ac6f461a80f0da05dcc18819c5d93803a9ca8205705a"
+    },
+    {
+      "path": "apps/api/app/facilities_grant_form.py",
+      "sha256": "9bf496c56d425c99b37e3fe3d24f4d8e4334bc2400e830aa40922268fa711373"
+    },
+    {
+      "path": "apps/api/app/facilities_assets/workspace.js",
+      "sha256": "bad3c1f58e8dc551d162f5c2b22df4e1e2d2ca7146b03ace1da8e36e04bc2bba"
+    },
+    {
+      "path": "tests/integration/test_facilities_intake.py",
+      "sha256": "b4547495b6eea3dedaf03f2c3da5438284938154c971df17a8a2a102fb63b4c7"
+    },
+    {
+      "path": "tests/integration/test_facilities_provisioning.py",
+      "sha256": "81ef874b1a8d3ba829bf9ab778ec3b866ec9c87f3e8346f7e60548768550069d"
+    },
+    {
+      "path": "tests/integration/test_facilities_work_orders.py",
+      "sha256": "6be4d46ee83215aa8db5796ec99be79e9f89dab53d5715663e9a34d5eeee0b2d"
+    },
+    {
+      "path": "tests/integration/test_facilities_work_draft_migration.py",
+      "sha256": "614aa6d8e47cfe7a05f7ae2be7871fc8f1d633d3cbb2cc0fbdbad49aa53bc72f"
+    },
+    {
+      "path": "tests/unit/test_facilities_http_composition.py",
+      "sha256": "91e7fd4823ea20194df17dac989e32e08b27530f0bf6766717d4166f736149fb"
+    },
+    {
+      "path": "tests/unit/test_browser_migration_review.py",
+      "sha256": "040fce9b4d7bd2cbbc5cbfc09e483d8367c43f3485f276b9db749df162cf2704"
+    },
+    {
+      "path": "tests/unit/test_facilities_work_order_contracts.py",
+      "sha256": "8d752c6b257bfdfbc0ab3a6fb1fbe1c766537c38e299a38d2fc5946d52a2419f"
+    },
+    {
+      "path": "tests/browser/test_facilities_browser.py",
+      "sha256": "3f7a0b0fb6b9b3a50a1fb5db1253b8adb6b1d643832c37f2a2d4b2474ede0070"
+    },
+    {
+      "path": "README.md",
+      "sha256": "ce778cb2227aa2fb9affefbe73b59ab36fd0397bf9d132a46205b0bb842ed14a"
+    },
+    {
+      "path": "docs/facilities/README.md",
+      "sha256": "8a173e2bb3b6ff41ac8934ea3507ea7b0c5f7d02fbd97979b1fff23b7d68b3e5"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-STATE.json",
+      "sha256": "25155072a2b70e594bd61e7a24c9a80a648c622c2af7e72c90d40eb631fde0e0"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-MATRIX.json",
+      "sha256": "ccb6612108b73b112b548a938efa398b940da12ba55aee9d250897e6cde504d7"
+    },
+    {
+      "path": "docs/verification/facilities-work-draft-local-2026-12-16.md",
+      "sha256": "ac777a7d4b51cba05629b2f09f83c1e386ea8adcfc99740b47684de8c7ed755b"
+    },
+    {
+      "path": "docs/verification/facilities-work-draft-local-2026-12-16.json",
+      "sha256": "a68b789341b11c86dc1240994ea6b5fe1ee327d51df291154ef661750db0e644"
+    },
+    {
+      "path": "docs/verification/assets/facilities-work-draft-2026-12-16/draft-desktop.png",
+      "sha256": "9def54bd1726725ac8f56bae3be5782a10adc893f225fd1f4d5dbc18a7541e93"
+    },
+    {
+      "path": "docs/verification/assets/facilities-work-draft-2026-12-16/draft-arabic.png",
+      "sha256": "db23ff12a8023ee9cf514b1437a64c149097c4f03f26c009d6d1ca1b56216606"
+    }
+  ]
+}

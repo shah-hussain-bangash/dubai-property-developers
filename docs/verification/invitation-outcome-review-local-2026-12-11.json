@@ -1,0 +1,157 @@
+{
+  "milestone": "M1p",
+  "date": "2026-12-11",
+  "scope": "Local synthetic operator authentication/MFA and mock identity provider; actual Chromium, HTTPS, PostgreSQL and API transactions",
+  "base_revision": "d3b21b89f737d06c03e860c0faf1e0c0aef6d5a2",
+  "published_revision_record": "PR #87 top status records the commit containing these exact source hashes",
+  "source_sha256_lf": {
+    "apps/api/app/operator_application.py": "da7504431bdca6095ed4719531efa864498f909c359a4751f0745cc0ad53a44f",
+    "apps/api/app/operator_review.py": "176f60d43eaf1af04eb34c757bdd5ead452b3b851dca48d4ffcceafc0bd5cd01",
+    "apps/api/app/recipient_application.py": "be393a6f0ef1ff0acd898602ffe203d06dd0cbd3f0664e67d5d56081b0d89b4c",
+    "database/repositories/invitation_outcomes.py": "2f74267f5dd0dfbdb68caec325e2fc08d95b3185dcb6768fdb0e7c86ddfc8c3f",
+    "database/repositories/invitation_redemption.py": "beb3449c0f90bf9884d2f9c7c931662c3658bf8fee6668c082152b59553615a4",
+    "tests/operator_review_support.py": "9d0d925b4a1444251343aeeae003eddb86f97bd652b74baa918b4da9895f6813",
+    "tests/unit/test_invitation_outcomes.py": "c2285704eaaec31d73d64ec9a200b6c1ad624a0975c4ebcf9f7c8a43e1490113",
+    "tests/integration/test_invitation_outcomes.py": "c2eb1f5e2befc8c1b92ba1eda00f4578d7c000e0e4d4f257c043f565fe012260",
+    "tests/integration/test_recipient_flow.py": "3447ab4371faa070f0edfa5e881cce09f5722a5922e10f1f0a7eae50bd314f29",
+    "tests/browser/browser_runtime.py": "a767820b8c7115106f62683044494e843ad9f38395e57c3e390fd12e65a1cb58",
+    "tests/browser/recipient_durable_support.py": "365d623512112847afc9ea6e9dce06cfe6398ce0a4ae45929ec9d9f7d3f8be9f",
+    "tests/browser/test_operator_outcome_browser.py": "122f1b582c09afb38728d6cd9babade2ee00476aec1718501e2f1988c530a909",
+    "scripts/maintenance/check_recipient_durable_browser.ps1": "d2fbb31b257e8efe34e7f3dd4467ca69b1e5b1ec7b8f6253bc61bf9a6b889b3e",
+    ".github/workflows/ci.yml": "b27f7f1a110acfd328731e53d52c72fc8cb16829300809881b3a6d1d1d08f07c"
+  },
+  "checks": {
+    "focused_unit": {
+      "command": "python -m pytest tests/unit/test_invitation_outcomes.py -q",
+      "passed": 37,
+      "warnings": 2
+    },
+    "local_database_browser": {
+      "command": "./scripts/maintenance/check_recipient_durable_browser.ps1 -PythonExecutable <existing-python> -BrowserExecutable <existing-chromium> -OutputDirectory <new-output>",
+      "passed": 16,
+      "browser_cases": 6,
+      "operator_integration_cases": 10,
+      "skipped": 0,
+      "warnings": 2,
+      "seconds": 26.08,
+      "cases": [
+        {
+          "name": "test_protected_operator_inspects_lost_acknowledgement_without_retry",
+          "seconds": 3.07
+        },
+        {
+          "name": "test_durable_browser_enforces_revocation_suspension_and_interruption[revoked-invitation]",
+          "seconds": 2.516
+        },
+        {
+          "name": "test_durable_browser_enforces_revocation_suspension_and_interruption[suspended-member]",
+          "seconds": 3.191
+        },
+        {
+          "name": "test_durable_browser_enforces_revocation_suspension_and_interruption[interrupted-acceptance]",
+          "seconds": 2.516
+        },
+        {
+          "name": "test_browser_acceptance_requires_fresh_durable_owned_member_session[agent-organization]",
+          "seconds": 2.944
+        },
+        {
+          "name": "test_browser_acceptance_requires_fresh_durable_owned_member_session[auditor-organization]",
+          "seconds": 2.9
+        },
+        {
+          "name": "test_pending_and_committed_acceptance_have_distinct_audited_reads",
+          "seconds": 1.327
+        },
+        {
+          "name": "test_failed_acknowledgement_reconciles_then_reports_current_suspension",
+          "seconds": 1.016
+        },
+        {
+          "name": "test_authority_is_rechecked_after_page_load_before_data_or_audit[stale]",
+          "seconds": 0.65
+        },
+        {
+          "name": "test_authority_is_rechecked_after_page_load_before_data_or_audit[future]",
+          "seconds": 0.819
+        },
+        {
+          "name": "test_authority_is_rechecked_after_page_load_before_data_or_audit[wrong_operator]",
+          "seconds": 0.872
+        },
+        {
+          "name": "test_authority_is_rechecked_after_page_load_before_data_or_audit[unapproved]",
+          "seconds": 0.748
+        },
+        {
+          "name": "test_authority_is_rechecked_after_page_load_before_data_or_audit[inactive]",
+          "seconds": 0.733
+        },
+        {
+          "name": "test_audit_failure_returns_no_snapshot_and_rolls_back",
+          "seconds": 0.789
+        },
+        {
+          "name": "test_revoked_and_conflicting_acceptance_records_fail_closed",
+          "seconds": 1.024
+        },
+        {
+          "name": "test_nonallowlisted_org_or_review_rejected_before_storage",
+          "seconds": 0.793
+        }
+      ]
+    },
+    "backend": {
+      "command": "python -m pytest --cov --cov-report=term --cov-report=xml:<output> --junitxml=<output>",
+      "passed": 3456,
+      "skipped": 357,
+      "expected_failures": 4,
+      "warnings": 7,
+      "seconds": 305.43,
+      "coverage_percent": 83.28,
+      "lines_covered": 12133,
+      "lines_valid": 14569
+    },
+    "static": {
+      "ruff": "passed",
+      "formatted_files": 857,
+      "mypy_source_files": 378,
+      "powershell_parser": "passed",
+      "workflow_yaml": "parsed"
+    }
+  },
+  "browser_trace": {
+    "passed": true,
+    "review_id": "52ee3c2b-1e98-430b-a8d5-68bc8a1ebaad",
+    "organization_id": "e9ed349d-944e-481a-85b0-2ff6b199a4a6",
+    "inspection_audit_ids": [
+      "0c16fd9d-0604-4838-928b-0667655e2f4e",
+      "a62369ee-e0fa-407d-9a2d-54070cedbd99"
+    ],
+    "checks": [
+      "Missing synthetic operator cookie denied before any inspection audit",
+      "Separate operator profile inspected committed acceptance after interrupted acknowledgement",
+      "Refresh appended a second inspection audit without redemption, exchange or member session",
+      "Recipient required fresh normal sign-in and logout; profiles did not share authority"
+    ],
+    "limits": "Local disposable SQL and Chromium; operator authentication/MFA and identity provider are synthetic"
+  },
+  "screenshot": "docs/verification/screenshots/operator-outcome-local-2026-12-11.png",
+  "earlier_attempts": [
+    "New integration fixtures corrected for multi-organization call isolation, database lifecycle constraints and approval column projections; no application behavior changed for these fixture failures.",
+    "Local test runner startup race: socket-only pg_isready returned during bootstrap; now waits on TCP.",
+    "Observed Windows Chromium port-file read race; bounded retry now waits for readable valid port.",
+    "One subsequent historical happy-path browser navigation timed out; final complete run passed all 16 cases without changing the existing journey assertions."
+  ],
+  "remaining": [
+    "External identity/MFA and provider acceptance unavailable",
+    "Platform operator enrollment/recovery and legacy/session/request/job cutover pending",
+    "Four known local recovery/fencing xfails and separate database publication-gap xfail remain release blockers"
+  ],
+  "limits": [
+    "No startup registration, primary database migration, merge or deployment",
+    "No real provider calls, messages, payments or paid provisioning",
+    "Review must remain current and both operator/target accounts approved and active; no retired-account recovery in this slice",
+    "Inspection produces an audit, never a retry, grant or member session"
+  ]
+}

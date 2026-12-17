@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-04",
+  "scope": "local portfolio/demo only",
+  "change": "Added optional --check-accounts to the disposable HTTP journey and an account-check helper. Added reproduction instructions and refreshed local acceptance evidence. Application behavior unchanged.",
+  "revision": "Local checkout has no .git metadata. Full frontend source hashes and changed-file hashes identify this verification state.",
+  "changed_files_sha256": {
+    "scripts/maintenance/check_portal_journey.py": "4681d555888d1ec487175fe3d587e460eb548210be7e7bf27d4a6057c879fe05",
+    "scripts/maintenance/portal_account_checks.py": "5e4bf1c9c43183a450805ca34ebc70ebd0924c3b84beb62ae6bfd01c3e973593",
+    "docs/development/local-demo.md": "f609df64edd50d55be4adc70dd9de16ec636332a55bb68fad65d4955379a2ba2",
+    "docs/development/roadmap.md": "21cc5cb24e36a3e03cd47dfe0adf58bf207746825ea61d4a7b34cbf111dd82a4"
+  },
+  "frontend_build_id": "LKv-lXIrdhaNUS51xJ4de",
+  "frontend_source_manifest_sha256": "747131e91aec1d100cffca1cd08d28367f0277012430015746b2d8c077cf4d1b",
+  "production_build": "passed in isolated frontend copy; no deployment",
+  "account_tests": {
+    "passed": 90,
+    "failed": 0,
+    "skipped": 0,
+    "files": [
+      {
+        "file": "EmailSecurity.test.ts",
+        "passed": 21
+      },
+      {
+        "file": "MemberSuspension.test.ts",
+        "passed": 8
+      },
+      {
+        "file": "PortalAuth.test.ts",
+        "passed": 20
+      },
+      {
+        "file": "PortalMembers.test.ts",
+        "passed": 15
+      },
+      {
+        "file": "PortalSecurity.test.ts",
+        "passed": 26
+      }
+    ]
+  },
+  "fresh_http_account_journey": {
+    "environment": "disposable-local",
+    "method": "real Next.js HTTP routes; no browser automation",
+    "receipt": "DPD-E-E43C7E52",
+    "enquiry_id": "e43c7e52024fc8baa05715e84e26be87",
+    "client_id": "4c2d11bfc250e4414d93bdb60da43c5c",
+    "owner_id": "fcd7981ab9f29c6790fafe3625c0bf6f",
+    "consent": "enquiry",
+    "source": "website",
+    "page": "home",
+    "source_and_ownership_retained": true,
+    "duplicate_intake_creates_no_extra_record": true,
+    "other_operator_enquiries": 0,
+    "other_operator_clients": 0,
+    "restart_visibility": "passed",
+    "quiesced_backup_restore": "passed",
+    "external_actions": 0,
+    "backend_agent_integration_tested": false,
+    "account_lifecycle": {
+      "portal_identity_selection": "passed",
+      "other_session_revocation": "passed",
+      "password_change_and_old_session_invalidation": "passed",
+      "cross_origin_mutation_refused": "passed",
+      "member_admin_controls_refused": "passed",
+      "admin_reauthentication_required": "passed",
+      "suspension_blocks_existing_and_new_sessions": "passed",
+      "stale_access_change_refused": "passed",
+      "reactivation_does_not_restore_old_sessions": "passed",
+      "other_operator_session_preserved": "passed",
+      "logout_invalidates_session": "passed",
+      "unconfigured_email_recovery": "503, no delivery claimed",
+      "invalid_reset_token": "400, active account unchanged",
+      "live_email_delivery_tested": false,
+      "rotated_session_and_owned_brief_after_restart": "passed",
+      "pending_approval_exposes_no_workspace_records": "passed"
+    }
+  },
+  "default_helper_compatibility": "passed: enquiry, consent, assignment, owned brief, isolation, restart and backup restoration without the new flag",
+  "lint": "passed for both helpers",
+  "type_check": "passed for both helpers",
+  "application_changes": false,
+  "interactive_demo_modified": false,
+  "github_updated": false,
+  "deployed": false,
+  "automated_manual_and_planned": {
+    "automated": [
+      "90 existing account tests; email provider responses mocked",
+      "Fresh real local HTTP account/enquiry/restart/restore journey",
+      "Default helper compatibility journey",
+      "Isolated frontend production build, helper lint and type checks"
+    ],
+    "manual_checks": [],
+    "planned_or_external": [
+      "Browser account lifecycle acceptance was not performed in this run.",
+      "Real email password recovery requires an authorized delivery configuration and fictional recipient.",
+      "Hosted organization isolation and browser-to-backend identity acceptance remain unverified."
+    ]
+  },
+  "commands": [
+    "npm.cmd run build",
+    "npm.cmd run test -- src/__tests__/PortalAuth.test.ts src/__tests__/PortalMembers.test.ts src/__tests__/PortalSecurity.test.ts src/__tests__/MemberSuspension.test.ts src/__tests__/EmailSecurity.test.ts",
+    "python scripts/maintenance/check_portal_journey.py --dashboard <isolated built dashboard> --output <new evidence.json> --check-accounts",
+    "python scripts/maintenance/check_portal_journey.py --dashboard <isolated built dashboard> --output <new default-evidence.json>",
+    "python -m ruff check scripts/maintenance/check_portal_journey.py scripts/maintenance/portal_account_checks.py",
+    "python -m mypy scripts/maintenance/check_portal_journey.py scripts/maintenance/portal_account_checks.py --follow-imports=silent"
+  ],
+  "limits": [
+    "Email reset and verification requests returned expected 503 because delivery was deliberately unconfigured. No real recovery email or provider delivery is claimed.",
+    "Portal operator isolation is not evidence of multi-organization SaaS identity integration.",
+    "No full backend or frontend suite rerun was needed for this verification-only change.",
+    "No knowledge sources or saved evaluations were modified."
+  ]
+}

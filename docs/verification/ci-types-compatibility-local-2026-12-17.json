@@ -1,0 +1,383 @@
+{
+  "date": "2026-12-17",
+  "base_revision": "01a7ab8447d4b5b6cf91a6844c59490a3b5e7751",
+  "scope": "Observed CI compatibility repair before further Facilities delivery implementation; no dashboard or dispatch feature added",
+  "observed_failure": {
+    "run": 49983820101,
+    "python312_job": 154071012720,
+    "python315_job": 154071012587,
+    "errors": 6,
+    "stage": "mypy; backend tests skipped",
+    "frontend": "passed",
+    "dependency_review": "passed"
+  },
+  "typecheck": {
+    "local_existing": "mypy 2.4.1 / SQLAlchemy 2.1.9: 407 source modules passed",
+    "isolated_ci_versions": "mypy 2.5.0 / SQLAlchemy 2.1.10: 407 source modules passed with --no-incremental",
+    "local_python": "3.14; GitHub 3.12/3.15 checks require independent new-head results"
+  },
+  "database": {
+    "passed": 83,
+    "skipped": 0,
+    "failed": 0,
+    "warnings": 2,
+    "cases": [
+      {
+        "name": "test_registration_and_tenant_isolation",
+        "class": "tests.integration.test_postgres_background_job_store"
+      },
+      {
+        "name": "test_only_one_worker_can_claim_job",
+        "class": "tests.integration.test_postgres_background_job_store"
+      },
+      {
+        "name": "test_heartbeat_and_lease_ownership",
+        "class": "tests.integration.test_postgres_background_job_store"
+      },
+      {
+        "name": "test_failure_retry_and_completion",
+        "class": "tests.integration.test_postgres_background_job_store"
+      },
+      {
+        "name": "test_expired_lease_discovery",
+        "class": "tests.integration.test_postgres_background_job_store"
+      },
+      {
+        "name": "test_maximum_attempts_results_in_failure",
+        "class": "tests.integration.test_postgres_background_job_store"
+      },
+      {
+        "name": "test_retry_delay_is_enforced",
+        "class": "tests.integration.test_postgres_background_job_store"
+      },
+      {
+        "name": "test_save_and_retrieve_workflow",
+        "class": "tests.integration.test_postgres_workflow_run_store"
+      },
+      {
+        "name": "test_update_workflow_status",
+        "class": "tests.integration.test_postgres_workflow_run_store"
+      },
+      {
+        "name": "test_tenant_isolation",
+        "class": "tests.integration.test_postgres_workflow_run_store"
+      },
+      {
+        "name": "test_sensitive_state_is_not_persisted",
+        "class": "tests.integration.test_postgres_workflow_run_store"
+      },
+      {
+        "name": "test_two_new_organizations_keep_identical_owner_email_separate",
+        "class": "tests.integration.test_organization_setup"
+      },
+      {
+        "name": "test_simultaneous_replay_returns_one_membership_and_audit",
+        "class": "tests.integration.test_organization_setup"
+      },
+      {
+        "name": "test_existing_approved_account_is_selected_by_exact_id_without_reapproval",
+        "class": "tests.integration.test_organization_setup"
+      },
+      {
+        "name": "test_existing_unapproved_owner_cannot_be_promoted[None]",
+        "class": "tests.integration.test_organization_setup"
+      },
+      {
+        "name": "test_existing_unapproved_owner_cannot_be_promoted[pending]",
+        "class": "tests.integration.test_organization_setup"
+      },
+      {
+        "name": "test_existing_unapproved_owner_cannot_be_promoted[rejected]",
+        "class": "tests.integration.test_organization_setup"
+      },
+      {
+        "name": "test_changed_snapshot_or_authority_fails_closed[wrong_owner_id]",
+        "class": "tests.integration.test_organization_setup"
+      },
+      {
+        "name": "test_changed_snapshot_or_authority_fails_closed[email]",
+        "class": "tests.integration.test_organization_setup"
+      },
+      {
+        "name": "test_changed_snapshot_or_authority_fails_closed[name]",
+        "class": "tests.integration.test_organization_setup"
+      },
+      {
+        "name": "test_changed_snapshot_or_authority_fails_closed[inactive_org]",
+        "class": "tests.integration.test_organization_setup"
+      },
+      {
+        "name": "test_changed_snapshot_or_authority_fails_closed[inactive_owner]",
+        "class": "tests.integration.test_organization_setup"
+      },
+      {
+        "name": "test_changed_snapshot_or_authority_fails_closed[inactive_operator]",
+        "class": "tests.integration.test_organization_setup"
+      },
+      {
+        "name": "test_changed_snapshot_or_authority_fails_closed[inactive_platform]",
+        "class": "tests.integration.test_organization_setup"
+      },
+      {
+        "name": "test_changed_snapshot_or_authority_fails_closed[unapproved_operator]",
+        "class": "tests.integration.test_organization_setup"
+      },
+      {
+        "name": "test_audit_failure_rolls_back_new_organization_owner_and_membership",
+        "class": "tests.integration.test_organization_setup"
+      },
+      {
+        "name": "test_expiry_during_database_verification_leaves_no_organization",
+        "class": "tests.integration.test_organization_setup"
+      },
+      {
+        "name": "test_replay_never_restores_or_reassigns_authority[revoked]",
+        "class": "tests.integration.test_organization_setup"
+      },
+      {
+        "name": "test_replay_never_restores_or_reassigns_authority[demoted]",
+        "class": "tests.integration.test_organization_setup"
+      },
+      {
+        "name": "test_replay_never_restores_or_reassigns_authority[version]",
+        "class": "tests.integration.test_organization_setup"
+      },
+      {
+        "name": "test_replay_never_restores_or_reassigns_authority[new_review]",
+        "class": "tests.integration.test_organization_setup"
+      },
+      {
+        "name": "test_replay_never_restores_or_reassigns_authority[changed_plan]",
+        "class": "tests.integration.test_organization_setup"
+      },
+      {
+        "name": "test_existing_membership_history_blocks_first_owner_reset",
+        "class": "tests.integration.test_organization_setup"
+      },
+      {
+        "name": "test_slug_collision_is_sanitized_and_does_not_leave_an_owner",
+        "class": "tests.integration.test_organization_setup"
+      },
+      {
+        "name": "test_review_expiry_during_new_account_insert_rolls_back_all_rows",
+        "class": "tests.integration.test_organization_setup"
+      },
+      {
+        "name": "test_other_tenant_approved_owner_with_same_email_cannot_be_selected",
+        "class": "tests.integration.test_organization_setup"
+      },
+      {
+        "name": "test_platform_account_cannot_bootstrap_its_own_organization",
+        "class": "tests.integration.test_organization_setup"
+      },
+      {
+        "name": "test_review_expiry_during_approval_write_rolls_back_the_grant",
+        "class": "tests.integration.test_organization_setup"
+      },
+      {
+        "name": "test_two_tenants_with_identical_subjects_get_distinct_membership_bound_sessions",
+        "class": "tests.integration.test_membership_sessions"
+      },
+      {
+        "name": "test_unknown_subject_cannot_choose_or_create_an_account",
+        "class": "tests.integration.test_membership_sessions"
+      },
+      {
+        "name": "test_privileged_roles_require_mfa_and_renew_after_assurance_window[owner]",
+        "class": "tests.integration.test_membership_sessions"
+      },
+      {
+        "name": "test_privileged_roles_require_mfa_and_renew_after_assurance_window[manager]",
+        "class": "tests.integration.test_membership_sessions"
+      },
+      {
+        "name": "test_agent_session_does_not_require_privileged_mfa",
+        "class": "tests.integration.test_membership_sessions"
+      },
+      {
+        "name": "test_old_session_cannot_return_after_membership_suspend_and_reactivate",
+        "class": "tests.integration.test_membership_sessions"
+      },
+      {
+        "name": "test_current_authority_and_binding_are_checked_on_each_verification[organization]",
+        "class": "tests.integration.test_membership_sessions"
+      },
+      {
+        "name": "test_current_authority_and_binding_are_checked_on_each_verification[user]",
+        "class": "tests.integration.test_membership_sessions"
+      },
+      {
+        "name": "test_current_authority_and_binding_are_checked_on_each_verification[approval]",
+        "class": "tests.integration.test_membership_sessions"
+      },
+      {
+        "name": "test_current_authority_and_binding_are_checked_on_each_verification[issuer]",
+        "class": "tests.integration.test_membership_sessions"
+      },
+      {
+        "name": "test_current_authority_and_binding_are_checked_on_each_verification[identity]",
+        "class": "tests.integration.test_membership_sessions"
+      },
+      {
+        "name": "test_current_authority_and_binding_are_checked_on_each_verification[membership]",
+        "class": "tests.integration.test_membership_sessions"
+      },
+      {
+        "name": "test_identity_unlink_cascades_session_and_never_uses_email",
+        "class": "tests.integration.test_membership_sessions"
+      },
+      {
+        "name": "test_legacy_and_membership_tokens_are_not_interchangeable",
+        "class": "tests.integration.test_membership_sessions"
+      },
+      {
+        "name": "test_revocation_is_idempotent_and_works_for_inactive_organization",
+        "class": "tests.integration.test_membership_sessions"
+      },
+      {
+        "name": "test_concurrent_revocation_has_one_transition_and_one_audit",
+        "class": "tests.integration.test_membership_sessions"
+      },
+      {
+        "name": "test_audit_failure_rolls_back_issuance_and_revocation",
+        "class": "tests.integration.test_membership_sessions"
+      },
+      {
+        "name": "test_session_expiring_during_verification_lock_wait_is_refused",
+        "class": "tests.integration.test_membership_sessions"
+      },
+      {
+        "name": "test_authentication_expiring_during_session_insert_rolls_back",
+        "class": "tests.integration.test_membership_sessions"
+      },
+      {
+        "name": "test_database_rejects_cross_tenant_and_invalid_session_rows[tenant_user]",
+        "class": "tests.integration.test_membership_sessions"
+      },
+      {
+        "name": "test_database_rejects_cross_tenant_and_invalid_session_rows[tenant_identity]",
+        "class": "tests.integration.test_membership_sessions"
+      },
+      {
+        "name": "test_database_rejects_cross_tenant_and_invalid_session_rows[version]",
+        "class": "tests.integration.test_membership_sessions"
+      },
+      {
+        "name": "test_database_rejects_cross_tenant_and_invalid_session_rows[mfa]",
+        "class": "tests.integration.test_membership_sessions"
+      },
+      {
+        "name": "test_reauthentication_rotates_atomically_and_old_cookie_never_revives",
+        "class": "tests.integration.test_operator_recovery"
+      },
+      {
+        "name": "test_reviewed_recovery_uses_fresh_mfa_and_separate_approved_reviewer[expired]",
+        "class": "tests.integration.test_operator_recovery"
+      },
+      {
+        "name": "test_reviewed_recovery_uses_fresh_mfa_and_separate_approved_reviewer[revoked]",
+        "class": "tests.integration.test_operator_recovery"
+      },
+      {
+        "name": "test_concurrent_reauthentication_has_one_success_and_one_receipt",
+        "class": "tests.integration.test_operator_recovery"
+      },
+      {
+        "name": "test_policy_denials_preserve_old_state_without_receipt[wrong_cookie]",
+        "class": "tests.integration.test_operator_recovery"
+      },
+      {
+        "name": "test_policy_denials_preserve_old_state_without_receipt[same_mfa]",
+        "class": "tests.integration.test_operator_recovery"
+      },
+      {
+        "name": "test_policy_denials_preserve_old_state_without_receipt[active_recovery]",
+        "class": "tests.integration.test_operator_recovery"
+      },
+      {
+        "name": "test_policy_denials_preserve_old_state_without_receipt[revoked_reauthentication]",
+        "class": "tests.integration.test_operator_recovery"
+      },
+      {
+        "name": "test_policy_denials_preserve_old_state_without_receipt[expired_reauthentication]",
+        "class": "tests.integration.test_operator_recovery"
+      },
+      {
+        "name": "test_policy_denials_preserve_old_state_without_receipt[reviewer_inactive]",
+        "class": "tests.integration.test_operator_recovery"
+      },
+      {
+        "name": "test_policy_denials_preserve_old_state_without_receipt[reviewer_unapproved]",
+        "class": "tests.integration.test_operator_recovery"
+      },
+      {
+        "name": "test_policy_denials_preserve_old_state_without_receipt[reviewer_other_platform]",
+        "class": "tests.integration.test_operator_recovery"
+      },
+      {
+        "name": "test_policy_denials_preserve_old_state_without_receipt[subject_inactive]",
+        "class": "tests.integration.test_operator_recovery"
+      },
+      {
+        "name": "test_policy_denials_preserve_old_state_without_receipt[subject_unapproved]",
+        "class": "tests.integration.test_operator_recovery"
+      },
+      {
+        "name": "test_policy_denials_preserve_old_state_without_receipt[changed_access]",
+        "class": "tests.integration.test_operator_recovery"
+      },
+      {
+        "name": "test_policy_denials_preserve_old_state_without_receipt[wrong_predecessor]",
+        "class": "tests.integration.test_operator_recovery"
+      },
+      {
+        "name": "test_persistence_failure_rolls_back_old_revocation_new_session_and_receipt[receipt]",
+        "class": "tests.integration.test_operator_recovery"
+      },
+      {
+        "name": "test_persistence_failure_rolls_back_old_revocation_new_session_and_receipt[replacement_audit]",
+        "class": "tests.integration.test_operator_recovery"
+      },
+      {
+        "name": "test_persistence_failure_rolls_back_old_revocation_new_session_and_receipt[session_audit]",
+        "class": "tests.integration.test_operator_recovery"
+      },
+      {
+        "name": "test_new_recovery_review_cannot_reuse_consumed_predecessor_after_lost_ack",
+        "class": "tests.integration.test_operator_recovery"
+      },
+      {
+        "name": "test_reauthentication_preserves_other_independent_sessions",
+        "class": "tests.integration.test_operator_recovery"
+      },
+      {
+        "name": "test_review_page_requires_new_cookie_and_new_csrf_after_reauthentication",
+        "class": "tests.integration.test_operator_recovery"
+      }
+    ],
+    "storage": "owned disposable PostgreSQL with fictional demo and isolation organizations; container removed",
+    "migration": "existing Facilities empty downgrade/re-upgrade passed; no new migration"
+  },
+  "backend": {
+    "passed": 3731,
+    "skipped": 654,
+    "xfailed": 4,
+    "warnings": 10,
+    "seconds": 298.27,
+    "line_coverage_percent": 80.3,
+    "expected_failure_cases": [
+      "test_existing_ungated_takeover_must_be_rejected",
+      "test_redis_gate_loss_must_not_reauthorize_old_owner",
+      "test_required_stale_rejection_during_publication_gap",
+      "test_stale_coordinator_cannot_mutate_redis"
+    ]
+  },
+  "ruff": "repository check passed; 982 files formatted",
+  "credential_scan": "passed existing rules without new exceptions",
+  "historical_fixture_attempt": "78 passed, one failed and four skipped because the disposable test setup lacked tenant-isolation-test. Prepared that fictional organization in a new owned fixture and reran all 83 successfully.",
+  "application_ui": "unchanged; no new screenshots/browser/frontend tests required",
+  "new_revision_ci": "pending separate verification after publication",
+  "facilities_delivery_tracking": "pending; no new delivery attempt or sender added",
+  "merged": false,
+  "deployed": false
+}

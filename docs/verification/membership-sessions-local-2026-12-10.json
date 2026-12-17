@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-10",
+  "baseline_revision": "56b740c6669e222584320883624be12339875ba5",
+  "scope": "M1c staged durable membership-version-bound sessions for existing exact identity mappings; not enabled sign-in or production identity",
+  "implemented": [
+    "Trusted provider assertion contracts carry exact issuer/subject and aware authentication/MFA times; no email, claimed app account, role or membership version selects authority.",
+    "Migration 0012 adds empty membership_sessions storage and an identity tenant/user/id composite key; no links, roles, approvals or legacy sessions are rewritten/backfilled.",
+    "Issue random opaque tokens only after session/audit commit; store canonical token digests and pinned identity fingerprint/membership version, with tenant-qualified foreign keys and timestamp checks.",
+    "Check current allowed issuer, exact identity mapping, active approved user/organization, active membership and original version on every verification. No legacy ADMIN/SYSTEM role conversion.",
+    "Owners/managers require fresh verified MFA for issue and periodic renewal while a session is live. Check fresh times after awaited session insert and after verification reads.",
+    "Audited idempotent revocation, including concurrent logout/inactive organizations; transactional audit failure rollback. Legacy and membership token protocols do not accept each other's records.",
+    "Migration graph check follows 0012 to 0011 to 0010; legacy primary upgrade helpers retain their separately reviewed 0010 pin."
+  ],
+  "local_automated": {
+    "python": "3.14.8",
+    "focused_command": "python -m pytest tests/unit/test_membership_sessions.py tests/unit/test_browser_migration_review.py tests/integration/test_membership_sessions.py tests/integration/test_membership_session_migration.py -q --junitxml=../durable-actions-dec5/portfolio-finish/m1c-sessions-focused-dec10.xml",
+    "focused": {
+      "passed": 46,
+      "passing_subtests": 9,
+      "skipped": 24,
+      "failed": 0,
+      "new_unit_cases": 32
+    },
+    "full_backend_command": "python -m pytest --cov --cov-report=term --cov-report=xml:../durable-actions-dec5/portfolio-finish/m1c-sessions-coverage-dec10.xml --junitxml=../durable-actions-dec5/portfolio-finish/m1c-sessions-backend-dec10.xml",
+    "full_backend": {
+      "passed": 3030,
+      "skipped": 235,
+      "expected_failures": 4,
+      "failed": 0,
+      "warnings": 6,
+      "seconds": 307.28,
+      "line_coverage_percent": 83.47,
+      "covered_lines": 10426,
+      "valid_lines": 12490
+    },
+    "documentation_links": "52 local links resolve across eight files",
+    "credential_scan": "Eleven-file staging scan with existing rules and full redaction: no leaks. No scanner exceptions changed; full history scanning belongs to final CI.",
+    "static_checks": [
+      "python -m ruff check .: passed",
+      "python -m ruff format --check .: passed, 791 files",
+      "python -m mypy agents core tools integrations schemas database knowledge workflows apps/api apps/worker: passed, 357 source files"
+    ],
+    "migration_sql": [
+      "python -m alembic upgrade head --sql: passed; offline only",
+      "python -m alembic downgrade 0012_membership_sessions:0011_organization_memberships --sql: passed; offline only"
+    ]
+  },
+  "database_acceptance": {
+    "local": "23 session cases plus one migration rehearsal skipped locally because disposable PostgreSQL is unavailable. Skips are not passes.",
+    "ci": "Existing disposable PostgreSQL/Redis integration jobs run these files with RUN_INTEGRATION_TESTS=1 and reject unexpected skips. Exact final-revision results are recorded in PR 87."
+  },
+  "manual_checks": "No new browser, signed-in journey, actual provider/MFA, identity enrollment, email delivery or hosted acceptance. Provider/MFA assertions and users are explicitly synthetic test fixtures.",
+  "remaining_gates": [
+    "VerifiedOrganizationIdentity is trusted adapter output, not a verifier or HTTP body. Signature/audience/nonce/state/authentication/MFA verification remains unwired.",
+    "0010 still permits only persisted Google issuer links. 0012 does not relax that constraint or enable Keycloak. The existing Google verifier does not establish privileged MFA assurance.",
+    "Initial platform-operator enrollment and reviewed identity linking for new owners remain missing; there is no automatic email association.",
+    "No routes, cookies, runtime registration or legacy session/role cutover. New schema/readiness/backup and explicit primary migration approval are required before activation.",
+    "Legacy User/approval/password changes, provider configuration transitions and identity rebinding need centralized durable revocation or membership-version updates; no blanket guarantee for those unwired paths.",
+    "A verified snapshot is authority at check time; protected operations/jobs must recheck under their own transactional boundary. Organization export/deletion, full account/source reconciliation and complete customer journey remain gates.",
+    "Existing recovery publication/fencing xfails and external provider acceptance remain pending."
+  ],
+  "next_deliverable": "Reviewed identity enrollment/linking and actual provider/MFA assurance, followed by membership-pinned request/job/recovery composition and scoped onboarding UI.",
+  "preservation": "No primary schema/data changes, provider calls, paid provisioning, messages, payments, merge or deployment. Existing credentials, saved data, running preview and unrelated work preserved; tests use owned synthetic UUIDs/schemas.",
+  "pr_merged": false,
+  "deployed": false,
+  "commercial_accepted": false
+}

@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-07",
+  "baseline_revision": "acf97444fd83a4bc6042139a81a3b34b8a2cad9b",
+  "scope": "Local portfolio/demo property gallery selection consistency",
+  "observed_failure": {
+    "before": "The initial regression selected photo two, then rerendered the same fictional listing without that photo. It failed: the main image still requested the removed photo URL and no current thumbnail was selected.",
+    "after": "The rendered image and pressed thumbnail are derived from the current listing identity and photo list. Removed selections fall back immediately to the first current photo. The stored selection is reconciled so reintroducing an old photo does not revive it."
+  },
+  "changes": [
+    "Scope the selected photo to its property identity.",
+    "Reset to the first current photo when switching properties or removing the selected photo.",
+    "Preserve a valid photo selection across reordering or same-property title/version updates.",
+    "Keep existing public photo routes, publication permissions and gallery layout."
+  ],
+  "automated": {
+    "command": "npm run test -- src/__tests__/PropertyGallerySelection.test.tsx src/__tests__/PublicCatalogueFilters.test.tsx src/__tests__/PublicCatalogueTimeout.test.tsx src/__tests__/PublicCatalogueRecovery.test.tsx src/__tests__/PropertyPublicationViews.test.tsx src/__tests__/PropertyPublication.test.ts",
+    "passed": 85,
+    "failed": 0,
+    "new_cases": 5,
+    "new_coverage": ["removed selected photo falls back and remains selectable", "different property resets even with overlapping photo identifiers", "photo reorder retains the valid selection", "removed/reintroduced photo does not revive an outdated selection", "same-property title/version update retains the current photo and updates alt text"],
+    "typecheck": {"command": "npm run typecheck -- --incremental false", "result": "passed"},
+    "changed_file_lint": "passed with zero errors and three existing native-image warnings; no warnings suppressed",
+    "local_production_build": "Not run for this revision because the host disk reached zero free space. GitHub CI production build is tracked separately against the published revision."
+  },
+  "manual_browser_checks": "Not performed for this change. Selection changes are tested through rendered components in jsdom using fictional listings. The existing local catalogue contains no published properties; it was not seeded for this check. No new screenshots, hosted or physical-device acceptance is claimed.",
+  "reproduction": [
+    "Run the focused command above.",
+    "Select photo two in a three-photo fictional listing, then provide an updated listing containing photos one and three. The main image and pressed thumbnail must use photo one immediately.",
+    "Switch property identity. Selection must start at that property's first photo. Reorder the same property's photos while retaining the selected ID; the selected photo must stay selected."
+  ],
+  "environment": "The host disk became full during verification. Only the resolved, verified .next generated output under final-acceptance-dec7/apps/dashboard was removed, recovering approximately 72 MB. This checkout is separate from the running dashboard-clean preview. Source files, dependencies, data stores and uploaded assets were preserved. Further local builds still require available disk space.",
+  "data_preservation": "No existing enquiry, account, property or knowledge record was changed. No live CRM, email or production writes.",
+  "files": ["apps/dashboard/src/features/publications/PublicCatalogue.tsx", "apps/dashboard/src/__tests__/PropertyGallerySelection.test.tsx"],
+  "merged": false,
+  "deployed": false
+}

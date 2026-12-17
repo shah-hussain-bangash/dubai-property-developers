@@ -1,0 +1,45 @@
+{
+  "base_revision": "7e4b849209de10f6b5c02bc0c5f37e7861ca28ac",
+  "files": [
+    {
+      "path": "tests/browser/test_facilities_signin_browser.py",
+      "sha256": "1d9658dce3f582912a43741d53a0a1931e43ffb8d0dd19653b2fadcfe560867a"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "4dae7ffd8e5b801fe31dc0904b78cd11132469b70a962f08040a44a170d89c5d"
+    },
+    {
+      "path": "README.md",
+      "sha256": "c5ce62daf74c9c33881b022d53a90433800926dcb6bdab0dc1c5a5c3ab867255"
+    },
+    {
+      "path": "docs/facilities/README.md",
+      "sha256": "f665cd7e5bf433535a50ca3acab1a50dc9a84925d4d79afeb83f8f99e2a25e49"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-STATE.json",
+      "sha256": "80db8ac0674fc66d3fd0d03f673782c630309010578bb5324c5a63ea3a078d6e"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-MATRIX.json",
+      "sha256": "4ba30500eb8c8f6a0838049a43dda87d2311fe0db791eda328d98664fac850e5"
+    },
+    {
+      "path": "docs/verification/facilities-fresh-signin-local-2026-12-14.md",
+      "sha256": "231a862b9bd7ab7c77622645f2b25fc4683ea59325aca303fb32850fab99081e"
+    },
+    {
+      "path": "docs/verification/facilities-fresh-signin-local-2026-12-14.json",
+      "sha256": "c9e8f251c8968881826d1dddf6f837dea99333547a404b73ab4b41be18b5070e"
+    },
+    {
+      "path": "docs/verification/assets/facilities-fresh-signin-2026-12-14/fresh-member-entry.png",
+      "sha256": "4025e3f8764da7e01b08bdd35f931b5d514c68fe1412c3a05ff5ffb7060deebd"
+    },
+    {
+      "path": "docs/verification/assets/facilities-fresh-signin-2026-12-14/fresh-member-saved-report.png",
+      "sha256": "5d93e063c48069660cfade9f794abe4c1d15c3285c7dd6278535b4a4f83156b6"
+    }
+  ]
+}

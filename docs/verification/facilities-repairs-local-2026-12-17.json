@@ -1,0 +1,488 @@
+{
+  "date": "2026-12-17",
+  "base_revision": "8081b105c0f62f15f14edd9535e8bb44bdf06423",
+  "scope": "F26 durable local fictional repair narrative and independent supervisor verdict; repository foundation only",
+  "unit": {
+    "passed": 35,
+    "failed": 0,
+    "cases": [
+      "test_repair_submission_replay_and_separate_immutable_review",
+      "test_repair_rejected_submission_can_be_replaced_but_not_rewritten",
+      "test_repair_missing_or_changed_submission_never_accepts_verdict",
+      "test_repair_context_demands_current_assignment_and_authenticated_receipt[no_order]",
+      "test_repair_context_demands_current_assignment_and_authenticated_receipt[other_worker]",
+      "test_repair_context_demands_current_assignment_and_authenticated_receipt[revoked_worker]",
+      "test_repair_context_demands_current_assignment_and_authenticated_receipt[no_receipt]",
+      "test_repair_context_demands_current_assignment_and_authenticated_receipt[stale_approval]",
+      "test_repair_context_demands_current_assignment_and_authenticated_receipt[needs_details]",
+      "test_repair_context_demands_current_assignment_and_authenticated_receipt[valid]",
+      "test_invalid_repair_submission_is_rejected[change0]",
+      "test_invalid_repair_submission_is_rejected[change1]",
+      "test_invalid_repair_submission_is_rejected[change2]",
+      "test_invalid_repair_submission_is_rejected[change3]",
+      "test_invalid_repair_submission_is_rejected[change4]",
+      "test_invalid_repair_submission_is_rejected[change5]",
+      "test_invalid_repair_submission_is_rejected[change6]",
+      "test_invalid_repair_submission_is_rejected[change7]",
+      "test_invalid_repair_submission_is_rejected[change8]",
+      "test_invalid_repair_submission_is_rejected[change9]",
+      "test_invalid_repair_submission_is_rejected[change10]",
+      "test_invalid_repair_submission_is_rejected[change11]",
+      "test_invalid_repair_submission_is_rejected[change12]",
+      "test_invalid_repair_submission_is_rejected[change13]",
+      "test_invalid_repair_verdict_is_rejected[change0]",
+      "test_invalid_repair_verdict_is_rejected[change1]",
+      "test_invalid_repair_verdict_is_rejected[change2]",
+      "test_invalid_repair_verdict_is_rejected[change3]",
+      "test_valid_repair_commands_are_frozen_and_allow_arabic",
+      "test_read_projection_has_explicit_unresolved_and_locked_states[in_progress]",
+      "test_read_projection_has_explicit_unresolved_and_locked_states[uncertain]",
+      "test_read_projection_has_explicit_unresolved_and_locked_states[completed]",
+      "test_read_projection_rejects_unconfirmed_result_and_wrong_request",
+      "test_tracking_requires_local_authority_and_explicit_cipher",
+      "test_tracking_route_is_get_only_and_validates_read_shape_before_repository_call"
+    ]
+  },
+  "focused_service_coverage": {
+    "line_percent": 98.02,
+    "passed": 29,
+    "note": "Subset of the 35 unit cases; not additional independent cases"
+  },
+  "migration_graph_unit": {
+    "passed": 14,
+    "subtests": 9,
+    "note": "New exact head and parent edge checked; earlier graph checks retained"
+  },
+  "database_browser": {
+    "passed": 75,
+    "failed": 0,
+    "skipped": 0,
+    "browser_cases": 2,
+    "new_repair_cases": 16,
+    "cases": [
+      {
+        "name": "test_repair_rejection_resubmission_verification_and_recreated_repository",
+        "class": "tests.integration.test_facilities_repairs",
+        "seconds": 2.207
+      },
+      {
+        "name": "test_concurrent_repair_commands_have_one_submission_and_verdict",
+        "class": "tests.integration.test_facilities_repairs",
+        "seconds": 2.09
+      },
+      {
+        "name": "test_repair_write_and_read_boundaries[wrong_receipt]",
+        "class": "tests.integration.test_facilities_repairs",
+        "seconds": 1.156
+      },
+      {
+        "name": "test_repair_write_and_read_boundaries[wrong_order]",
+        "class": "tests.integration.test_facilities_repairs",
+        "seconds": 1.185
+      },
+      {
+        "name": "test_repair_write_and_read_boundaries[wrong_version]",
+        "class": "tests.integration.test_facilities_repairs",
+        "seconds": 1.289
+      },
+      {
+        "name": "test_repair_write_and_read_boundaries[wrong_worker]",
+        "class": "tests.integration.test_facilities_repairs",
+        "seconds": 1.302
+      },
+      {
+        "name": "test_repair_write_and_read_boundaries[other_org]",
+        "class": "tests.integration.test_facilities_repairs",
+        "seconds": 1.387
+      },
+      {
+        "name": "test_repair_write_and_read_boundaries[revoked_work]",
+        "class": "tests.integration.test_facilities_repairs",
+        "seconds": 1.668
+      },
+      {
+        "name": "test_repair_write_and_read_boundaries[expired_approval]",
+        "class": "tests.integration.test_facilities_repairs",
+        "seconds": 1.591
+      },
+      {
+        "name": "test_repair_write_and_read_boundaries[missing_key]",
+        "class": "tests.integration.test_facilities_repairs",
+        "seconds": 1.456
+      },
+      {
+        "name": "test_repair_write_and_read_boundaries[revoked_session]",
+        "class": "tests.integration.test_facilities_repairs",
+        "seconds": 2.189
+      },
+      {
+        "name": "test_self_verification_denied_even_with_explicit_review_grant",
+        "class": "tests.integration.test_facilities_repairs",
+        "seconds": 2.433
+      },
+      {
+        "name": "test_repair_audit_failure_rolls_back_submission",
+        "class": "tests.integration.test_facilities_repairs",
+        "seconds": 2.228
+      },
+      {
+        "name": "test_saved_repair_is_readable_after_approval_expiry_but_cannot_be_verified",
+        "class": "tests.integration.test_facilities_repairs",
+        "seconds": 2.745
+      },
+      {
+        "name": "test_saved_repair_notes_deny_other_org_and_revoked_worker",
+        "class": "tests.integration.test_facilities_repairs",
+        "seconds": 2.001
+      },
+      {
+        "name": "test_populated_repair_rollback_is_refused_and_constraints_preserve_scope",
+        "class": "tests.integration.test_facilities_repairs",
+        "seconds": 2.122
+      },
+      {
+        "name": "test_reference_post_saves_once_and_replays_receipt_without_resend",
+        "class": "tests.integration.test_facilities_reference_action",
+        "seconds": 2.502
+      },
+      {
+        "name": "test_existing_unresolved_reference_post_is_read_only_reconciliation",
+        "class": "tests.integration.test_facilities_reference_action",
+        "seconds": 2.396
+      },
+      {
+        "name": "test_lost_http_ack_after_receipt_commit_never_repeats_receiver_write",
+        "class": "tests.integration.test_facilities_reference_action",
+        "seconds": 1.896
+      },
+      {
+        "name": "test_overlapping_http_commands_read_while_first_delivery_is_in_flight",
+        "class": "tests.integration.test_facilities_reference_action",
+        "seconds": 2.126
+      },
+      {
+        "name": "test_http_interruption_after_receiver_acceptance_recovers_by_read_only[route_deadline]",
+        "class": "tests.integration.test_facilities_reference_action",
+        "seconds": 6.66
+      },
+      {
+        "name": "test_http_interruption_after_receiver_acceptance_recovers_by_read_only[request_cancelled]",
+        "class": "tests.integration.test_facilities_reference_action",
+        "seconds": 1.725
+      },
+      {
+        "name": "test_http_revocation_during_delivery_denies_receipt_commit_and_replay[session]",
+        "class": "tests.integration.test_facilities_reference_action",
+        "seconds": 1.16
+      },
+      {
+        "name": "test_http_revocation_during_delivery_denies_receipt_commit_and_replay[work_grant]",
+        "class": "tests.integration.test_facilities_reference_action",
+        "seconds": 1.307
+      },
+      {
+        "name": "test_reference_post_rejects_unapproved_inputs_and_access_without_io[csrf]",
+        "class": "tests.integration.test_facilities_reference_action",
+        "seconds": 0.799
+      },
+      {
+        "name": "test_reference_post_rejects_unapproved_inputs_and_access_without_io[origin]",
+        "class": "tests.integration.test_facilities_reference_action",
+        "seconds": 0.842
+      },
+      {
+        "name": "test_reference_post_rejects_unapproved_inputs_and_access_without_io[confirmation]",
+        "class": "tests.integration.test_facilities_reference_action",
+        "seconds": 0.812
+      },
+      {
+        "name": "test_reference_post_rejects_unapproved_inputs_and_access_without_io[provider_url]",
+        "class": "tests.integration.test_facilities_reference_action",
+        "seconds": 0.821
+      },
+      {
+        "name": "test_reference_post_rejects_unapproved_inputs_and_access_without_io[proof]",
+        "class": "tests.integration.test_facilities_reference_action",
+        "seconds": 0.798
+      },
+      {
+        "name": "test_reference_post_rejects_unapproved_inputs_and_access_without_io[review]",
+        "class": "tests.integration.test_facilities_reference_action",
+        "seconds": 0.869
+      },
+      {
+        "name": "test_reference_post_rejects_unapproved_inputs_and_access_without_io[version]",
+        "class": "tests.integration.test_facilities_reference_action",
+        "seconds": 1.083
+      },
+      {
+        "name": "test_reference_post_rejects_unapproved_inputs_and_access_without_io[no_review]",
+        "class": "tests.integration.test_facilities_reference_action",
+        "seconds": 0.78
+      },
+      {
+        "name": "test_reference_post_rejects_unapproved_inputs_and_access_without_io[revoked]",
+        "class": "tests.integration.test_facilities_reference_action",
+        "seconds": 0.775
+      },
+      {
+        "name": "test_read_tracking_does_not_prepare_or_send_and_receipt_is_private",
+        "class": "tests.integration.test_facilities_reference_tracking",
+        "seconds": 1.49
+      },
+      {
+        "name": "test_tracking_transport_and_access_fail_closed[query]",
+        "class": "tests.integration.test_facilities_reference_tracking",
+        "seconds": 0.739
+      },
+      {
+        "name": "test_tracking_transport_and_access_fail_closed[body]",
+        "class": "tests.integration.test_facilities_reference_tracking",
+        "seconds": 0.761
+      },
+      {
+        "name": "test_tracking_transport_and_access_fail_closed[post]",
+        "class": "tests.integration.test_facilities_reference_tracking",
+        "seconds": 0.805
+      },
+      {
+        "name": "test_tracking_transport_and_access_fail_closed[no_cookie]",
+        "class": "tests.integration.test_facilities_reference_tracking",
+        "seconds": 0.789
+      },
+      {
+        "name": "test_tracking_transport_and_access_fail_closed[revoked]",
+        "class": "tests.integration.test_facilities_reference_tracking",
+        "seconds": 0.835
+      },
+      {
+        "name": "test_tracking_unresolved_locked_and_cross_organization",
+        "class": "tests.integration.test_facilities_reference_tracking",
+        "seconds": 1.404
+      },
+      {
+        "name": "test_actual_http_receipt_persistence_failure_reconciles_after_repository_restart",
+        "class": "tests.integration.test_facilities_reference_delivery",
+        "seconds": 1.637
+      },
+      {
+        "name": "test_interrupted_claim_only_reads_even_when_reference_does_not_exist",
+        "class": "tests.integration.test_facilities_reference_delivery",
+        "seconds": 1.319
+      },
+      {
+        "name": "test_post_commit_receiver_failure_recovers_with_single_post",
+        "class": "tests.integration.test_facilities_reference_delivery",
+        "seconds": 1.726
+      },
+      {
+        "name": "test_revocation_before_io_blocks_send_and_after_io_preserves_unresolved_claim[before_io]",
+        "class": "tests.integration.test_facilities_reference_delivery",
+        "seconds": 0.898
+      },
+      {
+        "name": "test_revocation_before_io_blocks_send_and_after_io_preserves_unresolved_claim[after_io]",
+        "class": "tests.integration.test_facilities_reference_delivery",
+        "seconds": 1.017
+      },
+      {
+        "name": "test_concurrent_reference_attempts_never_repeat_post",
+        "class": "tests.integration.test_facilities_reference_delivery",
+        "seconds": 1.571
+      },
+      {
+        "name": "test_changed_persisted_attempt_or_receipt_fails_without_new_network[fingerprint]",
+        "class": "tests.integration.test_facilities_reference_delivery",
+        "seconds": 1.183
+      },
+      {
+        "name": "test_changed_persisted_attempt_or_receipt_fails_without_new_network[ciphertext]",
+        "class": "tests.integration.test_facilities_reference_delivery",
+        "seconds": 1.324
+      },
+      {
+        "name": "test_changed_persisted_attempt_or_receipt_fails_without_new_network[owner]",
+        "class": "tests.integration.test_facilities_reference_delivery",
+        "seconds": 0.96
+      },
+      {
+        "name": "test_claim_and_audit_rollback_prevents_any_provider_call",
+        "class": "tests.integration.test_facilities_reference_delivery",
+        "seconds": 0.877
+      },
+      {
+        "name": "test_intent_concurrent_retry_reopen_ciphertext_and_dispatcher_exclusion",
+        "class": "tests.integration.test_facilities_reference_intents",
+        "seconds": 1.049
+      },
+      {
+        "name": "test_reference_intent_denies_stale_or_unowned_requests_without_records[source_expired]",
+        "class": "tests.integration.test_facilities_reference_intents",
+        "seconds": 0.925
+      },
+      {
+        "name": "test_reference_intent_denies_stale_or_unowned_requests_without_records[assignment_expired]",
+        "class": "tests.integration.test_facilities_reference_intents",
+        "seconds": 0.831
+      },
+      {
+        "name": "test_reference_intent_denies_stale_or_unowned_requests_without_records[work_revoked]",
+        "class": "tests.integration.test_facilities_reference_intents",
+        "seconds": 0.787
+      },
+      {
+        "name": "test_reference_intent_denies_stale_or_unowned_requests_without_records[review_revoked]",
+        "class": "tests.integration.test_facilities_reference_intents",
+        "seconds": 0.793
+      },
+      {
+        "name": "test_reference_intent_denies_stale_or_unowned_requests_without_records[wrong_proof]",
+        "class": "tests.integration.test_facilities_reference_intents",
+        "seconds": 0.788
+      },
+      {
+        "name": "test_reference_intent_denies_stale_or_unowned_requests_without_records[wrong_review]",
+        "class": "tests.integration.test_facilities_reference_intents",
+        "seconds": 0.76
+      },
+      {
+        "name": "test_reference_intent_denies_stale_or_unowned_requests_without_records[wrong_version]",
+        "class": "tests.integration.test_facilities_reference_intents",
+        "seconds": 0.964
+      },
+      {
+        "name": "test_reference_intent_denies_stale_or_unowned_requests_without_records[wrong_order]",
+        "class": "tests.integration.test_facilities_reference_intents",
+        "seconds": 0.646
+      },
+      {
+        "name": "test_reference_intent_denies_stale_or_unowned_requests_without_records[other_org]",
+        "class": "tests.integration.test_facilities_reference_intents",
+        "seconds": 0.79
+      },
+      {
+        "name": "test_reference_intent_denies_stale_or_unowned_requests_without_records[revoked_session]",
+        "class": "tests.integration.test_facilities_reference_intents",
+        "seconds": 0.69
+      },
+      {
+        "name": "test_reference_intent_failure_rolls_back_or_preserves_original[failure_after_outbox]",
+        "class": "tests.integration.test_facilities_reference_intents",
+        "seconds": 0.731
+      },
+      {
+        "name": "test_reference_intent_failure_rolls_back_or_preserves_original[authority_before_commit]",
+        "class": "tests.integration.test_facilities_reference_intents",
+        "seconds": 0.708
+      },
+      {
+        "name": "test_reference_intent_failure_rolls_back_or_preserves_original[wrong_key]",
+        "class": "tests.integration.test_facilities_reference_intents",
+        "seconds": 0.813
+      },
+      {
+        "name": "test_reference_intent_failure_rolls_back_or_preserves_original[tampered_ciphertext]",
+        "class": "tests.integration.test_facilities_reference_intents",
+        "seconds": 0.855
+      },
+      {
+        "name": "test_publish_creates_both_records",
+        "class": "tests.integration.test_postgres_job_outbox_store",
+        "seconds": 0.074
+      },
+      {
+        "name": "test_payload_is_encrypted_at_rest",
+        "class": "tests.integration.test_postgres_job_outbox_store",
+        "seconds": 0.085
+      },
+      {
+        "name": "test_identical_publish_is_idempotent",
+        "class": "tests.integration.test_postgres_job_outbox_store",
+        "seconds": 0.108
+      },
+      {
+        "name": "test_conflicting_payload_is_rejected",
+        "class": "tests.integration.test_postgres_job_outbox_store",
+        "seconds": 0.1
+      },
+      {
+        "name": "test_unknown_tenant_creates_no_records",
+        "class": "tests.integration.test_postgres_job_outbox_store",
+        "seconds": 0.058
+      },
+      {
+        "name": "test_transaction_rolls_back_on_error",
+        "class": "tests.integration.test_postgres_job_outbox_store",
+        "seconds": 0.07
+      },
+      {
+        "name": "test_concurrent_identical_publication",
+        "class": "tests.integration.test_postgres_job_outbox_store",
+        "seconds": 0.086
+      },
+      {
+        "name": "test_work_draft_upgrade_and_guarded_rollback_preserve_grants_and_roles",
+        "class": "tests.integration.test_facilities_work_draft_migration",
+        "seconds": 0.438
+      },
+      {
+        "name": "test_facilities_reference_tracking_browser",
+        "class": "tests.browser.test_facilities_reference_tracking",
+        "seconds": 3.032
+      },
+      {
+        "name": "test_facilities_reference_action_browser",
+        "class": "tests.browser.test_facilities_reference_tracking",
+        "seconds": 3.513
+      }
+    ]
+  },
+  "backend": {
+    "passed": 3802,
+    "skipped": 706,
+    "xfailed": 4,
+    "warnings": 10,
+    "seconds": 225.73,
+    "line_coverage_percent": 80.4
+  },
+  "migration": {
+    "revision": "0021_facilities_repairs",
+    "new_records": "empty only; no grants, accounts, routing or closure changes",
+    "empty_downgrade_reupgrade": "passed in owned disposable database",
+    "populated_downgrade": "refused; stored repair preserved",
+    "composite_scope_and_review_constraints": "checked"
+  },
+  "static": {
+    "ruff": "repository check and format passed; 1004 files",
+    "mypy": "413 backend source modules passed using isolated CI dependency versions",
+    "credential_scan": "exact whitelist passed existing redacted rules without new exceptions"
+  },
+  "initial_failures": [
+    "Self-review negative test used an empty fixture location list. Replaced with actual saved incident location; no authority guard relaxed. Final complete focused run passed.",
+    "Initial full backend had 3801 passes and one old migration-head expectation failure. Added exact 0021-to-0020 edge/head while preserving earlier graph assertions; all 14 migration-review checks passed before full rerun."
+  ],
+  "boundaries": {
+    "http_registered": false,
+    "portal_forms_connected": false,
+    "file_attachments": false,
+    "physical_repair_verified": false,
+    "incident_closed": false,
+    "operational_dispatch": false,
+    "merged": false,
+    "deployed": false
+  },
+  "next": [
+    "Scoped technician/supervisor transport and forms",
+    "Private attachments and assignment lifecycle",
+    "Closure/reopening, operational authority and external/domain acceptance"
+  ],
+  "parent_dependency_review": {
+    "run": 49996788694,
+    "conclusion": "success"
+  },
+  "parent_ci": {
+    "run": 49996788655,
+    "conclusion": "success"
+  },
+  "new_head_ci": "pending after publication"
+}
