@@ -2043,6 +2043,19 @@
         "Operational approval consumption and webhooks",
         "Technician lifecycle and provider/domain acceptance"
       ]
+    },
+    {
+      "id": "F25",
+      "name": "API reference delivery failure recovery verification",
+      "status": "Locally verified: five new HTTP-boundary regressions and 56 focused database passes; tests/evidence only",
+      "evidence": [
+        "docs/verification/facilities-reference-recovery-local-2026-12-17.md"
+      ],
+      "remaining": [
+        "Actual TCP disconnection and process crash acceptance",
+        "Operational authority, webhooks and technician lifecycle",
+        "External provider/domain acceptance"
+      ]
     }
   ]
 }

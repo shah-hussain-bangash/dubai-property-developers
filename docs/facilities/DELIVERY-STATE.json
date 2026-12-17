@@ -70,5 +70,7 @@
   "saved_reference_tracking_evidence": "docs/verification/facilities-reference-tracking-local-2026-12-17.md",
   "saved_reference_tracking_connected": true,
   "saved_reference_action_evidence": "docs/verification/facilities-reference-action-local-2026-12-17.md",
-  "saved_reference_action_connected": true
+  "saved_reference_action_connected": true,
+  "reference_api_recovery_evidence": "docs/verification/facilities-reference-recovery-local-2026-12-17.md",
+  "reference_api_failure_cases_verified_locally": true
 }
