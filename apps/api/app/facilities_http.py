@@ -154,6 +154,7 @@ def create_mock_facilities_routes(
     reference_cipher: JobEnvelopeCipher | None = None,
     reference_receivers: Mapping[UUID, ReferenceMaintenanceClient] | None = None,
     repairs_enabled: bool = False,
+    repair_evidence_enabled: bool = False,
 ) -> APIRouter:
     if not isinstance(store, FacilitiesIntake) or not callable(get_actor):
         raise ValueError("Durable session-bound Facilities store required")
@@ -167,6 +168,10 @@ def create_mock_facilities_routes(
         repairs_enabled and not isinstance(reference_cipher, JobEnvelopeCipher)
     ):
         raise ValueError("Repairs require explicit local opt-in and the existing receipt cipher")
+    if type(repair_evidence_enabled) is not bool or (
+        repair_evidence_enabled and not repairs_enabled
+    ):
+        raise ValueError("Private evidence requires explicit repair and evidence opt-in")
     router = APIRouter(prefix="/facilities", route_class=PrivateFacilitiesRoute)
     orders = store.work_orders()
     tracking = store.reference_tracking(cipher=reference_cipher)
@@ -197,6 +202,16 @@ def create_mock_facilities_routes(
         assert reference_cipher is not None
         router.include_router(
             repair_routes(store=store.repairs(cipher=reference_cipher), get_actor=actor)
+        )
+
+    if repair_evidence_enabled:
+        from apps.api.app.facilities_repair_evidence_http import repair_evidence_routes
+
+        assert reference_cipher is not None
+        router.include_router(
+            repair_evidence_routes(
+                store=store.repair_evidence(cipher=reference_cipher), get_actor=actor
+            )
         )
 
     if workspace_enabled:

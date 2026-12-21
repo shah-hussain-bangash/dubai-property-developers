@@ -2121,6 +2121,19 @@
         "Photos/PDFs, retention/deletion, restore acceptance and assignment lifecycle",
         "Closure/reopening, operational controls and provider/domain acceptance"
       ]
+    },
+    {
+      "id": "F31",
+      "name": "Explicit private fictional repair text attachment HTTP API",
+      "status": "Locally verified separate opt-in, existing member-session/CSRF authority, bounded JSON upload/list/text read and acknowledgement recovery; no upload UI or file-aware verdict",
+      "evidence": [
+        "docs/verification/facilities-repair-evidence-http-local-2026-12-21.md"
+      ],
+      "remaining": [
+        "Accessible upload/viewer and exact evidence-set supervisor review binding",
+        "Photos/PDFs, retention/deletion, restore acceptance and assignment lifecycle",
+        "Closure/reopening, operational controls and provider/domain acceptance"
+      ]
     }
   ]
 }

@@ -42,6 +42,7 @@ if TYPE_CHECKING:
     from core.security.job_encryption import JobEnvelopeCipher
     from database.repositories.facilities_reference_delivery import FacilitiesReferenceDelivery
     from database.repositories.facilities_reference_tracking import FacilitiesReferenceTracking
+    from database.repositories.facilities_repair_evidence import FacilitiesRepairEvidenceStore
     from database.repositories.facilities_repairs import FacilitiesRepairs
     from database.repositories.facilities_work_orders import FacilitiesWorkOrders
 
@@ -167,6 +168,16 @@ class FacilitiesIntake:
         from database.repositories.facilities_repairs import FacilitiesRepairs
 
         return FacilitiesRepairs(
+            self._factory,
+            environment=self._environment,
+            session_authority=self._authority,
+            cipher=cipher,
+        )
+
+    def repair_evidence(self, *, cipher: "JobEnvelopeCipher") -> "FacilitiesRepairEvidenceStore":
+        from database.repositories.facilities_repair_evidence import FacilitiesRepairEvidenceStore
+
+        return FacilitiesRepairEvidenceStore(
             self._factory,
             environment=self._environment,
             session_authority=self._authority,

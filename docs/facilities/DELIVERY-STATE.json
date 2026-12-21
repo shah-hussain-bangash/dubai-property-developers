@@ -21,7 +21,7 @@
     "Complete and inspect UI before broad backend integration",
     "Synthetic identity/provider setup; external and domain acceptance remain pending"
   ],
-  "current_milestone": "F30 private text evidence repository foundation locally verified; transport/viewer, evidence-aware verdicts, reassignment and closure/reopening pending",
+  "current_milestone": "F31 explicitly enabled private text evidence API locally verified; upload/viewer and file-aware verdicts, reassignment and closure/reopening pending",
   "foundation_evidence": "docs/verification/facilities-intake-local-2026-12-14.md",
   "http_bridge_evidence": "docs/verification/facilities-http-local-2026-12-14.md",
   "provisioning_evidence": "docs/verification/facilities-provisioning-local-2026-12-14.md",
@@ -83,5 +83,7 @@
   "repair_review_discovery_connected": true,
   "repair_evidence_storage_evidence": "docs/verification/facilities-repair-evidence-local-2026-12-21.md",
   "repair_evidence_storage_verified_locally": true,
-  "repair_evidence_forms_connected": false
+  "repair_evidence_forms_connected": false,
+  "repair_evidence_transport_evidence": "docs/verification/facilities-repair-evidence-http-local-2026-12-21.md",
+  "repair_evidence_transport_verified_locally": true
 }
