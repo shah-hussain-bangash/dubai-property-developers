@@ -2108,6 +2108,19 @@
         "Assignment lifecycle and closure/reopening",
         "Operational controls and provider/domain acceptance"
       ]
+    },
+    {
+      "id": "F30",
+      "name": "Private fictional repair text evidence storage foundation",
+      "status": "Locally verified repository only; encrypted text, bounded files, atomic audits and attached-submission verdict guard; no upload routes or forms",
+      "evidence": [
+        "docs/verification/facilities-repair-evidence-local-2026-12-21.md"
+      ],
+      "remaining": [
+        "Private transport, accessible viewer/forms and exact evidence-set review binding",
+        "Photos/PDFs, retention/deletion, restore acceptance and assignment lifecycle",
+        "Closure/reopening, operational controls and provider/domain acceptance"
+      ]
     }
   ]
 }

@@ -18,6 +18,7 @@ from database.models.facilities import (
     FacilitiesWorkOrder,
 )
 from database.models.facilities_repair import FacilitiesRepair
+from database.models.facilities_repair_evidence import FacilitiesRepairEvidence
 from database.models.governance import AuditLog
 from database.repositories.facilities_directory import permitted_locations
 from database.repositories.facilities_reference_tracking import (
@@ -271,8 +272,25 @@ class FacilitiesRepairs(FacilitiesReferenceTracking):
             current
             and worker
             and (latest is None or (latest.status == "rejected" and latest.sequence < 50)),
-            current and not worker and latest is not None and latest.status == "submitted",
+            current
+            and not worker
+            and latest is not None
+            and latest.status == "submitted"
+            and not await self._has_private_evidence(session, latest),
             self._repair_view(latest) if latest is not None else None,
+        )
+
+    @staticmethod
+    async def _has_private_evidence(session: AsyncSession, row: FacilitiesRepair) -> bool:
+        return bool(
+            await session.scalar(
+                sa.select(
+                    sa.exists().where(
+                        FacilitiesRepairEvidence.organization_id == row.organization_id,
+                        FacilitiesRepairEvidence.submission_id == row.id,
+                    )
+                )
+            )
         )
 
     @staticmethod
@@ -462,6 +480,10 @@ class FacilitiesRepairs(FacilitiesReferenceTracking):
                 raise ConflictError("Current repair submission unavailable")
             if saved.submitted_by == actor.user_id:
                 raise AuthorizationError("A separate supervisor must verify repair notes")
+            if await self._has_private_evidence(session, saved):
+                raise ConflictError(
+                    "Private evidence review is not connected; no verdict authorized"
+                )
             if saved.status != "submitted":
                 if (
                     saved.reviewed_by != actor.user_id

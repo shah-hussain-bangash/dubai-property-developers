@@ -31,6 +31,7 @@ def repairs():
     repo._transaction = transaction
     repo._repair_context = AsyncMock(return_value=(order, tracking))
     repo._latest_repair = AsyncMock(return_value=None)
+    repo._has_private_evidence = AsyncMock(return_value=False)
     repo._decision_now = AsyncMock(return_value=datetime.now(UTC))
     cmd = SubmitRepair(
         work_order_id=order.id,

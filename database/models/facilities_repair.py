@@ -12,6 +12,7 @@ from database.base import Base, TenantMixin, UUIDPrimaryKeyMixin
 class FacilitiesRepair(UUIDPrimaryKeyMixin, TenantMixin, Base):
     __tablename__ = "facilities_repairs"
     __table_args__ = (
+        sa.UniqueConstraint("organization_id", "id", name="uq_facilities_repair_org_id"),
         sa.UniqueConstraint(
             "organization_id", "work_order_id", "sequence", name="uq_facilities_repair_sequence"
         ),

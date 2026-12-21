@@ -1,0 +1,77 @@
+{
+  "base_revision": "204807e9b5c8cf3a64c5d416d86ec31386e61828",
+  "files": [
+    {
+      "path": "schemas/facilities/repair_evidence.py",
+      "sha256": "28646da0b0d999ec1083feb8f4c299d8ceb4676c18ea6d24c26477d134e04bf7"
+    },
+    {
+      "path": "database/models/facilities_repair_evidence.py",
+      "sha256": "ea4ee983054860269930bb09013327932c9b0172633bb1344ed2100dee7d5933"
+    },
+    {
+      "path": "database/migrations/versions/0022_facilities_repair_evidence.py",
+      "sha256": "ed96b3ada8566c279022a8a821b6a3f1dcc21e312f709a4118dd4967ae0a17b7"
+    },
+    {
+      "path": "database/repositories/facilities_repair_evidence.py",
+      "sha256": "68771fc84747cb6eee89d5f9d4aab086247c0656376d0682e82fdae0cd1a5531"
+    },
+    {
+      "path": "tests/unit/test_facilities_repair_evidence.py",
+      "sha256": "3b4b2fc41207723345827cf91ecd1d04f63a2cd67ce64d17a447eeb073036516"
+    },
+    {
+      "path": "tests/integration/test_facilities_repair_evidence.py",
+      "sha256": "d887f322c4fb3f078a3e3ce91567aa7ed511842a7c6e20746aaf39b6a3ca66b3"
+    },
+    {
+      "path": "database/models/facilities_repair.py",
+      "sha256": "f37ff0613e5d23c13bdef6bbd2c3a043d5a3be2276714169c8c75b4864989f40"
+    },
+    {
+      "path": "database/models/__init__.py",
+      "sha256": "4682b56e41400e3e1cec6d5be33826ed1bdc20f55753194b2c0df54cea8119fa"
+    },
+    {
+      "path": "database/repositories/facilities_repairs.py",
+      "sha256": "3e6ebb299d27a8174190739e00a633024f70ce00d2874764f60c338ad56e78e6"
+    },
+    {
+      "path": "tests/unit/test_facilities_repairs.py",
+      "sha256": "659df5740336eb6e553a2ceb708c7f2419e3764e9c69a4308b0780161037a263"
+    },
+    {
+      "path": "tests/unit/test_browser_migration_review.py",
+      "sha256": "86b8e2cb9f59101d347a4eb00fbcd9da4bb6eadea2b61d295e031e6df6f58898"
+    },
+    {
+      "path": "tests/integration/test_facilities_intake.py",
+      "sha256": "bc72699efaa3d4f1a96c3afaac0c48e800bb659efad853b84bb66c4c34a0ef6a"
+    },
+    {
+      "path": "README.md",
+      "sha256": "c90a28a6c558d7d5e1cd026cad2c78ba9efe66ee23220795cfeff8f0922021cd"
+    },
+    {
+      "path": "docs/facilities/README.md",
+      "sha256": "23ee2cd89deb575d59628af5b844eeb2fa840b43644101bcd8e3e26b0425c41d"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-STATE.json",
+      "sha256": "5b03fd4992b68d19794f1f57d87b09fb8cf5f371456682f013e2b383ed64cde5"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-MATRIX.json",
+      "sha256": "7934de53cdc18577337901c86a77247fed73c6d67c472960c437fe2d8f7a7ae6"
+    },
+    {
+      "path": "docs/verification/facilities-repair-evidence-local-2026-12-21.md",
+      "sha256": "1b6747dac9a79175ac6cfce9e4f0c5259aa7f7d48d03d2fbc86fd792a3661f8d"
+    },
+    {
+      "path": "docs/verification/facilities-repair-evidence-local-2026-12-21.json",
+      "sha256": "0812823e1e341689449fa055b2cdde4b0492def8cdbb6435694cd2f5d884712a"
+    }
+  ]
+}

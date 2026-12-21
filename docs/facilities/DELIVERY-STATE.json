@@ -21,7 +21,7 @@
     "Complete and inspect UI before broad backend integration",
     "Synthetic identity/provider setup; external and domain acceptance remain pending"
   ],
-  "current_milestone": "F29 scoped supervisor repair-review discovery locally verified; private evidence, reassignment and closure/reopening pending",
+  "current_milestone": "F30 private text evidence repository foundation locally verified; transport/viewer, evidence-aware verdicts, reassignment and closure/reopening pending",
   "foundation_evidence": "docs/verification/facilities-intake-local-2026-12-14.md",
   "http_bridge_evidence": "docs/verification/facilities-http-local-2026-12-14.md",
   "provisioning_evidence": "docs/verification/facilities-provisioning-local-2026-12-14.md",
@@ -80,5 +80,8 @@
   "assigned_repair_discovery_evidence": "docs/verification/facilities-assigned-repairs-local-2026-12-17.md",
   "assigned_repair_discovery_connected": true,
   "repair_review_discovery_evidence": "docs/verification/facilities-repair-review-list-local-2026-12-17.md",
-  "repair_review_discovery_connected": true
+  "repair_review_discovery_connected": true,
+  "repair_evidence_storage_evidence": "docs/verification/facilities-repair-evidence-local-2026-12-21.md",
+  "repair_evidence_storage_verified_locally": true,
+  "repair_evidence_forms_connected": false
 }

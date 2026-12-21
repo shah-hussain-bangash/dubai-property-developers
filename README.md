@@ -1,5 +1,7 @@
 # Dubai Property Developers
 
+21 December 2026: [F30 private repair text evidence foundation](docs/verification/facilities-repair-evidence-local-2026-12-21.md) adds bounded encrypted repository storage and atomic audits. All 62 focused and 169 database/browser checks passed, including 23 existing browser journeys. Upload forms and file-aware review remain pending; verdicts on attached submissions are blocked until review is connected.
+
 17 December 2026: [F29 supervisor repair-review discovery](docs/verification/facilities-repair-review-list-local-2026-12-17.md) adds a private latest-submission list within current review permissions, bounded paging and direct scoped open with heading focus. All 83 focused and 154 database/browser checks passed, including 23 browser journeys. File evidence and incident closure remain pending.
 
 ![Supervisor repair review list](docs/verification/assets/facilities-repair-review-list-2026-12-17/repair-review-list-desktop.png)
