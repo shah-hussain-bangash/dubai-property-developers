@@ -2134,6 +2134,19 @@
         "Photos/PDFs, retention/deletion, restore acceptance and assignment lifecycle",
         "Closure/reopening, operational controls and provider/domain acceptance"
       ]
+    },
+    {
+      "id": "F32",
+      "name": "Explicit private fictional text upload and viewer",
+      "status": "Locally verified native file controls, unchecked confirmation, bounded private text reads and exact retry recovery; no file-aware supervisor verdict or incident closure",
+      "evidence": [
+        "docs/verification/facilities-repair-files-ui-local-2026-12-22.md"
+      ],
+      "remaining": [
+        "Durable exact evidence-set review and supervisor verdict binding",
+        "Photos/PDFs, retention/deletion, restore/key lifecycle and assignment lifecycle",
+        "Closure/reopening, operational controls and provider/domain acceptance"
+      ]
     }
   ]
 }

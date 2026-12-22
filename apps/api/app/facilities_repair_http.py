@@ -25,7 +25,11 @@ async def read_only(request: Request) -> None:
                 raise HTTPException(400)
 
 
-def repair_routes(*, store: FacilitiesRepairs, get_actor: Dependency) -> APIRouter:
+def repair_routes(
+    *, store: FacilitiesRepairs, get_actor: Dependency, evidence_enabled: bool = False
+) -> APIRouter:
+    if type(evidence_enabled) is not bool:
+        raise ValueError("Explicit private evidence page opt-in required")
     router = APIRouter(route_class=PrivateFacilitiesRoute)
 
     @router.get("/repairs/pending-reviews")
@@ -85,7 +89,7 @@ def repair_routes(*, store: FacilitiesRepairs, get_actor: Dependency) -> APIRout
         request: Request, actor: SessionMembershipActor = Depends(get_actor)
     ) -> Response:
         await read_only(request)
-        return repair_workspace_page()
+        return repair_workspace_page(evidence_enabled=evidence_enabled)
 
     @router.get("/incidents/{incident_id}/repair-view")
     async def view(

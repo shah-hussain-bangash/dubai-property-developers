@@ -18,9 +18,10 @@
   el('repair-choice').disabled=busy||Boolean(verdict);el('repair-reason-input').disabled=busy||Boolean(verdict);
   el('repair-submit').disabled=busy||!writeReady||!view?.may_submit||!el('repair-submit-confirm').checked;
   el('repair-review').disabled=busy||!writeReady||!view?.may_verify||!el('repair-review-confirm').checked;
+  fileActions();
  }
- function hide(){view=null;writeReady=false;epoch++;for(const id of ['repair-record','repair-submit-section','repair-review-section'])el(id).hidden=true;for(const id of ['repair-notes','repair-evidence','repair-verdict','repair-binding'])el(id).textContent='';el('repair-submit-confirm').checked=false;el('repair-review-confirm').checked=false;actions();}
- function clear(){pending=null;verdict=null;el('repair-submit-form').reset();el('repair-review-form').reset();hide();}
+ function hide(){clearFiles();view=null;writeReady=false;epoch++;for(const id of ['repair-record','repair-submit-section','repair-review-section'])el(id).hidden=true;for(const id of ['repair-notes','repair-evidence','repair-verdict','repair-binding'])el(id).textContent='';el('repair-submit-confirm').checked=false;el('repair-review-confirm').checked=false;actions();}
+ function clear(){clearFiles(true);pending=null;verdict=null;el('repair-submit-form').reset();el('repair-review-form').reset();hide();}
  function clearAssigned(){assignedAfter=null;assignedEpoch++;el('assigned-list').replaceChildren();el('assigned-more').hidden=true;el('assigned-status').textContent='';}
  function clearReviews(){reviewAfter=null;reviewEpoch++;el('review-queue-list').replaceChildren();el('review-queue-more').hidden=true;el('review-queue-status').textContent='';}
  function denied(){member=null;clear();clearAssigned();clearReviews();say('repair-session','Access is unavailable. Sign in again or refresh current access.','الوصول غير متاح. سجّل الدخول مجدداً أو حدّث صلاحياتك.');}
@@ -55,7 +56,7 @@
   el('repair-notes').textContent=row?.notes||'';el('repair-evidence').textContent=row?.evidence_note||'';el('repair-verdict').textContent=row?.reason||'';
   say('repair-access','Only actions allowed by current server checks appear. Expired approval can leave this record read-only.','تظهر فقط الإجراءات المسموحة بفحوص الخادم الحالية. قد يجعل انتهاء الاعتماد السجل للقراءة فقط.');
   el('repair-submit-section').hidden=!v.may_submit;el('repair-review-section').hidden=!v.may_verify;
-  el('repair-submit-confirm').checked=false;el('repair-review-confirm').checked=false;actions();
+  el('repair-submit-confirm').checked=false;el('repair-review-confirm').checked=false;showFiles();actions();
  }
  async function assigned(reset){
   if(busy||!member)return;if(reset)clearAssigned();
@@ -76,7 +77,7 @@
   finally{busy=false;actions();}
  }
  function sayLabel(node,en,arabic){node.dataset.en=en;node.dataset.ar=arabic;node.textContent=t(en,arabic);}
- function openRepair(id){if(busy)return;if((pending||verdict||el('repair-note-input').value||el('repair-evidence-input').value||el('repair-reason-input').value)&&!confirm(t('Replace unsaved or pending repair notes? Read saved state before starting a new submission.','استبدال الملاحظات غير المحفوظة أو المعلّقة؟ اقرأ الحالة المحفوظة قبل بدء تسليم جديد.')))return;clear();el('repair-incident').value=id;load(true);}
+ function openRepair(id){if(busy)return;if((pending||verdict||filePending||el('repair-file-input')?.files.length||el('repair-note-input').value||el('repair-evidence-input').value||el('repair-reason-input').value)&&!confirm(t('Replace unsaved or pending repair notes? Read saved state before starting a new submission.','استبدال الملاحظات غير المحفوظة أو المعلّقة؟ اقرأ الحالة المحفوظة قبل بدء تسليم جديد.')))return;clear();el('repair-incident').value=id;load(true);}
  async function reviews(reset){
   if(busy||!member)return;if(reset)clearReviews();const generation=reviewEpoch,org=member.organization_id,user=member.user_id,after=reviewAfter;
   busy=true;actions();say('review-queue-status','Reading submissions awaiting review…','جارٍ قراءة التسليمات بانتظار المراجعة…');
@@ -112,6 +113,98 @@
   }catch(error){if(generation!==epoch)return;hide();if([401,403].includes(error.status))denied();else if([400,422].includes(error.status)){pending=null;verdict=null;say('repair-status','The fields were rejected. Read saved repair, then correct the notes before saving again.','رُفضت الحقول. اقرأ الإصلاح المحفوظ ثم صحّح الملاحظات قبل الحفظ مجدداً.');}else say('repair-status','Save outcome is unconfirmed. Read saved repair before any retry. The exact pending command is retained; no automatic retry occurs.','نتيجة الحفظ غير مؤكدة. اقرأ الإصلاح المحفوظ قبل إعادة المحاولة. تم الاحتفاظ بالأمر المعلّق نفسه؛ لا توجد إعادة محاولة تلقائية.');}
   finally{busy=false;el('repair-submit-confirm').checked=false;el('repair-review-confirm').checked=false;actions();}
  }
+ const filesEnabled=Boolean(el('repair-files'));
+ let fileEpoch=0,filePending=null,fileRows=null;
+ function fileOwner(){return view?.latest?.status==='submitted'&&view.latest.submitted_by===member?.user_id;}
+ function fileActions(){
+  if(!filesEnabled)return;const ready=Boolean(member&&view?.latest);
+  el('repair-files-load').disabled=busy||!ready;
+  el('repair-file-fields').disabled=busy||!ready||!fileOwner()||fileRows===null;
+  el('repair-file-input').disabled=busy||Boolean(filePending);
+  el('repair-file-upload').disabled=busy||!ready||!fileOwner()||fileRows===null||(!filePending&&fileRows.length>=5)||!el('repair-file-confirm').checked||(!filePending&&!el('repair-file-input').files.length);
+  el('repair-file-list').querySelectorAll('button').forEach(b=>b.disabled=busy||!ready);
+ }
+ function clearFiles(dropPending=false){
+  if(!filesEnabled)return;fileEpoch++;fileRows=null;if(dropPending)filePending=null;
+  el('repair-files').hidden=true;el('repair-file-list').replaceChildren();
+  el('repair-file-text').textContent='';el('repair-file-text').hidden=true;
+  el('repair-file-name').textContent='';el('repair-file-status').textContent='';
+  el('repair-file-form').reset();
+ }
+ function showFiles(){
+  if(!filesEnabled)return;if(filePending&&(!view?.latest||filePending.submission_id!==view.latest.id||filePending.work_order_id!==view.work_order_id||filePending.receipt_id!==view.receipt_id||filePending.version!==view.current_version))filePending=null;el('repair-files').hidden=!view?.latest;
+  el('repair-file-form').hidden=!fileOwner();
+  say('repair-file-upload',filePending?'Retry exact upload':'Save private text file',filePending?'إعادة محاولة الرفع نفسه':'حفظ ملف نصي خاص');
+  fileActions();
+ }
+ function fileContext(data,captured,org,user){
+  if(data.actor_id!==user||data.organization_id!==org||data.incident_id!==captured.incident_id||data.submission_id!==captured.latest.id)throw Object.assign(Error('file context'),{status:403});
+  flags(data);
+ }
+ function fileMeta(row,captured,org){
+  if(!row||!uuid(row.id)||row.organization_id!==org||row.submission_id!==captured.latest.id||!Number.isInteger(row.ordinal)||row.ordinal<1||row.ordinal>5||typeof row.filename!=='string'||!/^[A-Za-z0-9][A-Za-z0-9 _.-]{0,74}\.txt$/.test(row.filename)||!Number.isInteger(row.byte_count)||row.byte_count<1||row.byte_count>4096||!Number.isFinite(Date.parse(row.created_at)))throw Error('file metadata');
+  return row;
+ }
+ function fileURL(captured){return api+'/incidents/'+captured.incident_id+'/repair-submissions/'+captured.latest.id+'/files';}
+ function fileLive(generation,org,user,captured){return generation===fileEpoch&&member?.organization_id===org&&member?.user_id===user&&view?.incident_id===captured.incident_id&&view?.latest?.id===captured.latest.id;}
+ function fileFailure(error,en,arabic){clearFiles();showFiles();if([401,403].includes(error.status))denied();else say('repair-file-status',en,arabic);}
+ async function readFiles(){
+  if(!filesEnabled||busy||!member||!view?.latest)return;
+  const captured=view,org=member.organization_id,user=member.user_id;
+  clearFiles();showFiles();const generation=fileEpoch;busy=true;actions();
+  say('repair-file-status','Reading private attachment list…','جارٍ قراءة قائمة المرفقات الخاصة…');
+  try{const data=await request(fileURL(captured));if(!fileLive(generation,org,user,captured))return;fileContext(data,captured,org,user);
+   if(!Array.isArray(data.files)||data.files.length>5)throw Error('file list');const ids=new Set();
+   data.files.forEach((row,i)=>{fileMeta(row,captured,org);if(row.ordinal!==i+1||ids.has(row.id))throw Error('file order');ids.add(row.id);});
+   fileRows=data.files;
+   if(fileRows.length){view.may_verify=false;el('repair-review-section').hidden=true;el('repair-review-confirm').checked=false;}
+   for(const row of fileRows){const li=document.createElement('li'),button=document.createElement('button');button.type='button';button.dataset.repairFile=row.id;sayLabel(button,row.filename+' · '+row.byte_count+' bytes',row.filename+' · '+row.byte_count+' بايت');button.addEventListener('click',()=>readFile(row));li.append(button);el('repair-file-list').append(li);}
+   say('repair-file-status',fileRows.length?'Private list read. Opening a file checks access again. Attached-file verdicts remain unavailable.':'No private text files saved for this submission.','تمت قراءة القائمة الخاصة. يُفحص الوصول مجدداً عند فتح ملف. قرارات الملفات المرفقة غير متاحة حالياً.');
+  }catch(error){if(fileLive(generation,org,user,captured))fileFailure(error,'Attachment list unavailable or changed. Read it again; no upload was attempted.','قائمة المرفقات غير متاحة أو تغيّرت. اقرأها مجدداً؛ لم تتم محاولة رفع.');}
+  finally{busy=false;actions();}
+ }
+ async function readFile(row){
+  if(!filesEnabled||busy||!member||!view?.latest||!fileRows?.some(f=>f.id===row.id))return;
+  const captured=view,org=member.organization_id,user=member.user_id,generation=fileEpoch;
+  el('repair-file-text').textContent='';el('repair-file-text').hidden=true;el('repair-file-name').textContent='';
+  busy=true;actions();say('repair-file-status','Reading private text…','جارٍ قراءة النص الخاص…');
+  try{const data=await request(fileURL(captured)+'/'+row.id);if(!fileLive(generation,org,user,captured))return;fileContext(data,captured,org,user);fileMeta(data.file,captured,org);
+   for(const key of ['id','ordinal','filename','byte_count','created_at'])if(data.file[key]!==row[key])throw Error('changed file');
+   if(typeof data.text!=='string'||new TextEncoder().encode(data.text).length!==row.byte_count||/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f]/.test(data.text))throw Error('file text');
+   el('repair-file-name').textContent=row.filename;el('repair-file-text').textContent=data.text;el('repair-file-text').hidden=false;el('repair-file-text').focus({preventScroll:true});
+   say('repair-file-status','Private text read. This is not a recorded supervisor verdict.','تمت قراءة النص الخاص. هذه ليست موافقة مسجلة من المشرف.');
+  }catch(error){if(fileLive(generation,org,user,captured))fileFailure(error,'Private file unavailable, denied or changed. Read the list again.','الملف الخاص غير متاح أو ممنوع أو تغيّر. اقرأ القائمة مجدداً.');}
+  finally{busy=false;actions();}
+ }
+ async function uploadFile(){
+  if(!filesEnabled||busy||!member||!view?.latest||!fileOwner()||fileRows===null||!el('repair-file-confirm').checked)return;
+  const captured=view,org=member.organization_id,user=member.user_id,generation=fileEpoch;
+  busy=true;actions();say('repair-file-status','Preparing private text upload…','جارٍ تجهيز رفع النص الخاص…');
+  try{
+   if(!filePending){const file=el('repair-file-input').files[0];
+    if(!file||!/^[A-Za-z0-9][A-Za-z0-9 _.-]{0,74}\.txt$/.test(file.name)||file.size<1||file.size>4096||fileRows.length>=5)throw Object.assign(Error('file input'),{status:422});
+    const bytes=new Uint8Array(await file.arrayBuffer());if(!fileLive(generation,org,user,captured))return;
+    const text=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+    if(bytes.length!==file.size||/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f]/.test(text))throw Object.assign(Error('text input'),{status:422});
+    filePending={work_order_id:captured.work_order_id,version:captured.current_version,receipt_id:captured.receipt_id,reference_only_confirmed:true,submission_id:captured.latest.id,request_id:crypto.randomUUID(),filename:file.name,content_base64:btoa(String.fromCharCode(...bytes))};
+   }
+   const command=filePending;
+   const data=await request(fileURL(captured),command);if(!fileLive(generation,org,user,captured))return;fileContext(data,captured,org,user);fileMeta(data.file,captured,org);
+   if(data.file.filename!==command.filename||data.file.byte_count!==atob(command.content_base64).length)throw Error('upload binding');
+   filePending=null;clearFiles();showFiles();view.may_verify=false;el('repair-review-section').hidden=true;
+   say('repair-file-status','Private file saved. Read the attachment list to inspect it. The incident remains open.','تم حفظ الملف الخاص. اقرأ قائمة المرفقات لفحصه. يبقى البلاغ مفتوحاً.');
+  }catch(error){if(!fileLive(generation,org,user,captured))return;
+   if([400,422].includes(error.status))filePending=null;
+   fileFailure(error,filePending?'Upload outcome is unconfirmed. Read the list, then explicitly retry the same retained request if needed. No automatic retry occurs.':'Choose a valid UTF-8 .txt file, 1–4096 bytes. Read the list before trying again.',filePending?'نتيجة الرفع غير مؤكدة. اقرأ القائمة ثم أكّد إعادة الطلب المحفوظ نفسه عند الحاجة. لا توجد إعادة تلقائية.':'اختر ملف UTF-8 بامتداد .txt وحجم 1–4096 بايت. اقرأ القائمة قبل المحاولة مجدداً.');
+  }finally{busy=false;el('repair-file-confirm').checked=false;showFiles();actions();}
+ }
+ if(filesEnabled){
+  el('repair-files-load').addEventListener('click',readFiles);
+  el('repair-file-form').addEventListener('submit',e=>{e.preventDefault();uploadFile();});
+  el('repair-file-confirm').addEventListener('change',actions);
+  el('repair-file-input').addEventListener('change',actions);
+ }
+
  el('repair-language').addEventListener('click',()=>{ar=!ar;language();});
  el('repair-refresh').addEventListener('click',refresh);el('repair-load-form').addEventListener('submit',e=>{e.preventDefault();load();});
  el('assigned-load').addEventListener('click',()=>assigned(true));el('assigned-more').addEventListener('click',()=>assigned(false));

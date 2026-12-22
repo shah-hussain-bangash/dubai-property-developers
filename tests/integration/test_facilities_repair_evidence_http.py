@@ -95,6 +95,8 @@ async def test_private_text_http_roundtrip_is_json_and_unseen_verdict_stays_bloc
     evidence_http_case,
 ):
     h = evidence_http_case
+    page = await h.wire.get(PREFIX + "/facilities/repairs/workspace")
+    assert page.status_code == 200 and 'id="repair-file-input"' in page.text
     saved = await upload(h)
     file = saved.json()["file"]
     replay = await upload(h)
@@ -318,6 +320,8 @@ async def test_private_file_routes_stay_absent_without_separate_opt_in(evidence_
     ) as wire:
         headers = await authenticate(wire, e.c.worker.organization_id, e.c.d.c.a.d.p.token.token)
         url = PREFIX + f"/facilities/incidents/{e.c.incident}/repair-submissions/{e.saved.id}/files"
+        page = await wire.get(PREFIX + "/facilities/repairs/workspace")
+        assert page.status_code == 200 and 'id="repair-file-input"' not in page.text
         assert (await wire.get(url)).status_code == 404
         assert (
             await wire.post(url, headers=headers, json=e.item.model_dump(mode="json"))

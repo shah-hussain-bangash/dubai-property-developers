@@ -1,5 +1,9 @@
 # Dubai Property Developers
 
+22 December 2026: [F32 private repair text upload and viewer](docs/verification/facilities-repair-files-ui-local-2026-12-22.md) connects the separately enabled .txt picker, explicit confirmation, private list/viewer and exact retry recovery. All 74 focused and 197 database/browser checks passed, including 24 browser journeys. File-aware supervisor verdicts and incident closure remain pending.
+
+![Private repair text upload and viewer](docs/verification/assets/facilities-repair-files-ui-2026-12-22/repair-files-worker-desktop.png)
+
 21 December 2026: [F31 private repair text attachment API](docs/verification/facilities-repair-evidence-http-local-2026-12-21.md) adds separately enabled member-session upload, metadata list and JSON text reads. All 69 focused and 196 database/browser checks passed, including 23 existing browser journeys. Upload UI and file-aware supervisor review remain pending; attached-submission verdicts stay blocked.
 
 21 December 2026: [F30 private repair text evidence foundation](docs/verification/facilities-repair-evidence-local-2026-12-21.md) adds bounded encrypted repository storage and atomic audits. All 62 focused and 169 database/browser checks passed, including 23 existing browser journeys. Upload forms and file-aware review remain pending; verdicts on attached submissions are blocked until review is connected.

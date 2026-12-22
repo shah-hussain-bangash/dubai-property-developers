@@ -1,0 +1,77 @@
+{
+  "base_revision": "2b97f5ec32cc5b0150fd30245eeaa3fb682061f5",
+  "files": [
+    {
+      "path": "apps/api/app/facilities_assets/repairs.js",
+      "sha256": "9accfe5e3322455e99a1f409b32613340a50b2c5966a858b2b1d2830803e0852"
+    },
+    {
+      "path": "apps/api/app/facilities_repair_workspace.py",
+      "sha256": "3cef62d50863a5429efdb46892951fa6b93e631ef1d747c6ec8abe31f91f8b11"
+    },
+    {
+      "path": "apps/api/app/facilities_repair_http.py",
+      "sha256": "b8e67c8b852bc881e142f02cc1a0c9ee519908db4f35a256aa32d952a59046c5"
+    },
+    {
+      "path": "apps/api/app/facilities_http.py",
+      "sha256": "6982b2f4c7e5e3567393ae8c04d564a843a41b4c6a6eabd05bc318a15602345c"
+    },
+    {
+      "path": "tests/browser/test_facilities_repair_files_browser.py",
+      "sha256": "2a19bb385458aeb5d10258e5dd2e367773b80b10c9dc1936c6bda40cfe399ebc"
+    },
+    {
+      "path": "tests/unit/test_facilities_repair_files_workspace.py",
+      "sha256": "a9062de2ade5aa05dab2a201ceb7e944b1079fdbd1db3c0404cd952de0a33446"
+    },
+    {
+      "path": "tests/integration/test_facilities_repair_evidence_http.py",
+      "sha256": "c6aa9ae9ee3492e50ee2c06d238caf2e89a90f3a5edf37666cac3bb3570fcf77"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "14c968925f6c257becb038bb63d425b67b7c954f0f2e50fcfbb21fb4c941540e"
+    },
+    {
+      "path": "README.md",
+      "sha256": "a05c627f0e262d32492c6972b44079a6886569545a42c44cd7e6357bc9a80203"
+    },
+    {
+      "path": "docs/facilities/README.md",
+      "sha256": "573db01a0b361b4a77af1bd4d226ee54abcc083a477312fe340864fab6fe71d5"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-STATE.json",
+      "sha256": "e6326941e697d8edc84950c978847b71092da73d37b5dc0205f7a4cc1ef9dd1d"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-MATRIX.json",
+      "sha256": "e7f6c9e63aff1af2b092f20bb83bf07637c0b6f0f1097a393d157242ae8a0b9c"
+    },
+    {
+      "path": "docs/verification/facilities-repair-files-ui-local-2026-12-22.md",
+      "sha256": "9a4d06876e85564c2274f0696cd960c24e9460bbb2e8764cc739aaf1d674047a"
+    },
+    {
+      "path": "docs/verification/facilities-repair-files-ui-local-2026-12-22.json",
+      "sha256": "08e54d4dd78baa7591f9b323273af9976e82ea339e09d54c0ed4584379ee5428"
+    },
+    {
+      "path": "docs/verification/assets/facilities-repair-files-ui-2026-12-22/repair-files-worker-desktop.png",
+      "sha256": "4231b176f21d47c9e6c7922d9f452848e76aada698b92c1be23f5cf946e0f705"
+    },
+    {
+      "path": "docs/verification/assets/facilities-repair-files-ui-2026-12-22/repair-files-supervisor-desktop.png",
+      "sha256": "16cc03b2631934acebc7b54ddd9d59e1da4a36110d135e6abfbf08d047d9d53a"
+    },
+    {
+      "path": "docs/verification/assets/facilities-repair-files-ui-2026-12-22/repair-files-arabic-mobile.png",
+      "sha256": "c148dec68659420a1c7c6ff25e9a4fcc55ec212809064efdfd171980dea476e8"
+    },
+    {
+      "path": "docs/verification/assets/facilities-repair-files-ui-2026-12-22/repair-files-browser-report.json",
+      "sha256": "568511b574b14c988bf60c9c0d9884fd141dcf621135e2e98dadf50be1a3d65d"
+    }
+  ]
+}

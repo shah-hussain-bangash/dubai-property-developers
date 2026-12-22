@@ -201,7 +201,11 @@ def create_mock_facilities_routes(
 
         assert reference_cipher is not None
         router.include_router(
-            repair_routes(store=store.repairs(cipher=reference_cipher), get_actor=actor)
+            repair_routes(
+                store=store.repairs(cipher=reference_cipher),
+                get_actor=actor,
+                evidence_enabled=repair_evidence_enabled,
+            )
         )
 
     if repair_evidence_enabled:
