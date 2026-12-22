@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "local_only": true,
+  "checks": [
+    "Separate opt-in panel and unchecked confirmation",
+    "Client 4097-byte rejection without POST",
+    "Committed upload acknowledgement loss and exact replay",
+    "One saved file, bilingual text and script-shaped content shown as literal text",
+    "Focused private text viewer",
+    "Wrong-actor response clears private content",
+    "Supervisor private read without upload/verdict",
+    "Arabic RTL 320px without horizontal overflow",
+    "Simulated forbidden file read clears private screen"
+  ],
+  "submission_id": "67cb06fc-8b99-447a-82af-a75a4fbef5ee",
+  "incident_closed": false,
+  "operational_dispatch": false
+}

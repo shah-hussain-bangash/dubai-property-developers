@@ -1,0 +1,1402 @@
+{
+  "date": "2026-12-16",
+  "base_revision": "ac2c6bea59598e378941be4d90e1f90b3d3feec2",
+  "scope": "F18 local assignment review bound to exact draft, assignee and action; fictional manual confirmations only; dispatch and technician access remain unauthorized",
+  "focused": {
+    "passed": 332,
+    "warnings": 2,
+    "subtests_passed": 9,
+    "seconds": 197.6,
+    "failed": 0,
+    "skipped": 0,
+    "browser_cases": 20,
+    "cases": [
+      {
+        "name": "test_facilities_inherited_access_browser[inherited-retained]",
+        "class": "tests.browser.test_facilities_access_browser"
+      },
+      {
+        "name": "test_facilities_inherited_access_browser[read-failure]",
+        "class": "tests.browser.test_facilities_access_browser"
+      },
+      {
+        "name": "test_facilities_browser_saved_intake_and_stale_draft[saved-journey]",
+        "class": "tests.browser.test_facilities_browser"
+      },
+      {
+        "name": "test_facilities_browser_saved_intake_and_stale_draft[stale-draft]",
+        "class": "tests.browser.test_facilities_browser"
+      },
+      {
+        "name": "test_facilities_owner_permissions_browser[grant-revoke]",
+        "class": "tests.browser.test_facilities_grant_browser"
+      },
+      {
+        "name": "test_facilities_owner_permissions_browser[lost-ack]",
+        "class": "tests.browser.test_facilities_grant_browser"
+      },
+      {
+        "name": "test_facilities_owner_creates_location_browser[saved-hierarchy]",
+        "class": "tests.browser.test_facilities_location_browser"
+      },
+      {
+        "name": "test_facilities_owner_creates_location_browser[lost-ack]",
+        "class": "tests.browser.test_facilities_location_browser"
+      },
+      {
+        "name": "test_facilities_owner_registry_browser[pagination-revocation]",
+        "class": "tests.browser.test_facilities_registry_browser"
+      },
+      {
+        "name": "test_facilities_owner_registry_browser[empty-recovery]",
+        "class": "tests.browser.test_facilities_registry_browser"
+      },
+      {
+        "name": "test_facilities_fresh_browser_signin[approved]",
+        "class": "tests.browser.test_facilities_signin_browser"
+      },
+      {
+        "name": "test_facilities_fresh_browser_signin[unknown_identity]",
+        "class": "tests.browser.test_facilities_signin_browser"
+      },
+      {
+        "name": "test_facilities_fresh_browser_signin[no_grant]",
+        "class": "tests.browser.test_facilities_signin_browser"
+      },
+      {
+        "name": "test_durable_operator_inspects_lost_acknowledgement_without_retry[revoked]",
+        "class": "tests.browser.test_operator_outcome_browser"
+      },
+      {
+        "name": "test_durable_operator_inspects_lost_acknowledgement_without_retry[expired]",
+        "class": "tests.browser.test_operator_outcome_browser"
+      },
+      {
+        "name": "test_durable_browser_enforces_revocation_suspension_and_interruption[revoked-invitation]",
+        "class": "tests.browser.test_recipient_durable_access"
+      },
+      {
+        "name": "test_durable_browser_enforces_revocation_suspension_and_interruption[suspended-member]",
+        "class": "tests.browser.test_recipient_durable_access"
+      },
+      {
+        "name": "test_durable_browser_enforces_revocation_suspension_and_interruption[interrupted-acceptance]",
+        "class": "tests.browser.test_recipient_durable_access"
+      },
+      {
+        "name": "test_browser_acceptance_requires_fresh_durable_owned_member_session[agent-organization]",
+        "class": "tests.browser.test_recipient_durable_browser"
+      },
+      {
+        "name": "test_browser_acceptance_requires_fresh_durable_owned_member_session[auditor-organization]",
+        "class": "tests.browser.test_recipient_durable_browser"
+      },
+      {
+        "name": "test_disabled_does_not_install_routes",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_facilities_remains_absent_without_additional_opt_in",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_non_boolean_opt_in_rejected[1]",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_non_boolean_opt_in_rejected[true]",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_non_boolean_opt_in_rejected[None]",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_facilities_cannot_use_mock_or_missing_session_store",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_explicit_durable_composition_installs_only_intake_routes[False]",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_explicit_durable_composition_installs_only_intake_routes[True]",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_router_requires_durable_repository",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_setup_requires_boolean_opt_in[1]",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_setup_requires_boolean_opt_in[true]",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_setup_requires_boolean_opt_in[None]",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_setup_cannot_be_enabled_without_intake",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_workspace_requires_boolean_opt_in[1]",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_workspace_requires_boolean_opt_in[true]",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_workspace_requires_boolean_opt_in[None]",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_workspace_cannot_be_enabled_without_intake",
+        "class": "tests.unit.test_facilities_http_composition"
+      },
+      {
+        "name": "test_active_migrations_are_exact_staged_copies",
+        "class": "tests.unit.test_browser_migration_review.Tests"
+      },
+      {
+        "name": "test_all_offline_sql_checks_pass_without_claiming_database_acceptance",
+        "class": "tests.unit.test_browser_migration_review.Tests"
+      },
+      {
+        "name": "test_invalid_source_never_reaches_runpy_execution",
+        "class": "tests.unit.test_browser_migration_review.Tests"
+      },
+      {
+        "name": "test_missing_constraints_fail_review",
+        "class": "tests.unit.test_browser_migration_review.Tests"
+      },
+      {
+        "name": "test_old_approval_rows_are_not_rewritten",
+        "class": "tests.unit.test_browser_migration_review.Tests"
+      },
+      {
+        "name": "test_registered_graph_preserves_auth_storage_before_membership_head",
+        "class": "tests.unit.test_browser_migration_review.Tests"
+      },
+      {
+        "name": "test_revision_or_parent_mismatch_is_rejected",
+        "class": "tests.unit.test_browser_migration_review.Tests"
+      },
+      {
+        "name": "test_sql_generation_is_repeatable_and_does_not_modify_inputs",
+        "class": "tests.unit.test_browser_migration_review.Tests"
+      },
+      {
+        "name": "test_tenant_foreign_keys_and_identity_uniqueness_are_rendered",
+        "class": "tests.unit.test_browser_migration_review.Tests"
+      },
+      {
+        "name": "test_tokens_are_represented_by_unique_digests",
+        "class": "tests.unit.test_browser_migration_review.Tests"
+      },
+      {
+        "name": "test_unknown_revision_and_computed_metadata_are_rejected",
+        "class": "tests.unit.test_browser_migration_review.Tests"
+      },
+      {
+        "name": "test_unreviewed_import_or_top_level_call_is_rejected_before_execution",
+        "class": "tests.unit.test_browser_migration_review.Tests"
+      },
+      {
+        "name": "test_unreviewed_operations_are_rejected",
+        "class": "tests.unit.test_browser_migration_review.Tests"
+      },
+      {
+        "name": "test_upgrade_data_rewrites_and_drops_fail_review",
+        "class": "tests.unit.test_browser_migration_review.Tests"
+      },
+      {
+        "name": "test_draft_request_rejects_ambiguous_versions_ids_and_dispatch_claims[version-True]",
+        "class": "tests.unit.test_facilities_work_order_contracts"
+      },
+      {
+        "name": "test_draft_request_rejects_ambiguous_versions_ids_and_dispatch_claims[version-0]",
+        "class": "tests.unit.test_facilities_work_order_contracts"
+      },
+      {
+        "name": "test_draft_request_rejects_ambiguous_versions_ids_and_dispatch_claims[version-1]",
+        "class": "tests.unit.test_facilities_work_order_contracts"
+      },
+      {
+        "name": "test_draft_request_rejects_ambiguous_versions_ids_and_dispatch_claims[assignee_membership_version-False]",
+        "class": "tests.unit.test_facilities_work_order_contracts"
+      },
+      {
+        "name": "test_draft_request_rejects_ambiguous_versions_ids_and_dispatch_claims[work_grant_version-0]",
+        "class": "tests.unit.test_facilities_work_order_contracts"
+      },
+      {
+        "name": "test_draft_request_rejects_ambiguous_versions_ids_and_dispatch_claims[assignee_id-value5]",
+        "class": "tests.unit.test_facilities_work_order_contracts"
+      },
+      {
+        "name": "test_draft_request_rejects_ambiguous_versions_ids_and_dispatch_claims[approval_id-value6]",
+        "class": "tests.unit.test_facilities_work_order_contracts"
+      },
+      {
+        "name": "test_draft_request_rejects_ambiguous_versions_ids_and_dispatch_claims[request_id-value7]",
+        "class": "tests.unit.test_facilities_work_order_contracts"
+      },
+      {
+        "name": "test_draft_request_rejects_ambiguous_versions_ids_and_dispatch_claims[dispatch_authorized-True]",
+        "class": "tests.unit.test_facilities_work_order_contracts"
+      },
+      {
+        "name": "test_work_permission_is_explicit_and_keeps_existing_grant_contract",
+        "class": "tests.unit.test_facilities_work_order_contracts"
+      },
+      {
+        "name": "test_invalid_candidate_pages_do_not_open_database[True]",
+        "class": "tests.unit.test_facilities_work_order_contracts"
+      },
+      {
+        "name": "test_invalid_candidate_pages_do_not_open_database[0]",
+        "class": "tests.unit.test_facilities_work_order_contracts"
+      },
+      {
+        "name": "test_invalid_candidate_pages_do_not_open_database[51]",
+        "class": "tests.unit.test_facilities_work_order_contracts"
+      },
+      {
+        "name": "test_invalid_candidate_pages_do_not_open_database[25]",
+        "class": "tests.unit.test_facilities_work_order_contracts"
+      },
+      {
+        "name": "test_forged_role_cannot_prepare_draft_without_current_session",
+        "class": "tests.unit.test_facilities_work_order_contracts"
+      },
+      {
+        "name": "test_candidate_membership_requires_active_approved_account[missing]",
+        "class": "tests.unit.test_facilities_work_order_contracts"
+      },
+      {
+        "name": "test_candidate_membership_requires_active_approved_account[suspended]",
+        "class": "tests.unit.test_facilities_work_order_contracts"
+      },
+      {
+        "name": "test_candidate_membership_requires_active_approved_account[disabled]",
+        "class": "tests.unit.test_facilities_work_order_contracts"
+      },
+      {
+        "name": "test_candidate_membership_requires_active_approved_account[unapproved]",
+        "class": "tests.unit.test_facilities_work_order_contracts"
+      },
+      {
+        "name": "test_candidate_membership_requires_active_approved_account[active]",
+        "class": "tests.unit.test_facilities_work_order_contracts"
+      },
+      {
+        "name": "test_assignment_requires_explicit_confirmations_and_exact_draft_contract[version-True]",
+        "class": "tests.unit.test_facilities_assignment_contracts"
+      },
+      {
+        "name": "test_assignment_requires_explicit_confirmations_and_exact_draft_contract[version-0]",
+        "class": "tests.unit.test_facilities_assignment_contracts"
+      },
+      {
+        "name": "test_assignment_requires_explicit_confirmations_and_exact_draft_contract[availability_confirmed-1]",
+        "class": "tests.unit.test_facilities_assignment_contracts"
+      },
+      {
+        "name": "test_assignment_requires_explicit_confirmations_and_exact_draft_contract[skills_confirmed-true]",
+        "class": "tests.unit.test_facilities_assignment_contracts"
+      },
+      {
+        "name": "test_assignment_requires_explicit_confirmations_and_exact_draft_contract[availability_confirmed-False]",
+        "class": "tests.unit.test_facilities_assignment_contracts"
+      },
+      {
+        "name": "test_assignment_requires_explicit_confirmations_and_exact_draft_contract[skills_confirmed-False]",
+        "class": "tests.unit.test_facilities_assignment_contracts"
+      },
+      {
+        "name": "test_assignment_requires_explicit_confirmations_and_exact_draft_contract[reason-  ]",
+        "class": "tests.unit.test_facilities_assignment_contracts"
+      },
+      {
+        "name": "test_assignment_requires_explicit_confirmations_and_exact_draft_contract[draft_proof-invalid]",
+        "class": "tests.unit.test_facilities_assignment_contracts"
+      },
+      {
+        "name": "test_assignment_requires_explicit_confirmations_and_exact_draft_contract[dispatch_authorized-True]",
+        "class": "tests.unit.test_facilities_assignment_contracts"
+      },
+      {
+        "name": "test_assignment_requires_explicit_confirmations_and_exact_draft_contract[decision-dispatch]",
+        "class": "tests.unit.test_facilities_assignment_contracts"
+      },
+      {
+        "name": "test_rejection_can_record_unconfirmed_availability_and_skills",
+        "class": "tests.unit.test_facilities_assignment_contracts"
+      },
+      {
+        "name": "test_effective_assignment_is_current_only_while_all_authority_and_source_checks_hold[approved]",
+        "class": "tests.unit.test_facilities_assignment_contracts"
+      },
+      {
+        "name": "test_effective_assignment_is_current_only_while_all_authority_and_source_checks_hold[expired]",
+        "class": "tests.unit.test_facilities_assignment_contracts"
+      },
+      {
+        "name": "test_effective_assignment_is_current_only_while_all_authority_and_source_checks_hold[source_stale]",
+        "class": "tests.unit.test_facilities_assignment_contracts"
+      },
+      {
+        "name": "test_effective_assignment_is_current_only_while_all_authority_and_source_checks_hold[candidate_stale]",
+        "class": "tests.unit.test_facilities_assignment_contracts"
+      },
+      {
+        "name": "test_effective_assignment_is_current_only_while_all_authority_and_source_checks_hold[reviewer_revoked]",
+        "class": "tests.unit.test_facilities_assignment_contracts"
+      },
+      {
+        "name": "test_effective_assignment_is_current_only_while_all_authority_and_source_checks_hold[rejected]",
+        "class": "tests.unit.test_facilities_assignment_contracts"
+      },
+      {
+        "name": "test_assignment_read_rejects_mismatched_or_incomplete_stored_binding[organization]",
+        "class": "tests.unit.test_facilities_assignment_contracts"
+      },
+      {
+        "name": "test_assignment_read_rejects_mismatched_or_incomplete_stored_binding[draft_proof]",
+        "class": "tests.unit.test_facilities_assignment_contracts"
+      },
+      {
+        "name": "test_assignment_read_rejects_mismatched_or_incomplete_stored_binding[assignee]",
+        "class": "tests.unit.test_facilities_assignment_contracts"
+      },
+      {
+        "name": "test_assignment_read_rejects_mismatched_or_incomplete_stored_binding[requester]",
+        "class": "tests.unit.test_facilities_assignment_contracts"
+      },
+      {
+        "name": "test_assignment_read_rejects_mismatched_or_incomplete_stored_binding[tool]",
+        "class": "tests.unit.test_facilities_assignment_contracts"
+      },
+      {
+        "name": "test_assignment_read_rejects_mismatched_or_incomplete_stored_binding[claims]",
+        "class": "tests.unit.test_facilities_assignment_contracts"
+      },
+      {
+        "name": "test_assignment_read_rejects_mismatched_or_incomplete_stored_binding[actor]",
+        "class": "tests.unit.test_facilities_assignment_contracts"
+      },
+      {
+        "name": "test_assignment_read_rejects_mismatched_or_incomplete_stored_binding[status]",
+        "class": "tests.unit.test_facilities_assignment_contracts"
+      },
+      {
+        "name": "test_assignment_read_rejects_mismatched_or_incomplete_stored_binding[reason]",
+        "class": "tests.unit.test_facilities_assignment_contracts"
+      },
+      {
+        "name": "test_assignment_read_rejects_mismatched_or_incomplete_stored_binding[approval_without_confirmations]",
+        "class": "tests.unit.test_facilities_assignment_contracts"
+      },
+      {
+        "name": "test_draft_proof_changes_when_reviewed_identity_or_action_changes[id]",
+        "class": "tests.unit.test_facilities_assignment_contracts"
+      },
+      {
+        "name": "test_draft_proof_changes_when_reviewed_identity_or_action_changes[approval_id]",
+        "class": "tests.unit.test_facilities_assignment_contracts"
+      },
+      {
+        "name": "test_draft_proof_changes_when_reviewed_identity_or_action_changes[assignee_id]",
+        "class": "tests.unit.test_facilities_assignment_contracts"
+      },
+      {
+        "name": "test_draft_proof_changes_when_reviewed_identity_or_action_changes[assignee_membership_version]",
+        "class": "tests.unit.test_facilities_assignment_contracts"
+      },
+      {
+        "name": "test_draft_proof_changes_when_reviewed_identity_or_action_changes[work_grant_id]",
+        "class": "tests.unit.test_facilities_assignment_contracts"
+      },
+      {
+        "name": "test_draft_proof_changes_when_reviewed_identity_or_action_changes[work_grant_version]",
+        "class": "tests.unit.test_facilities_assignment_contracts"
+      },
+      {
+        "name": "test_draft_proof_changes_when_reviewed_identity_or_action_changes[input_digest]",
+        "class": "tests.unit.test_facilities_assignment_contracts"
+      },
+      {
+        "name": "test_draft_proof_changes_when_reviewed_identity_or_action_changes[action]",
+        "class": "tests.unit.test_facilities_assignment_contracts"
+      },
+      {
+        "name": "test_forged_owner_cannot_review_assignment_without_current_session",
+        "class": "tests.unit.test_facilities_assignment_contracts"
+      },
+      {
+        "name": "test_candidates_and_draft_are_durable_scoped_and_never_dispatch",
+        "class": "tests.integration.test_facilities_work_orders"
+      },
+      {
+        "name": "test_draft_rechecks_candidate_and_source_before_write[no_work_grant]",
+        "class": "tests.integration.test_facilities_work_orders"
+      },
+      {
+        "name": "test_draft_rechecks_candidate_and_source_before_write[suspended]",
+        "class": "tests.integration.test_facilities_work_orders"
+      },
+      {
+        "name": "test_draft_rechecks_candidate_and_source_before_write[disabled]",
+        "class": "tests.integration.test_facilities_work_orders"
+      },
+      {
+        "name": "test_draft_rechecks_candidate_and_source_before_write[unapproved]",
+        "class": "tests.integration.test_facilities_work_orders"
+      },
+      {
+        "name": "test_draft_rechecks_candidate_and_source_before_write[membership_changed]",
+        "class": "tests.integration.test_facilities_work_orders"
+      },
+      {
+        "name": "test_draft_rechecks_candidate_and_source_before_write[grant_changed]",
+        "class": "tests.integration.test_facilities_work_orders"
+      },
+      {
+        "name": "test_draft_rechecks_candidate_and_source_before_write[expired]",
+        "class": "tests.integration.test_facilities_work_orders"
+      },
+      {
+        "name": "test_draft_rechecks_candidate_and_source_before_write[rejected]",
+        "class": "tests.integration.test_facilities_work_orders"
+      },
+      {
+        "name": "test_draft_rechecks_candidate_and_source_before_write[stale_report]",
+        "class": "tests.integration.test_facilities_work_orders"
+      },
+      {
+        "name": "test_draft_rechecks_candidate_and_source_before_write[foreign_approval]",
+        "class": "tests.integration.test_facilities_work_orders"
+      },
+      {
+        "name": "test_work_permission_inherits_only_through_valid_active_hierarchy",
+        "class": "tests.integration.test_facilities_work_orders"
+      },
+      {
+        "name": "test_saved_draft_marks_revoked_scope_and_expiry_without_mutation",
+        "class": "tests.integration.test_facilities_work_orders"
+      },
+      {
+        "name": "test_concurrent_retry_and_lost_response_reconcile_one_draft",
+        "class": "tests.integration.test_facilities_work_orders"
+      },
+      {
+        "name": "test_final_authority_failure_rolls_back_draft_and_audit",
+        "class": "tests.integration.test_facilities_work_orders"
+      },
+      {
+        "name": "test_draft_transport_rejects_bad_requests[csrf]",
+        "class": "tests.integration.test_facilities_work_orders"
+      },
+      {
+        "name": "test_draft_transport_rejects_bad_requests[bool_version]",
+        "class": "tests.integration.test_facilities_work_orders"
+      },
+      {
+        "name": "test_draft_transport_rejects_bad_requests[unknown_field]",
+        "class": "tests.integration.test_facilities_work_orders"
+      },
+      {
+        "name": "test_draft_transport_rejects_bad_requests[wrong_candidate_proof]",
+        "class": "tests.integration.test_facilities_work_orders"
+      },
+      {
+        "name": "test_draft_transport_rejects_bad_requests[query]",
+        "class": "tests.integration.test_facilities_work_orders"
+      },
+      {
+        "name": "test_draft_transport_rejects_bad_requests[body]",
+        "class": "tests.integration.test_facilities_work_orders"
+      },
+      {
+        "name": "test_work_draft_upgrade_and_guarded_rollback_preserve_grants_and_roles",
+        "class": "tests.integration.test_facilities_work_draft_migration"
+      },
+      {
+        "name": "test_direct_document_navigation_is_allowed_only_for_the_opted_in_workspace",
+        "class": "tests.integration.test_facilities_workspace"
+      },
+      {
+        "name": "test_workspace_has_private_csp_and_no_embedded_identity_credentials",
+        "class": "tests.integration.test_facilities_workspace"
+      },
+      {
+        "name": "test_workspace_rejects_unsupported_request_or_lost_authority[query-400]",
+        "class": "tests.integration.test_facilities_workspace"
+      },
+      {
+        "name": "test_workspace_rejects_unsupported_request_or_lost_authority[body-400]",
+        "class": "tests.integration.test_facilities_workspace"
+      },
+      {
+        "name": "test_workspace_rejects_unsupported_request_or_lost_authority[missing_session-401]",
+        "class": "tests.integration.test_facilities_workspace"
+      },
+      {
+        "name": "test_workspace_rejects_unsupported_request_or_lost_authority[revoked_session-401]",
+        "class": "tests.integration.test_facilities_workspace"
+      },
+      {
+        "name": "test_admin_grants_distinct_reporter_then_revokes_without_changing_commercial_role",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_registry_shell_requires_current_owner_and_fixed_same_origin_route[owner-200-/setup/workspace]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_registry_shell_requires_current_owner_and_fixed_same_origin_route[owner-200-/setup/locations/new]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_registry_shell_requires_current_owner_and_fixed_same_origin_route[owner-200-/setup/permissions]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_registry_shell_requires_current_owner_and_fixed_same_origin_route[agent-403-/setup/workspace]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_registry_shell_requires_current_owner_and_fixed_same_origin_route[agent-403-/setup/locations/new]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_registry_shell_requires_current_owner_and_fixed_same_origin_route[agent-403-/setup/permissions]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_registry_shell_requires_current_owner_and_fixed_same_origin_route[query-400-/setup/workspace]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_registry_shell_requires_current_owner_and_fixed_same_origin_route[query-400-/setup/locations/new]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_registry_shell_requires_current_owner_and_fixed_same_origin_route[query-400-/setup/permissions]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_registry_shell_requires_current_owner_and_fixed_same_origin_route[body-400-/setup/workspace]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_registry_shell_requires_current_owner_and_fixed_same_origin_route[body-400-/setup/locations/new]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_registry_shell_requires_current_owner_and_fixed_same_origin_route[body-400-/setup/permissions]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_registry_shell_requires_current_owner_and_fixed_same_origin_route[cross_site-403-/setup/workspace]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_registry_shell_requires_current_owner_and_fixed_same_origin_route[cross_site-403-/setup/locations/new]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_registry_shell_requires_current_owner_and_fixed_same_origin_route[cross_site-403-/setup/permissions]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_owner_member_projection_is_paginated_scoped_and_minimal",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_member_projection_rejects_invalid_or_scope_selecting_queries[?limit=0-422]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_member_projection_rejects_invalid_or_scope_selecting_queries[?limit=51-422]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_member_projection_rejects_invalid_or_scope_selecting_queries[?limit=1&limit=2-400]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_member_projection_rejects_invalid_or_scope_selecting_queries[?after=invalid-422]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_member_projection_rejects_invalid_or_scope_selecting_queries[?organization_id=other-400]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_admin_http_creates_idempotent_location_hierarchy",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_setup_http_rejects_unauthorized_or_stale_requests[agent_self_grant]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_setup_http_rejects_unauthorized_or_stale_requests[agent_location]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_setup_http_rejects_unauthorized_or_stale_requests[missing_csrf]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_setup_http_rejects_unauthorized_or_stale_requests[injected_org]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_setup_http_rejects_unauthorized_or_stale_requests[bool_version]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_setup_http_rejects_unauthorized_or_stale_requests[stale_membership]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_setup_http_rejects_unauthorized_or_stale_requests[stale_grant]",
+        "class": "tests.integration.test_facilities_setup_http"
+      },
+      {
+        "name": "test_admin_location_creation_is_idempotent_scoped_and_audited",
+        "class": "tests.integration.test_facilities_provisioning"
+      },
+      {
+        "name": "test_distinct_agent_requires_explicit_grant_then_revocation_applies",
+        "class": "tests.integration.test_facilities_provisioning"
+      },
+      {
+        "name": "test_non_admin_cannot_create_location_or_self_grant",
+        "class": "tests.integration.test_facilities_provisioning"
+      },
+      {
+        "name": "test_invalid_target_or_location_does_not_gain_access[suspended]",
+        "class": "tests.integration.test_facilities_provisioning"
+      },
+      {
+        "name": "test_invalid_target_or_location_does_not_gain_access[inactive]",
+        "class": "tests.integration.test_facilities_provisioning"
+      },
+      {
+        "name": "test_invalid_target_or_location_does_not_gain_access[unapproved]",
+        "class": "tests.integration.test_facilities_provisioning"
+      },
+      {
+        "name": "test_invalid_target_or_location_does_not_gain_access[foreign_user]",
+        "class": "tests.integration.test_facilities_provisioning"
+      },
+      {
+        "name": "test_invalid_target_or_location_does_not_gain_access[stale_member]",
+        "class": "tests.integration.test_facilities_provisioning"
+      },
+      {
+        "name": "test_invalid_target_or_location_does_not_gain_access[foreign_location]",
+        "class": "tests.integration.test_facilities_provisioning"
+      },
+      {
+        "name": "test_invalid_target_or_location_does_not_gain_access[inactive_location]",
+        "class": "tests.integration.test_facilities_provisioning"
+      },
+      {
+        "name": "test_revocation_remains_available_for_suspended_inactive_target",
+        "class": "tests.integration.test_facilities_provisioning"
+      },
+      {
+        "name": "test_concurrent_grants_and_stale_versions_have_one_winner",
+        "class": "tests.integration.test_facilities_provisioning"
+      },
+      {
+        "name": "test_noop_is_stable_and_permission_types_are_independent",
+        "class": "tests.integration.test_facilities_provisioning"
+      },
+      {
+        "name": "test_audit_or_commit_authority_failure_rolls_back_setup",
+        "class": "tests.integration.test_facilities_provisioning"
+      },
+      {
+        "name": "test_parent_boundaries_and_duplicate_codes_cannot_mutate_registry",
+        "class": "tests.integration.test_facilities_provisioning"
+      },
+      {
+        "name": "test_revoked_admin_session_cannot_provision",
+        "class": "tests.integration.test_facilities_provisioning"
+      },
+      {
+        "name": "test_intake_is_idempotent_durable_and_audited_without_copying_report_text",
+        "class": "tests.integration.test_facilities_intake"
+      },
+      {
+        "name": "test_changed_payload_cannot_reuse_an_intake_request",
+        "class": "tests.integration.test_facilities_intake"
+      },
+      {
+        "name": "test_unit_organization_and_forged_identity_are_rejected",
+        "class": "tests.integration.test_facilities_intake"
+      },
+      {
+        "name": "test_owner_membership_has_no_implicit_facilities_permission",
+        "class": "tests.integration.test_facilities_intake"
+      },
+      {
+        "name": "test_details_request_and_reporter_revision_preserve_each_version",
+        "class": "tests.integration.test_facilities_intake"
+      },
+      {
+        "name": "test_concurrent_reviews_have_one_winner_and_one_version_conflict",
+        "class": "tests.integration.test_facilities_intake"
+      },
+      {
+        "name": "test_grant_revocation_and_session_revocation_apply_to_saved_records",
+        "class": "tests.integration.test_facilities_intake"
+      },
+      {
+        "name": "test_membership_version_change_invalidates_existing_request_actor",
+        "class": "tests.integration.test_facilities_intake"
+      },
+      {
+        "name": "test_audit_failure_rolls_back_the_incident_and_revision",
+        "class": "tests.integration.test_facilities_intake"
+      },
+      {
+        "name": "test_authority_is_rechecked_before_commit_and_failure_rolls_back",
+        "class": "tests.integration.test_facilities_intake"
+      },
+      {
+        "name": "test_database_rejects_a_cross_organization_location_grant",
+        "class": "tests.integration.test_facilities_intake"
+      },
+      {
+        "name": "test_invalid_location_hierarchy_is_denied",
+        "class": "tests.integration.test_facilities_intake"
+      },
+      {
+        "name": "test_populated_facilities_migration_refuses_destructive_rollback",
+        "class": "tests.integration.test_facilities_intake"
+      },
+      {
+        "name": "test_http_report_retry_details_revision_and_persisted_read",
+        "class": "tests.integration.test_facilities_http"
+      },
+      {
+        "name": "test_csrf_failures_do_not_store_a_report[headers0]",
+        "class": "tests.integration.test_facilities_http"
+      },
+      {
+        "name": "test_csrf_failures_do_not_store_a_report[headers1]",
+        "class": "tests.integration.test_facilities_http"
+      },
+      {
+        "name": "test_csrf_failures_do_not_store_a_report[headers2]",
+        "class": "tests.integration.test_facilities_http"
+      },
+      {
+        "name": "test_csrf_failures_do_not_store_a_report[headers3]",
+        "class": "tests.integration.test_facilities_http"
+      },
+      {
+        "name": "test_csrf_failures_do_not_store_a_report[headers4]",
+        "class": "tests.integration.test_facilities_http"
+      },
+      {
+        "name": "test_current_session_and_explicit_facilities_access_required[no_cookie]",
+        "class": "tests.integration.test_facilities_http"
+      },
+      {
+        "name": "test_current_session_and_explicit_facilities_access_required[bearer]",
+        "class": "tests.integration.test_facilities_http"
+      },
+      {
+        "name": "test_current_session_and_explicit_facilities_access_required[legacy_cookie]",
+        "class": "tests.integration.test_facilities_http"
+      },
+      {
+        "name": "test_current_session_and_explicit_facilities_access_required[other_org]",
+        "class": "tests.integration.test_facilities_http"
+      },
+      {
+        "name": "test_current_session_and_explicit_facilities_access_required[revoked]",
+        "class": "tests.integration.test_facilities_http"
+      },
+      {
+        "name": "test_current_session_and_explicit_facilities_access_required[no_grant]",
+        "class": "tests.integration.test_facilities_http"
+      },
+      {
+        "name": "test_malformed_and_out_of_scope_requests_leave_no_incident[injected_actor]",
+        "class": "tests.integration.test_facilities_http"
+      },
+      {
+        "name": "test_malformed_and_out_of_scope_requests_leave_no_incident[bool_version]",
+        "class": "tests.integration.test_facilities_http"
+      },
+      {
+        "name": "test_malformed_and_out_of_scope_requests_leave_no_incident[duplicates]",
+        "class": "tests.integration.test_facilities_http"
+      },
+      {
+        "name": "test_malformed_and_out_of_scope_requests_leave_no_incident[oversized]",
+        "class": "tests.integration.test_facilities_http"
+      },
+      {
+        "name": "test_malformed_and_out_of_scope_requests_leave_no_incident[wrong_type]",
+        "class": "tests.integration.test_facilities_http"
+      },
+      {
+        "name": "test_malformed_and_out_of_scope_requests_leave_no_incident[unknown_query]",
+        "class": "tests.integration.test_facilities_http"
+      },
+      {
+        "name": "test_malformed_and_out_of_scope_requests_leave_no_incident[foreign_location]",
+        "class": "tests.integration.test_facilities_http"
+      },
+      {
+        "name": "test_maximum_arabic_description_survives_http_byte_bound",
+        "class": "tests.integration.test_facilities_http"
+      },
+      {
+        "name": "test_conflicts_private_errors_and_read_request_validation",
+        "class": "tests.integration.test_facilities_http"
+      },
+      {
+        "name": "test_history_preserves_versions_paginates_and_does_not_write",
+        "class": "tests.integration.test_facilities_history"
+      },
+      {
+        "name": "test_history_rejects_malformed_query[?limit=0-422]",
+        "class": "tests.integration.test_facilities_history"
+      },
+      {
+        "name": "test_history_rejects_malformed_query[?limit=51-422]",
+        "class": "tests.integration.test_facilities_history"
+      },
+      {
+        "name": "test_history_rejects_malformed_query[?limit=01-422]",
+        "class": "tests.integration.test_facilities_history"
+      },
+      {
+        "name": "test_history_rejects_malformed_query[?before=0-422]",
+        "class": "tests.integration.test_facilities_history"
+      },
+      {
+        "name": "test_history_rejects_malformed_query[?before=-1-422]",
+        "class": "tests.integration.test_facilities_history"
+      },
+      {
+        "name": "test_history_rejects_malformed_query[?before=1.0-422]",
+        "class": "tests.integration.test_facilities_history"
+      },
+      {
+        "name": "test_history_rejects_malformed_query[?before=01-422]",
+        "class": "tests.integration.test_facilities_history"
+      },
+      {
+        "name": "test_history_rejects_malformed_query[?before=2147483648-422]",
+        "class": "tests.integration.test_facilities_history"
+      },
+      {
+        "name": "test_history_rejects_malformed_query[?before=%D9%A1-422]",
+        "class": "tests.integration.test_facilities_history"
+      },
+      {
+        "name": "test_history_rejects_malformed_query[?limit=1&limit=2-400]",
+        "class": "tests.integration.test_facilities_history"
+      },
+      {
+        "name": "test_history_rejects_malformed_query[?before=2&before=3-400]",
+        "class": "tests.integration.test_facilities_history"
+      },
+      {
+        "name": "test_history_rejects_malformed_query[?organization_id=foreign-400]",
+        "class": "tests.integration.test_facilities_history"
+      },
+      {
+        "name": "test_history_denies_unavailable_access[body]",
+        "class": "tests.integration.test_facilities_history"
+      },
+      {
+        "name": "test_history_denies_unavailable_access[unknown]",
+        "class": "tests.integration.test_facilities_history"
+      },
+      {
+        "name": "test_history_denies_unavailable_access[no_session]",
+        "class": "tests.integration.test_facilities_history"
+      },
+      {
+        "name": "test_history_denies_unavailable_access[revoked]",
+        "class": "tests.integration.test_facilities_history"
+      },
+      {
+        "name": "test_history_denies_unavailable_access[no_grant]",
+        "class": "tests.integration.test_facilities_history"
+      },
+      {
+        "name": "test_history_checks_foreign_organization_and_report_permission_each_page",
+        "class": "tests.integration.test_facilities_history"
+      },
+      {
+        "name": "test_grant_upgrade_preserves_permissions_and_empty_rollback_roundtrip",
+        "class": "tests.integration.test_facilities_grant_migration"
+      },
+      {
+        "name": "test_fresh_mock_signin_lands_on_fixed_workspace_and_retains_owned_report",
+        "class": "tests.integration.test_facilities_entry"
+      },
+      {
+        "name": "test_entry_does_not_accept_or_remove_an_existing_portal_session",
+        "class": "tests.integration.test_facilities_entry"
+      },
+      {
+        "name": "test_entry_rejects_unsupported_or_untrusted_routing[query-400]",
+        "class": "tests.integration.test_facilities_entry"
+      },
+      {
+        "name": "test_entry_rejects_unsupported_or_untrusted_routing[body-400]",
+        "class": "tests.integration.test_facilities_entry"
+      },
+      {
+        "name": "test_entry_rejects_unsupported_or_untrusted_routing[wrong_host-401]",
+        "class": "tests.integration.test_facilities_entry"
+      },
+      {
+        "name": "test_provider_failure_never_enters_workspace",
+        "class": "tests.integration.test_facilities_entry"
+      },
+      {
+        "name": "test_successful_member_signin_does_not_create_facilities_grants",
+        "class": "tests.integration.test_facilities_entry"
+      },
+      {
+        "name": "test_directory_is_explicit_and_admin_registry_does_not_grant_reporting",
+        "class": "tests.integration.test_facilities_directory"
+      },
+      {
+        "name": "test_directory_sql_matches_existing_per_location_policy[report]",
+        "class": "tests.integration.test_facilities_directory"
+      },
+      {
+        "name": "test_directory_sql_matches_existing_per_location_policy[review]",
+        "class": "tests.integration.test_facilities_directory"
+      },
+      {
+        "name": "test_queue_uses_own_report_or_explicit_review_and_keeps_summaries_minimal",
+        "class": "tests.integration.test_facilities_directory"
+      },
+      {
+        "name": "test_cursor_pages_are_bounded_ordered_and_recheck_revoked_access",
+        "class": "tests.integration.test_facilities_directory"
+      },
+      {
+        "name": "test_inactive_or_malformed_ancestors_do_not_leak_directory_or_queue[inactive_unit]",
+        "class": "tests.integration.test_facilities_directory"
+      },
+      {
+        "name": "test_inactive_or_malformed_ancestors_do_not_leak_directory_or_queue[inactive_building]",
+        "class": "tests.integration.test_facilities_directory"
+      },
+      {
+        "name": "test_inactive_or_malformed_ancestors_do_not_leak_directory_or_queue[invalid_unit_parent]",
+        "class": "tests.integration.test_facilities_directory"
+      },
+      {
+        "name": "test_revoked_session_cannot_read_even_an_empty_directory",
+        "class": "tests.integration.test_facilities_directory"
+      },
+      {
+        "name": "test_http_discovery_report_queue_and_revocation",
+        "class": "tests.integration.test_facilities_directory"
+      },
+      {
+        "name": "test_directory_http_rejects_ambiguous_or_unbounded_queries[limit=0-422]",
+        "class": "tests.integration.test_facilities_directory"
+      },
+      {
+        "name": "test_directory_http_rejects_ambiguous_or_unbounded_queries[limit=51-422]",
+        "class": "tests.integration.test_facilities_directory"
+      },
+      {
+        "name": "test_directory_http_rejects_ambiguous_or_unbounded_queries[limit=-1-422]",
+        "class": "tests.integration.test_facilities_directory"
+      },
+      {
+        "name": "test_directory_http_rejects_ambiguous_or_unbounded_queries[limit=1e2-422]",
+        "class": "tests.integration.test_facilities_directory"
+      },
+      {
+        "name": "test_directory_http_rejects_ambiguous_or_unbounded_queries[limit=\\u0662-422]",
+        "class": "tests.integration.test_facilities_directory"
+      },
+      {
+        "name": "test_directory_http_rejects_ambiguous_or_unbounded_queries[limit=1&limit=2-400]",
+        "class": "tests.integration.test_facilities_directory"
+      },
+      {
+        "name": "test_directory_http_rejects_ambiguous_or_unbounded_queries[after=invalid-422]",
+        "class": "tests.integration.test_facilities_directory"
+      },
+      {
+        "name": "test_directory_http_rejects_ambiguous_or_unbounded_queries[after=-422]",
+        "class": "tests.integration.test_facilities_directory"
+      },
+      {
+        "name": "test_directory_http_rejects_ambiguous_or_unbounded_queries[permission=owner-422]",
+        "class": "tests.integration.test_facilities_directory"
+      },
+      {
+        "name": "test_directory_http_rejects_ambiguous_or_unbounded_queries[organization_id=other-400]",
+        "class": "tests.integration.test_facilities_directory"
+      },
+      {
+        "name": "test_directory_http_rejects_ambiguous_or_unbounded_queries[permission=report&permission=review-400]",
+        "class": "tests.integration.test_facilities_directory"
+      },
+      {
+        "name": "test_read_bodies_unsupported_queue_filters_and_private_failures",
+        "class": "tests.integration.test_facilities_directory"
+      },
+      {
+        "name": "test_decision_is_durable_immutable_scoped_and_invalid_after_report_change[approved]",
+        "class": "tests.integration.test_facilities_decision"
+      },
+      {
+        "name": "test_decision_is_durable_immutable_scoped_and_invalid_after_report_change[rejected]",
+        "class": "tests.integration.test_facilities_decision"
+      },
+      {
+        "name": "test_decision_requires_current_assessment_and_reported_state",
+        "class": "tests.integration.test_facilities_decision"
+      },
+      {
+        "name": "test_expired_or_mismatched_approval_cannot_be_replayed[expired]",
+        "class": "tests.integration.test_facilities_decision"
+      },
+      {
+        "name": "test_expired_or_mismatched_approval_cannot_be_replayed[tampered]",
+        "class": "tests.integration.test_facilities_decision"
+      },
+      {
+        "name": "test_reporter_cannot_decide_and_revoked_reviewer_cannot_retry",
+        "class": "tests.integration.test_facilities_decision"
+      },
+      {
+        "name": "test_concurrent_identical_decisions_have_one_record_and_audit",
+        "class": "tests.integration.test_facilities_decision"
+      },
+      {
+        "name": "test_decision_rejects_bad_requests_without_creating_record[csrf]",
+        "class": "tests.integration.test_facilities_decision"
+      },
+      {
+        "name": "test_decision_rejects_bad_requests_without_creating_record[revoked]",
+        "class": "tests.integration.test_facilities_decision"
+      },
+      {
+        "name": "test_decision_rejects_bad_requests_without_creating_record[no_grant]",
+        "class": "tests.integration.test_facilities_decision"
+      },
+      {
+        "name": "test_decision_rejects_bad_requests_without_creating_record[bool_version]",
+        "class": "tests.integration.test_facilities_decision"
+      },
+      {
+        "name": "test_decision_rejects_bad_requests_without_creating_record[extra]",
+        "class": "tests.integration.test_facilities_decision"
+      },
+      {
+        "name": "test_decision_rejects_bad_requests_without_creating_record[blank]",
+        "class": "tests.integration.test_facilities_decision"
+      },
+      {
+        "name": "test_decision_rejects_bad_requests_without_creating_record[choice]",
+        "class": "tests.integration.test_facilities_decision"
+      },
+      {
+        "name": "test_decision_rejects_bad_requests_without_creating_record[query]",
+        "class": "tests.integration.test_facilities_decision"
+      },
+      {
+        "name": "test_decision_rejects_bad_requests_without_creating_record[read_body]",
+        "class": "tests.integration.test_facilities_decision"
+      },
+      {
+        "name": "test_lost_decision_response_reconciles_without_duplicate_audit",
+        "class": "tests.integration.test_facilities_decision"
+      },
+      {
+        "name": "test_final_authority_failure_rolls_back_decision_and_audit",
+        "class": "tests.integration.test_facilities_decision"
+      },
+      {
+        "name": "test_assignment_is_immutable_version_bound_and_not_dispatch_authority[approved]",
+        "class": "tests.integration.test_facilities_assignment"
+      },
+      {
+        "name": "test_assignment_is_immutable_version_bound_and_not_dispatch_authority[rejected]",
+        "class": "tests.integration.test_facilities_assignment"
+      },
+      {
+        "name": "test_assignment_currentness_rechecks_source_permission_expiry_and_exact_draft[candidate_revoked]",
+        "class": "tests.integration.test_facilities_assignment"
+      },
+      {
+        "name": "test_assignment_currentness_rechecks_source_permission_expiry_and_exact_draft[source_expired]",
+        "class": "tests.integration.test_facilities_assignment"
+      },
+      {
+        "name": "test_assignment_currentness_rechecks_source_permission_expiry_and_exact_draft[assignment_expired]",
+        "class": "tests.integration.test_facilities_assignment"
+      },
+      {
+        "name": "test_assignment_currentness_rechecks_source_permission_expiry_and_exact_draft[reviewer_revoked]",
+        "class": "tests.integration.test_facilities_assignment"
+      },
+      {
+        "name": "test_assignment_currentness_rechecks_source_permission_expiry_and_exact_draft[draft_changed]",
+        "class": "tests.integration.test_facilities_assignment"
+      },
+      {
+        "name": "test_unavailable_candidate_can_be_rejected_but_not_approved",
+        "class": "tests.integration.test_facilities_assignment"
+      },
+      {
+        "name": "test_work_only_candidate_cannot_read_or_approve_unassigned_draft",
+        "class": "tests.integration.test_facilities_assignment"
+      },
+      {
+        "name": "test_foreign_organization_cannot_read_assignment",
+        "class": "tests.integration.test_facilities_assignment"
+      },
+      {
+        "name": "test_assignment_concurrent_retry_and_lost_response_have_one_audit",
+        "class": "tests.integration.test_facilities_assignment"
+      },
+      {
+        "name": "test_assignment_final_authority_failure_rolls_back_review_and_audit",
+        "class": "tests.integration.test_facilities_assignment"
+      },
+      {
+        "name": "test_assignment_transport_and_review_proof_cannot_be_spoofed[csrf]",
+        "class": "tests.integration.test_facilities_assignment"
+      },
+      {
+        "name": "test_assignment_transport_and_review_proof_cannot_be_spoofed[revoked]",
+        "class": "tests.integration.test_facilities_assignment"
+      },
+      {
+        "name": "test_assignment_transport_and_review_proof_cannot_be_spoofed[false_availability]",
+        "class": "tests.integration.test_facilities_assignment"
+      },
+      {
+        "name": "test_assignment_transport_and_review_proof_cannot_be_spoofed[string_skills]",
+        "class": "tests.integration.test_facilities_assignment"
+      },
+      {
+        "name": "test_assignment_transport_and_review_proof_cannot_be_spoofed[bool_version]",
+        "class": "tests.integration.test_facilities_assignment"
+      },
+      {
+        "name": "test_assignment_transport_and_review_proof_cannot_be_spoofed[wrong_order]",
+        "class": "tests.integration.test_facilities_assignment"
+      },
+      {
+        "name": "test_assignment_transport_and_review_proof_cannot_be_spoofed[wrong_proof]",
+        "class": "tests.integration.test_facilities_assignment"
+      },
+      {
+        "name": "test_assignment_transport_and_review_proof_cannot_be_spoofed[spoof_dispatch]",
+        "class": "tests.integration.test_facilities_assignment"
+      },
+      {
+        "name": "test_assignment_transport_and_review_proof_cannot_be_spoofed[query]",
+        "class": "tests.integration.test_facilities_assignment"
+      },
+      {
+        "name": "test_assignment_transport_and_review_proof_cannot_be_spoofed[read_body]",
+        "class": "tests.integration.test_facilities_assignment"
+      },
+      {
+        "name": "test_assessment_migration_roundtrip_preserves_existing_rows_and_refuses_data_loss",
+        "class": "tests.integration.test_facilities_assessment_migration"
+      },
+      {
+        "name": "test_assessment_retry_is_immutable_audited_and_old_version_is_not_current",
+        "class": "tests.integration.test_facilities_assessment"
+      },
+      {
+        "name": "test_distinct_reporter_cannot_assess_and_reviewer_needs_current_grant",
+        "class": "tests.integration.test_facilities_assessment"
+      },
+      {
+        "name": "test_concurrent_assessment_retry_and_audit_rollback",
+        "class": "tests.integration.test_facilities_assessment"
+      },
+      {
+        "name": "test_assessment_rejects_unauthorized_or_malformed_requests[csrf]",
+        "class": "tests.integration.test_facilities_assessment"
+      },
+      {
+        "name": "test_assessment_rejects_unauthorized_or_malformed_requests[no_grant]",
+        "class": "tests.integration.test_facilities_assessment"
+      },
+      {
+        "name": "test_assessment_rejects_unauthorized_or_malformed_requests[revoked]",
+        "class": "tests.integration.test_facilities_assessment"
+      },
+      {
+        "name": "test_assessment_rejects_unauthorized_or_malformed_requests[version]",
+        "class": "tests.integration.test_facilities_assessment"
+      },
+      {
+        "name": "test_assessment_rejects_unauthorized_or_malformed_requests[extra]",
+        "class": "tests.integration.test_facilities_assessment"
+      },
+      {
+        "name": "test_assessment_rejects_unauthorized_or_malformed_requests[blank]",
+        "class": "tests.integration.test_facilities_assessment"
+      },
+      {
+        "name": "test_assessment_rejects_unauthorized_or_malformed_requests[urgency]",
+        "class": "tests.integration.test_facilities_assessment"
+      },
+      {
+        "name": "test_assessment_rejects_unauthorized_or_malformed_requests[query]",
+        "class": "tests.integration.test_facilities_assessment"
+      },
+      {
+        "name": "test_assessment_rejects_unauthorized_or_malformed_requests[body]",
+        "class": "tests.integration.test_facilities_assessment"
+      },
+      {
+        "name": "test_failed_assessment_response_construction_rolls_back_record_and_audit",
+        "class": "tests.integration.test_facilities_assessment"
+      },
+      {
+        "name": "test_lost_assessment_acknowledgement_reconciles_before_identical_retry",
+        "class": "tests.integration.test_facilities_assessment"
+      },
+      {
+        "name": "test_asset_explanation_uses_the_same_bounded_three_level_scope",
+        "class": "tests.integration.test_facilities_access"
+      },
+      {
+        "name": "test_explanation_retains_parent_after_direct_revocation_and_matches_report_api",
+        "class": "tests.integration.test_facilities_access"
+      },
+      {
+        "name": "test_explanation_distinguishes_eligibility_and_usable_location_grants[suspended_member]",
+        "class": "tests.integration.test_facilities_access"
+      },
+      {
+        "name": "test_explanation_distinguishes_eligibility_and_usable_location_grants[inactive_parent]",
+        "class": "tests.integration.test_facilities_access"
+      },
+      {
+        "name": "test_explanation_distinguishes_eligibility_and_usable_location_grants[other_permission]",
+        "class": "tests.integration.test_facilities_access"
+      },
+      {
+        "name": "test_access_explanation_rejects_untrusted_scope_or_discloses_no_foreign_sources[agent-403]",
+        "class": "tests.integration.test_facilities_access"
+      },
+      {
+        "name": "test_access_explanation_rejects_untrusted_scope_or_discloses_no_foreign_sources[foreign_member-404]",
+        "class": "tests.integration.test_facilities_access"
+      },
+      {
+        "name": "test_access_explanation_rejects_untrusted_scope_or_discloses_no_foreign_sources[unknown_member-404]",
+        "class": "tests.integration.test_facilities_access"
+      },
+      {
+        "name": "test_access_explanation_rejects_untrusted_scope_or_discloses_no_foreign_sources[foreign_location-200]",
+        "class": "tests.integration.test_facilities_access"
+      },
+      {
+        "name": "test_access_explanation_rejects_untrusted_scope_or_discloses_no_foreign_sources[invalid_permission-422]",
+        "class": "tests.integration.test_facilities_access"
+      },
+      {
+        "name": "test_access_explanation_rejects_untrusted_scope_or_discloses_no_foreign_sources[query-400]",
+        "class": "tests.integration.test_facilities_access"
+      },
+      {
+        "name": "test_access_explanation_rejects_untrusted_scope_or_discloses_no_foreign_sources[body-400]",
+        "class": "tests.integration.test_facilities_access"
+      },
+      {
+        "name": "test_access_explanation_rejects_untrusted_scope_or_discloses_no_foreign_sources[cross_site-403]",
+        "class": "tests.integration.test_facilities_access"
+      }
+    ]
+  },
+  "backend": {
+    "passed": 3670,
+    "skipped": 638,
+    "xfailed": 4,
+    "warnings": 7,
+    "seconds": 335.53,
+    "failed": 0,
+    "line_coverage_percent": 80.15,
+    "expected_failure_cases": [
+      "test_existing_ungated_takeover_must_be_rejected",
+      "test_redis_gate_loss_must_not_reauthorize_old_owner",
+      "test_required_stale_rejection_during_publication_gap",
+      "test_stale_coordinator_cannot_mutate_redis"
+    ]
+  },
+  "static_checks": {
+    "ruff_check": "passed",
+    "ruff_format": "passed",
+    "mypy": "three scoped repository/API/schema modules passed",
+    "javascript_syntax": "passed"
+  },
+  "credential_scan": "passed existing rules without new exceptions",
+  "journey": {
+    "passed": true,
+    "scenario": "saved-journey",
+    "checks": [
+      "Existing durable member session checked on the entry screen; explicit same-site continuation opened saved reports",
+      "Lost acknowledgement after commit: no automatic retry; explicit same-request retry returned one durable report",
+      "Browser reload discovered the same saved report and retained its source reporter",
+      "Distinct reviewer requested missing details; original reporter saved version 3; supplied markup remained literal text",
+      "Reviewer and reporter read saved history; versions 3,2,1 preserve both actor references and literal text without a write",
+      "Lost assessment response retained and disabled the draft; explicit reload/read found the single saved assessment without another submission",
+      "Current review prepared one durable work-order draft for an explicitly work-permitted candidate; lost acknowledgement reconciled by read; original reporter read it without candidate-directory access; assignment approval and dispatch remain pending",
+      "Local assignment approval required both explicit fictional checks; lost response reconciled by reload/read; original reporter read the exact assignment review; no dispatch or technician access was authorized",
+      "Reviewer recorded approved for assessed version 3; reporter read it after reload; markup stayed literal and no dispatch authorization was issued; lost response reconciled by explicit read without resubmission",
+      "Only the explicitly authorized reviewer saved an immutable version-3 manual assessment; the original reporter read it after reload; report version and approval state were unchanged",
+      "History read failure cleared its display without altering the saved report; explicit read retry recovered",
+      "Desktop and 320px layout inspected without horizontal overflow; Arabic RTL shell retained supplied Arabic text",
+      "Grant revocation hid saved reports; durable session revocation cleared private details and disabled reporting",
+      "Independent SQL read confirmed one report, original reporter, exact revision count and atomic report/detail-request audits"
+    ],
+    "incident_id": "191abede-a08c-4c57-a959-2acddfb06898",
+    "organization_id": "3a3540d9-d9a3-430a-ab4c-8f247db54a4b",
+    "reporter_id": "2fed7200-9426-4b5c-9c04-289276fa4148",
+    "expected_version": 3,
+    "submission_calls": 2,
+    "unique_request_ids": 1,
+    "limits": "Durable sessions are issued by the isolated test harness; provider identity assertions are synthetic. This does not verify interactive provider sign-in or all five workspaces."
+  },
+  "storage": "Existing ApprovalRequest, ApprovalRequestRecord and atomic AuditLog; no schema migration",
+  "dispatch_authorized": false,
+  "technician_access_granted": false,
+  "external_skills_availability_verified": false,
+  "runtime_activated": false,
+  "external_acceptance": false,
+  "merged": false,
+  "deployed": false,
+  "github_verification": "pending on new revision"
+}

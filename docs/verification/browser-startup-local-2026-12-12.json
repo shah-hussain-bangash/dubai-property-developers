@@ -1,0 +1,318 @@
+{
+  "date": "2026-12-12",
+  "timezone": "Asia/Dubai",
+  "environment": "local Windows, isolated synthetic PostgreSQL and Chromium",
+  "base_revision": "01b452f87d216ab68e04ae0a53feeb1f304773c5",
+  "scope": "Test fixture only; no application changes, real accounts or providers",
+  "cleanup": "Owned disposable database removed by the acceptance script; existing containers preserved",
+  "warnings": [
+    "Starlette httpx TestClient deprecation",
+    "Authlib jose deprecation"
+  ],
+  "reports": [
+    {
+      "suite": "Simulated startup timing and disposable-environment guards",
+      "passed": 14,
+      "cases": [
+        {
+          "name": "test_slow_browser_startup_connects_once_after_original_ten_second_window",
+          "seconds": 0.009
+        },
+        {
+          "name": "test_transient_port_file_lock_is_retried",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_invalid_or_missing_port_times_out_without_connecting[]",
+          "seconds": 0.008
+        },
+        {
+          "name": "test_invalid_or_missing_port_times_out_without_connecting[not-a-port]",
+          "seconds": 0.007
+        },
+        {
+          "name": "test_invalid_or_missing_port_times_out_without_connecting[0]",
+          "seconds": 0.008
+        },
+        {
+          "name": "test_invalid_or_missing_port_times_out_without_connecting[65536]",
+          "seconds": 0.01
+        },
+        {
+          "name": "test_early_process_exit_fails_immediately",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_durable_browser_requires_explicit_disposable_loopback_configuration[valid]",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_durable_browser_requires_explicit_disposable_loopback_configuration[production]",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_durable_browser_requires_explicit_disposable_loopback_configuration[remote]",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_durable_browser_requires_explicit_disposable_loopback_configuration[database]",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_durable_browser_requires_explicit_disposable_loopback_configuration[disposable]",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_durable_browser_requires_explicit_disposable_loopback_configuration[integration]",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_durable_browser_requires_explicit_disposable_loopback_configuration[missing_binary]",
+          "seconds": 0.002
+        }
+      ]
+    },
+    {
+      "suite": "Real local Chromium/PostgreSQL browser and focused operator integration",
+      "passed": 59,
+      "cases": [
+        {
+          "name": "test_durable_operator_inspects_lost_acknowledgement_without_retry[revoked]",
+          "seconds": 3.628
+        },
+        {
+          "name": "test_durable_operator_inspects_lost_acknowledgement_without_retry[expired]",
+          "seconds": 4.482
+        },
+        {
+          "name": "test_durable_browser_enforces_revocation_suspension_and_interruption[revoked-invitation]",
+          "seconds": 2.16
+        },
+        {
+          "name": "test_durable_browser_enforces_revocation_suspension_and_interruption[suspended-member]",
+          "seconds": 2.616
+        },
+        {
+          "name": "test_durable_browser_enforces_revocation_suspension_and_interruption[interrupted-acceptance]",
+          "seconds": 3.542
+        },
+        {
+          "name": "test_browser_acceptance_requires_fresh_durable_owned_member_session[agent-organization]",
+          "seconds": 4.641
+        },
+        {
+          "name": "test_browser_acceptance_requires_fresh_durable_owned_member_session[auditor-organization]",
+          "seconds": 2.539
+        },
+        {
+          "name": "test_pending_and_committed_acceptance_have_distinct_audited_reads",
+          "seconds": 1.377
+        },
+        {
+          "name": "test_failed_acknowledgement_reconciles_then_reports_current_suspension",
+          "seconds": 1.714
+        },
+        {
+          "name": "test_authority_is_rechecked_after_page_load_before_data_or_audit[stale]",
+          "seconds": 1.17
+        },
+        {
+          "name": "test_authority_is_rechecked_after_page_load_before_data_or_audit[future]",
+          "seconds": 0.649
+        },
+        {
+          "name": "test_authority_is_rechecked_after_page_load_before_data_or_audit[wrong_operator]",
+          "seconds": 0.689
+        },
+        {
+          "name": "test_authority_is_rechecked_after_page_load_before_data_or_audit[unapproved]",
+          "seconds": 0.747
+        },
+        {
+          "name": "test_authority_is_rechecked_after_page_load_before_data_or_audit[inactive]",
+          "seconds": 0.598
+        },
+        {
+          "name": "test_audit_failure_returns_no_snapshot_and_rolls_back",
+          "seconds": 0.717
+        },
+        {
+          "name": "test_revoked_and_conflicting_acceptance_records_fail_closed",
+          "seconds": 0.962
+        },
+        {
+          "name": "test_nonallowlisted_org_or_review_rejected_before_storage",
+          "seconds": 0.616
+        },
+        {
+          "name": "test_existing_page_cannot_inspect_after_operator_session_ends[revoked]",
+          "seconds": 0.754
+        },
+        {
+          "name": "test_existing_page_cannot_inspect_after_operator_session_ends[expired]",
+          "seconds": 0.745
+        },
+        {
+          "name": "test_session_and_issue_audit_survive_independent_repository_restart",
+          "seconds": 0.147
+        },
+        {
+          "name": "test_concurrent_scoped_revocation_is_audited_once_and_persists",
+          "seconds": 0.212
+        },
+        {
+          "name": "test_persisted_sessions_never_override_time_review_or_scope[expiry]",
+          "seconds": 0.146
+        },
+        {
+          "name": "test_persisted_sessions_never_override_time_review_or_scope[future]",
+          "seconds": 0.153
+        },
+        {
+          "name": "test_persisted_sessions_never_override_time_review_or_scope[review_changed]",
+          "seconds": 0.164
+        },
+        {
+          "name": "test_persisted_sessions_never_override_time_review_or_scope[review_expired]",
+          "seconds": 0.159
+        },
+        {
+          "name": "test_persisted_sessions_never_override_time_review_or_scope[wrong_org]",
+          "seconds": 0.148
+        },
+        {
+          "name": "test_persisted_sessions_never_override_time_review_or_scope[unknown_token]",
+          "seconds": 0.122
+        },
+        {
+          "name": "test_current_database_authority_blocks_existing_and_new_sessions[operator_inactive]",
+          "seconds": 0.131
+        },
+        {
+          "name": "test_current_database_authority_blocks_existing_and_new_sessions[approval_withdrawn]",
+          "seconds": 0.145
+        },
+        {
+          "name": "test_current_database_authority_blocks_existing_and_new_sessions[platform_inactive]",
+          "seconds": 0.146
+        },
+        {
+          "name": "test_current_database_authority_blocks_existing_and_new_sessions[target_inactive]",
+          "seconds": 0.164
+        },
+        {
+          "name": "test_audit_failure_rolls_back_session_mutation[issue]",
+          "seconds": 0.14
+        },
+        {
+          "name": "test_audit_failure_rolls_back_session_mutation[revoke]",
+          "seconds": 0.196
+        },
+        {
+          "name": "test_revocation_requires_reviewed_fresh_operator",
+          "seconds": 0.173
+        },
+        {
+          "name": "test_real_durable_verifier_drives_existing_http_contract",
+          "seconds": 0.236
+        },
+        {
+          "name": "test_operator_migration_constraints_and_reversible_empty_upgrade",
+          "seconds": 0.529
+        },
+        {
+          "name": "test_reauthentication_rotates_atomically_and_old_cookie_never_revives",
+          "seconds": 0.213
+        },
+        {
+          "name": "test_reviewed_recovery_uses_fresh_mfa_and_separate_approved_reviewer[expired]",
+          "seconds": 0.284
+        },
+        {
+          "name": "test_reviewed_recovery_uses_fresh_mfa_and_separate_approved_reviewer[revoked]",
+          "seconds": 0.206
+        },
+        {
+          "name": "test_concurrent_reauthentication_has_one_success_and_one_receipt",
+          "seconds": 0.183
+        },
+        {
+          "name": "test_policy_denials_preserve_old_state_without_receipt[wrong_cookie]",
+          "seconds": 0.214
+        },
+        {
+          "name": "test_policy_denials_preserve_old_state_without_receipt[same_mfa]",
+          "seconds": 0.193
+        },
+        {
+          "name": "test_policy_denials_preserve_old_state_without_receipt[active_recovery]",
+          "seconds": 0.156
+        },
+        {
+          "name": "test_policy_denials_preserve_old_state_without_receipt[revoked_reauthentication]",
+          "seconds": 0.169
+        },
+        {
+          "name": "test_policy_denials_preserve_old_state_without_receipt[expired_reauthentication]",
+          "seconds": 0.169
+        },
+        {
+          "name": "test_policy_denials_preserve_old_state_without_receipt[reviewer_inactive]",
+          "seconds": 0.169
+        },
+        {
+          "name": "test_policy_denials_preserve_old_state_without_receipt[reviewer_unapproved]",
+          "seconds": 0.183
+        },
+        {
+          "name": "test_policy_denials_preserve_old_state_without_receipt[reviewer_other_platform]",
+          "seconds": 0.206
+        },
+        {
+          "name": "test_policy_denials_preserve_old_state_without_receipt[subject_inactive]",
+          "seconds": 0.16
+        },
+        {
+          "name": "test_policy_denials_preserve_old_state_without_receipt[subject_unapproved]",
+          "seconds": 0.166
+        },
+        {
+          "name": "test_policy_denials_preserve_old_state_without_receipt[changed_access]",
+          "seconds": 0.176
+        },
+        {
+          "name": "test_policy_denials_preserve_old_state_without_receipt[wrong_predecessor]",
+          "seconds": 0.175
+        },
+        {
+          "name": "test_persistence_failure_rolls_back_old_revocation_new_session_and_receipt[receipt]",
+          "seconds": 0.228
+        },
+        {
+          "name": "test_persistence_failure_rolls_back_old_revocation_new_session_and_receipt[replacement_audit]",
+          "seconds": 0.243
+        },
+        {
+          "name": "test_persistence_failure_rolls_back_old_revocation_new_session_and_receipt[session_audit]",
+          "seconds": 0.183
+        },
+        {
+          "name": "test_new_recovery_review_cannot_reuse_consumed_predecessor_after_lost_ack",
+          "seconds": 0.217
+        },
+        {
+          "name": "test_reauthentication_preserves_other_independent_sessions",
+          "seconds": 0.211
+        },
+        {
+          "name": "test_review_page_requires_new_cookie_and_new_csrf_after_reauthentication",
+          "seconds": 0.774
+        },
+        {
+          "name": "test_replacement_receipt_migration_preserves_scope_one_use_and_unrelated_rows",
+          "seconds": 0.33
+        }
+      ]
+    }
+  ]
+}

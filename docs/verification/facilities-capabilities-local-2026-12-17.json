@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-17",
+  "base_revision": "180c8c5d661a283dffa3b3ef03528e5dd4b731bc",
+  "scope": "F21 dashboard capability discovery and explicit implementation/remaining-work labels; not functional completion of planned workflows",
+  "tests": {
+    "files": 6,
+    "passed": 37,
+    "failed": 0,
+    "command": "node node_modules/vitest/vitest.mjs run src/__tests__/FacilitiesCapabilities.test.tsx src/__tests__/FacilitiesWorkspace.test.tsx src/__tests__/FacilitiesAccess.test.tsx src/__tests__/FacilitiesCalendar.test.tsx src/__tests__/FacilitiesDirectory.test.tsx src/__tests__/FacilitiesModel.test.ts --maxWorkers=2"
+  },
+  "typecheck": "whole frontend TypeScript passed",
+  "lint": "three changed TSX files passed",
+  "build": "isolated Next.js production build passed",
+  "browser": {
+    "url": "http://127.0.0.1:64197/facilities-preview",
+    "mode": "isolated fictional UI preview",
+    "cards": 13,
+    "checks": [
+      "Filter shows three partial foundations without marking them fully operational",
+      "Card opens work-order section, moves heading focus and preserves approval gate",
+      "Arabic RTL labels and 320px layout without document overflow",
+      "No observed browser runtime exceptions"
+    ],
+    "passed": true
+  },
+  "screenshots": [
+    "docs/verification/assets/facilities-capabilities-2026-12-17/capabilities-desktop.png",
+    "docs/verification/assets/facilities-capabilities-2026-12-17/capabilities-arabic-mobile.png"
+  ],
+  "palette": "Existing variables and workspace theme retained; no global palette file changed",
+  "backend": "not rerun; no backend source changed. Previous counts remain historical.",
+  "credential_scan": "passed existing rules without new exceptions",
+  "historical_check_corrections": "Initial new test included an aria-hidden arrow in the accessible name, then expected dispatch before approval; corrected assertions retain the gate. Browser rehearsal required local browser access, hydration wait and a corrected test expression. Final tests/browser passed.",
+  "parent_ci": {
+    "ci": 49752799973,
+    "dependency_review": 49752800049,
+    "conclusion": "success"
+  },
+  "new_revision_ci": "pending separate verification after publication",
+  "operational_workflows_completed": false,
+  "real_dispatch": false,
+  "deployed": false,
+  "merged": false
+}

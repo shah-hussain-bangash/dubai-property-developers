@@ -1,0 +1,155 @@
+{
+  "date": "2026-12-04",
+  "environment": "local only",
+  "change": "Four bounded English operation-presence checks: refund/reimbursement, cancellation, rescheduling and deletion/erasure. Filter candidate passages that lack the requested operation beyond recognized question headings.",
+  "changed_files": [
+    "knowledge/assigned_sources.py",
+    "knowledge/retrieval/action_intents.py",
+    "tests/unit/test_supplied_action_intents.py"
+  ],
+  "before_regressions": {
+    "failed": 18,
+    "passed": 7
+  },
+  "backend_tests": {
+    "focused.xml": {
+      "tests": 206,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 206
+    },
+    "agent-checks.xml": {
+      "tests": 106,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 106
+    }
+  },
+  "total_focused_passed": 312,
+  "lint": "passed",
+  "type_check": "passed",
+  "local_api_checks": {
+    "original_checks_passed": 26,
+    "guided_flows_passed": 13,
+    "unsupported_refund_abstentions": 13,
+    "customer_question_exclusions": 13,
+    "preserved_sources": 14,
+    "results": [
+      {
+        "agent": "supervisor",
+        "original_checks_passed": 2,
+        "guided_source_question_passed": true,
+        "unsupported_refund_abstained": true,
+        "customer_questions_excluded": true
+      },
+      {
+        "agent": "lead_intake",
+        "original_checks_passed": 2,
+        "guided_source_question_passed": true,
+        "unsupported_refund_abstained": true,
+        "customer_questions_excluded": true
+      },
+      {
+        "agent": "qualification",
+        "original_checks_passed": 2,
+        "guided_source_question_passed": true,
+        "unsupported_refund_abstained": true,
+        "customer_questions_excluded": true
+      },
+      {
+        "agent": "property_recommendation",
+        "original_checks_passed": 2,
+        "guided_source_question_passed": true,
+        "unsupported_refund_abstained": true,
+        "customer_questions_excluded": true
+      },
+      {
+        "agent": "sales_conversation",
+        "original_checks_passed": 2,
+        "guided_source_question_passed": true,
+        "unsupported_refund_abstained": true,
+        "customer_questions_excluded": true
+      },
+      {
+        "agent": "followup",
+        "original_checks_passed": 2,
+        "guided_source_question_passed": true,
+        "unsupported_refund_abstained": true,
+        "customer_questions_excluded": true
+      },
+      {
+        "agent": "crm",
+        "original_checks_passed": 2,
+        "guided_source_question_passed": true,
+        "unsupported_refund_abstained": true,
+        "customer_questions_excluded": true
+      },
+      {
+        "agent": "email",
+        "original_checks_passed": 2,
+        "guided_source_question_passed": true,
+        "unsupported_refund_abstained": true,
+        "customer_questions_excluded": true
+      },
+      {
+        "agent": "whatsapp",
+        "original_checks_passed": 2,
+        "guided_source_question_passed": true,
+        "unsupported_refund_abstained": true,
+        "customer_questions_excluded": true
+      },
+      {
+        "agent": "voice",
+        "original_checks_passed": 2,
+        "guided_source_question_passed": true,
+        "unsupported_refund_abstained": true,
+        "customer_questions_excluded": true
+      },
+      {
+        "agent": "marketing",
+        "original_checks_passed": 2,
+        "guided_source_question_passed": true,
+        "unsupported_refund_abstained": true,
+        "customer_questions_excluded": true
+      },
+      {
+        "agent": "documents",
+        "original_checks_passed": 2,
+        "guided_source_question_passed": true,
+        "unsupported_refund_abstained": true,
+        "customer_questions_excluded": true
+      },
+      {
+        "agent": "analytics",
+        "original_checks_passed": 2,
+        "guided_source_question_passed": true,
+        "unsupported_refund_abstained": true,
+        "customer_questions_excluded": true
+      }
+    ]
+  },
+  "semantic_trial": {
+    "automatic_fallback_enabled": false,
+    "guarded_qnli_supported_paraphrases": {
+      "passed": 7,
+      "total": 13
+    },
+    "guarded_qnli_controlled_intent_checks": {
+      "passed": 7,
+      "total": 9
+    },
+    "acceptance_gate_passed": false,
+    "note": "Refund/due-date false match is now rejected. Two supported control paraphrases are still missed; this trial is not the running answer method."
+  },
+  "limitations": [
+    "Presence of an operation does not prove that a passage fully answers a question.",
+    "Only four explicit English operation families are guarded. Different wording may be conservatively refused.",
+    "Headings or adjacent text outside recognized FAQ structures can still require human review.",
+    "No semantic model was added to the application; the prior 5/13 automatic paraphrase score is not improved by this guard."
+  ],
+  "patch_sha256": "1a0e37d0d63c6f0388cc97b723dcd46d805ac84358454c2a88cf9e527550a94f",
+  "github_updated": false,
+  "deployed": false
+}

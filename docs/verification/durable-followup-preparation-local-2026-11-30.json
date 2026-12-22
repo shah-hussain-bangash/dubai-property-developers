@@ -1,0 +1,143 @@
+{
+  "date": "2026-11-30",
+  "scope": "local API lifecycle with fictional contacts; not browser acceptance",
+  "parent_revision": "34c6812227f12bd84853b44f55b7329e0da47324",
+  "scheduled_ids": {
+    "email": "27a74b53949f4fac8afab119db14549f",
+    "whatsapp": "2648273afe7d4e699bcd55a19b33eaad",
+    "future": "26674815dc0e41c0bfd86e8500bce8b2",
+    "cancelled": "c940f613b4bb4600925a8adca7fff2be",
+    "foreign": "129313c37ff14ba9afbf524528172081"
+  },
+  "preparation": {
+    "claimed": 2,
+    "prepared": 2,
+    "needs_review": 0,
+    "discarded": 0,
+    "sent": false
+  },
+  "prepared_tasks": [
+    {
+      "id": "27a74b53949f4fac8afab119db14549f",
+      "lead_id": "fictional-lead",
+      "channel": "email",
+      "due_at": "2026-11-30T07:59:12.539314+00:00",
+      "state": "prepared",
+      "created": "2026-11-30T08:00:12.565792+00:00",
+      "created_by": "a-manager",
+      "preparation_attempts": 1,
+      "prepared_by": "a-manager",
+      "prepared_at": "2026-11-30T08:00:12.717088+00:00",
+      "task": {
+        "task_id": "27a74b53949f4fac8afab119db14549f",
+        "lead_id": "fictional-lead",
+        "contact_first_name": "Demo",
+        "channel": "email",
+        "due_at": "2026-11-30T07:59:12.539314Z",
+        "status": "open",
+        "attempts": 0,
+        "to_e164": null,
+        "email": "fictional@example.test",
+        "last_inbound_at": null,
+        "consent_whatsapp": false,
+        "consent_marketing": false,
+        "customer_replied_since": false,
+        "knowledge_query": "scheduledmarker gardens"
+      },
+      "result": {
+        "plan": {
+          "actions": [
+            {
+              "task_id": "27a74b53949f4fac8afab119db14549f",
+              "lead_id": "fictional-lead",
+              "channel": "email",
+              "template": null,
+              "draft_text": "Fictional scheduledmarker gardens allow two visits.",
+              "requires_approval": true,
+              "send_status": null,
+              "approval_id": null,
+              "error": null,
+              "citations": [
+                {
+                  "document_id": "tenant-a:89af080e1f57e2adfac9b2c2a836d71a5831fc93addad0d6499ed85341aa082f",
+                  "title": "Fictional follow-up acceptance",
+                  "version": 1,
+                  "chunk_id": "89af080e1f57e2adfac9b2c2a836d71a5831fc93addad0d6499ed85341aa082f:None:0",
+                  "excerpt": "Fictional scheduledmarker gardens allow two visits."
+                }
+              ]
+            }
+          ],
+          "escalations": [],
+          "skipped": []
+        },
+        "error": null
+      }
+    },
+    {
+      "id": "2648273afe7d4e699bcd55a19b33eaad",
+      "lead_id": "fictional-lead",
+      "channel": "whatsapp",
+      "due_at": "2026-11-30T07:59:12.577766+00:00",
+      "state": "prepared",
+      "created": "2026-11-30T08:00:12.582405+00:00",
+      "created_by": "a-manager",
+      "preparation_attempts": 1,
+      "prepared_by": "a-manager",
+      "prepared_at": "2026-11-30T08:00:12.738755+00:00",
+      "task": {
+        "task_id": "2648273afe7d4e699bcd55a19b33eaad",
+        "lead_id": "fictional-lead",
+        "contact_first_name": "Demo",
+        "channel": "whatsapp",
+        "due_at": "2026-11-30T07:59:12.577766Z",
+        "status": "open",
+        "attempts": 0,
+        "to_e164": "+971500000001",
+        "email": null,
+        "last_inbound_at": "2026-11-30T07:00:12.577753Z",
+        "consent_whatsapp": true,
+        "consent_marketing": false,
+        "customer_replied_since": false,
+        "knowledge_query": "scheduledmarker gardens"
+      },
+      "result": {
+        "plan": {
+          "actions": [
+            {
+              "task_id": "2648273afe7d4e699bcd55a19b33eaad",
+              "lead_id": "fictional-lead",
+              "channel": "whatsapp",
+              "template": null,
+              "draft_text": "Fictional scheduledmarker gardens allow two visits.",
+              "requires_approval": true,
+              "send_status": null,
+              "approval_id": null,
+              "error": null,
+              "citations": [
+                {
+                  "document_id": "tenant-a:89af080e1f57e2adfac9b2c2a836d71a5831fc93addad0d6499ed85341aa082f",
+                  "title": "Fictional follow-up acceptance",
+                  "version": 1,
+                  "chunk_id": "89af080e1f57e2adfac9b2c2a836d71a5831fc93addad0d6499ed85341aa082f:None:0",
+                  "excerpt": "Fictional scheduledmarker gardens allow two visits."
+                }
+              ]
+            }
+          ],
+          "escalations": [],
+          "skipped": []
+        },
+        "error": null
+      }
+    }
+  ],
+  "delivery_and_approval_counts": {
+    "email": 0,
+    "whatsapp": 0,
+    "approvals": 0
+  },
+  "foreign_read_status": 404,
+  "prepared_result_survived_restart": true,
+  "removal_survived_restart": true
+}

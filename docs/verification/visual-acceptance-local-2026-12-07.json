@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-07",
+  "scope": "Local portfolio/demo rendered-browser acceptance; mock external integrations",
+  "baseline_revision": "8359deed1c1e771f6847ff42b0593a4a6575152b",
+  "change": "Brand mark allows text wrapping and caps width; no behavior or data changes",
+  "changed_file": "apps/dashboard/src/components/layout/BrandMark.module.css",
+  "sha256": "f6cfd16a26d8b8f57eb4e00d31400ee1abd44129560b6b8ea408261d566805b6",
+  "environment": "Existing local Next.js preview at localhost:3137 with API at 127.0.0.1:8137; existing private data preserved",
+  "manual_browser_checks": [
+    {
+      "viewport": "1280x900",
+      "pages": [
+        "/demo-guide",
+        "/admin/login",
+        "/overview",
+        "/knowledge"
+      ],
+      "result": "passed: inspected text readability, hero image, navigation highlights, labels and saved-source counts"
+    },
+    {
+      "viewport": "768x1024",
+      "pages": [
+        "/knowledge"
+      ],
+      "result": "passed: stacked sections, labels and actions fit; document scroll width 753px"
+    },
+    {
+      "viewport": "390x844",
+      "pages": [
+        "/admin/login",
+        "/overview",
+        "/knowledge",
+        "/demo-guide"
+      ],
+      "result": "passed: readable stacked layouts; document scroll width 375px; saved-source titles and action text wrap"
+    },
+    {
+      "viewport": "390x844",
+      "check": "Mobile navigation keyboard",
+      "result": "passed: opening focuses Close navigation; Shift+Tab at first link wraps to Settings; Tab at Settings wraps to first link; Escape closes menu and focuses Open navigation"
+    },
+    {
+      "viewport": "1280x900",
+      "check": "Desktop sidebar overflow regression",
+      "before": {
+        "clientWidth": 248,
+        "scrollWidth": 254
+      },
+      "after": {
+        "clientWidth": 248,
+        "scrollWidth": 248
+      },
+      "result": "passed: full brand subtitle wraps visibly, horizontal scrollbar removed"
+    }
+  ],
+  "automated_checks": {
+    "focused": "15 tests passed in MobileNavigation, NavigationSearch and PortfolioFinish",
+    "build": "passed compilation, type validation and route generation; existing warnings retained"
+  },
+  "preservation": {
+    "knowledge_sources": 14,
+    "customer_eligible_sources": 0,
+    "existing_enquiries": 1,
+    "writes": "No source, question-set, enquiry, account or brief mutations; routine local sign-in only"
+  },
+  "reproduction": [
+    "Start the existing local mock API/dashboard; sign in using the privately supplied local Admin account.",
+    "At 1280x900 inspect overview, Knowledge and sidebar subtitle; compare primary-navigation clientWidth and scrollWidth.",
+    "At 768x1024 and 390x844 inspect Knowledge, sign-in and walkthrough for overflow and readable controls.",
+    "At 390x844 open the navigation; verify reverse/forward focus wrap and Escape restoration.",
+    "Follow Saved sources on Knowledge; inspect long title/button wrapping without changing or removing any source."
+  ],
+  "limitations": [
+    "Viewport simulation, not physical-device or cross-browser certification",
+    "Visual readability review, not a full WCAG audit",
+    "Screenshots inspected inline in the browser session; no persistent screenshot artifact claimed",
+    "Previously recorded functional journeys and 1316-test full local suite remain historical; only 15 focused tests rerun for this CSS fix"
+  ],
+  "deployment": false,
+  "merge": false
+}

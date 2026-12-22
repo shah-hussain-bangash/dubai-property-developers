@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "mode": "real Chromium/TLS API/PostgreSQL; seeded fictional receiver receipt",
+  "incident_id": "544a7b11-1fc2-403f-913c-97b4340a38cf",
+  "work_order_id": "e97d61f9-53d6-48b0-b45a-eaaf2c958f1f",
+  "receipt_id": "ecc305b4-b882-4bb4-98c5-32b5f2e84c72",
+  "checks": [
+    "Worker-only form and unchecked confirmation",
+    "Assigned repair discovery opens the authorized report",
+    "Supervisor list opens the current submission and focuses its heading",
+    "Wrong-actor supervisor list clears both lists and private record",
+    "Wrong-actor assigned-list response clears cached entries",
+    "Native keyboard field order",
+    "Private notes rendered as text",
+    "Supervisor rejection and worker resubmission",
+    "Separate supervisor verification",
+    "Wrong-actor response rejected and private screen cleared",
+    "Arabic RTL 320px without horizontal overflow"
+  ],
+  "incident_closed": false,
+  "operational_dispatch": false
+}

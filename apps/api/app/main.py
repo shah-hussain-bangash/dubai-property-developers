@@ -62,6 +62,9 @@ def create_app(
     if problems:
         raise ConfigurationError("unsafe configuration: " + "; ".join(problems))
 
+    if not settings.is_dev_like and runtime is not None and runtime.settings != settings:
+        raise ConfigurationError("Application runtime does not match staging/production settings")
+
     # ---------------------------------------------------------------
     # 3. Configure logging
     # ---------------------------------------------------------------

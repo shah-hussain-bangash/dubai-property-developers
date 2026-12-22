@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-07",
+  "baseline_revision": "ce2b699b5038afb190349de2e029ec053e925cec",
+  "scope": "Local portfolio/demo enquiry-to-enquiry switch protection",
+  "observed_failure": "Switching rows immediately unmounted the current editor, silently losing unsaved review notes, assignment/status changes and retained client-brief drafts. The initial regression failed because no confirmation dialog existed and the second editor was already open.",
+  "changes": [
+    "Compare review fields and client-brief values against their initial or acknowledged-save baselines.",
+    "When a different enquiry is selected with unsaved changes, retain the current record and offer Keep editing or Discard changes and switch.",
+    "Disable enquiry switching and manual refresh while a save/conversion request is pending. Disable opening client conversion during a review save.",
+    "Invalidate pending switches when the source revision changes or their target disappears. Keep existing record removal, version-reset and server ownership behavior.",
+    "Reuse the existing keyboard-contained dialog and its Escape/focus restoration behavior. Keep all drafts in component memory only."
+  ],
+  "automated": {
+    "command": "npm run test -- src/__tests__/EnquiryInboxDraftGuard.test.tsx src/__tests__/EnquiryInboxSelection.test.tsx src/__tests__/MemberEnquiryHistoryRecovery.test.tsx src/__tests__/ConnectedEnquiryViews.test.tsx src/__tests__/ConnectedEnquiries.test.ts src/__tests__/PublicEnquirySubmissionTimeout.test.tsx src/__tests__/PublicEnquirySubmissionRecovery.test.tsx src/__tests__/PublicEnquiryPreparationTimeout.test.tsx src/__tests__/PublicEnquiryPreparation.test.tsx src/__tests__/PilotCrmDurability.test.ts src/__tests__/SaasSharedDeployment.test.ts src/__tests__/SaasBrandStoreBoundary.test.ts src/__tests__/SaasPilotPortal.test.tsx src/__tests__/PropertyPublication.test.ts src/__tests__/PropertyPublicationViews.test.tsx",
+    "passed": 172,
+    "failed": 0,
+    "new_cases": 13,
+    "coverage": [
+      "keep draft without requests",
+      "explicit discard and correct target",
+      "unchanged and reverted draft switching",
+      "same-row click",
+      "status and assignment edits",
+      "retained cancelled brief draft",
+      "pending save blocks switching and refresh",
+      "successful save clears dirty baseline",
+      "failed save retains guard",
+      "new edits after acknowledged save",
+      "Escape and focus restoration",
+      "removed/reappearing target invalidation",
+      "changed source version invalidation"
+    ],
+    "typecheck": {
+      "command": "npm run typecheck",
+      "result": "passed"
+    },
+    "changed_file_lint": {
+      "command": "npx eslint src/features/enquiries/EnquiryInbox.tsx src/__tests__/EnquiryInboxDraftGuard.test.tsx src/__tests__/EnquiryInboxSelection.test.tsx",
+      "result": "passed"
+    },
+    "production_build": {
+      "command": "npm run build",
+      "result": "passed; 11 existing native-image warnings remain"
+    }
+  },
+  "manual_checks": "No new signed-in browser, physical-device, screen-reader audio or hosted acceptance. Tests render fictional records and use injected requests or temporary stores. Existing saved demo enquiries were not edited.",
+  "reproduction": [
+    "Run the focused command from apps/dashboard.",
+    "In a disposable inbox with two fictional enquiries, select the first and change its notes, status or assignment. Select the second. The first editor must remain until the choice is made.",
+    "Choose Keep editing or press Escape. The draft must remain. Repeat and choose Discard changes and switch: only then should the second enquiry open, without automatically saving anything.",
+    "As an operator, edit a client brief, cancel its dialog, and try switching enquiries. Keep editing must retain that brief draft when reopened.",
+    "Hold a mocked save response pending. Enquiry-row and Refresh enquiries controls must be disabled. After acknowledgement, unchanged values can switch directly; a rejection or further edits must retain the guard."
+  ],
+  "limitations": [
+    "This guards enquiry-row switching only. Navigation, page reload, manual refresh while idle and external server-version changes can still discard component-memory drafts. No persistent draft storage, navigation blocker or conflict-resolution workflow was added.",
+    "Pending requests retain the existing request behavior; this change does not add a save deadline or uncertain-write recovery.",
+    "Acknowledged saves update the local comparison baseline. Server version and ownership checks remain authoritative."
+  ],
+  "data_preservation": "No saved enquiries, accounts, images, knowledge or provider settings changed. No live CRM, email or production writes.",
+  "files": [
+    "apps/dashboard/src/features/enquiries/EnquiryInbox.tsx",
+    "apps/dashboard/src/__tests__/EnquiryInboxDraftGuard.test.tsx",
+    "apps/dashboard/src/__tests__/EnquiryInboxSelection.test.tsx"
+  ],
+  "pr_merged": false,
+  "deployed": false
+}

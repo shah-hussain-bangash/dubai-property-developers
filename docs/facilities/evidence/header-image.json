@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-12",
+  "kind": "Decorative illustrative artwork; not a property record or maintenance evidence",
+  "method": "Built-in image generation; aspect-preserving WebP delivery derivative",
+  "prompt": "Use case: photorealistic-natural. Asset type: wide website header background for a Dubai residential Facilities Operations admin workspace. Create a polished, realistic editorial photograph of an imaginary contemporary Dubai residential tower complex and its well-maintained landscaped courtyard at blue hour. The visible architecture, subtle warm gold window lighting, cool navy and teal shadows should match a premium dark navy, blue and gold admin portal. Composition: wide panoramic banner, interesting building and courtyard details concentrated in the right half, left half quieter and darker with usable negative space for white heading copy added separately in HTML. Eye-level architectural photography, clean maintenance-focused atmosphere, natural textures, credible proportions. No text, no logos, no watermark, no UI, no real identifiable property signage, no people, no unsafe repair activities. This is an illustrative fictional scene, not evidence of an actual property or completed work.",
+  "original_sha256": "34da75da6743ce0a24fdfcd436c7c0919c365729581cb8b74188832cbdfbb67d",
+  "project_asset": "apps/dashboard/public/images/facilities/facilities-courtyard-hero.webp",
+  "width": 1600,
+  "height": 800,
+  "bytes": 205342,
+  "original_bytes": 2573758,
+  "asset_sha256": "52047fc452afccecb844e269b76017d7ed60d6d83394aa715c6b775af2473316",
+  "alt": "Decorative empty alt; visible bilingual illustrative-image label",
+  "external_image_requests": false
+}

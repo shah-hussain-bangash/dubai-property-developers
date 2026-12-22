@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-07",
+  "environment": "Fresh Git checkout; separately installed locked frontend dependencies; loopback-only disposable fixtures",
+  "application_revision": "9e2a37907b47e55c367af2cb8a1e8948f7403156",
+  "application_changes": "None. Next.js regenerated next-env.d.ts during the build; generated changes are excluded from publication.",
+  "setup": [
+    "git clone --depth 1 --branch test/all-agent-source-api-boundaries https://github.com/shah-hussain-bangash/dubai-property-developers.git demo",
+    "cd demo/apps/dashboard",
+    "npm ci --no-audit --no-fund",
+    "npm run build",
+    "cd ../.."
+  ],
+  "commands": [
+    "python -m scripts.maintenance.check_portal_journey --dashboard apps/dashboard --output journey.json --check-accounts",
+    "python -m scripts.maintenance.check_knowledge_restore --output knowledge.json"
+  ],
+  "python_environment": "Existing Python environment supplies dependencies; helper modules and application imports resolve from the fresh checkout working directory.",
+  "build": "Passed compilation, type validation and route generation with real node_modules, no dependency junction; existing lint warnings remain.",
+  "portal_journey": {
+    "environment": "disposable-local",
+    "method": "real Next.js HTTP routes; no browser automation",
+    "receipt": "DPD-E-EAE3FAB1",
+    "enquiry_id": "eae3fab1bd20df0e3226f6bcf90aeb94",
+    "client_id": "f88f7013a45c47794edd86a542fbe255",
+    "owner_id": "598ccbd97b9113e96ab308e16ed1cf3d",
+    "consent": "enquiry",
+    "source": "website",
+    "page": "home",
+    "source_and_ownership_retained": true,
+    "duplicate_intake_creates_no_extra_record": true,
+    "other_operator_enquiries": 0,
+    "other_operator_clients": 0,
+    "restart_visibility": "passed",
+    "quiesced_backup_restore": "passed",
+    "external_actions": 0,
+    "backend_agent_integration_tested": false,
+    "account_lifecycle": {
+      "portal_identity_selection": "passed",
+      "other_session_revocation": "passed",
+      "password_change_and_old_session_invalidation": "passed",
+      "cross_origin_mutation_refused": "passed",
+      "member_admin_controls_refused": "passed",
+      "admin_reauthentication_required": "passed",
+      "suspension_blocks_existing_and_new_sessions": "passed",
+      "stale_access_change_refused": "passed",
+      "reactivation_does_not_restore_old_sessions": "passed",
+      "other_operator_session_preserved": "passed",
+      "logout_invalidates_session": "passed",
+      "unconfigured_email_recovery": "503, no delivery claimed",
+      "invalid_reset_token": "400, active account unchanged",
+      "live_email_delivery_tested": false,
+      "rotated_session_and_owned_brief_after_restart": "passed",
+      "pending_approval_exposes_no_workspace_records": "passed"
+    }
+  },
+  "knowledge_recovery": {
+    "environment": "disposable-local; fictional extracted-page fixtures, not PDF parser acceptance",
+    "agents": 13,
+    "organizations": 2,
+    "scopes_checked": 26,
+    "source_rows_restored": 78,
+    "review_events_restored": 78,
+    "saved_question_sets_restored": 52,
+    "saved_evaluation_runs_restored": 52,
+    "evaluation_checks_rerun_passed": 104,
+    "snapshot_from_uncheckpointed_wal": "passed",
+    "sqlite_integrity": "passed",
+    "all_four_tables_restored_exactly": "passed",
+    "source_citations_and_pages": "passed",
+    "withdrawn_customer_access_stays_blocked": "passed",
+    "expired_and_deleted_sources_stay_unavailable": "passed",
+    "review_history_preserved": "passed",
+    "evaluation_data_not_retrieved_as_knowledge": "passed",
+    "cross_agent_and_organization_refusals": "passed",
+    "later_live_changes_excluded": "passed",
+    "backup_sha256": "867a26839857593f2b1eead102562a6701293b3f0d0d6b77e539f079fb2051d1",
+    "live_demo_modified": false,
+    "external_actions": 0,
+    "limits": [
+      "Only knowledge SQLite recovery was checked, not full-system or hosted recovery.",
+      "Restoration represents the backup cutoff. Later deletions or revocations are absent; reconcile these before using any restored database actively.",
+      "No live database or interactive demo was read or replaced."
+    ]
+  },
+  "helper_sha256": {
+    "scripts/maintenance/check_portal_journey.py": "82c1bd2f3713a77d4c87634949135d7bd89727e78dce2957d993f45e9dc66dd3",
+    "scripts/maintenance/portal_account_checks.py": "5e4bf1c9c43183a450805ca34ebc70ebd0924c3b84beb62ae6bfd01c3e973593",
+    "scripts/maintenance/check_knowledge_restore.py": "6dbc0713efb9d4bb469e4c504245326fe1f3a9eb839f658b394d1197c5b0b23d"
+  },
+  "preservation": "Existing interactive demo and private stores were not used or changed; helpers create, stop and remove only their own fixtures.",
+  "limits": [
+    "Local HTTP and scripted recovery evidence, not hosted or new rendered browser acceptance.",
+    "Knowledge fixtures represent extracted pages; PDF parsing is outside this rehearsal.",
+    "No live CRM, email, WhatsApp, voice or external deliveries.",
+    "No standalone-package execution or production recovery certification.",
+    "Earlier full-suite counts retain their original revision; no full suite rerun for this evidence-only update."
+  ],
+  "merge": false,
+  "deployment": false
+}

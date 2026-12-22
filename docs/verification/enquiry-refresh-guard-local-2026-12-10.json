@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-10",
+  "baseline_revision": "ffae8b8ba2efb63d7873b19c027ed343cab3eaf3",
+  "scope": "Local portfolio/demo manual inbox refresh confirmation",
+  "observed_failure": "The initial regression found that Refresh enquiries called onReload immediately with unsaved review notes. A newer returned server version could then replace the editor and lose the draft without a choice.",
+  "changes": [
+    "When the selected editor is dirty, manual Refresh enquiries offers Keep editing or Refresh without saving before starting the read.",
+    "Confirmation requests one reload without saving or preemptively clearing the draft. An unchanged snapshot retains it; a newer version still replaces it through the existing editor key.",
+    "Clean or empty selections refresh immediately. Existing pending-save/conversion blocking is retained.",
+    "Invalidate confirmation when the selected record disappears or changes version. Reuse the existing keyboard-contained dialog, Escape and focus restoration."
+  ],
+  "automated": {
+    "command": "npm run test -- src/__tests__/EnquiryInboxRefreshGuard.test.tsx src/__tests__/EnquiryInboxPageExit.test.tsx src/__tests__/EnquiryInboxDraftGuard.test.tsx src/__tests__/EnquiryInboxSelection.test.tsx src/__tests__/MemberEnquiryHistoryRecovery.test.tsx src/__tests__/ConnectedEnquiryViews.test.tsx src/__tests__/ConnectedEnquiries.test.ts src/__tests__/PublicEnquirySubmissionTimeout.test.tsx src/__tests__/PublicEnquirySubmissionRecovery.test.tsx src/__tests__/PublicEnquiryPreparationTimeout.test.tsx src/__tests__/PublicEnquiryPreparation.test.tsx src/__tests__/PilotCrmDurability.test.ts src/__tests__/SaasSharedDeployment.test.ts src/__tests__/SaasBrandStoreBoundary.test.ts src/__tests__/SaasPilotPortal.test.tsx src/__tests__/PropertyPublication.test.ts src/__tests__/PropertyPublicationViews.test.tsx",
+    "passed": 191,
+    "failed": 0,
+    "new_cases": 9,
+    "coverage": [
+      "cancel retains notes and makes no request",
+      "clean/empty immediate refresh",
+      "confirmation reloads once with no save or premature draft clearing",
+      "unchanged versus newer server snapshot",
+      "Escape and focus restoration",
+      "status and assignment edits",
+      "cancelled brief draft",
+      "record/version invalidation"
+    ],
+    "typecheck": {
+      "command": "npm run typecheck",
+      "result": "passed"
+    },
+    "changed_file_lint": {
+      "command": "npx eslint src/features/enquiries/EnquiryInbox.tsx src/__tests__/EnquiryInboxRefreshGuard.test.tsx",
+      "result": "passed"
+    },
+    "production_build": {
+      "command": "npm run build",
+      "environment": "Process-scoped TEMP/TMP set to workspace build-temp-dec10, retaining the previously verified machine-permission workaround",
+      "result": "passed; 11 existing native-image warnings remain"
+    }
+  },
+  "manual_checks": "No new signed-in browser, physical-device, screen-reader audio or hosted acceptance. Tests render fictional records and inject request/reload callbacks; no actual saved enquiry was edited.",
+  "reproduction": [
+    "Run the focused test command from apps/dashboard.",
+    "In a disposable inbox select a fictional enquiry and change notes, status, assignment or a retained client brief. Choose Refresh enquiries. The reload must wait for a choice.",
+    "Choose Keep editing or Escape: the existing draft remains and no reload starts.",
+    "Choose Refresh without saving: one reload starts with no save. An unchanged record keeps the draft. A newer saved version replaces it, as explained by the dialog."
+  ],
+  "limitations": [
+    "This confirms only the explicit Refresh enquiries action. External record/version changes and client-side route navigation remain outside this guard.",
+    "No draft persistence, server conflict-resolution interface, read timeout or refresh-error UI was added. The existing parent loader controls read results and failures.",
+    "Successful saves still trigger their existing reload directly; the new confirmation does not intercept that acknowledgement path."
+  ],
+  "data_preservation": "Existing saved enquiries, accounts, images, knowledge and provider settings were untouched. No live CRM, email or production writes.",
+  "files": [
+    "apps/dashboard/src/features/enquiries/EnquiryInbox.tsx",
+    "apps/dashboard/src/__tests__/EnquiryInboxRefreshGuard.test.tsx"
+  ],
+  "pr_merged": false,
+  "deployed": false
+}

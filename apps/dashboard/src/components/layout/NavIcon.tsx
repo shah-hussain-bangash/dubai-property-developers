@@ -3,6 +3,13 @@ import type { NavIconName } from '@/lib/navigation';
 /** Minimal stroked icon set for navigation (24x24 grid). */
 function IconPaths({ name }: { name: NavIconName }) {
   switch (name) {
+    case 'team': return <><circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6M18 15a5 5 0 0 1 3 5"/></>;
+    case 'search': return <><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M7 10h6M10 7v6"/></>;
+    case 'shield': return <><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6zM8 12l3 3 5-6"/></>;
+    case 'recovery': return <><path d="M4 10a8 8 0 1 1 1 8M4 3v7h7M12 8v5l3 2"/></>;
+    case 'review': return <><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v4H9zM8 13l2 2 5-5M8 18h8"/></>;
+    case 'lab': return <><path d="M9 3h6M10 3v7L4 20h16l-6-10V3M7 15h10M10 18h.01M14 16h.01"/></>;
+    case 'outreach': return <><path d="m3 10 18-7-7 18-3-8zM11 13 21 3"/></>;
     case 'overview':
       return (
         <>
@@ -89,8 +96,8 @@ export function NavIcon({ name }: { name: NavIconName }) {
   return (
     <svg
       viewBox="0 0 24 24"
-      width="18"
-      height="18"
+      width="20"
+      height="20"
       fill="none"
       stroke="currentColor"
       strokeWidth="1.7"

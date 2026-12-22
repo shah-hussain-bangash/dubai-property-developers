@@ -68,3 +68,9 @@ export interface HealthResponse {
   version: string;
   environment: string;
 }
+
+export interface ReadinessResponse {
+  status: 'ready' | 'not_ready' | 'degraded';
+  checks: {name: string; status: 'ok' | 'unavailable' | 'skipped'}[];
+  agents_registered: number;
+}

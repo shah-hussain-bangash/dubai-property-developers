@@ -1,0 +1,89 @@
+{
+  "candidate_version": "0.1.0-demo.1",
+  "date": "2026-12-05",
+  "repository": "https://github.com/shah-hussain-bangash/dubai-property-developers",
+  "pull_request": "https://github.com/shah-hussain-bangash/dubai-property-developers/pull/87",
+  "release_state": "review candidate; unmerged, untagged and undeployed; local visual acceptance completed 2026-12-07",
+  "scope": "Local portfolio/demo with fictional data and mocked or disconnected external delivery",
+  "last_verified_ci_revision": "9e2a37907b47e55c367af2cb8a1e8948f7403156",
+  "last_verified_ci": "https://github.com/shah-hussain-bangash/dubai-property-developers/actions/runs/47757304655",
+  "current_change_revision": "Use the Git commit containing this manifest; later helper/evidence records do not change older run provenance.",
+  "review_items": {
+    "visual_qa": {
+      "status": "passed for recorded local viewports and pages",
+      "evidence": "../verification/visual-acceptance-local-2026-12-07.json",
+      "previous_blocker": "Browser helper startup issue no longer present on 2026-12-07",
+      "limits": [
+        "Viewport simulation, not physical-device or cross-browser certification",
+        "Visual readability review, not a full WCAG audit"
+      ]
+    },
+    "ci": {
+      "status": "All 12 checks passed at 9e2a379; documentation-only acceptance publication has separate checks"
+    },
+    "onboarding": {
+      "status": "implemented",
+      "guide_route": "/demo-guide",
+      "admin_route": "/admin/login",
+      "agent_route": "/login",
+      "credentials": "Provided privately by workspace owner; never in public guide",
+      "synthetic_data": "Walkthrough supplies fictional enquiry instructions and a small invented staff-only knowledge example; no current records overwritten"
+    },
+    "error_and_empty_states": {
+      "status": "reviewed with focused and full dashboard tests",
+      "new_behavior": "Failed Admin enquiry reads expose Retry enquiries and a sign-in link; retry performs GET only",
+      "existing_covered_states": [
+        "No saved enquiries",
+        "Knowledge empty/loading/timeout states",
+        "API offline and readiness unavailable/skipped states",
+        "Invalid role and unconfigured email recovery",
+        "Uncertain write requires read refresh before repeat"
+      ]
+    },
+    "release_handoff": {
+      "status": "prepared for review",
+      "tag_created": false,
+      "merge_approved": false,
+      "deployed": false
+    }
+  },
+  "local_verification": {
+    "focused_tests_passed": 23,
+    "dashboard_tests_passed": 1316,
+    "failures": 0,
+    "skipped": 0,
+    "build": "passed compilation, type checking and route generation; isolated Windows junction packaging warning may remain",
+    "changed_file_lint": "passed",
+    "pilot_sign_in": "Regression passed: pilot callback retains its dedicated endpoint and excludes normal portal guidance"
+  },
+  "sha256": {
+    "src/app/demo-guide/page.tsx": "8e85841714d4a992a32000b93a18e00ad628a01ebd12a0e53846a4699c27f44c",
+    "src/app/demo-guide/page.module.css": "0078458266a475e8abde08df1279f17ba9c0af1eab94b6c5fac1b7887d19d27b",
+    "src/features/auth/LoginForm.tsx": "aa4dab45ef672547b630848541302d0a9310e00229ec8c48579b62abeb3accb6",
+    "src/features/auth/LoginForm.module.css": "905aa89dfb1ce81eae201d5ac95dac12440b854ce3bf8f560b59424c776837c6",
+    "src/features/enquiries/LiveOperations.tsx": "f30bbabdc4d4a6860f217b8a1b0f979ae9bbba15db198d7f99c8adef4fbecfba",
+    "src/lib/navigation.ts": "d93a9e73cb81c8b443f17d2425f005ec9f1ac470c772444d49d51577eee0fc79",
+    "src/__tests__/PortfolioFinish.test.tsx": "a656c49c646cfcc9382edb1b60437f249f8d42108e4027f7298a6b1af3575bfd"
+  },
+  "remaining_outside_demo_scope": [
+    "Production identity and hosted acceptance",
+    "Live CRM/email/messaging provider validation",
+    "Full-system operational monitoring and recovery",
+    "Redis/PostgreSQL recovery/fencing expected-failure scenarios",
+    "Voice/telephony and authorized partner APIs",
+    "Paid subscriptions, if separately chosen"
+  ],
+  "followup_verification_2026_12_07": {
+    "focused_tests_passed": 15,
+    "build": "passed",
+    "visual_evidence": "docs/verification/visual-acceptance-local-2026-12-07.json",
+    "source_count_preserved": 14
+  },
+  "final_acceptance_2026_12_07": {
+    "status": "passed",
+    "evidence": "../verification/final-acceptance-local-2026-12-07.json",
+    "receipt": "DPD-E-EAE3FAB1",
+    "knowledge_checks_passed": 104,
+    "build": "passed in fresh clone without dependency junction"
+  }
+}

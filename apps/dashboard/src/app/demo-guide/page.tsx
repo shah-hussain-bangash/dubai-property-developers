@@ -1,0 +1,23 @@
+import Link from 'next/link';
+import type {Metadata} from 'next';
+import s from './page.module.css';
+import {DemoExperience} from '@/features/overview/DemoExperience';
+export const metadata:Metadata={title:'Portfolio demo walkthrough'};
+const steps=[
+  ['Capture an enquiry','Open the website enquiry form. Use a fictional name and an example.test email address. Read and select enquiry consent, then keep the receipt.'],
+  ['Approve an operator','Register a separate Agent account. In Admin → Agent management, approve its access request. Registration alone does not grant Admin access.'],
+  ['Assign and retain ownership','Open Leads & enquiries as Admin and assign the receipt to the approved operator. Sign in as that operator, open the enquiry and create its client brief. Check the source receipt and owner.'],
+  ['Check another operator','A different approved operator should not see the first operator’s enquiry or client brief.'],
+  ['Supply one agent’s knowledge','In Admin → Knowledge, select an AI agent and add the fictional text below using Pasted text. Leave customer approval unchecked. Another AI agent must not borrow this source.'],
+  ['Ask and evaluate separately','Ask the exact source question and inspect its citation. Then create an independent saved check with the expected passage. Evaluation questions and expected answers are not source knowledge.'],
+  ['Review recovery and limits','Use the repository’s disposable acceptance helpers to rehearse restart and restoration. They create their own fictional records. External delivery stays disconnected or mocked.'],
+];
+export default function DemoGuide(){return <main className={s.page}><div className={s.wrap}>
+  <p className={s.kicker}>DUBAI PROPERTY DEVELOPERS · PORTFOLIO GUIDE</p><h1>A clear path through the demo.</h1><p className={s.intro}>A local real-estate operations demonstration with fictional records, separate agent knowledge and human review. No real CRM, email, messaging or calling delivery is demonstrated.</p>
+  <section className={s.access} aria-labelledby="access-title"><h2 id="access-title">Start with the correct sign-in</h2><div className={s.grid}><article><h3>Admin workspace</h3><p>Use the owner credentials supplied privately with your local demo. Your personal email is not automatically an Admin account.</p><Link href="/admin/login">Open Admin sign-in</Link></article><article><h3>Agent workspace</h3><p>Members register separately and request operator access. Admin approves that access. AI agent identities in Knowledge are not login accounts.</p><Link href="/login">Open Agent sign-in</Link></article></div><p className={s.note}>Missing credentials? Ask the workspace owner. Local developers can use the private demo-access file or the repository’s local setup guide. Passwords are never included in this walkthrough.</p></section>
+  <DemoExperience />
+  <section aria-labelledby="walkthrough-title"><h2 id="walkthrough-title">Your demonstration checklist</h2><ol className={s.steps}>{steps.map(([title,body])=><li key={title}><h3>{title}</h3><p>{body}</p></li>)}</ol><Link className={s.action} href="/enquire">Open the fictional enquiry journey</Link></section>
+  <section className={s.example}><h2>Small fictional knowledge example</h2><p>Paste this as a staff-only source for one selected AI agent:</p><pre>What is the fictional viewing code?{'\n'}The fictional viewing code is DEMO-24.</pre><p><strong>Question:</strong> What is the fictional viewing code?</p><p><strong>Separate evaluation expectation:</strong> The fictional viewing code is DEMO-24.</p><p>The code is invented for this demonstration. Replace the source with your own approved material when ready.</p></section>
+  <section className={s.example}><h2>If something is unavailable</h2><ul><li><strong>Localhost refuses to connect:</strong> start the local dashboard and API using the repository’s local demo guide.</li><li><strong>Wrong sign-in role:</strong> use Admin only for the configured owner; use Agent sign-in for registered members.</li><li><strong>Knowledge or API unavailable:</strong> check the header status, restore the API connection, then use the page’s read-only refresh or retry control.</li><li><strong>Uncertain save result:</strong> refresh the saved list before repeating the action. A timed-out write may already have completed.</li><li><strong>Password email unavailable:</strong> delivery must be configured separately; this demo does not pretend to send a reset message.</li></ul></section>
+  <footer><Link href="/">Back to the website</Link><span>Portfolio/demo scope · fictional data · no production certification</span></footer>
+</div></main>;}

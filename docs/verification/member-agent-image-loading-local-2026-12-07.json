@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-07",
+  "baseline_revision": "d206359fbb4918cd33b9189d9be3e16985271537",
+  "scope": "Static member/agent portal imagery only",
+  "files": [
+    "apps/dashboard/src/app/account/page.tsx",
+    "apps/dashboard/src/features/agent-portal/AgentWorkspace.tsx"
+  ],
+  "behavior": "Four public static image elements use responsive optimized delivery: member community card, agent logo, access screen image and overview banner. Existing CSS frames, crop positions, alternative text, sign-in and access controls remain unchanged. Uploaded/private photos continue using direct authenticated no-store preview routes.",
+  "local_checks": {
+    "focused_view_tests_passed": 21,
+    "standalone_typecheck": "passed",
+    "changed_file_lint": "passed without warnings in these two files",
+    "production_build": "passed",
+    "image_lint_warnings_before": 15,
+    "image_lint_warnings_after": 11,
+    "lint_rules_suppressed": false,
+    "source_assets_changed": false
+  },
+  "disposable_http_journey": {
+    "environment": "disposable-local",
+    "method": "real Next.js HTTP routes; no browser automation",
+    "receipt": "DPD-E-2CEBACC5",
+    "enquiry_id": "2cebacc5c95fb8394edb31f51a0a8f60",
+    "client_id": "25ff2bf924caa4db396c21fd388713c3",
+    "owner_id": "6e5b86674eaf515f1146fb140bb0dcd5",
+    "consent": "enquiry",
+    "source": "website",
+    "page": "home",
+    "source_and_ownership_retained": true,
+    "duplicate_intake_creates_no_extra_record": true,
+    "other_operator_enquiries": 0,
+    "other_operator_clients": 0,
+    "restart_visibility": "passed",
+    "quiesced_backup_restore": "passed",
+    "external_actions": 0,
+    "backend_agent_integration_tested": false,
+    "account_lifecycle": {
+      "portal_identity_selection": "passed",
+      "other_session_revocation": "passed",
+      "password_change_and_old_session_invalidation": "passed",
+      "cross_origin_mutation_refused": "passed",
+      "member_admin_controls_refused": "passed",
+      "admin_reauthentication_required": "passed",
+      "suspension_blocks_existing_and_new_sessions": "passed",
+      "stale_access_change_refused": "passed",
+      "reactivation_does_not_restore_old_sessions": "passed",
+      "other_operator_session_preserved": "passed",
+      "logout_invalidates_session": "passed",
+      "unconfigured_email_recovery": "503, no delivery claimed",
+      "invalid_reset_token": "400, active account unchanged",
+      "live_email_delivery_tested": false,
+      "rotated_session_and_owned_brief_after_restart": "passed",
+      "pending_approval_exposes_no_workspace_records": "passed"
+    },
+    "private_photo_previews": {
+      "original_bytes": 497866,
+      "preview_bytes": 50248,
+      "owner_and_admin": "passed",
+      "anonymous_and_other_operator": "refused",
+      "invalid_width": "refused",
+      "no_store": "passed",
+      "original_unchanged": true,
+      "restart_and_restored_copy": "passed"
+    }
+  },
+  "reproduction": [
+    "npm run typecheck",
+    "npm test -- src/__tests__/AgentPortalViews.test.tsx src/__tests__/ConnectedEnquiryViews.test.tsx src/__tests__/PrivatePhotoPreviewViews.test.tsx src/__tests__/PortfolioFinish.test.tsx",
+    "npm run build",
+    "python -m scripts.maintenance.check_portal_journey --dashboard apps/dashboard --check-accounts --check-photos --output agent-image-journey.json"
+  ],
+  "limits": [
+    "No new private-member/agent browser screenshot or physical-device acceptance is claimed in this pass.",
+    "The 1331-test full local result belongs to the prior private-photo change; current CI runs the full suite for this revision.",
+    "Remaining raw-image warnings concern mixed/dynamic photo views and are retained; no rule is disabled.",
+    "No new image-byte, Core Web Vitals or production speed score is claimed."
+  ],
+  "saved_demo_data_modified": false,
+  "merged": false,
+  "deployed": false
+}

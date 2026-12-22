@@ -1,0 +1,69 @@
+{
+  "base_revision": "6a82e534833f0b54a2286b50db52326b97d06aaf",
+  "files": [
+    {
+      "path": "database/repositories/facilities_intake.py",
+      "sha256": "2eadd67dd0fc156a2c1de4d05d622d8e4c412036bc16d44389721a7e925542b6"
+    },
+    {
+      "path": "database/repositories/facilities_provisioning.py",
+      "sha256": "ccc25751a84b34d5a4330758d18cb6ed1b6ef8fe7683238490d17ec210972282"
+    },
+    {
+      "path": "apps/api/app/facilities_http.py",
+      "sha256": "55e78a34f2ae2220b71845abdbfec5f34f2798722a2b2036dc670aa83d6ed096"
+    },
+    {
+      "path": "apps/api/app/facilities_grant_form.py",
+      "sha256": "46697838b09a62e1f3a237678251ad741341a078cd9c059531871fa621737cf0"
+    },
+    {
+      "path": "tests/integration/test_facilities_access.py",
+      "sha256": "84cd757b79100d1960083fea40dcbb93ba3007833076fb59d07980e5b61062bb"
+    },
+    {
+      "path": "tests/browser/test_facilities_access_browser.py",
+      "sha256": "57211d377075317876d4c039b11fadf5acbd807c6b3f337be5ca11dadc825696"
+    },
+    {
+      "path": "tests/unit/test_facilities_http_composition.py",
+      "sha256": "23d982493e5f745d5e79030a5af566ec4c15c673ca6203892d36154cb17a1e0a"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "ec6e7907ec66def2f0e8f646b310551180bfde8eb8a9a64a89c436f5c39e3c05"
+    },
+    {
+      "path": "README.md",
+      "sha256": "70e3f113549991d13b57d5322267b97e839e26092fcba980ec8a53dff5a81f19"
+    },
+    {
+      "path": "docs/facilities/README.md",
+      "sha256": "1ca47583eea1bbdde2e40fd7ebfdb3ae9ed587ba41687e06d49f0af27acc06fc"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-STATE.json",
+      "sha256": "4abb905f10cc554652dceb128b48a6bfed922c248ed0cf96e34dc3e6fb7e71e9"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-MATRIX.json",
+      "sha256": "a84e8d19faae0e98934da667b78f5e6b41014c6922ea9ea1100ba53fcb159d34"
+    },
+    {
+      "path": "docs/verification/facilities-access-local-2026-12-14.md",
+      "sha256": "d9b2d233e1d7ecd4c6775b70bba6f74bcefb287cd5f2eff4874d225a5053d927"
+    },
+    {
+      "path": "docs/verification/facilities-access-local-2026-12-14.json",
+      "sha256": "12a8fabaef08148a555ecd8d571e11605058cad2c9c68da6fffe9f85505ab675"
+    },
+    {
+      "path": "docs/verification/assets/facilities-access-2026-12-14/inherited-access.png",
+      "sha256": "b4235d38277290aa77e65b44b98e1951f6ec6beefa0294814a21f840f4c5b69b"
+    },
+    {
+      "path": "docs/verification/assets/facilities-access-2026-12-14/access-arabic-mobile.png",
+      "sha256": "1c39bd24da90dd21a77165495d3dd391064771b42d0ea98bf1beb9de4136525d"
+    }
+  ]
+}

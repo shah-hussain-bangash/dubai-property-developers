@@ -1,0 +1,77 @@
+{
+  "base_revision": "4e9c2e6e57a9f412e8b2c46456b3656e20474051",
+  "files": [
+    {
+      "path": "apps/dashboard/src/lib/facilitiesEntry.ts",
+      "sha256": "acf9199dfd727e021d54b2677b99cb6c5aef7a404e834e49cdedd1ebed0599bb"
+    },
+    {
+      "path": "apps/dashboard/src/features/facilities/FacilitiesAccess.tsx",
+      "sha256": "774ac93904716a011ed0457338fcc672dde1db579802572be9d89fa62d9dd710"
+    },
+    {
+      "path": "apps/dashboard/src/features/facilities/FacilitiesAccess.module.css",
+      "sha256": "566dbe6ca3d9c8f49205e556ca08766ebe139ad1780407572314c47aff98fd85"
+    },
+    {
+      "path": "apps/dashboard/src/app/(dashboard)/facilities/page.tsx",
+      "sha256": "cb3ab655768f10c30909d030d070193e6779a00565deeb2c7af8b5e4eab37b34"
+    },
+    {
+      "path": "apps/dashboard/src/lib/navigation.ts",
+      "sha256": "d21922ba018e997707c2dae99411af93f63813c4211d3b4ee3d6775786b0043f"
+    },
+    {
+      "path": "apps/dashboard/src/__tests__/FacilitiesAccess.test.tsx",
+      "sha256": "d98d5642d582d2f5cd318a884883eac2cb5f0907edc11528f540d024b5f0ff88"
+    },
+    {
+      "path": "apps/api/app/facilities_entry.py",
+      "sha256": "2bec1ff1542af3873baf7bb843816683232b4f9c7336c384ffa79a843fb2aa72"
+    },
+    {
+      "path": "apps/api/app/membership_application.py",
+      "sha256": "105f8e846e2f43611ff2c8067dc0614bc2f761a5124cf9b3e211adee10fed482"
+    },
+    {
+      "path": "tests/integration/test_facilities_entry.py",
+      "sha256": "b6249578072345c6cfd7ff12de2d5e5be87e514084542260173ca8b23161210c"
+    },
+    {
+      "path": "tests/browser/test_facilities_browser.py",
+      "sha256": "a913c93c5adf9bc4fb273849876176f30652665f10a652162bd9abd5ffd831e0"
+    },
+    {
+      "path": "tests/unit/test_facilities_http_composition.py",
+      "sha256": "857fe730ac074d8508b841392c75ecc80d13cbc7116f1d53767e9474f57373ac"
+    },
+    {
+      "path": "README.md",
+      "sha256": "534d88a4cf65b413821da071f9335e418ab0a0cb638f8fe47c20c0633c8c9c0b"
+    },
+    {
+      "path": "docs/facilities/README.md",
+      "sha256": "c65a900c50ed497b1b48c14aed62a54b6a059b699bb4ac3f15caaf161984a463"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-STATE.json",
+      "sha256": "67ae14c02a90fd6c2511e1de54372e315456c2758e869a988174d728376eadba"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-MATRIX.json",
+      "sha256": "e2153c032c27a04869ca972469cf08851c3ed5bbeafe6aa8a8d0b21b607f93cd"
+    },
+    {
+      "path": "docs/verification/facilities-entry-local-2026-12-14.md",
+      "sha256": "9a9b4362b1ea05a146a0c860d39373864277c9252b5192b9b6aad0b537b91170"
+    },
+    {
+      "path": "docs/verification/facilities-entry-local-2026-12-14.json",
+      "sha256": "62ab2c15727deb1004d73b4fd7d2673602358f6534699a3cc9bd6e8a5a11f481"
+    },
+    {
+      "path": "docs/verification/assets/facilities-entry-2026-12-14/member-entry.png",
+      "sha256": "4025e3f8764da7e01b08bdd35f931b5d514c68fe1412c3a05ff5ffb7060deebd"
+    }
+  ]
+}

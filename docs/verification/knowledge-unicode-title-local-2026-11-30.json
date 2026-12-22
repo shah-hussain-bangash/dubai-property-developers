@@ -1,0 +1,64 @@
+{
+  "verification": "local API only",
+  "parent_revision": "1de40e3cbbaf631946531fc67fe1a63a50cab2eb",
+  "date": "2026-11-30",
+  "cases": [
+    {
+      "code_points": 200,
+      "utf16_units": 400,
+      "status": 200,
+      "source": {
+        "id": "8605226617da62db84ba866786d294390e0ea960db761374ce3d283ea2d5e925",
+        "title": "🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴",
+        "kind": "text",
+        "uri": null,
+        "chars": 39,
+        "created": "2026-11-30T05:53:28.232880+00:00",
+        "review_by": null,
+        "customer_safe": 0
+      }
+    },
+    {
+      "code_points": 200,
+      "utf16_units": 300,
+      "status": 200,
+      "source": {
+        "id": "2d0158698614a13dbb730e358a212ef746f6442e311e5b00af1c09e072d96987",
+        "title": "🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "text",
+        "uri": null,
+        "chars": 39,
+        "created": "2026-11-30T05:53:28.253627+00:00",
+        "review_by": null,
+        "customer_safe": 0
+      }
+    },
+    {
+      "code_points": 124,
+      "utf16_units": 244,
+      "status": 200,
+      "source": {
+        "id": "38521bcd56df9f5d4c5e4fbf810b9d1089fa05a763c2c627d0009f45eb188ac3",
+        "title": "🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴🌴.txt",
+        "kind": "text",
+        "uri": null,
+        "chars": 39,
+        "created": "2026-11-30T05:53:28.269708+00:00",
+        "review_by": null,
+        "customer_safe": 0
+      }
+    },
+    {
+      "code_points": 201,
+      "utf16_units": 402,
+      "status": 422
+    },
+    {
+      "code_points": 201,
+      "utf16_units": 201,
+      "status": 422
+    }
+  ],
+  "saved_source_count": 3,
+  "foreign_source_count": 0
+}

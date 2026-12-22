@@ -1,0 +1,105 @@
+{
+  "base_revision": "c3ebe0e7cb7f417922f5a84c0f358a1d8fa63aeb",
+  "files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "9aa07bffc2120e86a4d5a4dc102ddbdcc0fd5c72375ad0d1330a2ebde75533ba"
+    },
+    {
+      "path": "apps/api/app/facilities_http.py",
+      "sha256": "88920544e066e2458068734690a24c54584f65fafeb6e0891a77395ec4547cd8"
+    },
+    {
+      "path": "apps/api/app/membership_application.py",
+      "sha256": "ec2e4159cf4c7e1f0c18204f3bfb32e56ccb784461f562a2f4ca86ceffda2938"
+    },
+    {
+      "path": "apps/api/app/facilities_workspace.py",
+      "sha256": "8235d7cb9c66db312a6d2589859b367ad2d2efc963b100a673427e0525174704"
+    },
+    {
+      "path": "apps/api/app/facilities_repair_http.py",
+      "sha256": "7a8f938519e92266fb2cdd42c69cce71ff86e6cfcb2bfb90ffc67d72b4d7d384"
+    },
+    {
+      "path": "apps/api/app/facilities_repair_workspace.py",
+      "sha256": "f6b4ba40a857e2c5c110d4f72d9aa0c0e5635a0f8c4e82663b3d5217fab6446f"
+    },
+    {
+      "path": "apps/api/app/facilities_assets/repairs.js",
+      "sha256": "1112c1ee8f661fba1b4b6e118feed1fe6aa5640731d7ba67b691937b40154615"
+    },
+    {
+      "path": "database/repositories/facilities_intake.py",
+      "sha256": "fd9ff4f013a804d164e4aa82850c33a25e48d53bec9eafc059b83323d6df65b8"
+    },
+    {
+      "path": "database/repositories/facilities_repairs.py",
+      "sha256": "369fbb6650ee774a986454a24ab43bfd63b58e58aef479780935ca288bd5b3eb"
+    },
+    {
+      "path": "tests/integration/test_facilities_reference_tracking.py",
+      "sha256": "4b857d88a385fafde57baedba44595b2e4147d02c88db0be9c500e88a629b546"
+    },
+    {
+      "path": "tests/integration/test_facilities_repair_http.py",
+      "sha256": "d2704de419d7d1cb8192879d0834f930d26690f5a8d0303dbe4849ba86407690"
+    },
+    {
+      "path": "tests/integration/test_facilities_intake.py",
+      "sha256": "dfe47f05c93787da79ba80595e58f09c7524824646305ebd3d5f164843c7e6a3"
+    },
+    {
+      "path": "tests/unit/test_facilities_repair_http.py",
+      "sha256": "ddfd29a0731beb77a34b62ab18f086743ca540e828607b0458d15fe6beb742b3"
+    },
+    {
+      "path": "tests/unit/test_facilities_http_composition.py",
+      "sha256": "2747651cf9b680c9a1cf80a82c616f30da97c10d77986a67216775ec23550bd4"
+    },
+    {
+      "path": "tests/browser/test_facilities_repairs_browser.py",
+      "sha256": "71edd6b2157b7998aa323eb059ebf865a0e4908fef144d1ed43c8af03d80703f"
+    },
+    {
+      "path": "README.md",
+      "sha256": "174259072113b585353ddafaf4fca0e20d9c882dda2451d4eea71e632f9cac69"
+    },
+    {
+      "path": "docs/facilities/README.md",
+      "sha256": "21d67f5f6d267f148e9b310fbacf3b2587021cf7a30281f5b88c1bf97de79dc2"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-STATE.json",
+      "sha256": "cabd785d2212344bd390819ae7aeedfde4e973fcd04eb92158d7943de1bb382a"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-MATRIX.json",
+      "sha256": "0970587f84c7527bcd098a3a8977251b557af3796d7d80f17aba44afd3c7c7b7"
+    },
+    {
+      "path": "docs/verification/facilities-repair-forms-local-2026-12-17.md",
+      "sha256": "282dec2b66e466ebfa51ba8dafb9d486c0b4779bf6c5fc00e65aed4aebfa7e6d"
+    },
+    {
+      "path": "docs/verification/facilities-repair-forms-local-2026-12-17.json",
+      "sha256": "812f85f274ccf494eef6a5cb69ba0d54fe5cdcbc17b95ff2b0ef4f2caaaa19c9"
+    },
+    {
+      "path": "docs/verification/assets/facilities-repair-forms-2026-12-17/repair-technician-desktop.png",
+      "sha256": "8c61e40f83a54541a5c345203e6b110de33e25742642677b9666d5947ef69f47"
+    },
+    {
+      "path": "docs/verification/assets/facilities-repair-forms-2026-12-17/repair-supervisor-desktop.png",
+      "sha256": "c3b67516875e82a042ae80dbe91bb912ccfc696f107d11f82defadd45da69132"
+    },
+    {
+      "path": "docs/verification/assets/facilities-repair-forms-2026-12-17/repair-verified-arabic-mobile.png",
+      "sha256": "044aefd5407fa85c4f8360af1ed8021129ee29ebbe387e0408804bdb1e2f4c63"
+    },
+    {
+      "path": "docs/verification/assets/facilities-repair-forms-2026-12-17/repair-browser-report.json",
+      "sha256": "4a5324111b9f49cccd493dfa93ca15c339c9fd0cc679f5a0647c1648a2bb331f"
+    }
+  ]
+}

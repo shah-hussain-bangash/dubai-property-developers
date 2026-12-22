@@ -10,7 +10,7 @@ are deliberately excluded from this history store.
 from __future__ import annotations
 
 import uuid
-from typing import Any, cast
+from typing import Any
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
@@ -136,12 +136,10 @@ class PostgresWorkflowRunStore:
                 tenant_id,
             )
 
-            return cast(
-                WorkflowExecution | None,
-                await session.scalar(
-                    select(WorkflowExecution).where(
-                        WorkflowExecution.id == parsed_id,
-                        WorkflowExecution.organization_id == organization_id,
-                    )
-                ),
+            record: WorkflowExecution | None = await session.scalar(
+                select(WorkflowExecution).where(
+                    WorkflowExecution.id == parsed_id,
+                    WorkflowExecution.organization_id == organization_id,
+                )
             )
+            return record

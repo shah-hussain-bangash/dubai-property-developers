@@ -1,0 +1,69 @@
+{
+  "base_revision": "83bec45a11db88870cac398934118a50afca0419",
+  "files": [
+    {
+      "path": "database/repositories/facilities_repairs.py",
+      "sha256": "53876197dcea5e6f960167f9a2f439fa53d2352d95184c6bae479f4aa192c591"
+    },
+    {
+      "path": "apps/api/app/facilities_repair_http.py",
+      "sha256": "027236d09310fd3ab244b5e4c2f992ea6aa8a8ab9d8a76545833cec90191e5d3"
+    },
+    {
+      "path": "apps/api/app/facilities_repair_workspace.py",
+      "sha256": "543df8a7b027f3662a82220e848f61ed18867c4232fe0562629ec7190359ee0c"
+    },
+    {
+      "path": "apps/api/app/facilities_assets/repairs.js",
+      "sha256": "90e9bf1f6c4f2b1ca90018901f02d0fc23f76c2276bca527045f2b4bf8382ae1"
+    },
+    {
+      "path": "tests/unit/test_facilities_assigned_repairs.py",
+      "sha256": "e84ed4982a127918ac1bef163d136bd80e58f9f9ab9b65e1e263a274a6cf1d9a"
+    },
+    {
+      "path": "tests/integration/test_facilities_repair_http.py",
+      "sha256": "94436b33eb6eed8467d08e3812450266d22453345422978ac909e4786899b26f"
+    },
+    {
+      "path": "tests/browser/test_facilities_repairs_browser.py",
+      "sha256": "01acb41a7a227574ec1906fdb35be28e58eb060432e350b5dac695616e372dbd"
+    },
+    {
+      "path": "README.md",
+      "sha256": "7f2e89d0f879e544b9edf416a6d41850c981f6ee5ff87fab78b37968109a0caa"
+    },
+    {
+      "path": "docs/facilities/README.md",
+      "sha256": "9032ea40b91d5079a225158b4233d7b8b9fe8b8339dca6201ce56a93605740d5"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-STATE.json",
+      "sha256": "dedc211ca7407b37ac0885840e90b4c68620f4b7e175e68b9f4fd6cd010fb82a"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-MATRIX.json",
+      "sha256": "8618439cc5655fe67ae5b9d07959bcefac320c08bb1dc81f9483a7d2c921da15"
+    },
+    {
+      "path": "docs/verification/facilities-repair-review-list-local-2026-12-17.md",
+      "sha256": "e0ed56a7a39d94ae94884f420122b818c24b172ec13a8ddc303a02174ef08131"
+    },
+    {
+      "path": "docs/verification/facilities-repair-review-list-local-2026-12-17.json",
+      "sha256": "83f843d06d8a78bec13b379cc4669f72456c3fed4210c5b35d685b276d15645f"
+    },
+    {
+      "path": "docs/verification/assets/facilities-repair-review-list-2026-12-17/repair-review-list-desktop.png",
+      "sha256": "c05faa4c52ffc60f6f49b39f227ab2426922b47c1b6483b7e8ee9247c9d93c4d"
+    },
+    {
+      "path": "docs/verification/assets/facilities-repair-review-list-2026-12-17/repair-review-list-arabic-mobile.png",
+      "sha256": "f360d501474a8475d3cc99eb91d94e596ea41c3bbaef86d8a303fcac300ec2c4"
+    },
+    {
+      "path": "docs/verification/assets/facilities-repair-review-list-2026-12-17/repair-browser-report.json",
+      "sha256": "e33b975b7c708e04178d59e1775f6adf3dfbd546fa1701f42baa722f03f63e9a"
+    }
+  ]
+}

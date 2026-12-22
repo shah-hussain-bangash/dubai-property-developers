@@ -1,0 +1,238 @@
+{
+  "date": "2026-12-16",
+  "base_revision": "069484a5df091796489005cf3dbc60875fee837d",
+  "scope": "F20 atomic held reference delivery intent linked to current approved Facilities work order; no sender, HTTP registration or operational dispatch",
+  "unit": {
+    "passed": 11,
+    "warnings": 1,
+    "cases": [
+      "test_reference_intent_requires_explicit_strict_current_binding[change0]",
+      "test_reference_intent_requires_explicit_strict_current_binding[change1]",
+      "test_reference_intent_requires_explicit_strict_current_binding[change2]",
+      "test_reference_intent_requires_explicit_strict_current_binding[change3]",
+      "test_reference_intent_requires_explicit_strict_current_binding[change4]",
+      "test_reference_intent_requires_explicit_strict_current_binding[change5]",
+      "test_reference_intent_requires_explicit_strict_current_binding[change6]",
+      "test_reference_intent_requires_explicit_strict_current_binding[change7]",
+      "test_reference_intent_requires_explicit_strict_current_binding[change8]",
+      "test_reserved_reference_type_cannot_use_normal_publication",
+      "test_held_reference_requires_caller_transaction_and_typed_preparation"
+    ]
+  },
+  "database": {
+    "passed": 44,
+    "warnings": 2,
+    "skipped": 0,
+    "failed": 0,
+    "cases": [
+      {
+        "name": "test_intent_concurrent_retry_reopen_ciphertext_and_dispatcher_exclusion",
+        "class": "tests.integration.test_facilities_reference_intents"
+      },
+      {
+        "name": "test_reference_intent_denies_stale_or_unowned_requests_without_records[source_expired]",
+        "class": "tests.integration.test_facilities_reference_intents"
+      },
+      {
+        "name": "test_reference_intent_denies_stale_or_unowned_requests_without_records[assignment_expired]",
+        "class": "tests.integration.test_facilities_reference_intents"
+      },
+      {
+        "name": "test_reference_intent_denies_stale_or_unowned_requests_without_records[work_revoked]",
+        "class": "tests.integration.test_facilities_reference_intents"
+      },
+      {
+        "name": "test_reference_intent_denies_stale_or_unowned_requests_without_records[review_revoked]",
+        "class": "tests.integration.test_facilities_reference_intents"
+      },
+      {
+        "name": "test_reference_intent_denies_stale_or_unowned_requests_without_records[wrong_proof]",
+        "class": "tests.integration.test_facilities_reference_intents"
+      },
+      {
+        "name": "test_reference_intent_denies_stale_or_unowned_requests_without_records[wrong_review]",
+        "class": "tests.integration.test_facilities_reference_intents"
+      },
+      {
+        "name": "test_reference_intent_denies_stale_or_unowned_requests_without_records[wrong_version]",
+        "class": "tests.integration.test_facilities_reference_intents"
+      },
+      {
+        "name": "test_reference_intent_denies_stale_or_unowned_requests_without_records[wrong_order]",
+        "class": "tests.integration.test_facilities_reference_intents"
+      },
+      {
+        "name": "test_reference_intent_denies_stale_or_unowned_requests_without_records[other_org]",
+        "class": "tests.integration.test_facilities_reference_intents"
+      },
+      {
+        "name": "test_reference_intent_denies_stale_or_unowned_requests_without_records[revoked_session]",
+        "class": "tests.integration.test_facilities_reference_intents"
+      },
+      {
+        "name": "test_reference_intent_failure_rolls_back_or_preserves_original[failure_after_outbox]",
+        "class": "tests.integration.test_facilities_reference_intents"
+      },
+      {
+        "name": "test_reference_intent_failure_rolls_back_or_preserves_original[authority_before_commit]",
+        "class": "tests.integration.test_facilities_reference_intents"
+      },
+      {
+        "name": "test_reference_intent_failure_rolls_back_or_preserves_original[wrong_key]",
+        "class": "tests.integration.test_facilities_reference_intents"
+      },
+      {
+        "name": "test_reference_intent_failure_rolls_back_or_preserves_original[tampered_ciphertext]",
+        "class": "tests.integration.test_facilities_reference_intents"
+      },
+      {
+        "name": "test_publish_creates_both_records",
+        "class": "tests.integration.test_postgres_job_outbox_store"
+      },
+      {
+        "name": "test_payload_is_encrypted_at_rest",
+        "class": "tests.integration.test_postgres_job_outbox_store"
+      },
+      {
+        "name": "test_identical_publish_is_idempotent",
+        "class": "tests.integration.test_postgres_job_outbox_store"
+      },
+      {
+        "name": "test_conflicting_payload_is_rejected",
+        "class": "tests.integration.test_postgres_job_outbox_store"
+      },
+      {
+        "name": "test_unknown_tenant_creates_no_records",
+        "class": "tests.integration.test_postgres_job_outbox_store"
+      },
+      {
+        "name": "test_transaction_rolls_back_on_error",
+        "class": "tests.integration.test_postgres_job_outbox_store"
+      },
+      {
+        "name": "test_concurrent_identical_publication",
+        "class": "tests.integration.test_postgres_job_outbox_store"
+      },
+      {
+        "name": "test_assignment_is_immutable_version_bound_and_not_dispatch_authority[approved]",
+        "class": "tests.integration.test_facilities_assignment"
+      },
+      {
+        "name": "test_assignment_is_immutable_version_bound_and_not_dispatch_authority[rejected]",
+        "class": "tests.integration.test_facilities_assignment"
+      },
+      {
+        "name": "test_assignment_currentness_rechecks_source_permission_expiry_and_exact_draft[candidate_revoked]",
+        "class": "tests.integration.test_facilities_assignment"
+      },
+      {
+        "name": "test_assignment_currentness_rechecks_source_permission_expiry_and_exact_draft[source_expired]",
+        "class": "tests.integration.test_facilities_assignment"
+      },
+      {
+        "name": "test_assignment_currentness_rechecks_source_permission_expiry_and_exact_draft[assignment_expired]",
+        "class": "tests.integration.test_facilities_assignment"
+      },
+      {
+        "name": "test_assignment_currentness_rechecks_source_permission_expiry_and_exact_draft[reviewer_revoked]",
+        "class": "tests.integration.test_facilities_assignment"
+      },
+      {
+        "name": "test_assignment_currentness_rechecks_source_permission_expiry_and_exact_draft[draft_changed]",
+        "class": "tests.integration.test_facilities_assignment"
+      },
+      {
+        "name": "test_unavailable_candidate_can_be_rejected_but_not_approved",
+        "class": "tests.integration.test_facilities_assignment"
+      },
+      {
+        "name": "test_work_only_candidate_cannot_read_or_approve_unassigned_draft",
+        "class": "tests.integration.test_facilities_assignment"
+      },
+      {
+        "name": "test_foreign_organization_cannot_read_assignment",
+        "class": "tests.integration.test_facilities_assignment"
+      },
+      {
+        "name": "test_assignment_concurrent_retry_and_lost_response_have_one_audit",
+        "class": "tests.integration.test_facilities_assignment"
+      },
+      {
+        "name": "test_assignment_final_authority_failure_rolls_back_review_and_audit",
+        "class": "tests.integration.test_facilities_assignment"
+      },
+      {
+        "name": "test_assignment_transport_and_review_proof_cannot_be_spoofed[csrf]",
+        "class": "tests.integration.test_facilities_assignment"
+      },
+      {
+        "name": "test_assignment_transport_and_review_proof_cannot_be_spoofed[revoked]",
+        "class": "tests.integration.test_facilities_assignment"
+      },
+      {
+        "name": "test_assignment_transport_and_review_proof_cannot_be_spoofed[false_availability]",
+        "class": "tests.integration.test_facilities_assignment"
+      },
+      {
+        "name": "test_assignment_transport_and_review_proof_cannot_be_spoofed[string_skills]",
+        "class": "tests.integration.test_facilities_assignment"
+      },
+      {
+        "name": "test_assignment_transport_and_review_proof_cannot_be_spoofed[bool_version]",
+        "class": "tests.integration.test_facilities_assignment"
+      },
+      {
+        "name": "test_assignment_transport_and_review_proof_cannot_be_spoofed[wrong_order]",
+        "class": "tests.integration.test_facilities_assignment"
+      },
+      {
+        "name": "test_assignment_transport_and_review_proof_cannot_be_spoofed[wrong_proof]",
+        "class": "tests.integration.test_facilities_assignment"
+      },
+      {
+        "name": "test_assignment_transport_and_review_proof_cannot_be_spoofed[spoof_dispatch]",
+        "class": "tests.integration.test_facilities_assignment"
+      },
+      {
+        "name": "test_assignment_transport_and_review_proof_cannot_be_spoofed[query]",
+        "class": "tests.integration.test_facilities_assignment"
+      },
+      {
+        "name": "test_assignment_transport_and_review_proof_cannot_be_spoofed[read_body]",
+        "class": "tests.integration.test_facilities_assignment"
+      }
+    ],
+    "storage": "disposable cached-image PostgreSQL 16, loopback only, synthetic demo seed plus per-test organizations; owned container removed",
+    "migration": "existing head 0020; empty Facilities downgrade to 0016 and upgrade back passed; no new migration"
+  },
+  "backend": {
+    "passed": 3731,
+    "skipped": 654,
+    "xfailed": 4,
+    "warnings": 10,
+    "seconds": 372.89,
+    "line_coverage_percent": 80.32,
+    "expected_failure_cases": [
+      "test_existing_ungated_takeover_must_be_rejected",
+      "test_redis_gate_loss_must_not_reauthorize_old_owner",
+      "test_required_stale_rejection_during_publication_gap",
+      "test_stale_coordinator_cannot_mutate_redis"
+    ]
+  },
+  "static_checks": {
+    "ruff_check": "repository passed",
+    "ruff_format": "980 files passed",
+    "mypy": "407 source modules passed"
+  },
+  "credential_scan": "passed existing rules without new exceptions",
+  "historical_setup_attempt": "First disposable run: 14 passed/8 failed. Two assertions expected the wrong denial exception; six older outbox tests lacked demo-org seed. Corrected test expectations and supplied the existing synthetic seed in the isolated rerun. No failed application authorization was bypassed.",
+  "browser": "not rerun; no UI changes. Prior browser/receiver HTTP results retain their own historical revisions.",
+  "github_verification": "new revision CI pending separate verification after publication",
+  "operational_dispatch": false,
+  "outbox_publication_enabled": false,
+  "approval_consumed_for_dispatch": false,
+  "external_acceptance": false,
+  "runtime_activated": false,
+  "merged": false,
+  "deployed": false
+}

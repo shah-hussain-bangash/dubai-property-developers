@@ -1,0 +1,369 @@
+{
+  "notice": "Fictional test data only. Never load into the interactive demo or customer knowledge.",
+  "sources": [
+    {
+      "agent": "supervisor",
+      "id": "supervisor-1",
+      "title": "Fictional ranking fixture - supervisor-1",
+      "question": "Which agent handles a new website enquiry?",
+      "answer": "The fictional supervisor routes new website enquiries to Lead Intake."
+    },
+    {
+      "agent": "supervisor",
+      "id": "supervisor-2",
+      "title": "Fictional ranking fixture - supervisor-2",
+      "question": "When should the supervisor escalate a complaint?",
+      "answer": "The fictional supervisor escalates unresolved complaints to the duty manager."
+    },
+    {
+      "agent": "supervisor",
+      "id": "supervisor-3",
+      "title": "Fictional ranking fixture - supervisor-3",
+      "question": "Who owns a client brief after assignment?",
+      "answer": "The assigned fictional operator owns the client brief until an approved reassignment."
+    },
+    {
+      "agent": "supervisor",
+      "id": "supervisor-4",
+      "title": "Fictional ranking fixture - supervisor-4",
+      "question": "What information belongs in a handoff note?",
+      "answer": "A fictional handoff includes the enquiry reference, consent status and current owner."
+    },
+    {
+      "agent": "lead_intake",
+      "id": "lead_intake-1",
+      "title": "Fictional ranking fixture - lead_intake-1",
+      "question": "Which contact details are collected at intake?",
+      "answer": "The fictional intake collects name, email address, telephone number and enquiry message."
+    },
+    {
+      "agent": "lead_intake",
+      "id": "lead_intake-2",
+      "title": "Fictional ranking fixture - lead_intake-2",
+      "question": "How are duplicate enquiries identified?",
+      "answer": "The fictional intake compares normalized email and phone values to flag a duplicate."
+    },
+    {
+      "agent": "lead_intake",
+      "id": "lead_intake-3",
+      "title": "Fictional ranking fixture - lead_intake-3",
+      "question": "What happens when consent is missing?",
+      "answer": "The fictional intake marks consent as missing and sends no outbound message."
+    },
+    {
+      "agent": "lead_intake",
+      "id": "lead_intake-4",
+      "title": "Fictional ranking fixture - lead_intake-4",
+      "question": "What happens when a telephone number is malformed?",
+      "answer": "The fictional intake requests a corrected telephone number before phone contact."
+    },
+    {
+      "agent": "qualification",
+      "id": "qualification-1",
+      "title": "Fictional ranking fixture - qualification-1",
+      "question": "How is the buyer budget checked?",
+      "answer": "The fictional qualification asks for a budget range before evaluating affordability."
+    },
+    {
+      "agent": "qualification",
+      "id": "qualification-2",
+      "title": "Fictional ranking fixture - qualification-2",
+      "question": "How is purchase timing recorded?",
+      "answer": "The fictional qualification records the intended purchase month separately from budget."
+    },
+    {
+      "agent": "qualification",
+      "id": "qualification-3",
+      "title": "Fictional ranking fixture - qualification-3",
+      "question": "When is a lead ready for sales review?",
+      "answer": "The fictional lead reaches sales review after its budget, preferences and timing are complete."
+    },
+    {
+      "agent": "qualification",
+      "id": "qualification-4",
+      "title": "Fictional ranking fixture - qualification-4",
+      "question": "When is a financing question escalated?",
+      "answer": "The fictional qualification escalates financing questions to an approved human adviser."
+    },
+    {
+      "agent": "property_recommendation",
+      "id": "property_recommendation-1",
+      "title": "Fictional ranking fixture - property_recommendation-1",
+      "question": "Which buyer preferences filter recommendations?",
+      "answer": "Fictional recommendations use location, bedroom count, property type and maximum budget."
+    },
+    {
+      "agent": "property_recommendation",
+      "id": "property_recommendation-2",
+      "title": "Fictional ranking fixture - property_recommendation-2",
+      "question": "How is current unit availability checked?",
+      "answer": "The fictional agent uses a dated inventory record to verify that a unit is available."
+    },
+    {
+      "agent": "property_recommendation",
+      "id": "property_recommendation-3",
+      "title": "Fictional ranking fixture - property_recommendation-3",
+      "question": "How are service fees verified?",
+      "answer": "The fictional agent cites the approved service-fee sheet for the specific property."
+    },
+    {
+      "agent": "property_recommendation",
+      "id": "property_recommendation-4",
+      "title": "Fictional ranking fixture - property_recommendation-4",
+      "question": "How are matching properties ordered?",
+      "answer": "Fictional matching properties are ordered by recorded buyer preferences, with reasons retained."
+    },
+    {
+      "agent": "sales_conversation",
+      "id": "sales_conversation-1",
+      "title": "Fictional ranking fixture - sales_conversation-1",
+      "question": "How should a property availability question be answered?",
+      "answer": "The fictional sales draft quotes the current approved unit inventory record."
+    },
+    {
+      "agent": "sales_conversation",
+      "id": "sales_conversation-2",
+      "title": "Fictional ranking fixture - sales_conversation-2",
+      "question": "Where does an approved asking price come from?",
+      "answer": "The fictional sales draft uses the reviewed asking-price sheet and its review date."
+    },
+    {
+      "agent": "sales_conversation",
+      "id": "sales_conversation-3",
+      "title": "Fictional ranking fixture - sales_conversation-3",
+      "question": "Who approves a discount request?",
+      "answer": "The fictional sales agent refers discount requests to the designated sales manager."
+    },
+    {
+      "agent": "sales_conversation",
+      "id": "sales_conversation-4",
+      "title": "Fictional ranking fixture - sales_conversation-4",
+      "question": "When should a sales conversation be handed to a human?",
+      "answer": "The fictional sales agent hands unresolved negotiations and binding commitments to an operator."
+    },
+    {
+      "agent": "followup",
+      "id": "followup-1",
+      "title": "Fictional ranking fixture - followup-1",
+      "question": "How is an initial follow-up scheduled?",
+      "answer": "The fictional operator schedules the first follow-up only after consent and ownership are checked."
+    },
+    {
+      "agent": "followup",
+      "id": "followup-2",
+      "title": "Fictional ranking fixture - followup-2",
+      "question": "How is a follow-up cancelled?",
+      "answer": "The fictional operator records a cancellation reason and cancels the pending follow-up task."
+    },
+    {
+      "agent": "followup",
+      "id": "followup-3",
+      "title": "Fictional ranking fixture - followup-3",
+      "question": "How is a follow-up rescheduled?",
+      "answer": "The fictional operator reschedules a follow-up by recording a replacement date and time."
+    },
+    {
+      "agent": "followup",
+      "id": "followup-4",
+      "title": "Fictional ranking fixture - followup-4",
+      "question": "What happens after a contact opts out?",
+      "answer": "The fictional agent stops further outbound follow-ups after an opt-out is recorded."
+    },
+    {
+      "agent": "crm",
+      "id": "crm-1",
+      "title": "Fictional ranking fixture - crm-1",
+      "question": "How is a new client registered?",
+      "answer": "The fictional CRM registers a client with the source enquiry reference and assigned owner."
+    },
+    {
+      "agent": "crm",
+      "id": "crm-2",
+      "title": "Fictional ranking fixture - crm-2",
+      "question": "How is a client record deleted?",
+      "answer": "The fictional CRM requires a reviewed deletion request before deleting the client record."
+    },
+    {
+      "agent": "crm",
+      "id": "crm-3",
+      "title": "Fictional ranking fixture - crm-3",
+      "question": "How is client ownership reassigned?",
+      "answer": "The fictional CRM records the old and replacement owners when reassignment is approved."
+    },
+    {
+      "agent": "crm",
+      "id": "crm-4",
+      "title": "Fictional ranking fixture - crm-4",
+      "question": "Where can client changes be reviewed?",
+      "answer": "The fictional CRM keeps an audit history of recorded client changes."
+    },
+    {
+      "agent": "email",
+      "id": "email-1",
+      "title": "Fictional ranking fixture - email-1",
+      "question": "What is required before an email draft is sent?",
+      "answer": "The fictional email draft needs human approval before sending."
+    },
+    {
+      "agent": "email",
+      "id": "email-2",
+      "title": "Fictional ranking fixture - email-2",
+      "question": "How is an email unsubscribe handled?",
+      "answer": "The fictional email agent records an unsubscribe and stops subsequent marketing emails."
+    },
+    {
+      "agent": "email",
+      "id": "email-3",
+      "title": "Fictional ranking fixture - email-3",
+      "question": "How is an email bounce handled?",
+      "answer": "The fictional email agent records a bounce and requests review of the recipient address."
+    },
+    {
+      "agent": "email",
+      "id": "email-4",
+      "title": "Fictional ranking fixture - email-4",
+      "question": "Which attachments may accompany an email draft?",
+      "answer": "The fictional email draft may include only reviewed attachments allowed for that recipient."
+    },
+    {
+      "agent": "whatsapp",
+      "id": "whatsapp-1",
+      "title": "Fictional ranking fixture - whatsapp-1",
+      "question": "What evidence is required for WhatsApp opt-in?",
+      "answer": "The fictional agent records the contact permission, source and timestamp before messaging."
+    },
+    {
+      "agent": "whatsapp",
+      "id": "whatsapp-2",
+      "title": "Fictional ranking fixture - whatsapp-2",
+      "question": "How is the WhatsApp messaging window checked?",
+      "answer": "The fictional agent checks the last inbound message time against the configured messaging policy."
+    },
+    {
+      "agent": "whatsapp",
+      "id": "whatsapp-3",
+      "title": "Fictional ranking fixture - whatsapp-3",
+      "question": "Which WhatsApp template may be used?",
+      "answer": "The fictional agent uses only a currently approved template identifier."
+    },
+    {
+      "agent": "whatsapp",
+      "id": "whatsapp-4",
+      "title": "Fictional ranking fixture - whatsapp-4",
+      "question": "What happens when a WhatsApp contact opts out?",
+      "answer": "The fictional agent stops further WhatsApp outreach after the contact opts out."
+    },
+    {
+      "agent": "voice",
+      "id": "voice-1",
+      "title": "Fictional ranking fixture - voice-1",
+      "question": "How is a callback booked?",
+      "answer": "The fictional operator books a callback after confirming the requested date and contact number."
+    },
+    {
+      "agent": "voice",
+      "id": "voice-2",
+      "title": "Fictional ranking fixture - voice-2",
+      "question": "How is a callback cancelled?",
+      "answer": "The fictional operator cancels the callback and records the cancellation reason."
+    },
+    {
+      "agent": "voice",
+      "id": "voice-3",
+      "title": "Fictional ranking fixture - voice-3",
+      "question": "How is a callback rescheduled?",
+      "answer": "The fictional operator reschedules a callback with a replacement date and time."
+    },
+    {
+      "agent": "voice",
+      "id": "voice-4",
+      "title": "Fictional ranking fixture - voice-4",
+      "question": "What permission is required for call recording?",
+      "answer": "The fictional operator obtains recording consent before recording a call."
+    },
+    {
+      "agent": "marketing",
+      "id": "marketing-1",
+      "title": "Fictional ranking fixture - marketing-1",
+      "question": "How is a marketing audience selected?",
+      "answer": "The fictional campaign uses an approved audience segment with recorded contact permissions."
+    },
+    {
+      "agent": "marketing",
+      "id": "marketing-2",
+      "title": "Fictional ranking fixture - marketing-2",
+      "question": "Who approves investment claims in campaign copy?",
+      "answer": "The fictional campaign sends investment claims for human content approval before use."
+    },
+    {
+      "agent": "marketing",
+      "id": "marketing-3",
+      "title": "Fictional ranking fixture - marketing-3",
+      "question": "What content belongs in the newsletter?",
+      "answer": "The fictional newsletter contains reviewed property updates and approved market commentary."
+    },
+    {
+      "agent": "marketing",
+      "id": "marketing-4",
+      "title": "Fictional ranking fixture - marketing-4",
+      "question": "How are unsubscribed contacts removed from campaigns?",
+      "answer": "The fictional campaign removes unsubscribed contacts from future marketing selections."
+    },
+    {
+      "agent": "documents",
+      "id": "documents-1",
+      "title": "Fictional ranking fixture - documents-1",
+      "question": "How are document answers cited?",
+      "answer": "The fictional document answer includes a source title and the supporting page reference."
+    },
+    {
+      "agent": "documents",
+      "id": "documents-2",
+      "title": "Fictional ranking fixture - documents-2",
+      "question": "Who may read a restricted document?",
+      "answer": "The fictional restricted document is available only to its authorized staff audience."
+    },
+    {
+      "agent": "documents",
+      "id": "documents-3",
+      "title": "Fictional ranking fixture - documents-3",
+      "question": "What happens after a document review deadline?",
+      "answer": "The fictional document is excluded from answers after its review deadline."
+    },
+    {
+      "agent": "documents",
+      "id": "documents-4",
+      "title": "Fictional ranking fixture - documents-4",
+      "question": "What happens when no supporting passage exists?",
+      "answer": "The fictional document agent says it cannot find supporting material and does not invent an answer."
+    },
+    {
+      "agent": "analytics",
+      "id": "analytics-1",
+      "title": "Fictional ranking fixture - analytics-1",
+      "question": "What does the enquiry count measure?",
+      "answer": "The fictional enquiry count measures recorded intake submissions in the selected reporting period."
+    },
+    {
+      "agent": "analytics",
+      "id": "analytics-2",
+      "title": "Fictional ranking fixture - analytics-2",
+      "question": "How is the closed-deal conversion rate calculated?",
+      "answer": "The fictional conversion rate compares closed deals with qualified leads in the same period."
+    },
+    {
+      "agent": "analytics",
+      "id": "analytics-3",
+      "title": "Fictional ranking fixture - analytics-3",
+      "question": "How is the reporting period selected?",
+      "answer": "The fictional report uses explicitly selected start and end dates."
+    },
+    {
+      "agent": "analytics",
+      "id": "analytics-4",
+      "title": "Fictional ranking fixture - analytics-4",
+      "question": "What happens when a metric has no verified data?",
+      "answer": "The fictional report marks an unverified metric as unavailable instead of estimating it."
+    }
+  ]
+}

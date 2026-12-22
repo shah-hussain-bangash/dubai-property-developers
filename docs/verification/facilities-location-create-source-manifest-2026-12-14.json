@@ -1,0 +1,73 @@
+{
+  "base_revision": "d305778e0785eef49d860c9a044846396409490c",
+  "files": [
+    {
+      "path": "apps/api/app/facilities_location_form.py",
+      "sha256": "7dc3ab0a29c8b85e4c9353378b5ec578f574092b3bb38a51fcc9dc6ebecea425"
+    },
+    {
+      "path": "apps/api/app/facilities_http.py",
+      "sha256": "c3ca30b569913554cc071a68b9c705bf02a02e755655b36b8328be23f1df30e8"
+    },
+    {
+      "path": "apps/api/app/facilities_registry.py",
+      "sha256": "d68fe0e2dfeabe5cb552c114aeade179c55cf7a91eb829bb02e37afd1f0ee9ed"
+    },
+    {
+      "path": "tests/browser/test_facilities_location_browser.py",
+      "sha256": "048da0e8a6555ef7c567761390250bbb75075f16709c736ac3e865056719e5ee"
+    },
+    {
+      "path": "tests/integration/test_facilities_setup_http.py",
+      "sha256": "29dbe0b5db92b3624c796ff98fabb0d73f0851985df44b4db249e24ff6efcb33"
+    },
+    {
+      "path": "tests/unit/test_facilities_http_composition.py",
+      "sha256": "5bfc6664f9a1f021548189a06092d7e1faa4bfe509d002cb58fc63c3034bede0"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "6c503acc375ec3920488ad6d7aaf165b7d27751c2ac1113f9dfb3594c65f3bc4"
+    },
+    {
+      "path": "README.md",
+      "sha256": "021d53b82c4f1a793751509bb2c39a1e5bbea8b0d093fdd843d53ed2f7b54e79"
+    },
+    {
+      "path": "docs/facilities/README.md",
+      "sha256": "020b4e158db68a9f617856d688deac71a479ee20f6f23b99e7b42e2131b511f3"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-STATE.json",
+      "sha256": "f64a8f9304aff12459a9c828c3d7c1e3be0d4eb29a54e4046602432c3f032394"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-MATRIX.json",
+      "sha256": "6f294bddee830ccef23162c31c07e41c31c74ef063318279a458d40f2da28546"
+    },
+    {
+      "path": "docs/verification/facilities-location-create-local-2026-12-14.md",
+      "sha256": "cdfec33263de65a82c5a6c631a9f4cec9fd93d52c4a7cb642dace0298789ae9e"
+    },
+    {
+      "path": "docs/verification/facilities-location-create-local-2026-12-14.json",
+      "sha256": "e9446ad09d56c57446c2bcb01f4a88f0b6b6901ef961926ba4db35c0c00107bc"
+    },
+    {
+      "path": "docs/verification/assets/facilities-location-create-2026-12-14/location-form.png",
+      "sha256": "e4e01a064beb82ddf2fec4f1fa538d26c3342a05bcaeff6d699c25fd266035ca"
+    },
+    {
+      "path": "docs/verification/assets/facilities-location-create-2026-12-14/saved-location.png",
+      "sha256": "fe8eee23f5535733fc5a60711ee5d48210d04219fe1ec1fc76b7f11f380c1b76"
+    },
+    {
+      "path": "docs/verification/assets/facilities-location-create-2026-12-14/saved-location-arabic-mobile.png",
+      "sha256": "cd8e0006cca180e813d4adb2b1fed860a16f9cd4fc43e30373baf6243d175e39"
+    },
+    {
+      "path": "docs/verification/assets/facilities-location-create-2026-12-14/unconfirmed-location.png",
+      "sha256": "773cfc7032618a84dc0ee91940f31be757340f549549631fb679373d41b73a31"
+    }
+  ]
+}

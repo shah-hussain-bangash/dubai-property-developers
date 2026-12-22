@@ -1,0 +1,139 @@
+{
+  "date": "2026-12-07",
+  "baseline_revision": "40b339f68dda2010287627588e3708ce6fdb24f6",
+  "scope": "Local portfolio/demo static public imagery; existing source assets unchanged",
+  "change": "Eleven raw image elements across eight files use Next.js optimized responsive delivery. Homepage hero is prioritized; lower-page images are lazy. Explicit dimensions/reserved fill frames preserve existing layout and alternative text. Sizes account for tall cover crops to avoid selecting a visibly soft small variant.",
+  "files": [
+    "apps/dashboard/src/features/portal/Brand.tsx",
+    "apps/dashboard/src/features/portal/PublicHome.tsx",
+    "apps/dashboard/src/features/portal/OffersPage.tsx",
+    "apps/dashboard/src/app/enquire/page.tsx",
+    "apps/dashboard/src/app/login/page.tsx",
+    "apps/dashboard/src/app/admin/login/page.tsx",
+    "apps/dashboard/src/app/signup/page.tsx",
+    "apps/dashboard/src/app/agent-signup/page.tsx"
+  ],
+  "local_checks": {
+    "focused_tests": 14,
+    "standalone_typecheck": "passed",
+    "production_build": "passed",
+    "image_lint_warnings_before": 26,
+    "image_lint_warnings_after": 15,
+    "suppressed_lint_rules": false,
+    "original_image_files_changed": false
+  },
+  "image_endpoint_checks": [
+    {
+      "image": "dubai-property-developers-logo.png",
+      "requested_width": 96,
+      "original_bytes": 1002636,
+      "optimized_bytes": 2570,
+      "format": "WEBP",
+      "width": 96,
+      "height": 96,
+      "byte_reduction_percent": 99.7
+    },
+    {
+      "image": "dubai-waterfront-hero.webp",
+      "requested_width": 1920,
+      "original_bytes": 288314,
+      "optimized_bytes": 111882,
+      "format": "WEBP",
+      "width": 1920,
+      "height": 800,
+      "byte_reduction_percent": 61.2
+    },
+    {
+      "image": "dubai-waterfront-hero.webp",
+      "requested_width": 3840,
+      "original_bytes": 288314,
+      "optimized_bytes": 132028,
+      "format": "WEBP",
+      "width": 1942,
+      "height": 809,
+      "byte_reduction_percent": 54.2
+    },
+    {
+      "image": "marina.webp",
+      "requested_width": 640,
+      "original_bytes": 523542,
+      "optimized_bytes": 52530,
+      "format": "WEBP",
+      "width": 640,
+      "height": 360,
+      "byte_reduction_percent": 90.0
+    },
+    {
+      "image": "skyline.webp",
+      "requested_width": 640,
+      "original_bytes": 312166,
+      "optimized_bytes": 30700,
+      "format": "WEBP",
+      "width": 640,
+      "height": 427,
+      "byte_reduction_percent": 90.2
+    },
+    {
+      "image": "villa.webp",
+      "requested_width": 640,
+      "original_bytes": 497866,
+      "optimized_bytes": 49024,
+      "format": "WEBP",
+      "width": 640,
+      "height": 360,
+      "byte_reduction_percent": 90.2
+    }
+  ],
+  "measurement_limits": "Response body sizes measured with Accept: image/webp, quality 75 on the local development image endpoint. Selected width depends on crop, viewport and device pixel ratio. Not whole-page transfer, Core Web Vitals, production latency or Lighthouse scores.",
+  "browser_checks": [
+    {
+      "surface": "Chrome extension",
+      "result": "Loaded logo and homepage hero from /_next/image with valid natural dimensions. Screenshot capture timed out; no Chrome screenshot acceptance claimed."
+    },
+    {
+      "surface": "In-app browser",
+      "viewport": "1280x900",
+      "pages": [
+        "/",
+        "/admin/login"
+      ],
+      "result": "Rendered hero crop, brand and sign-in framing inspected. Corrected sign-in image requests width 3840 (optimizer preserves native 1942px source without enlarging). A first 640px variant looked soft in the tall crop and was corrected before publication."
+    },
+    {
+      "surface": "In-app browser",
+      "viewport": "390x844",
+      "pages": [
+        "/",
+        "/admin/login",
+        "/current-offers",
+        "/enquire"
+      ],
+      "result": "Page widths fit (375px document width); mobile sign-in hides the side image; offer card and enquiry illustration load with their existing frames. Final homepage uses a high-resolution variant for its tall crop."
+    }
+  ],
+  "reproduction": [
+    "Start the local dashboard. Open / at desktop and mobile sizes and inspect currentSrc of the hero and logo.",
+    "Open /admin/login in a signed-out local origin; inspect the tall photo and mobile hidden panel without signing in or submitting credentials.",
+    "Open /current-offers and follow a property-direction enquiry link; inspect card/intro images without submitting the form.",
+    "Compare GET /images/developers/dubai-property-developers-logo.png with GET /_next/image?url=%2Fimages%2Fdevelopers%2Fdubai-property-developers-logo.png&w=96&q=75 using Accept: image/webp."
+  ],
+  "remaining": [
+    "Uploaded/private property photos and dynamic publication images need a separate authorization-aware delivery design.",
+    "Existing remaining raw-image warnings are reported, not disabled.",
+    "CSS background imagery is outside this change.",
+    "No physical-device, multi-engine or production speed certification."
+  ],
+  "sha256": {
+    "apps/dashboard/src/features/portal/Brand.tsx": "5d429e622d1bf9dcd99ad5c7fcfb388f73e44127750b3762595aff5bc45da732",
+    "apps/dashboard/src/features/portal/PublicHome.tsx": "d28732fa84c242cc4c0e035526d86162afb1e5ee53885e78ba5d333d4194858a",
+    "apps/dashboard/src/features/portal/OffersPage.tsx": "923d10dc1b28c8a8ec2b2000b33ff74ce94183718895d4b76501a83a22a2c98e",
+    "apps/dashboard/src/app/enquire/page.tsx": "53df99c681a9dff3973a20f7f9376283343b41f516ff6cf62b3a0bc37535f8d1",
+    "apps/dashboard/src/app/login/page.tsx": "35ddf6707e9eaf2695249bec505f85b1c101c6b6e251c7bb4890299272ec92b7",
+    "apps/dashboard/src/app/admin/login/page.tsx": "919c60adef2ae50abc61a9dd01280a7b3bcd98c4c6d0103bae603782a44178a7",
+    "apps/dashboard/src/app/signup/page.tsx": "dbc5f8e0e3211a9f4aff44135a0663dcfc93c1b97214cc9752b876cc5bb42849",
+    "apps/dashboard/src/app/agent-signup/page.tsx": "128649ad8dd4f76f9995013fd1436e22cf7aafed8653dc9b6e3bf85066087bb0"
+  },
+  "saved_data_modified": false,
+  "merged": false,
+  "deployed": false
+}

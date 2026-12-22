@@ -1,0 +1,73 @@
+{
+  "base_revision": "8081b105c0f62f15f14edd9535e8bb44bdf06423",
+  "files": [
+    {
+      "path": "schemas/facilities/repairs.py",
+      "sha256": "fa87ce3889d1ff8e9374122a44d7e149fe357b89ce49ef2a791e2916ba660d7e"
+    },
+    {
+      "path": "database/models/facilities.py",
+      "sha256": "bb2295b384a6fa432d2410b752ca5638ec93be846b7f67dcbfc52daeb5a93039"
+    },
+    {
+      "path": "database/models/__init__.py",
+      "sha256": "1e6e152713472c4b39223efd37f1f2bb15a889f0f096fe0b99513bdd90be5f64"
+    },
+    {
+      "path": "database/models/facilities_repair.py",
+      "sha256": "7b191eec573950031fa8e6f0976b11cc585d7cae945dcde68a153394deb8e8d1"
+    },
+    {
+      "path": "database/migrations/versions/0021_facilities_repairs.py",
+      "sha256": "2c6b936d982f1d39322e16a8827cde79cd6ed7e446e792b053a53cdb9b3b3c13"
+    },
+    {
+      "path": "database/repositories/facilities_reference_tracking.py",
+      "sha256": "bf2d596625de20e5c9f3196ea3c14aea847d7bbcdc49202fd58a9c1e25aed17d"
+    },
+    {
+      "path": "database/repositories/facilities_repairs.py",
+      "sha256": "00c1d8d7e9f4881038a4689dd65ecd2fa27962b1fcc2f8353531c6d4d012fef8"
+    },
+    {
+      "path": "tests/unit/test_facilities_repair_contracts.py",
+      "sha256": "41856791bcd8735fcb29aa6bda0f222573737d5ecee33ae4c5a2db14dd32a747"
+    },
+    {
+      "path": "tests/unit/test_facilities_repairs.py",
+      "sha256": "c30d94864ec16ce6e4f69ad1f48759d35bf8e130a94ac5283b9c6789150c5ec9"
+    },
+    {
+      "path": "tests/integration/test_facilities_repairs.py",
+      "sha256": "4904a0382c479f44f04c0da972baf7fa9ba891987126226d96b4edfc0142ebfb"
+    },
+    {
+      "path": "tests/unit/test_browser_migration_review.py",
+      "sha256": "85fb7fa165032624a5a3c23bb93f2bab67464ec1cc7579b6ce8feba2574ba2d6"
+    },
+    {
+      "path": "README.md",
+      "sha256": "7d126f4b3514cd59e1008a0d44eccc162cc0e02afb441faa0db86d2954acde7b"
+    },
+    {
+      "path": "docs/facilities/README.md",
+      "sha256": "3ca0b0c97ae492c8552bdd04218c1d23ee8c2e12268fc37bdb02e12d09e54cb3"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-STATE.json",
+      "sha256": "5bb3897840bff979f5721d7269a05a030bfa16ed010d045f8cf182e332071064"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-MATRIX.json",
+      "sha256": "b112c747becd8fe597ffb4148a212868504bba7d2083f3df7d90aebcbdcea2a3"
+    },
+    {
+      "path": "docs/verification/facilities-repairs-local-2026-12-17.md",
+      "sha256": "9eea750b1bf630ec7b889bf5a679c8d68577bbad290334427102d32ec8e33b3b"
+    },
+    {
+      "path": "docs/verification/facilities-repairs-local-2026-12-17.json",
+      "sha256": "978746ad2eae3e3d5db17a8bf012d30664ed71cbd105feb51f5351767acb5060"
+    }
+  ]
+}

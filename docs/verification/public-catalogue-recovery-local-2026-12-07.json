@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-07",
+  "baseline_revision": "f8ec98027d5f310dea93c12ad37d197693de973e",
+  "scope": "Local portfolio/demo catalogue refresh recovery; no merge or deployment",
+  "observed_failure": {
+    "reproduction": "Refresh a displayed fictional property with a response containing the same property and price -1.",
+    "before": "The new regression failed: no error was reported and the displayed asking price became AED -1. Missing lists or malformed display fields could also reach rendering unchecked.",
+    "after": "The whole refresh is validated before updating displayed listings. An invalid response retains the previous snapshot and filters, identifies availability as not updated, and leaves Refresh availability enabled for retry."
+  },
+  "changes": [
+    "Validate the public DTO shape, route identities, unique properties/photos, finite numeric ranges, versions, display fields and existing 500-listing/six-photo bounds.",
+    "Keep anonymous no-store GET refreshes and existing backend visibility/approval rules.",
+    "Show one readable error for invalid JSON, malformed data, network rejection and HTTP failure. A successful retry, including an explicitly empty catalogue, replaces the snapshot and clears the error."
+  ],
+  "automated_checks": {
+    "focused_tests": {
+      "command": "npm run test -- src/__tests__/PublicCatalogueRecovery.test.tsx src/__tests__/PropertyPublicationViews.test.tsx src/__tests__/PropertyPublication.test.ts",
+      "passed": 66,
+      "failed": 0,
+      "includes": "29 new recovery/validation cases, nine existing publication/enquiry view cases and 28 existing publication/storage/API cases"
+    },
+    "typecheck": {"command": "npm run typecheck", "result": "passed"},
+    "changed_file_lint": {"result": "passed with zero errors and three existing native-image warnings in PublicCatalogue.tsx; no warnings suppressed"},
+    "production_build": {"command": "npm run build", "result": "passed; 11 existing native-image warnings remain"}
+  },
+  "manual_browser_checks": "Not performed for this change. Component interaction tests run in jsdom; no new browser screenshots, hosted acceptance or device certification is claimed.",
+  "reproduction_steps": [
+    "Run the focused command above. It includes malformed responses, mixed valid/invalid records, failed refresh preservation and successful retries.",
+    "For optional manual reproduction in a disposable local catalogue, return an invalid /api/public/listings GET response, then select Refresh availability. The last displayed records and filters should remain, with an availability-not-updated alert.",
+    "Restore a valid response and select Refresh availability again. The alert should clear and the new public snapshot should appear."
+  ],
+  "limitations": [
+    "The retained snapshot is previously displayed data, not confirmation of current property availability.",
+    "This change handles completed or rejected refresh requests; a request timeout is not added.",
+    "Initial server-rendered listings continue to come from the existing validated publication store."
+  ],
+  "data_preservation": "Automated tests use fictional temporary fixtures. No writes were made to the current interactive demo, private knowledge, live CRM, email or production data.",
+  "files": [
+    "apps/dashboard/src/services/publicCatalogue.ts",
+    "apps/dashboard/src/features/publications/PublicCatalogue.tsx",
+    "apps/dashboard/src/__tests__/PublicCatalogueRecovery.test.tsx"
+  ],
+  "merged": false,
+  "deployed": false
+}

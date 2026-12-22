@@ -1,0 +1,201 @@
+{
+  "date": "2026-11-30",
+  "scope": "local API lifecycle; fictional data; not a browser journey",
+  "parent_revision": "c22319f1b5f8299033fde87e3f17e14ac7baac74",
+  "original_run": {
+    "id": "0ee6832713804fdf8a04449bc423ad19",
+    "name": "Fictional acceptance run",
+    "audience": "customer",
+    "created": "2026-11-30T06:44:44.700230+00:00",
+    "created_by": "a-manager",
+    "evaluated": 2,
+    "passed": 2,
+    "failed": 0,
+    "checks_revision": "e5b0132d8cf5ca79bfc402b2bffa5ba95007edae6b9b26ad8ebea8fc5a928794",
+    "source_revision": "3c7268e32527454a064779e8838c932fd1c67771bfe9bd257f51c21a2615f658",
+    "checks": {
+      "agent_id": "documents",
+      "audience": "customer",
+      "cases": [
+        {
+          "id": "garden-policy",
+          "question": "historicmarker gardens",
+          "expectation": "answer",
+          "expected_excerpt": "require two visits"
+        },
+        {
+          "id": "missing-policy",
+          "question": "unrelated galaxy telescope",
+          "expectation": "no_answer",
+          "expected_excerpt": null
+        }
+      ]
+    },
+    "report": {
+      "agent_id": "documents",
+      "audience": "customer",
+      "supplied_sources_only": true,
+      "sent": false,
+      "evaluated": 2,
+      "passed": 2,
+      "failed": 0,
+      "cases": [
+        {
+          "id": "garden-policy",
+          "passed": true,
+          "answer": {
+            "agent_id": "documents",
+            "answered": true,
+            "supplied_sources_only": true,
+            "method": "source-excerpts",
+            "sent": false,
+            "text": "[1] Fictional historicmarker gardens require two visits.",
+            "sources": [
+              {
+                "source_id": "06da6b064704303708c1d70a862ac0cdd51dceb7bf7d6827844d55980995bc7a",
+                "title": "Fictional historical source",
+                "uri": null,
+                "page": null,
+                "excerpt": "Fictional historicmarker gardens require two visits.",
+                "score": 1.0,
+                "chunk": 0,
+                "label": "1"
+              }
+            ],
+            "audience": "customer"
+          }
+        },
+        {
+          "id": "missing-policy",
+          "passed": true,
+          "answer": {
+            "agent_id": "documents",
+            "answered": false,
+            "supplied_sources_only": true,
+            "method": "source-excerpts",
+            "sent": false,
+            "text": "I could not find an answer in this agent's supplied sources. Add a relevant source or ask a more specific question.",
+            "sources": [],
+            "audience": "customer"
+          }
+        }
+      ]
+    },
+    "knowledge_snapshot": {
+      "as_of": "2026-11-30",
+      "sources": [
+        {
+          "id": "06da6b064704303708c1d70a862ac0cdd51dceb7bf7d6827844d55980995bc7a",
+          "title": "Fictional historical source",
+          "kind": "text",
+          "uri": null,
+          "chars": 52,
+          "created": "2026-11-30T06:44:44.676771+00:00",
+          "review_by": null,
+          "customer_safe": 1
+        }
+      ],
+      "revision": "3c7268e32527454a064779e8838c932fd1c67771bfe9bd257f51c21a2615f658"
+    }
+  },
+  "preview_did_not_save_history": true,
+  "current_customer_answer_after_withdrawal": {
+    "agent_id": "documents",
+    "answered": false,
+    "supplied_sources_only": true,
+    "method": "source-excerpts",
+    "sent": false,
+    "text": "I could not find an answer in this agent's supplied sources. Add a relevant source or ask a more specific question.",
+    "sources": [],
+    "audience": "customer"
+  },
+  "after_withdrawal_run": {
+    "id": "cbf867486faf4344942e52a53a8e8a02",
+    "name": "Fictional after withdrawal",
+    "audience": "customer",
+    "created": "2026-11-30T06:44:44.747244+00:00",
+    "created_by": "a-manager",
+    "evaluated": 2,
+    "passed": 1,
+    "failed": 1,
+    "checks_revision": "e5b0132d8cf5ca79bfc402b2bffa5ba95007edae6b9b26ad8ebea8fc5a928794",
+    "source_revision": "33e098b4d5cae5f8cdd0985395378856a2b02e0eaaa4d96b9c725c3473b86554",
+    "checks": {
+      "agent_id": "documents",
+      "audience": "customer",
+      "cases": [
+        {
+          "id": "garden-policy",
+          "question": "historicmarker gardens",
+          "expectation": "answer",
+          "expected_excerpt": "require two visits"
+        },
+        {
+          "id": "missing-policy",
+          "question": "unrelated galaxy telescope",
+          "expectation": "no_answer",
+          "expected_excerpt": null
+        }
+      ]
+    },
+    "report": {
+      "agent_id": "documents",
+      "audience": "customer",
+      "supplied_sources_only": true,
+      "sent": false,
+      "evaluated": 2,
+      "passed": 1,
+      "failed": 1,
+      "cases": [
+        {
+          "id": "garden-policy",
+          "passed": false,
+          "answer": {
+            "agent_id": "documents",
+            "answered": false,
+            "supplied_sources_only": true,
+            "method": "source-excerpts",
+            "sent": false,
+            "text": "I could not find an answer in this agent's supplied sources. Add a relevant source or ask a more specific question.",
+            "sources": [],
+            "audience": "customer"
+          }
+        },
+        {
+          "id": "missing-policy",
+          "passed": true,
+          "answer": {
+            "agent_id": "documents",
+            "answered": false,
+            "supplied_sources_only": true,
+            "method": "source-excerpts",
+            "sent": false,
+            "text": "I could not find an answer in this agent's supplied sources. Add a relevant source or ask a more specific question.",
+            "sources": [],
+            "audience": "customer"
+          }
+        }
+      ]
+    },
+    "knowledge_snapshot": {
+      "as_of": "2026-11-30",
+      "sources": [
+        {
+          "id": "06da6b064704303708c1d70a862ac0cdd51dceb7bf7d6827844d55980995bc7a",
+          "title": "Fictional historical source",
+          "kind": "text",
+          "uri": null,
+          "chars": 52,
+          "created": "2026-11-30T06:44:44.676771+00:00",
+          "review_by": null,
+          "customer_safe": 0
+        }
+      ],
+      "revision": "33e098b4d5cae5f8cdd0985395378856a2b02e0eaaa4d96b9c725c3473b86554"
+    }
+  },
+  "exact_historical_result_survived_source_removal_and_restart": true,
+  "foreign_tenant_read": 404,
+  "other_agent_read": 404,
+  "history_deletion_survived_restart": true
+}

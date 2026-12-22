@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-07",
+  "baseline_revision": "741057dc691405d961bb60797338a5a565e8a3f2",
+  "scope": "Optional local portfolio/demo improvements; no production deployment or live delivery",
+  "implemented": {
+    "guided_tour": "Five ordered stops, explicit workspace links, previous/next/restart, progress and keyboard heading focus. Public /demo-guide and linked from Demo Lab.",
+    "resettable_practice": "Fictional in-memory sample illustrates consent, approved assignment and source-linked owned brief. Reset restores only this component. No API requests, account creation, shared storage writes or saved-record deletion. This is an explanatory practice, not the real operations journey.",
+    "accessibility": "Visible focus, labelled inputs, live status/progress, semantic headings, consent instructions and touch-size controls; responsive stacked layout.",
+    "maintenance": "Account Security loading uses an admin-scoped stable callback and complete effect dependencies. One nested dev-only minimatch package updated 11.0.9 to 11.0.10 for GHSA-3924-r96c-gp9w. Existing weekly Dependabot coverage retained."
+  },
+  "automated": {
+    "dashboard_tests_passed": 1320,
+    "failures": 0,
+    "pending": 0,
+    "command": "npm run test -- --maxWorkers=2",
+    "changed_file_lint": "passed",
+    "production_build": "passed; existing image lint warnings remain",
+    "dependency_audit": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "new_tests": [
+      "bounded tour and focus progression",
+      "consent, approval and ownership prerequisites",
+      "reset preserves storage and makes no fetch calls",
+      "remount returns to initial sample"
+    ],
+    "standalone_typecheck": "npm run typecheck passed, including test files"
+  },
+  "earlier_run": {
+    "result": "failed",
+    "passed": 1311,
+    "failed": 9,
+    "reason": "Existing PortalRecovery and PortalSecurity tests/hooks timed out while the build ran concurrently. Full rerun with two workers and no concurrent build passed; timeout limits were not changed."
+  },
+  "rendered_checks": [
+    {
+      "surface": "Codex in-app browser",
+      "viewports": [
+        "1280x900",
+        "390x844"
+      ],
+      "result": "Tour Enter key moves focus to step heading; consent/capture/approve/assign/brief/reset passed; mobile labels and controls fit. At 390px inner width, document scroll width was 375px. Screenshots inspected inline."
+    },
+    {
+      "surface": "Chrome extension",
+      "result": "Tour keyboard progression, capture with consent, approval, assignment, linked practice brief and reset passed. Chrome and in-app browser do not establish independent browser-engine coverage."
+    }
+  ],
+  "coverage_remaining": [
+    {
+      "check": "Edge and Firefox",
+      "status": "planned; not connected in available browser inventory",
+      "steps": "Run the same tour keyboard progression, practice prerequisites, completion, reset and reload checks; record browser version and result."
+    },
+    {
+      "check": "Physical Android and iOS",
+      "status": "planned; no device attached",
+      "steps": "At normal and enlarged text size, check form controls, consent label, focus visibility, scrolling and single-action reset."
+    },
+    {
+      "check": "NVDA/VoiceOver audio",
+      "status": "planned; audio verification not available",
+      "steps": "Read headings and control labels; advance tour and verify announcement/focus; complete/reset sample and verify status announcement."
+    },
+    {
+      "check": "Whole-application WCAG audit and image optimization",
+      "status": "outside completed focused pass",
+      "steps": "Audit remaining routes and dynamic images with their actual data and device/browser targets."
+    }
+  ],
+  "reproduction": [
+    "Open /demo-guide. Use Previous/Next/Restart; Enter on Next should focus the new heading.",
+    "Practice capture is disabled before consent; approval precedes assignment; assignment precedes brief creation.",
+    "Complete practice and inspect PRACTICE-001, Fictional Operator A and consent.",
+    "Select Reset practice sample. Initial invented name returns, consent is unchecked and brief is removed from the practice only.",
+    "Navigate away/reload to start fresh. Check saved operations/knowledge separately; practice never calls their APIs."
+  ],
+  "sha256": {
+    "apps/dashboard/src/features/overview/DemoExperience.tsx": "ed28320597910c44f96703af63fea4270cbe14e76518abdc1a7542e6030598b2",
+    "apps/dashboard/src/features/overview/DemoExperience.module.css": "6d10489e9bb397720a631c32af67b486c7e732b82c721cfeb9fb6bbfafe995bf",
+    "apps/dashboard/src/app/demo-guide/page.tsx": "c780fafa5d652b787c062c370767fe2628a236adaeb15e8364b273220c55cda8",
+    "apps/dashboard/src/features/overview/DemoQuickStart.tsx": "38be74654060b817993877028ebd67729b7602108a0e3cbf80de88e74219c0d9",
+    "apps/dashboard/src/features/security/AccountSecurity.tsx": "95bf2c0dd28332b84a40da5b52e8013012d9e1d88082eae5747a8cc2b391179e",
+    "apps/dashboard/src/__tests__/DemoExperience.test.tsx": "390dd4ec50c7f344911eaf473e1435f1badd7281198f8e2868e143fbfa5a8b84",
+    "apps/dashboard/package-lock.json": "abeb963402a27c06dec0f2423a41a48c760dec4e2752d28e0d189c545ea1553e"
+  },
+  "data_preservation": "Existing interactive demo stores are unchanged. Only component memory was exercised.",
+  "limitations": [
+    "Practice does not reset the real portal or agent knowledge.",
+    "No full screen-reader, multi-engine or physical-device certification.",
+    "Existing image optimization/build warnings retained; deprecated dependency notices do not themselves establish a vulnerability."
+  ],
+  "merge": false,
+  "deployment": false,
+  "ci_followup": {
+    "failed_revision": "9638088076d663d0d99b458fba0fb084784686e1",
+    "reason": "Testing Library getByRole does not accept the browser locator exact option. Next build excluded the test file; standalone CI typecheck caught it.",
+    "fix": "Removed the unsupported test-helper option; application behavior unchanged. Standalone typecheck and all 17 focused tests passed again.",
+    "full_suite_provenance": "1320-test local result precedes this test-helper-only type correction; current CI runs the corrected test helper."
+  }
+}

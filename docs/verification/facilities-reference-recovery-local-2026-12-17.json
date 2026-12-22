@@ -1,0 +1,369 @@
+{
+  "date": "2026-12-17",
+  "application_revision": "581733aa9ca11ab1fa567bed83f4325be6d6bba4",
+  "change_scope": "F25 API recovery verification; tests/documentation only; no application or workflow changes",
+  "automated": {
+    "passed": 56,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 2,
+    "seconds": 45.3,
+    "cases": [
+      {
+        "name": "test_reference_post_saves_once_and_replays_receipt_without_resend",
+        "class": "tests.integration.test_facilities_reference_action",
+        "seconds": 1.028
+      },
+      {
+        "name": "test_existing_unresolved_reference_post_is_read_only_reconciliation",
+        "class": "tests.integration.test_facilities_reference_action",
+        "seconds": 1.208
+      },
+      {
+        "name": "test_lost_http_ack_after_receipt_commit_never_repeats_receiver_write",
+        "class": "tests.integration.test_facilities_reference_action",
+        "seconds": 0.959
+      },
+      {
+        "name": "test_overlapping_http_commands_read_while_first_delivery_is_in_flight",
+        "class": "tests.integration.test_facilities_reference_action",
+        "seconds": 1.462
+      },
+      {
+        "name": "test_http_interruption_after_receiver_acceptance_recovers_by_read_only[route_deadline]",
+        "class": "tests.integration.test_facilities_reference_action",
+        "seconds": 6.005
+      },
+      {
+        "name": "test_http_interruption_after_receiver_acceptance_recovers_by_read_only[request_cancelled]",
+        "class": "tests.integration.test_facilities_reference_action",
+        "seconds": 1.177
+      },
+      {
+        "name": "test_http_revocation_during_delivery_denies_receipt_commit_and_replay[session]",
+        "class": "tests.integration.test_facilities_reference_action",
+        "seconds": 1.092
+      },
+      {
+        "name": "test_http_revocation_during_delivery_denies_receipt_commit_and_replay[work_grant]",
+        "class": "tests.integration.test_facilities_reference_action",
+        "seconds": 0.846
+      },
+      {
+        "name": "test_reference_post_rejects_unapproved_inputs_and_access_without_io[csrf]",
+        "class": "tests.integration.test_facilities_reference_action",
+        "seconds": 0.694
+      },
+      {
+        "name": "test_reference_post_rejects_unapproved_inputs_and_access_without_io[origin]",
+        "class": "tests.integration.test_facilities_reference_action",
+        "seconds": 0.634
+      },
+      {
+        "name": "test_reference_post_rejects_unapproved_inputs_and_access_without_io[confirmation]",
+        "class": "tests.integration.test_facilities_reference_action",
+        "seconds": 0.63
+      },
+      {
+        "name": "test_reference_post_rejects_unapproved_inputs_and_access_without_io[provider_url]",
+        "class": "tests.integration.test_facilities_reference_action",
+        "seconds": 0.638
+      },
+      {
+        "name": "test_reference_post_rejects_unapproved_inputs_and_access_without_io[proof]",
+        "class": "tests.integration.test_facilities_reference_action",
+        "seconds": 0.799
+      },
+      {
+        "name": "test_reference_post_rejects_unapproved_inputs_and_access_without_io[review]",
+        "class": "tests.integration.test_facilities_reference_action",
+        "seconds": 0.651
+      },
+      {
+        "name": "test_reference_post_rejects_unapproved_inputs_and_access_without_io[version]",
+        "class": "tests.integration.test_facilities_reference_action",
+        "seconds": 0.677
+      },
+      {
+        "name": "test_reference_post_rejects_unapproved_inputs_and_access_without_io[no_review]",
+        "class": "tests.integration.test_facilities_reference_action",
+        "seconds": 0.685
+      },
+      {
+        "name": "test_reference_post_rejects_unapproved_inputs_and_access_without_io[revoked]",
+        "class": "tests.integration.test_facilities_reference_action",
+        "seconds": 0.631
+      },
+      {
+        "name": "test_actual_http_receipt_persistence_failure_reconciles_after_repository_restart",
+        "class": "tests.integration.test_facilities_reference_delivery",
+        "seconds": 1.351
+      },
+      {
+        "name": "test_interrupted_claim_only_reads_even_when_reference_does_not_exist",
+        "class": "tests.integration.test_facilities_reference_delivery",
+        "seconds": 1.339
+      },
+      {
+        "name": "test_post_commit_receiver_failure_recovers_with_single_post",
+        "class": "tests.integration.test_facilities_reference_delivery",
+        "seconds": 1.151
+      },
+      {
+        "name": "test_revocation_before_io_blocks_send_and_after_io_preserves_unresolved_claim[before_io]",
+        "class": "tests.integration.test_facilities_reference_delivery",
+        "seconds": 0.785
+      },
+      {
+        "name": "test_revocation_before_io_blocks_send_and_after_io_preserves_unresolved_claim[after_io]",
+        "class": "tests.integration.test_facilities_reference_delivery",
+        "seconds": 0.838
+      },
+      {
+        "name": "test_concurrent_reference_attempts_never_repeat_post",
+        "class": "tests.integration.test_facilities_reference_delivery",
+        "seconds": 1.204
+      },
+      {
+        "name": "test_changed_persisted_attempt_or_receipt_fails_without_new_network[fingerprint]",
+        "class": "tests.integration.test_facilities_reference_delivery",
+        "seconds": 0.987
+      },
+      {
+        "name": "test_changed_persisted_attempt_or_receipt_fails_without_new_network[ciphertext]",
+        "class": "tests.integration.test_facilities_reference_delivery",
+        "seconds": 1.018
+      },
+      {
+        "name": "test_changed_persisted_attempt_or_receipt_fails_without_new_network[owner]",
+        "class": "tests.integration.test_facilities_reference_delivery",
+        "seconds": 0.738
+      },
+      {
+        "name": "test_claim_and_audit_rollback_prevents_any_provider_call",
+        "class": "tests.integration.test_facilities_reference_delivery",
+        "seconds": 0.644
+      },
+      {
+        "name": "test_read_tracking_does_not_prepare_or_send_and_receipt_is_private",
+        "class": "tests.integration.test_facilities_reference_tracking",
+        "seconds": 1.034
+      },
+      {
+        "name": "test_tracking_transport_and_access_fail_closed[query]",
+        "class": "tests.integration.test_facilities_reference_tracking",
+        "seconds": 0.603
+      },
+      {
+        "name": "test_tracking_transport_and_access_fail_closed[body]",
+        "class": "tests.integration.test_facilities_reference_tracking",
+        "seconds": 0.653
+      },
+      {
+        "name": "test_tracking_transport_and_access_fail_closed[post]",
+        "class": "tests.integration.test_facilities_reference_tracking",
+        "seconds": 0.598
+      },
+      {
+        "name": "test_tracking_transport_and_access_fail_closed[no_cookie]",
+        "class": "tests.integration.test_facilities_reference_tracking",
+        "seconds": 0.784
+      },
+      {
+        "name": "test_tracking_transport_and_access_fail_closed[revoked]",
+        "class": "tests.integration.test_facilities_reference_tracking",
+        "seconds": 0.661
+      },
+      {
+        "name": "test_tracking_unresolved_locked_and_cross_organization",
+        "class": "tests.integration.test_facilities_reference_tracking",
+        "seconds": 1.121
+      },
+      {
+        "name": "test_intent_concurrent_retry_reopen_ciphertext_and_dispatcher_exclusion",
+        "class": "tests.integration.test_facilities_reference_intents",
+        "seconds": 0.78
+      },
+      {
+        "name": "test_reference_intent_denies_stale_or_unowned_requests_without_records[source_expired]",
+        "class": "tests.integration.test_facilities_reference_intents",
+        "seconds": 0.947
+      },
+      {
+        "name": "test_reference_intent_denies_stale_or_unowned_requests_without_records[assignment_expired]",
+        "class": "tests.integration.test_facilities_reference_intents",
+        "seconds": 0.643
+      },
+      {
+        "name": "test_reference_intent_denies_stale_or_unowned_requests_without_records[work_revoked]",
+        "class": "tests.integration.test_facilities_reference_intents",
+        "seconds": 0.596
+      },
+      {
+        "name": "test_reference_intent_denies_stale_or_unowned_requests_without_records[review_revoked]",
+        "class": "tests.integration.test_facilities_reference_intents",
+        "seconds": 0.602
+      },
+      {
+        "name": "test_reference_intent_denies_stale_or_unowned_requests_without_records[wrong_proof]",
+        "class": "tests.integration.test_facilities_reference_intents",
+        "seconds": 0.542
+      },
+      {
+        "name": "test_reference_intent_denies_stale_or_unowned_requests_without_records[wrong_review]",
+        "class": "tests.integration.test_facilities_reference_intents",
+        "seconds": 0.554
+      },
+      {
+        "name": "test_reference_intent_denies_stale_or_unowned_requests_without_records[wrong_version]",
+        "class": "tests.integration.test_facilities_reference_intents",
+        "seconds": 0.538
+      },
+      {
+        "name": "test_reference_intent_denies_stale_or_unowned_requests_without_records[wrong_order]",
+        "class": "tests.integration.test_facilities_reference_intents",
+        "seconds": 0.546
+      },
+      {
+        "name": "test_reference_intent_denies_stale_or_unowned_requests_without_records[other_org]",
+        "class": "tests.integration.test_facilities_reference_intents",
+        "seconds": 0.513
+      },
+      {
+        "name": "test_reference_intent_denies_stale_or_unowned_requests_without_records[revoked_session]",
+        "class": "tests.integration.test_facilities_reference_intents",
+        "seconds": 0.551
+      },
+      {
+        "name": "test_reference_intent_failure_rolls_back_or_preserves_original[failure_after_outbox]",
+        "class": "tests.integration.test_facilities_reference_intents",
+        "seconds": 0.524
+      },
+      {
+        "name": "test_reference_intent_failure_rolls_back_or_preserves_original[authority_before_commit]",
+        "class": "tests.integration.test_facilities_reference_intents",
+        "seconds": 0.788
+      },
+      {
+        "name": "test_reference_intent_failure_rolls_back_or_preserves_original[wrong_key]",
+        "class": "tests.integration.test_facilities_reference_intents",
+        "seconds": 0.594
+      },
+      {
+        "name": "test_reference_intent_failure_rolls_back_or_preserves_original[tampered_ciphertext]",
+        "class": "tests.integration.test_facilities_reference_intents",
+        "seconds": 0.626
+      },
+      {
+        "name": "test_publish_creates_both_records",
+        "class": "tests.integration.test_postgres_job_outbox_store",
+        "seconds": 0.053
+      },
+      {
+        "name": "test_payload_is_encrypted_at_rest",
+        "class": "tests.integration.test_postgres_job_outbox_store",
+        "seconds": 0.049
+      },
+      {
+        "name": "test_identical_publish_is_idempotent",
+        "class": "tests.integration.test_postgres_job_outbox_store",
+        "seconds": 0.067
+      },
+      {
+        "name": "test_conflicting_payload_is_rejected",
+        "class": "tests.integration.test_postgres_job_outbox_store",
+        "seconds": 0.055
+      },
+      {
+        "name": "test_unknown_tenant_creates_no_records",
+        "class": "tests.integration.test_postgres_job_outbox_store",
+        "seconds": 0.04
+      },
+      {
+        "name": "test_transaction_rolls_back_on_error",
+        "class": "tests.integration.test_postgres_job_outbox_store",
+        "seconds": 0.044
+      },
+      {
+        "name": "test_concurrent_identical_publication",
+        "class": "tests.integration.test_postgres_job_outbox_store",
+        "seconds": 0.079
+      }
+    ],
+    "new_cases": [
+      "test_overlapping_http_commands_read_while_first_delivery_is_in_flight",
+      "test_http_interruption_after_receiver_acceptance_recovers_by_read_only[route_deadline]",
+      "test_http_interruption_after_receiver_acceptance_recovers_by_read_only[request_cancelled]",
+      "test_http_revocation_during_delivery_denies_receipt_commit_and_replay[session]",
+      "test_http_revocation_during_delivery_denies_receipt_commit_and_replay[work_grant]"
+    ]
+  },
+  "new_test_transport": "Actual disposable PostgreSQL and durable member/CSRF API with in-process ASGI fictional receiver; injected client pauses after genuine receiver acceptance",
+  "observed": {
+    "overlap": {
+      "receiver_methods": [
+        "GET",
+        "GET",
+        "POST"
+      ],
+      "receiver_writes": 1,
+      "audit_states": [
+        "in_progress",
+        "uncertain",
+        "completed"
+      ]
+    },
+    "route_deadline_and_task_cancellation": {
+      "receiver_methods_each": [
+        "GET",
+        "POST",
+        "GET"
+      ],
+      "receiver_writes_each": 1,
+      "recovery": "New API composition/client, existing database/receiver; GET only; cached repeat causes no I/O"
+    },
+    "revoked_session_and_worker_grant": {
+      "receiver_methods_each": [
+        "GET",
+        "POST"
+      ],
+      "ledger": "in_progress with no result",
+      "replay": "Denied before additional receiver I/O"
+    },
+    "all_cases": {
+      "outbox": "held_reference",
+      "publish_attempts": 0,
+      "single_ledger_row": true,
+      "audit_outcomes_checked": true
+    }
+  },
+  "static": "Changed test Ruff check and formatting passed; exact whitelist credential scan passed without new exceptions",
+  "migration": "Existing empty Facilities downgrade/re-upgrade passed; owned database removed; existing services preserved",
+  "historical_results": {
+    "revision": "581733aa9ca11ab1fa567bed83f4325be6d6bba4",
+    "backend_passed": 3773,
+    "backend_skipped": 685,
+    "existing_xfailed": 4,
+    "line_coverage_percent": 80.22,
+    "database_browser_passed": 73,
+    "browser_cases": 22,
+    "note": "Prior F24 run, not rerun or added to the current 56-case result"
+  },
+  "limits": [
+    "No new browser/TCP-disconnect or process-restart claim",
+    "New API objects in same process, not a process restart",
+    "Receiver acceptance cannot be retracted by subsequent access revocation",
+    "No new UI screenshot, frontend build or full default backend run for test-only changes",
+    "Operational authority, webhooks, technician lifecycle and provider/domain acceptance remain pending"
+  ],
+  "parent_ci": {
+    "ci_run": 49995881263,
+    "dependency_review_run": 49995881930,
+    "dependency_review": "success",
+    "ci": "in progress at evidence preparation"
+  },
+  "new_head_ci": "Pending separate verification after publication",
+  "operational_dispatch": false,
+  "merged": false,
+  "deployed": false
+}

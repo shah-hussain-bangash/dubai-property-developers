@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-07",
+  "baseline_revision": "ef1baec209d249f2955f9abc4fb65f9a2df4c33f",
+  "scope": "Local portfolio/demo public catalogue refresh timeout and cancellation",
+  "observed_failure": {
+    "before": "A new test with a never-settling fetch failed: Refreshing remained disabled after advancing the clock by 15 seconds. There was no deadline or retry recovery.",
+    "after": "A 15-second deadline cancels the complete read, including response JSON. The prior listing snapshot and filters remain, an availability-not-updated alert appears and refresh can be retried."
+  },
+  "changes": [
+    "Send an AbortSignal with the existing anonymous no-store GET.",
+    "Race cancellation against fetch, JSON and response validation so retry recovery does not depend on the transport honoring abort.",
+    "Cancel pending reads on unmount and ignore late results from cancelled reads.",
+    "Prevent overlapping refreshes and clear each request deadline and abort listener when the read finishes."
+  ],
+  "automated": {
+    "focused": {
+      "command": "npm run test -- src/__tests__/PublicCatalogueTimeout.test.tsx src/__tests__/PublicCatalogueRecovery.test.tsx src/__tests__/PropertyPublicationViews.test.tsx src/__tests__/PropertyPublication.test.ts",
+      "passed": 73,
+      "failed": 0,
+      "new_cases": 7,
+      "new_coverage": ["stalled fetch deadline", "late fetch after timeout and retry", "stalled and late JSON body after retry", "unmount abort and remount isolation", "successful-read deadline cleanup", "already-cancelled read makes no request", "network failure removes abort listener"]
+    },
+    "typecheck": {"command": "npm run typecheck", "result": "passed"},
+    "changed_file_lint": "passed with zero errors and three existing native-image warnings in PublicCatalogue.tsx; no warnings suppressed",
+    "production_build": {"command": "npm run build", "result": "passed; 11 existing native-image warnings remain"},
+    "test_followup": "The initial extended test run passed all recovery behavior but three timer-count assertions also counted React scheduling. Assertions were narrowed to verify that each actual 15-second request deadline is cleared. The final focused run passed all 73 cases."
+  },
+  "manual_browser_checks": "Not performed. These are component interaction tests in jsdom with controlled timers and fictional responses. No browser screenshots, physical-device, hosted or production acceptance is claimed.",
+  "reproduction": [
+    "Run the focused command above to reproduce stalled fetch/body requests, timeout recovery and ignored late responses deterministically.",
+    "Optional manual local check: stall the anonymous /api/public/listings GET, select Refresh availability and wait 15 seconds. The old snapshot should remain with the availability-not-updated alert and an enabled refresh button.",
+    "Restore a valid response and retry. The returned snapshot should appear, including an empty catalogue when explicitly returned. A late result from the cancelled attempt must not replace it."
+  ],
+  "limitations": [
+    "The last displayed snapshot does not confirm current property availability.",
+    "This change covers public catalogue refresh only; it does not add timeouts to every application request.",
+    "The browser deadline uses its event loop and may be delayed in a suspended background tab."
+  ],
+  "data_preservation": "Current demo records, agent knowledge and private configuration were not modified. No live CRM, email, production or deployment writes.",
+  "files": ["apps/dashboard/src/features/publications/PublicCatalogue.tsx", "apps/dashboard/src/services/publicCatalogue.ts", "apps/dashboard/src/__tests__/PublicCatalogueTimeout.test.tsx", "apps/dashboard/src/__tests__/PublicCatalogueRecovery.test.tsx", "apps/dashboard/src/__tests__/PropertyPublicationViews.test.tsx"],
+  "merged": false,
+  "deployed": false
+}

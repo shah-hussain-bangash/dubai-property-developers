@@ -1,0 +1,115 @@
+{
+  "milestone": "M1q",
+  "date": "2026-12-11",
+  "base_revision": "b1d44331897cce8d2f6a20c53769f6d17fa45fe5",
+  "published_revision_record": "PR #87 top status records exact published revision",
+  "source_sha256_lf": [
+    {
+      "path": "core/security/operator_authentication.py",
+      "sha256": "0ac41df64998d58ab13449b8357cd15b8e3e1c28e58658d07debe9c6eb7b5b54"
+    },
+    {
+      "path": "apps/api/app/dependencies/operator_authentication.py",
+      "sha256": "bcc7100463bcbfb43faf92b1b4da3a591ef0514ec30d1a18f14e75c90ac18c36"
+    },
+    {
+      "path": "tests/unit/test_operator_authentication.py",
+      "sha256": "ff5c4f851203d9085f47708a465f04946745464bb68d7e30f98cdb6bfca1b445"
+    },
+    {
+      "path": "tests/operator_review_support.py",
+      "sha256": "df851f09e5842b93dc35ee870bd58681fb5db0bc8c33eb08982ac93e1fa80b6b"
+    },
+    {
+      "path": "tests/integration/test_invitation_outcomes.py",
+      "sha256": "0f656ac2ca872b6793942cb465bbaf6ad0f2687da4a36bf6e8fef99c0ec18b44"
+    },
+    {
+      "path": "tests/browser/test_operator_outcome_browser.py",
+      "sha256": "87a1f293fc21f475ea6d687a9df6cd7b0a847cdba0873d9aa8f813370d345635"
+    }
+  ],
+  "scope": "Local expiring/revocable mock operator authentication; actual SQL, API, HTTPS and isolated Chromium checks; synthetic operator identity/MFA and mock identity provider",
+  "checks": {
+    "unit": {
+      "command": "python -m pytest tests/unit/test_operator_authentication.py tests/unit/test_invitation_outcomes.py -q",
+      "passed": 63,
+      "new_cases": 26,
+      "warnings": 2
+    },
+    "database_browser": {
+      "command": "./scripts/maintenance/check_recipient_durable_browser.ps1 -PythonExecutable <existing-python> -BrowserExecutable <existing-chromium> -OutputDirectory <new-output>",
+      "passed": 18,
+      "browser_cases": 6,
+      "operator_database_cases": 12,
+      "skipped": 0,
+      "warnings": 2,
+      "seconds": 27.87,
+      "cases": [
+        "test_protected_operator_inspects_lost_acknowledgement_without_retry",
+        "test_durable_browser_enforces_revocation_suspension_and_interruption[revoked-invitation]",
+        "test_durable_browser_enforces_revocation_suspension_and_interruption[suspended-member]",
+        "test_durable_browser_enforces_revocation_suspension_and_interruption[interrupted-acceptance]",
+        "test_browser_acceptance_requires_fresh_durable_owned_member_session[agent-organization]",
+        "test_browser_acceptance_requires_fresh_durable_owned_member_session[auditor-organization]",
+        "test_pending_and_committed_acceptance_have_distinct_audited_reads",
+        "test_failed_acknowledgement_reconciles_then_reports_current_suspension",
+        "test_authority_is_rechecked_after_page_load_before_data_or_audit[stale]",
+        "test_authority_is_rechecked_after_page_load_before_data_or_audit[future]",
+        "test_authority_is_rechecked_after_page_load_before_data_or_audit[wrong_operator]",
+        "test_authority_is_rechecked_after_page_load_before_data_or_audit[unapproved]",
+        "test_authority_is_rechecked_after_page_load_before_data_or_audit[inactive]",
+        "test_audit_failure_returns_no_snapshot_and_rolls_back",
+        "test_revoked_and_conflicting_acceptance_records_fail_closed",
+        "test_nonallowlisted_org_or_review_rejected_before_storage",
+        "test_existing_page_cannot_inspect_after_operator_session_ends[revoked]",
+        "test_existing_page_cannot_inspect_after_operator_session_ends[expired]"
+      ]
+    },
+    "backend": {
+      "command": "python -m pytest --cov --cov-report=term --cov-report=xml:<output> --junitxml=<output>",
+      "passed": 3482,
+      "skipped": 359,
+      "xfail": 4,
+      "warnings": 7,
+      "seconds": 264.8,
+      "coverage_percent": 83.34,
+      "lines_covered": 12207,
+      "lines_valid": 14647
+    },
+    "static": {
+      "ruff": "passed",
+      "format_files": 862,
+      "mypy_source_files": 380
+    }
+  },
+  "browser_trace": {
+    "passed": true,
+    "review_id": "a92f72a3-8d0f-4714-9588-c98f948d93ab",
+    "organization_id": "8fdeba32-753c-4242-b201-ea67d8e9c212",
+    "inspection_audit_ids": [
+      "804b4c33-123a-4af5-b018-313d50e32fed",
+      "62e26d8e-d6f0-4f54-823b-abe45c71900f"
+    ],
+    "checks": [
+      "Missing synthetic operator cookie denied before any inspection audit",
+      "Separate operator profile inspected committed acceptance after interrupted acknowledgement",
+      "Refresh appended a second inspection audit without redemption, exchange or member session",
+      "Revoked operator session cannot refresh; the page hides its earlier result and no inspection audit is added",
+      "Recipient required fresh normal sign-in and logout; profiles did not share authority"
+    ],
+    "limits": "Local disposable SQL and Chromium; operator authentication/MFA and identity provider are synthetic"
+  },
+  "screenshot": "docs/verification/screenshots/operator-revoked-local-2026-12-11.png",
+  "remaining": [
+    "Durable operator-session/audit storage and enrollment/recovery",
+    "Real identity/MFA/provider acceptance and legacy/session/request/job cutover",
+    "Four local recovery/fencing xfails and separate database publication-gap xfail remain blockers"
+  ],
+  "limits": [
+    "Process-local mock only; restart invalidates sessions",
+    "Revocation checked at request admission, not cancellation of an already admitted request",
+    "An old visible result is hidden on failed refresh; no server-push invalidation",
+    "No primary migration, merge, deployment, real provider call, customer message, paid provisioning or live payment"
+  ]
+}

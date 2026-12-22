@@ -1,0 +1,244 @@
+{
+  "date": "2026-12-04",
+  "environment": "local only",
+  "flow": "Browse source questions, explicitly select one, then ask for cited source text. This is a changed question, not an automatic answer to the original paraphrase.",
+  "agents": 13,
+  "passed": 13,
+  "source_ownership_checks": 13,
+  "customer_exclusion_checks": 13,
+  "preserved_sources": 14,
+  "original_paraphrases": {
+    "passed": 5,
+    "total": 13,
+    "note": "Unchanged by this picker; eight original rephrased questions remain unresolved."
+  },
+  "backend_tests": {
+    "tests": 181,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 181
+  },
+  "frontend_tests": {
+    "passed": 33
+  },
+  "lint": "passed",
+  "type_checks": "passed",
+  "github_updated": false,
+  "production_updated": false,
+  "results": [
+    {
+      "agent": "supervisor",
+      "passed": true,
+      "selected_question": {
+        "question": "Which audiences does the development homepage address?",
+        "source_id": "cee12a16aa3176be4e03740c2f030465e0e2aae8c63bb490e6135b1c4d65b033",
+        "title": "TEMPORARY - Supervisor Agent - Website PDF",
+        "page": 1
+      },
+      "citation_source_ids": [
+        "cee12a16aa3176be4e03740c2f030465e0e2aae8c63bb490e6135b1c4d65b033"
+      ],
+      "customer_choices_excluded": true
+    },
+    {
+      "agent": "lead_intake",
+      "passed": true,
+      "selected_question": {
+        "question": "Which details appear on the homepage consultation form?",
+        "source_id": "e0f45d4ddd5bd06e8407d5aa2f549070b68e3751ee16c9d29968b908c75d237e",
+        "title": "TEMPORARY - Lead Intake Agent - Website PDF",
+        "page": 1
+      },
+      "citation_source_ids": [
+        "e0f45d4ddd5bd06e8407d5aa2f549070b68e3751ee16c9d29968b908c75d237e"
+      ],
+      "customer_choices_excluded": true
+    },
+    {
+      "agent": "qualification",
+      "passed": true,
+      "selected_question": {
+        "question": "Which audience labels accompany the investment comparison?",
+        "source_id": "708fbb78b7d3610abe9a1e5349fb9a8a71fbdc2c69f19fc097f7e0a10fa5f64f",
+        "title": "TEMPORARY - Lead Qualification Agent - Website PDF",
+        "page": 1
+      },
+      "citation_source_ids": [
+        "708fbb78b7d3610abe9a1e5349fb9a8a71fbdc2c69f19fc097f7e0a10fa5f64f"
+      ],
+      "customer_choices_excluded": true
+    },
+    {
+      "agent": "property_recommendation",
+      "passed": true,
+      "selected_question": {
+        "question": "Which property categories does the agents page describe?",
+        "source_id": "46d4a18b3be0d21bff2ac4f95f144eee2e34f254693cef92b4c223c9bfcb9fd2",
+        "title": "TEMPORARY - Property Recommendation Agent - Website PDF",
+        "page": 1
+      },
+      "citation_source_ids": [
+        "46d4a18b3be0d21bff2ac4f95f144eee2e34f254693cef92b4c223c9bfcb9fd2"
+      ],
+      "customer_choices_excluded": true
+    },
+    {
+      "agent": "sales_conversation",
+      "passed": true,
+      "selected_question": {
+        "question": "Which opportunity types does the developers homepage introduce?",
+        "source_id": "0f690430c7b4db84913f60956c64b9bdc8fb2f83a852798feb4c856efdc56bdc",
+        "title": "TEMPORARY - Sales Conversation Agent - Website PDF",
+        "page": 1
+      },
+      "citation_source_ids": [
+        "0f690430c7b4db84913f60956c64b9bdc8fb2f83a852798feb4c856efdc56bdc"
+      ],
+      "customer_choices_excluded": true
+    },
+    {
+      "agent": "followup",
+      "passed": true,
+      "selected_question": {
+        "question": "What reservation follow-up option does the development FAQ mention?",
+        "source_id": "4ac77904411d17b3cf6d88e18d3e17973335615100e31a4b30ef5a4b7a55b733",
+        "title": "TEMPORARY - Follow-Up Agent - Website PDF",
+        "page": 1
+      },
+      "citation_source_ids": [
+        "4ac77904411d17b3cf6d88e18d3e17973335615100e31a4b30ef5a4b7a55b733"
+      ],
+      "customer_choices_excluded": true
+    },
+    {
+      "agent": "crm",
+      "passed": true,
+      "selected_question": {
+        "question": "How does the development FAQ describe client registration?",
+        "source_id": "88e1ae58896936730058d61ad3abc5c7e98cec900af3437193d490729b922bf0",
+        "title": "TEMPORARY - CRM Agent - Website PDF",
+        "page": 1
+      },
+      "citation_source_ids": [
+        "88e1ae58896936730058d61ad3abc5c7e98cec900af3437193d490729b922bf0"
+      ],
+      "customer_choices_excluded": true
+    },
+    {
+      "agent": "email",
+      "passed": true,
+      "selected_question": {
+        "question": "What email confirmation does the development FAQ describe?",
+        "source_id": "5f20630b855f6694c74c53686598bf37cd53f62ed0909145b815d1547687c987",
+        "title": "TEMPORARY - Email Agent - Website PDF",
+        "page": 1
+      },
+      "citation_source_ids": [
+        "5f20630b855f6694c74c53686598bf37cd53f62ed0909145b815d1547687c987"
+      ],
+      "customer_choices_excluded": true
+    },
+    {
+      "agent": "whatsapp",
+      "passed": true,
+      "selected_question": {
+        "question": "What update subjects does the homepage WhatsApp channel advertise?",
+        "source_id": "a47140e0f6f9a32a8e8ecfe23db2053fa13710a2553a0733a039daea6aaf35a7",
+        "title": "TEMPORARY - WhatsApp Agent - Website PDF",
+        "page": 1
+      },
+      "citation_source_ids": [
+        "a47140e0f6f9a32a8e8ecfe23db2053fa13710a2553a0733a039daea6aaf35a7"
+      ],
+      "customer_choices_excluded": true
+    },
+    {
+      "agent": "voice",
+      "passed": true,
+      "selected_question": {
+        "question": "Which call-related contact option appears on the agents page?",
+        "source_id": "077d89ec319977c074578e0486f597f44808b153f340c81431572dfb079c0bdf",
+        "title": "TEMPORARY - Voice AI Agent - Website PDF",
+        "page": 1
+      },
+      "citation_source_ids": [
+        "077d89ec319977c074578e0486f597f44808b153f340c81431572dfb079c0bdf"
+      ],
+      "customer_choices_excluded": true
+    },
+    {
+      "agent": "marketing",
+      "passed": true,
+      "selected_question": {
+        "question": "What information does the homepage newsletter offer?",
+        "source_id": "90bc37faf45ef197494dbe505921932fc8624afbb27975a46f37c27e16e668a9",
+        "title": "TEMPORARY - Marketing Agent - Website PDF",
+        "page": 1
+      },
+      "citation_source_ids": [
+        "90bc37faf45ef197494dbe505921932fc8624afbb27975a46f37c27e16e668a9"
+      ],
+      "customer_choices_excluded": true
+    },
+    {
+      "agent": "documents",
+      "passed": true,
+      "selected_question": {
+        "question": "Which document resource is listed among agent benefits?",
+        "source_id": "89cb0e7496fe3c4c16fbc6e69df851ae64777ba65077360590585d0dc0dbb5f8",
+        "title": "TEMPORARY - Document Agent - Website PDF",
+        "page": 1
+      },
+      "citation_source_ids": [
+        "89cb0e7496fe3c4c16fbc6e69df851ae64777ba65077360590585d0dc0dbb5f8"
+      ],
+      "customer_choices_excluded": true
+    },
+    {
+      "agent": "analytics",
+      "passed": true,
+      "selected_question": {
+        "question": "Which inputs are shown for the homepage return calculator?",
+        "source_id": "a00b6dc0fcbb5fc0b01f3a78da72197334fc246ddf0cb212ca55b9b5aeb313c4",
+        "title": "TEMPORARY - Analytics Agent - Website PDF",
+        "page": 1
+      },
+      "citation_source_ids": [
+        "a00b6dc0fcbb5fc0b01f3a78da72197334fc246ddf0cb212ca55b9b5aeb313c4"
+      ],
+      "customer_choices_excluded": true
+    }
+  ],
+  "manual_browser_check": {
+    "status": "passed",
+    "agent": "lead_intake",
+    "url": "http://localhost:3137/knowledge",
+    "steps": [
+      "Original rephrased question returned not found.",
+      "Browse source questions showed the Lead Intake PDF question and page 1.",
+      "Choosing the question replaced the draft and cleared the prior answer without submitting.",
+      "Explicit submit displayed the source passage and page-1 citation."
+    ]
+  },
+  "changed_files": [
+    "knowledge/assigned_sources.py",
+    "knowledge/retrieval/source_terms.py",
+    "apps/api/app/api/v1/routes/agent_knowledge.py",
+    "apps/dashboard/src/features/knowledge/AgentKnowledgePanel.tsx",
+    "apps/dashboard/src/services/sourceQuestions.ts",
+    "apps/dashboard/src/features/knowledge/SourceQuestionPicker.tsx",
+    "apps/dashboard/src/__tests__/SourceQuestionPicker.test.tsx",
+    "tests/unit/test_source_question_picker.py"
+  ],
+  "patch_sha256": "7de44c2fc19f927100b9abfad0ce535e2abc98fb75127463681b5c8e4e63bbec",
+  "method_limitations": [
+    "Picker discovers up to 12 explicit English FAQ questions; it does not generate questions or use evaluation examples.",
+    "Choices are a separate browsing flow. They do not mark the original rephrased question as answered.",
+    "Semantic retrieval remains planned and unimplemented; original paraphrase score is 5/13."
+  ],
+  "warnings": [
+    "Existing Starlette/httpx deprecation warning in backend tests.",
+    "Existing Vite config warning in frontend tests."
+  ]
+}

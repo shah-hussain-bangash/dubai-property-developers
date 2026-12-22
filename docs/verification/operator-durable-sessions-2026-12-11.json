@@ -1,0 +1,136 @@
+{
+  "milestone": "M1r",
+  "date": "2026-12-11",
+  "base_revision": "6d989ccb13fc608fa5b71278eadcd5ad77300ca0",
+  "published_revision_record": "PR #87 top status records the published revision containing these exact source hashes",
+  "source_sha256_lf": [
+    {
+      "path": "core/security/operator_session_review.py",
+      "sha256": "a74dbdbb13bd5d07a379158a529ea45eb1f76a04b5c0d4251108517a1456b5b6"
+    },
+    {
+      "path": "database/repositories/operator_sessions.py",
+      "sha256": "148cc7edb93fb2039103f1cf91ef08e10d4e5991c1b5e6c4f952445e2c779f79"
+    },
+    {
+      "path": "database/migrations/versions/0015_operator_sessions.py",
+      "sha256": "0ba8aee0e9ad8f3aaacf82bc52cd3680c365ce8aeaf3b5e3b1ad4336f78456fa"
+    },
+    {
+      "path": "tests/unit/test_operator_session_review.py",
+      "sha256": "a9c0ea2366981606ec2c883c5bca100eb8630d2eafca1f1a19ce71ca37c9bb39"
+    },
+    {
+      "path": "tests/integration/test_operator_sessions.py",
+      "sha256": "cd269f77f15c97188d386b027a1abe4526b857ce49fa90b851e5d1d79e7df2c0"
+    },
+    {
+      "path": "tests/integration/test_operator_session_migration.py",
+      "sha256": "ef38b337b132a0c391ca0427116a87905d7d4e0a2b425ee474abef81cba1b378"
+    },
+    {
+      "path": "tests/unit/test_browser_migration_review.py",
+      "sha256": "afe629eba5ee4cc25e1148b8282eb023ac8cfddc4ecc2a56987970806d4a481f"
+    },
+    {
+      "path": "scripts/maintenance/check_recipient_durable_browser.ps1",
+      "sha256": "2644f689ad9a629eeea4d29df8a06c863fab10a6b910a0ee83dc3ea4023d20af"
+    }
+  ],
+  "scope": "Unregistered local reviewed PostgreSQL operator-session storage and issue/revoke audits; synthetic trusted operator identity/MFA; no product login or primary migration",
+  "checks": {
+    "focused_unit": {
+      "command": "python -m pytest tests/unit/test_operator_session_review.py tests/unit/test_browser_migration_review.py -q",
+      "passed": 35,
+      "new_cases": 21,
+      "subtests": 9,
+      "warnings": 2
+    },
+    "disposable_database_browser": {
+      "command": "./scripts/maintenance/check_recipient_durable_browser.ps1 -PythonExecutable <existing-python> -BrowserExecutable <existing-chromium> -OutputDirectory <new-output>",
+      "passed": 35,
+      "browser_cases": 6,
+      "existing_operator_outcome_cases": 12,
+      "new_operator_session_cases": 16,
+      "new_migration_cases": 1,
+      "skipped": 0,
+      "warnings": 2,
+      "seconds": 32.92,
+      "cases": [
+        "test_protected_operator_inspects_lost_acknowledgement_without_retry",
+        "test_durable_browser_enforces_revocation_suspension_and_interruption[revoked-invitation]",
+        "test_durable_browser_enforces_revocation_suspension_and_interruption[suspended-member]",
+        "test_durable_browser_enforces_revocation_suspension_and_interruption[interrupted-acceptance]",
+        "test_browser_acceptance_requires_fresh_durable_owned_member_session[agent-organization]",
+        "test_browser_acceptance_requires_fresh_durable_owned_member_session[auditor-organization]",
+        "test_pending_and_committed_acceptance_have_distinct_audited_reads",
+        "test_failed_acknowledgement_reconciles_then_reports_current_suspension",
+        "test_authority_is_rechecked_after_page_load_before_data_or_audit[stale]",
+        "test_authority_is_rechecked_after_page_load_before_data_or_audit[future]",
+        "test_authority_is_rechecked_after_page_load_before_data_or_audit[wrong_operator]",
+        "test_authority_is_rechecked_after_page_load_before_data_or_audit[unapproved]",
+        "test_authority_is_rechecked_after_page_load_before_data_or_audit[inactive]",
+        "test_audit_failure_returns_no_snapshot_and_rolls_back",
+        "test_revoked_and_conflicting_acceptance_records_fail_closed",
+        "test_nonallowlisted_org_or_review_rejected_before_storage",
+        "test_existing_page_cannot_inspect_after_operator_session_ends[revoked]",
+        "test_existing_page_cannot_inspect_after_operator_session_ends[expired]",
+        "test_session_and_issue_audit_survive_independent_repository_restart",
+        "test_concurrent_scoped_revocation_is_audited_once_and_persists",
+        "test_persisted_sessions_never_override_time_review_or_scope[expiry]",
+        "test_persisted_sessions_never_override_time_review_or_scope[future]",
+        "test_persisted_sessions_never_override_time_review_or_scope[review_changed]",
+        "test_persisted_sessions_never_override_time_review_or_scope[review_expired]",
+        "test_persisted_sessions_never_override_time_review_or_scope[wrong_org]",
+        "test_persisted_sessions_never_override_time_review_or_scope[unknown_token]",
+        "test_current_database_authority_blocks_existing_and_new_sessions[operator_inactive]",
+        "test_current_database_authority_blocks_existing_and_new_sessions[approval_withdrawn]",
+        "test_current_database_authority_blocks_existing_and_new_sessions[platform_inactive]",
+        "test_current_database_authority_blocks_existing_and_new_sessions[target_inactive]",
+        "test_audit_failure_rolls_back_session_mutation[issue]",
+        "test_audit_failure_rolls_back_session_mutation[revoke]",
+        "test_revocation_requires_reviewed_fresh_operator",
+        "test_real_durable_verifier_drives_existing_http_contract",
+        "test_operator_migration_constraints_and_reversible_empty_upgrade"
+      ]
+    },
+    "backend": {
+      "command": "python -m pytest --cov --cov-report=term --cov-report=xml:<output> --junitxml=<output>",
+      "passed": 3503,
+      "skipped": 376,
+      "xfail": 4,
+      "warnings": 7,
+      "seconds": 257.67,
+      "coverage_percent": 83.08,
+      "lines_covered": 12284,
+      "lines_valid": 14785
+    },
+    "static": {
+      "ruff": "passed",
+      "format": "passed",
+      "mypy_source_files": 382,
+      "powershell_parser": "passed",
+      "alembic_head": "0015_operator_sessions"
+    }
+  },
+  "verified": [
+    "Session and issue audit persisted across independent repository instances",
+    "Scoped concurrent revocation appended exactly one revoke audit and preserved another session",
+    "Exact session expiry, future time, review fingerprint changes and current database authority deny access",
+    "Issue/revoke audit failure rolled back session mutation",
+    "Existing strict HTTP dependency used durable verifier and denied revoked access",
+    "Owned-schema migration constraints rejected invalid scope, hashes and lifetimes; downgrade/re-upgrade preserved unrelated sentinels"
+  ],
+  "remaining": [
+    "Explicit local durable operator composition with protected page and browser acceptance",
+    "Real provider identity/MFA, platform enrollment/recovery and legacy/request/job cutover",
+    "Existing four local recovery/fencing xfails and database publication-gap xfail remain blockers"
+  ],
+  "limits": [
+    "No application startup or production registration",
+    "New migration applied only to newly owned disposable database/schema, no primary data migration",
+    "Existing six browser cases still use mock operator sessions; no durable browser acceptance claim",
+    "Request-admission verification does not cancel an already admitted business operation",
+    "No merge, deployment, real provider call, customer message, paid provisioning or live payment"
+  ]
+}

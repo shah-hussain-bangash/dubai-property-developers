@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-04",
+  "scope": "local portfolio/demo only",
+  "change": "Show separate liveness and readiness badges. Poll both probes every 30 seconds with four-second request limits. Validate readiness payload/status consistency, show skipped/unavailable/failed checks, replace stale results and abort old requests. Add an owner-protected /ready forwarding route; existing gateway credential/origin policies and health gating remain.",
+  "revision": "Local source snapshot without .git; exact changed frontend file SHA256 values identify this state.",
+  "sha256": {
+    "apps/dashboard/src/types/api.ts": "e969e61c0d0dbcf83a08513980fef9baa78ef81332d7d328a29ee545f28b93cb",
+    "apps/dashboard/src/services/api.ts": "527f0f827efcf05e64d3dccc2f38a3fdb157da93a00f7ea5c7e236d8d51c7cff",
+    "apps/dashboard/src/hooks/useApiHealth.ts": "9c05be4af561516db4c68f745ba27b8c960385c3c83d03e87886c355516e35e7",
+    "apps/dashboard/src/components/layout/ApiStatusIndicator.tsx": "d2a6007fe9f92536db3decdd5dc4a27456f636007805b0922062c2339d906db3",
+    "apps/dashboard/src/lib/portalProxy.ts": "caa12a642cbab6bb598fd824ead623958fce75cfe6c68e525b75c14d12762607",
+    "apps/dashboard/src/app/ready/route.ts": "18932392b72fd202e0c5843e9282b509bcee2df384f52d5535cf3f8aefa37ea5",
+    "apps/dashboard/src/__tests__/ApiReadiness.test.ts": "2af568285f1c696aff48a2cca1a3a0bb60c2cc1a3ad44a1dc7b432d027fb0487",
+    "apps/dashboard/src/__tests__/ApiStatusIndicator.test.tsx": "bfb8c2b63b96f3c656c58b29e1a2f952d313b44562c89cd0c2d91ec25acac2e8",
+    "apps/dashboard/src/__tests__/ReadinessGateway.test.ts": "4793a439631bf0ef4567a96e69e5253bf5f9d6b8de96e9ec146b46e3312e456c"
+  },
+  "frontend_tests": {
+    "focused-tests.json": {
+      "numPassedTests": 36,
+      "numFailedTests": 0,
+      "numPendingTests": 0,
+      "numPassedTestSuites": 7
+    },
+    "full-tests.json": {
+      "numPassedTests": 1301,
+      "numFailedTests": 0,
+      "numPendingTests": 0,
+      "numPassedTestSuites": 196
+    }
+  },
+  "backend_probe_tests": {
+    "tests": 34,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "backend_subtests_passed": 5,
+  "typecheck": "passed",
+  "changed_file_lint": "passed",
+  "build": {
+    "next_build_exit_code": 0,
+    "compilation_types_and_route_generation": "passed",
+    "standalone_packaging": "not verified: Next emitted an EPERM symlink-copy warning because the isolated build reused dependencies through a Windows junction. No deployable standalone artifact is claimed.",
+    "build_id": "7GgsNQYxEbRjtPUUxilFm"
+  },
+  "manual_browser_checks": [
+    {
+      "url": "http://localhost:3137/overview",
+      "observed": [
+        "API online \u00b7 v0.1.0",
+        "Checks skipped"
+      ],
+      "result": "passed; desktop screenshot and accessibility state inspected",
+      "limitation": "Service failures, timeout and recovery displays were verified by automated tests, without disrupting the active API."
+    }
+  ],
+  "fresh_local_http_checks": {
+    "health_http": 200,
+    "readiness_http": 200,
+    "readiness": {
+      "status": "degraded",
+      "checks": [
+        {
+          "name": "postgres",
+          "status": "skipped"
+        },
+        {
+          "name": "redis",
+          "status": "skipped"
+        }
+      ],
+      "agents_registered": 13
+    },
+    "anonymous_portal_readiness_http": 401,
+    "knowledge_sources_preserved": 14,
+    "customer_eligible_sources": 0
+  },
+  "automated_checks": [
+    "Ready, degraded and HTTP 503/not_ready contracts",
+    "Malformed, contradictory, duplicate and authentication responses rejected",
+    "Request timeout/cancellation and unmount cleanup",
+    "Polling drops previous success after failure and recovers",
+    "Private gateway owner session, fixed destination and server-side credential forwarding",
+    "Existing health gateway remains fail-closed",
+    "Database/Redis failure isolation and bounded readiness probes",
+    "Full dashboard regression suite"
+  ],
+  "planned_or_remaining": [
+    "Background alert delivery is not implemented by this header indicator.",
+    "Live provider delivery and hosted acceptance remain outside this local change.",
+    "No full backend suite or responsive mobile browser run was performed."
+  ],
+  "commands": [
+    "npm.cmd run test -- src/__tests__/ApiReadiness.test.ts src/__tests__/ApiStatusIndicator.test.tsx src/__tests__/ReadinessGateway.test.ts src/__tests__/api.test.ts src/__tests__/KnowledgeGateway.test.ts",
+    "npm.cmd run test",
+    "npm.cmd run typecheck",
+    "npm.cmd run build",
+    "python -m pytest tests/unit/test_database_readiness_probe.py tests/unit/test_redis_readiness_probe.py tests/unit/test_readiness_timeouts.py -q --basetemp=<new writable directory>"
+  ],
+  "github_updated": false,
+  "deployed": false,
+  "demo_frontend_updated": true,
+  "backend_changed": false,
+  "knowledge_modified": false,
+  "automatic_semantic_answers_enabled": false,
+  "backend_counting_note": "JUnit contains 34 cases: 29 pytest tests plus 5 passing subtests. These are not 34 separate pytest tests.",
+  "backend_pytest_tests_passed": 29
+}

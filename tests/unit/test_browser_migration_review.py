@@ -25,10 +25,66 @@ class Tests(unittest.TestCase):
                 (VERSIONS / (revision + ".py")).read_bytes(), (ROOT / staged).read_bytes()
             )
 
-    def test_registered_graph_is_valid_and_has_authentication_storage_head(self):
+    def test_registered_graph_preserves_auth_storage_before_membership_head(self):
         result = readiness["inspect_migrations"](ROOT)
         self.assertTrue(result["required_migrations_registered"])
-        self.assertEqual(result["active_heads"], [STORAGE])
+        membership = "0011_organization_memberships"
+        sessions = "0012_membership_sessions"
+        attempts = "0013_oidc_login_attempts"
+        recipient = "0014_recipient_intents"
+        operator = "0015_operator_sessions"
+        replacements = "0016_operator_replacements"
+        facilities = "0017_facilities_intake"
+        grants = "0018_facilities_grant_versions"
+        assessments = "0019_facilities_assessments"
+        orders = "0020_facilities_work_drafts"
+        repairs = "0021_facilities_repairs"
+        evidence = "0022_facilities_repair_evidence"
+        self.assertEqual(result["active_heads"], [evidence])
+        self.assertEqual(
+            readiness["_migration_metadata"](VERSIONS / (evidence + ".py")), (evidence, repairs)
+        )
+        self.assertEqual(
+            readiness["_migration_metadata"](VERSIONS / (repairs + ".py")), (repairs, orders)
+        )
+        self.assertEqual(
+            readiness["_migration_metadata"](VERSIONS / (orders + ".py")), (orders, assessments)
+        )
+        self.assertEqual(
+            readiness["_migration_metadata"](VERSIONS / (assessments + ".py")),
+            (assessments, grants),
+        )
+        self.assertEqual(
+            readiness["_migration_metadata"](VERSIONS / (grants + ".py")),
+            (grants, facilities),
+        )
+        self.assertEqual(
+            readiness["_migration_metadata"](VERSIONS / (facilities + ".py")),
+            (facilities, replacements),
+        )
+        self.assertEqual(
+            readiness["_migration_metadata"](VERSIONS / (replacements + ".py")),
+            (replacements, operator),
+        )
+        self.assertEqual(
+            readiness["_migration_metadata"](VERSIONS / (operator + ".py")), (operator, recipient)
+        )
+        self.assertEqual(
+            readiness["_migration_metadata"](VERSIONS / (recipient + ".py")), (recipient, attempts)
+        )
+        self.assertEqual(
+            readiness["_migration_metadata"](VERSIONS / (attempts + ".py")),
+            (attempts, sessions),
+        )
+        self.assertEqual(
+            readiness["_migration_metadata"](VERSIONS / (sessions + ".py")),
+            (sessions, membership),
+        )
+        self.assertEqual(
+            readiness["_migration_metadata"](VERSIONS / (membership + ".py")),
+            (membership, STORAGE),
+        )
+        self.assertFalse(result["live_activation_ready"])
         self.assertFalse(result["database_schema_verified"])
 
     def test_all_offline_sql_checks_pass_without_claiming_database_acceptance(self):

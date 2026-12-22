@@ -1,0 +1,231 @@
+{
+  "date": "2026-12-14",
+  "base_revision": "7e4b849209de10f6b5c02bc0c5f37e7861ca28ac",
+  "historical_base_github_checks_passed": 12,
+  "facilities_complete": false,
+  "runtime_activated": false,
+  "external_provider_acceptance": false,
+  "selected_tests": {
+    "passed": 42,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 2,
+    "seconds": 30.59,
+    "browser_cases": 12,
+    "entry_integration_cases": 7,
+    "workspace_integration_cases": 6,
+    "composition_unit_cases": 17
+  },
+  "new_browser_cases": 3,
+  "scoped_ruff": "check and format passed",
+  "workflow_yaml": "parsed",
+  "workflow_named_browser_gate": "passed; missing and skipped case negative controls rejected",
+  "scoped_credential_scan": "passed without new exceptions",
+  "full_backend_frontend_rerun": false,
+  "reports": [
+    {
+      "passed": true,
+      "outcome": "approved",
+      "report_id": "af077f46-689f-443b-b87a-cc3af8a5cd6e",
+      "sql_verified": true,
+      "member_cookie_injected": false,
+      "external_provider_acceptance": false
+    },
+    {
+      "passed": true,
+      "outcome": "unknown_identity",
+      "report_id": null,
+      "sql_verified": true,
+      "member_cookie_injected": false,
+      "external_provider_acceptance": false
+    },
+    {
+      "passed": true,
+      "outcome": "no_grant",
+      "report_id": null,
+      "sql_verified": true,
+      "member_cookie_injected": false,
+      "external_provider_acceptance": false
+    }
+  ],
+  "cases": [
+    {
+      "name": "test_facilities_browser_saved_intake_and_stale_draft[saved-journey]",
+      "class": "tests.browser.test_facilities_browser"
+    },
+    {
+      "name": "test_facilities_browser_saved_intake_and_stale_draft[stale-draft]",
+      "class": "tests.browser.test_facilities_browser"
+    },
+    {
+      "name": "test_facilities_fresh_browser_signin[approved]",
+      "class": "tests.browser.test_facilities_signin_browser"
+    },
+    {
+      "name": "test_facilities_fresh_browser_signin[unknown_identity]",
+      "class": "tests.browser.test_facilities_signin_browser"
+    },
+    {
+      "name": "test_facilities_fresh_browser_signin[no_grant]",
+      "class": "tests.browser.test_facilities_signin_browser"
+    },
+    {
+      "name": "test_durable_operator_inspects_lost_acknowledgement_without_retry[revoked]",
+      "class": "tests.browser.test_operator_outcome_browser"
+    },
+    {
+      "name": "test_durable_operator_inspects_lost_acknowledgement_without_retry[expired]",
+      "class": "tests.browser.test_operator_outcome_browser"
+    },
+    {
+      "name": "test_durable_browser_enforces_revocation_suspension_and_interruption[revoked-invitation]",
+      "class": "tests.browser.test_recipient_durable_access"
+    },
+    {
+      "name": "test_durable_browser_enforces_revocation_suspension_and_interruption[suspended-member]",
+      "class": "tests.browser.test_recipient_durable_access"
+    },
+    {
+      "name": "test_durable_browser_enforces_revocation_suspension_and_interruption[interrupted-acceptance]",
+      "class": "tests.browser.test_recipient_durable_access"
+    },
+    {
+      "name": "test_browser_acceptance_requires_fresh_durable_owned_member_session[agent-organization]",
+      "class": "tests.browser.test_recipient_durable_browser"
+    },
+    {
+      "name": "test_browser_acceptance_requires_fresh_durable_owned_member_session[auditor-organization]",
+      "class": "tests.browser.test_recipient_durable_browser"
+    },
+    {
+      "name": "test_fresh_mock_signin_lands_on_fixed_workspace_and_retains_owned_report",
+      "class": "tests.integration.test_facilities_entry"
+    },
+    {
+      "name": "test_entry_does_not_accept_or_remove_an_existing_portal_session",
+      "class": "tests.integration.test_facilities_entry"
+    },
+    {
+      "name": "test_entry_rejects_unsupported_or_untrusted_routing[query-400]",
+      "class": "tests.integration.test_facilities_entry"
+    },
+    {
+      "name": "test_entry_rejects_unsupported_or_untrusted_routing[body-400]",
+      "class": "tests.integration.test_facilities_entry"
+    },
+    {
+      "name": "test_entry_rejects_unsupported_or_untrusted_routing[wrong_host-401]",
+      "class": "tests.integration.test_facilities_entry"
+    },
+    {
+      "name": "test_provider_failure_never_enters_workspace",
+      "class": "tests.integration.test_facilities_entry"
+    },
+    {
+      "name": "test_successful_member_signin_does_not_create_facilities_grants",
+      "class": "tests.integration.test_facilities_entry"
+    },
+    {
+      "name": "test_direct_document_navigation_is_allowed_only_for_the_opted_in_workspace",
+      "class": "tests.integration.test_facilities_workspace"
+    },
+    {
+      "name": "test_workspace_has_private_csp_and_no_embedded_identity_credentials",
+      "class": "tests.integration.test_facilities_workspace"
+    },
+    {
+      "name": "test_workspace_rejects_unsupported_request_or_lost_authority[query-400]",
+      "class": "tests.integration.test_facilities_workspace"
+    },
+    {
+      "name": "test_workspace_rejects_unsupported_request_or_lost_authority[body-400]",
+      "class": "tests.integration.test_facilities_workspace"
+    },
+    {
+      "name": "test_workspace_rejects_unsupported_request_or_lost_authority[missing_session-401]",
+      "class": "tests.integration.test_facilities_workspace"
+    },
+    {
+      "name": "test_workspace_rejects_unsupported_request_or_lost_authority[revoked_session-401]",
+      "class": "tests.integration.test_facilities_workspace"
+    },
+    {
+      "name": "test_disabled_does_not_install_routes",
+      "class": "tests.unit.test_facilities_http_composition"
+    },
+    {
+      "name": "test_facilities_remains_absent_without_additional_opt_in",
+      "class": "tests.unit.test_facilities_http_composition"
+    },
+    {
+      "name": "test_non_boolean_opt_in_rejected[1]",
+      "class": "tests.unit.test_facilities_http_composition"
+    },
+    {
+      "name": "test_non_boolean_opt_in_rejected[true]",
+      "class": "tests.unit.test_facilities_http_composition"
+    },
+    {
+      "name": "test_non_boolean_opt_in_rejected[None]",
+      "class": "tests.unit.test_facilities_http_composition"
+    },
+    {
+      "name": "test_facilities_cannot_use_mock_or_missing_session_store",
+      "class": "tests.unit.test_facilities_http_composition"
+    },
+    {
+      "name": "test_explicit_durable_composition_installs_only_intake_routes[False]",
+      "class": "tests.unit.test_facilities_http_composition"
+    },
+    {
+      "name": "test_explicit_durable_composition_installs_only_intake_routes[True]",
+      "class": "tests.unit.test_facilities_http_composition"
+    },
+    {
+      "name": "test_router_requires_durable_repository",
+      "class": "tests.unit.test_facilities_http_composition"
+    },
+    {
+      "name": "test_setup_requires_boolean_opt_in[1]",
+      "class": "tests.unit.test_facilities_http_composition"
+    },
+    {
+      "name": "test_setup_requires_boolean_opt_in[true]",
+      "class": "tests.unit.test_facilities_http_composition"
+    },
+    {
+      "name": "test_setup_requires_boolean_opt_in[None]",
+      "class": "tests.unit.test_facilities_http_composition"
+    },
+    {
+      "name": "test_setup_cannot_be_enabled_without_intake",
+      "class": "tests.unit.test_facilities_http_composition"
+    },
+    {
+      "name": "test_workspace_requires_boolean_opt_in[1]",
+      "class": "tests.unit.test_facilities_http_composition"
+    },
+    {
+      "name": "test_workspace_requires_boolean_opt_in[true]",
+      "class": "tests.unit.test_facilities_http_composition"
+    },
+    {
+      "name": "test_workspace_requires_boolean_opt_in[None]",
+      "class": "tests.unit.test_facilities_http_composition"
+    },
+    {
+      "name": "test_workspace_cannot_be_enabled_without_intake",
+      "class": "tests.unit.test_facilities_http_composition"
+    }
+  ],
+  "manual_checks": [
+    "Inspected two actual desktop screenshots"
+  ],
+  "remaining": [
+    "Persistent local runtime activation",
+    "Approved external provider account/configuration and acceptance",
+    "Full Next.js portal-to-provider interactive browser acceptance",
+    "Five workspace routes and work-order lifecycle",
+    "Known recovery/fencing expected failures"
+  ]
+}

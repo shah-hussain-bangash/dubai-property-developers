@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "mode": "real Chromium/TLS API/PostgreSQL; seeded fictional receiver receipt",
+  "incident_id": "7fd1c1f1-e238-47f7-91fd-badc6016facd",
+  "work_order_id": "9d2e425f-0268-4761-8585-8c5a1bfa0a06",
+  "receipt_id": "970a4b8b-c2d9-4fec-8c17-d93331c5f386",
+  "checks": [
+    "Worker-only form and unchecked confirmation",
+    "Native keyboard field order",
+    "Private notes rendered as text",
+    "Supervisor rejection and worker resubmission",
+    "Separate supervisor verification",
+    "Wrong-actor response rejected and private screen cleared",
+    "Arabic RTL 320px without horizontal overflow"
+  ],
+  "incident_closed": false,
+  "operational_dispatch": false
+}

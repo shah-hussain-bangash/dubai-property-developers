@@ -1,0 +1,27 @@
+{
+  "base_revision": "92adeda2250032a6155bb94b1b579c424b62f2af",
+  "sha256": {
+    ".github/workflows/ci.yml": "36e91a077fa88f4ea5316d752f268c416547f2dcc3ac4cb591e6e1421c663c32",
+    "pyproject.toml": "33e8b225277ea11effc0d52bb1708ffd9d052c016760b37f0dac6edc180fa162",
+    "apps/api/app/facilities_assets/workspace.css": "d833abe72bac33ff18f910f21e25800be223754087cfbd3c8c32520fb52e2693",
+    "apps/api/app/facilities_assets/workspace.js": "0e8c4c3dee78c9fa86fb0b5729cf948b1754d551e8942c648f88e1209379c756",
+    "apps/api/app/facilities_workspace.py": "973ef433a0c72a3d3a89b2df25ec80214456d67564b329f047d3c3af3a466df7",
+    "apps/api/app/dependencies/membership_browser.py": "01376904083e58d967be8e0a7b68e04ae1d48a32d370862d1679e9af8da801dd",
+    "apps/api/app/facilities_http.py": "30e5f41e80033b64825dfdfe9db9da1079a0faaff7f274662b682b99d69013ed",
+    "apps/api/app/membership_application.py": "0761ae62c9ecdc4a36d56f06ef8207eea5566df2aca5086bbf3b940a26539802",
+    "tests/unit/test_facilities_http_composition.py": "b08789aa5fa1c44360b30954052ed6130c3fcacbcd0ccf8c964f611d01bfde97",
+    "tests/integration/test_facilities_setup_http.py": "f901010781fbe7805242db8bd5885122e156901f2e0fd8dd9cfdcca4f9523d4e",
+    "tests/integration/test_facilities_workspace.py": "65761c5cc68f194c0dd3e921ccffa2d0c4aad3a87ed86478c73eec2a64875b7e",
+    "tests/browser/test_facilities_browser.py": "205767fb296e1a5d5664d939ad95973102c6e29edd1f244c8c7d57e43bad4e3e",
+    "README.md": "58220e84190e3439d90f34c94541bbca54ffe30e1e538489eebd6eaae5cf3cec",
+    "docs/facilities/README.md": "dccf6a0e6ef0c5150fd8f6d9a3a20a20d5f0b421aa269369b0293e96ce8f65fe",
+    "docs/facilities/DELIVERY-STATE.json": "1c4521b10ba019755b1a969222d12b9cf21807ccd96854f49dcbb7458276621e",
+    "docs/facilities/DELIVERY-MATRIX.json": "92fe278d91d3cb475c654a5d6d322bb9e069c6cdb9addf4199c67373d0c9ced1",
+    "docs/verification/facilities-workspace-local-2026-12-14.md": "4de9f0350f763f56a1048046ea45ce7026f520a946f4a06d20fde255fc66250f",
+    "docs/verification/facilities-workspace-local-2026-12-14.json": "bcbce0858dd42e1e88c66199dcc9bace2c1f42479398fc4ed1b7f8ec73cb8b34",
+    "docs/verification/assets/facilities-connected-2026-12-14/desktop.png": "6cecb38bfab559e9348c47c84b7bfc0a5ff5f67ab61179e673598503a4744b87",
+    "docs/verification/assets/facilities-connected-2026-12-14/mobile.png": "1e5a3e48c19cfe33f08b09950163deca2d628820bb39662aebcd7bdc36371def",
+    "docs/verification/assets/facilities-connected-2026-12-14/arabic.png": "9174bb5575c72e22c77c33e51bd48ea0ec001689515840a5793c7bac9e463575",
+    "docs/verification/assets/facilities-connected-2026-12-14/stale.png": "921f98b7c983a72cf007cd913246effc1abaf62ff2f88f3c25dd297f51194c99"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "application_revision": "581733aa9ca11ab1fa567bed83f4325be6d6bba4",
+  "files": [
+    {
+      "path": "tests/integration/test_facilities_reference_action.py",
+      "sha256": "390becb32f797f74f63e4af2c71a0620bd7b0f6c1665b4fc54120b6031766593"
+    },
+    {
+      "path": "README.md",
+      "sha256": "c7e2c7c7bdcbc871dfd0ba0fed384874a2d623fcf1d3b288a2d2f8b0bcf12857"
+    },
+    {
+      "path": "docs/facilities/README.md",
+      "sha256": "cf8bacba0d20dbc943561af2dd59ea89b9e75466d4f9483b6f9fc3b0834899c8"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-STATE.json",
+      "sha256": "6e8bb498839f512cb81ee34806f5c9330a5b3e8837855e2179f5ba8b6bdd49c9"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-MATRIX.json",
+      "sha256": "334b276fd8392c1485df455aa227748f480b267454e24b57c8ccfffae1bea6e2"
+    },
+    {
+      "path": "docs/verification/facilities-reference-recovery-local-2026-12-17.md",
+      "sha256": "ba764d40c4738dd020496ddeb3eb2e6c3406f297cfc5da32b5e86cad73eb3efc"
+    },
+    {
+      "path": "docs/verification/facilities-reference-recovery-local-2026-12-17.json",
+      "sha256": "a2e14d25f5e0172b5ba9e112aa583a3a1138c1c3b919791e0ebeb9d1dcab5452"
+    }
+  ]
+}

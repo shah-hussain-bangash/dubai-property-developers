@@ -1,0 +1,53 @@
+{
+  "base_revision": "19be99f9dba2ec5e62349c4f525ca93d33a3c136",
+  "files": [
+    {
+      "path": "apps/api/app/facilities_repair_evidence_http.py",
+      "sha256": "aef5ce0d06e7d006715dde2932252e77ee90a061741461a213f4e75ae976aa2d"
+    },
+    {
+      "path": "apps/api/app/facilities_http.py",
+      "sha256": "c6ed77d0e6bd20ccdd813b9a1016bc4f5f8cda82ce58ee94ada0b0740720bf6b"
+    },
+    {
+      "path": "database/repositories/facilities_intake.py",
+      "sha256": "7aa838ebc6165474e9af31df7cb405715a252fdd1e557210edd537aee39e363c"
+    },
+    {
+      "path": "tests/unit/test_facilities_repair_evidence_http.py",
+      "sha256": "1b7353759391b3b8aa442527bb7d70998fb0b4b873f040b610252e1d30641e7c"
+    },
+    {
+      "path": "tests/integration/test_facilities_repair_evidence_http.py",
+      "sha256": "d7b4c0001f8b4e62eacdea9904210f4fac7d54d1c20d4cf02a8fbc9e39df443b"
+    },
+    {
+      "path": "tests/integration/test_facilities_reference_tracking.py",
+      "sha256": "572dea7e36ed5cbc2dcc7414a5229ab8d04487002eb866666d04d1c6b9298e9b"
+    },
+    {
+      "path": "README.md",
+      "sha256": "f207f82ecbe34ab35cb356e970a9382af3f58de402ef9c7107c398092efea4b9"
+    },
+    {
+      "path": "docs/facilities/README.md",
+      "sha256": "bd804a2374096b6e6371ac3494b9c894fd48ff7fea3347f0623c5c4bbc18aef8"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-STATE.json",
+      "sha256": "7a90f0911acb6919422ddb4dcc53bb2db9613746702cb613c1093b694215fbca"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-MATRIX.json",
+      "sha256": "899b184f9952b882a205cb34a77fe42f159b9d94db0018c69d8e852f90ff2dec"
+    },
+    {
+      "path": "docs/verification/facilities-repair-evidence-http-local-2026-12-21.md",
+      "sha256": "cf41b3e6b7bf3687044f356f3678025b58d659c7113a41c49389d9ae14033cc7"
+    },
+    {
+      "path": "docs/verification/facilities-repair-evidence-http-local-2026-12-21.json",
+      "sha256": "ae02318f5c960b411fc0627a4f49dd5c2822c46934d99a12f48198f544a4134e"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "base_revision": "b2df5addb4d9789c8b8eaeb7693a8206f636e149",
+  "files": [
+    {
+      "path": "schemas/facilities/models.py",
+      "sha256": "7ee0db4122dcf74f8349a6c5ed071fc31d9f38f658d949eb9ac3926cb08cbcfa"
+    },
+    {
+      "path": "database/models/facilities.py",
+      "sha256": "bc897235ebd5981c93913688a36602b10c246b081deb9b3305be139b092c5242"
+    },
+    {
+      "path": "database/models/__init__.py",
+      "sha256": "af4db2672c6168ffc9a63ac8e5fadf7f0ee45bf4a96221be66b065440a50bf92"
+    },
+    {
+      "path": "database/migrations/versions/0019_facilities_assessments.py",
+      "sha256": "9bed22e3dd097cf47091acea5866d298fe201332747c6e84d10115ae4e616207"
+    },
+    {
+      "path": "database/repositories/facilities_intake.py",
+      "sha256": "6a423f196cae9d5739be94f4b02cad5041795cdcd2ef60d4939c6ebf32f8aab6"
+    },
+    {
+      "path": "apps/api/app/facilities_http.py",
+      "sha256": "a392615d7a1c56e4a3c2f7f5b80abbcb36040e527509051ac0c7194d52e31609"
+    },
+    {
+      "path": "apps/api/app/facilities_workspace.py",
+      "sha256": "a72446e3d343f3db7bf99dd9e36ddde7800ff2230759e49f5484a931e0650c8f"
+    },
+    {
+      "path": "apps/api/app/facilities_assets/workspace.js",
+      "sha256": "6dc985578b349bdd6eb9b2092c4261de21a86895554ff1fe34425e8e3ee20784"
+    },
+    {
+      "path": "tests/integration/test_facilities_intake.py",
+      "sha256": "36e678269c624f756e178066afe480f7c27904db6ec39e7f7c21a2a6ee94b65d"
+    },
+    {
+      "path": "tests/integration/test_facilities_provisioning.py",
+      "sha256": "81b04db8a6b660f65ff1d47012368c9a568e1c27bf125ce2775f3ae24d49752e"
+    },
+    {
+      "path": "tests/integration/test_facilities_assessment.py",
+      "sha256": "5ff569250f5ef7afe65c619c24d7e1dad1f7ff3daa7db8ef9218aebef67c4aae"
+    },
+    {
+      "path": "tests/integration/test_facilities_assessment_migration.py",
+      "sha256": "760ba02d8dd5a994609166ad5680530f473b676a7db3587b428cef99926f8296"
+    },
+    {
+      "path": "tests/unit/test_facilities_http_composition.py",
+      "sha256": "569fb342669b852d09ee2548ec587622fa3d1a1b71d8244a27394445664983a2"
+    },
+    {
+      "path": "tests/unit/test_browser_migration_review.py",
+      "sha256": "9da42550fd87db13911a66cdb5129342df333c4a6a6ae805f5456acc1fa3650e"
+    },
+    {
+      "path": "tests/browser/test_facilities_browser.py",
+      "sha256": "e9e8a616275df2808bf0e6ad1338a6ec8a8be3e65d7b91c103caee02f23209f2"
+    },
+    {
+      "path": "README.md",
+      "sha256": "46b4ad904e3993c2d938d1a56bf764d58779b22a59b74157312dcfde9c4bde06"
+    },
+    {
+      "path": "docs/facilities/README.md",
+      "sha256": "148337f7b8d36261874846f2179df56a54bb14a7486d0bfa95bb66f7b8fd3e7f"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-STATE.json",
+      "sha256": "27b909cc9ae17da209c409ad391907e339ff1e16109261946f06178e466807f0"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-MATRIX.json",
+      "sha256": "a2b1a4f0ca1c01c3d19ec7668a0927465a37d31ffcaf02489c368d54bb2a2873"
+    },
+    {
+      "path": "docs/verification/facilities-assessment-local-2026-12-16.md",
+      "sha256": "5047f544328ee965a952a219044718b467f5c5680a19040d575f85c8ffcefaa9"
+    },
+    {
+      "path": "docs/verification/facilities-assessment-local-2026-12-16.json",
+      "sha256": "d588a871bc2e92654065242ac07366f41f9a4ab54736b92080839a186083c34e"
+    },
+    {
+      "path": "docs/verification/assets/facilities-assessment-2026-12-16/connected-assessment-desktop.png",
+      "sha256": "06f15dff6e3c5118291876cc4c8aacd4a3612755ad98bce91137bee00444976f"
+    },
+    {
+      "path": "docs/verification/assets/facilities-assessment-2026-12-16/connected-assessment-arabic.png",
+      "sha256": "18bf5555c6145c70444954efef31929709067e3f4714f586bd4ccff7978469f6"
+    }
+  ]
+}

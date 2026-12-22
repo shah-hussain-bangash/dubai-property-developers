@@ -1,0 +1,26 @@
+{
+  "base_revision": "e3ca713ea7187cfd3f5312ebca84609966c19bb5",
+  "sha256": {
+    "database/models/facilities.py": "d6a096603afb84afc0150ba6ba36a2c4ed19bee55c27c291e91d5b900379012c",
+    "database/migrations/versions/0018_facilities_grant_versions.py": "71fe696c22baeaee2a625597c203e08d612115afa951f6618827052b13e0d0aa",
+    "schemas/facilities/provisioning.py": "f79b12f1c00b6210aa6967b8ac08e82cd2913a15dbe6a11abeda5f7859f2357f",
+    "database/repositories/facilities_provisioning.py": "4b948255d2a5129831c11b2e91dcae751595e487f0868c8428d330850fa47fd7",
+    "database/repositories/facilities_intake.py": "24134cdd21198892a6750f33c9880a6fe5264e6005868624bffac1eb778e89e4",
+    "database/repositories/membership_sessions.py": "eae76a6adae982a8d4d0ffd822b284c34318909d803d7d9614925b2f815aae93",
+    "apps/api/app/facilities_http.py": "34bb2f80c4c30e7a05d20f7fe841b14459e371d59e2fcc2617e66c0b77de1f48",
+    "apps/api/app/membership_application.py": "5f3cf56210a3aa5280d40a1bef526b354f417695dcae8cbb1d724e8f3dc19516",
+    "tests/unit/test_browser_migration_review.py": "a4a87448dd091d7a9f5f24de91da8655aed30e2e714cc90fb4860865df996fba",
+    "tests/unit/test_facilities_http_composition.py": "4a226bb207c5b49b4dbcc17515b09beee3d64257d7ac6c5084aa266b6ff7b437",
+    "tests/integration/test_facilities_intake.py": "f802147a035bb2a74411b6c8ef19de1b22cd6f717051e4c4168ca34b7ed43b28",
+    "tests/integration/test_facilities_provisioning.py": "5b5a3c58f41fb37ed0260a949a2f0b63f087f5dc2a38590539574bd09dfc92ab",
+    "tests/integration/test_facilities_setup_http.py": "3e7cc9eb0e0e48650739599eaa2a8341a9c73c1e4612079c1eac3cef0cce07e5",
+    "tests/integration/test_facilities_grant_migration.py": "a42aad65fec121b7240f7fe01c55b1f6c94c228ffa565ac1c054b63d6028dc40",
+    "tests/unit/test_facilities_provisioning_contracts.py": "1987e68618beb18f44d23c24bf1a2f7e05afb1ee1a73e043bb3175d2994d33c5",
+    "README.md": "cb979c1d6865706bcfd648ff0001252197b02eabcaf646d5e42dd95095a60ddb",
+    "docs/facilities/README.md": "cacf632071556e013ce085dbc4165326376cb563b235216997e86b0c1269ef32",
+    "docs/facilities/DELIVERY-STATE.json": "604fd02c12e119913c079c3b599acb62eba4107e023d11ed27df9d8476cb82c8",
+    "docs/facilities/DELIVERY-MATRIX.json": "566709103c919a515eed0a0b9e9c65d87dbe75462471a63981e660f3cc09e826",
+    "docs/verification/facilities-provisioning-local-2026-12-14.md": "67d7d649f7aa3ecc7debc843065fb80cc20842540d6e1d250856d745e5d4f1f2",
+    "docs/verification/facilities-provisioning-local-2026-12-14.json": "801383c9156e820e2ac1e5449a3f14481a88180bbfe4ee4ff3d554144d93ba6f"
+  }
+}

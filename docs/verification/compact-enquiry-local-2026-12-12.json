@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-12",
+  "timezone": "Asia/Dubai",
+  "base_revision": "440a75f5d95b7b6fd9285efddf84d11eac1ce765",
+  "image": {
+    "path": "apps/dashboard/public/images/developers/reference/enquiry.avif",
+    "source_observed_in_browser": "https://cdn-ilenfog.nitrocdn.com/euLaMKpufgsdWwlYooRUFYsgmiwGmCRN/assets/images/optimized/rev-9e3e956/pool-investment.com/wp-content/uploads/2026/10/ChatGPT-Image-Sep-29-2026-05_13_57-PM.avif",
+    "downloaded_from_original_public_asset": "https://pool-investment.com/wp-content/uploads/2026/10/ChatGPT-Image-Sep-29-2026-05_13_57-PM.avif",
+    "bytes": 99174,
+    "sha256": "7c7d8aebfac6611876814e427a790f9c10e9424e0734148751707dac5c3afb64",
+    "dimensions": [
+      1945,
+      808
+    ],
+    "use": "User-requested reference styling; illustrative scene, not verified property inventory"
+  },
+  "automated": {
+    "focused_tests_passed": 51,
+    "files": 7,
+    "eslint": "passed",
+    "whole_frontend_typescript": "passed",
+    "isolated_final_build": "passed after a native memory-failure retry outside the workspace process limit"
+  },
+  "http": {
+    "homepage_status": 200,
+    "name_placeholder": true,
+    "area_placeholder": true,
+    "message_placeholder": true,
+    "preferences_disclosure": true,
+    "image_status": 200,
+    "image_bytes": 99174,
+    "method": "Read-only HTTP; no browser visual or hydration acceptance; no submission"
+  },
+  "manual": {
+    "reference_background_inspected": true,
+    "new_form_browser_visual": "pending: existing tab screenshot and fresh webview attachment unavailable",
+    "responsive_browser": "pending",
+    "no_local_customer_store_submission": true
+  }
+}

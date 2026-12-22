@@ -1,0 +1,233 @@
+{
+  "date": "2026-12-04",
+  "environment": "local only",
+  "feature": "Optional staff-only local model ordering of existing source FAQ questions. The user explicitly selects and submits a source question; the model does not answer or generate a question.",
+  "automatic_semantic_answers_enabled": false,
+  "backend_tests_passed": 102,
+  "frontend_tests_passed": 42,
+  "lint": "passed",
+  "type_checks": "passed",
+  "actual_model_api": {
+    "agents": 13,
+    "guided_flows_passed": 13,
+    "all_choices_from_own_catalogue": 13,
+    "expected_question_ranked_first": 13,
+    "expected_question_in_top_three": 13,
+    "original_checks_passed": 26,
+    "unchanged_automatic_paraphrase_score": 5,
+    "paraphrases_total": 13,
+    "customer_mode_rejected": true,
+    "preserved_staff_only_sources": 14,
+    "results": [
+      {
+        "agent": "supervisor",
+        "suggestions_only": true,
+        "only_saved_questions": true,
+        "selected_question_rank": 1,
+        "selected_source_id": "cee12a16aa3176be4e03740c2f030465e0e2aae8c63bb490e6135b1c4d65b033",
+        "guided_answer_passed": true,
+        "original_checks_passed": 2,
+        "automatic_paraphrase_passed": false,
+        "worker_request_seconds": 2.274,
+        "available_source_questions": 12
+      },
+      {
+        "agent": "lead_intake",
+        "suggestions_only": true,
+        "only_saved_questions": true,
+        "selected_question_rank": 1,
+        "selected_source_id": "e0f45d4ddd5bd06e8407d5aa2f549070b68e3751ee16c9d29968b908c75d237e",
+        "guided_answer_passed": true,
+        "original_checks_passed": 2,
+        "automatic_paraphrase_passed": false,
+        "worker_request_seconds": 0.61,
+        "available_source_questions": 1
+      },
+      {
+        "agent": "qualification",
+        "suggestions_only": true,
+        "only_saved_questions": true,
+        "selected_question_rank": 1,
+        "selected_source_id": "708fbb78b7d3610abe9a1e5349fb9a8a71fbdc2c69f19fc097f7e0a10fa5f64f",
+        "guided_answer_passed": true,
+        "original_checks_passed": 2,
+        "automatic_paraphrase_passed": true,
+        "worker_request_seconds": 0.585,
+        "available_source_questions": 1
+      },
+      {
+        "agent": "property_recommendation",
+        "suggestions_only": true,
+        "only_saved_questions": true,
+        "selected_question_rank": 1,
+        "selected_source_id": "46d4a18b3be0d21bff2ac4f95f144eee2e34f254693cef92b4c223c9bfcb9fd2",
+        "guided_answer_passed": true,
+        "original_checks_passed": 2,
+        "automatic_paraphrase_passed": false,
+        "worker_request_seconds": 0.608,
+        "available_source_questions": 1
+      },
+      {
+        "agent": "sales_conversation",
+        "suggestions_only": true,
+        "only_saved_questions": true,
+        "selected_question_rank": 1,
+        "selected_source_id": "0f690430c7b4db84913f60956c64b9bdc8fb2f83a852798feb4c856efdc56bdc",
+        "guided_answer_passed": true,
+        "original_checks_passed": 2,
+        "automatic_paraphrase_passed": false,
+        "worker_request_seconds": 0.629,
+        "available_source_questions": 1
+      },
+      {
+        "agent": "followup",
+        "suggestions_only": true,
+        "only_saved_questions": true,
+        "selected_question_rank": 1,
+        "selected_source_id": "4ac77904411d17b3cf6d88e18d3e17973335615100e31a4b30ef5a4b7a55b733",
+        "guided_answer_passed": true,
+        "original_checks_passed": 2,
+        "automatic_paraphrase_passed": true,
+        "worker_request_seconds": 0.598,
+        "available_source_questions": 1
+      },
+      {
+        "agent": "crm",
+        "suggestions_only": true,
+        "only_saved_questions": true,
+        "selected_question_rank": 1,
+        "selected_source_id": "88e1ae58896936730058d61ad3abc5c7e98cec900af3437193d490729b922bf0",
+        "guided_answer_passed": true,
+        "original_checks_passed": 2,
+        "automatic_paraphrase_passed": true,
+        "worker_request_seconds": 0.576,
+        "available_source_questions": 1
+      },
+      {
+        "agent": "email",
+        "suggestions_only": true,
+        "only_saved_questions": true,
+        "selected_question_rank": 1,
+        "selected_source_id": "5f20630b855f6694c74c53686598bf37cd53f62ed0909145b815d1547687c987",
+        "guided_answer_passed": true,
+        "original_checks_passed": 2,
+        "automatic_paraphrase_passed": true,
+        "worker_request_seconds": 0.648,
+        "available_source_questions": 1
+      },
+      {
+        "agent": "whatsapp",
+        "suggestions_only": true,
+        "only_saved_questions": true,
+        "selected_question_rank": 1,
+        "selected_source_id": "a47140e0f6f9a32a8e8ecfe23db2053fa13710a2553a0733a039daea6aaf35a7",
+        "guided_answer_passed": true,
+        "original_checks_passed": 2,
+        "automatic_paraphrase_passed": true,
+        "worker_request_seconds": 0.593,
+        "available_source_questions": 1
+      },
+      {
+        "agent": "voice",
+        "suggestions_only": true,
+        "only_saved_questions": true,
+        "selected_question_rank": 1,
+        "selected_source_id": "077d89ec319977c074578e0486f597f44808b153f340c81431572dfb079c0bdf",
+        "guided_answer_passed": true,
+        "original_checks_passed": 2,
+        "automatic_paraphrase_passed": false,
+        "worker_request_seconds": 0.614,
+        "available_source_questions": 1
+      },
+      {
+        "agent": "marketing",
+        "suggestions_only": true,
+        "only_saved_questions": true,
+        "selected_question_rank": 1,
+        "selected_source_id": "90bc37faf45ef197494dbe505921932fc8624afbb27975a46f37c27e16e668a9",
+        "guided_answer_passed": true,
+        "original_checks_passed": 2,
+        "automatic_paraphrase_passed": false,
+        "worker_request_seconds": 0.684,
+        "available_source_questions": 1
+      },
+      {
+        "agent": "documents",
+        "suggestions_only": true,
+        "only_saved_questions": true,
+        "selected_question_rank": 1,
+        "selected_source_id": "89cb0e7496fe3c4c16fbc6e69df851ae64777ba65077360590585d0dc0dbb5f8",
+        "guided_answer_passed": true,
+        "original_checks_passed": 2,
+        "automatic_paraphrase_passed": false,
+        "worker_request_seconds": 0.715,
+        "available_source_questions": 1
+      },
+      {
+        "agent": "analytics",
+        "suggestions_only": true,
+        "only_saved_questions": true,
+        "selected_question_rank": 1,
+        "selected_source_id": "a00b6dc0fcbb5fc0b01f3a78da72197334fc246ddf0cb212ca55b9b5aeb313c4",
+        "guided_answer_passed": true,
+        "original_checks_passed": 2,
+        "automatic_paraphrase_passed": false,
+        "worker_request_seconds": 0.647,
+        "available_source_questions": 1
+      }
+    ]
+  },
+  "manual_browser_check": {
+    "passed": true,
+    "url": "http://localhost:3137/knowledge",
+    "agent": "supervisor",
+    "steps": [
+      "Signed in through Admin using the existing fictional demo account.",
+      "Entered Who is the development platform intended for?",
+      "Find questions for this draft ranked Which audiences does the development homepage address? first among 12 source choices.",
+      "Selecting replaced the draft without submitting an answer request.",
+      "Explicit submit displayed the existing Supervisor PDF passage and page-1 citation."
+    ]
+  },
+  "implementation_files": [
+    "core/config/settings.py",
+    "pyproject.toml",
+    "apps/api/app/api/v1/routes/agent_knowledge.py",
+    "knowledge/retrieval/question_suggestions.py",
+    "knowledge/retrieval/question_suggestion_worker.py",
+    "tests/unit/test_local_question_suggestions.py",
+    "apps/dashboard/src/services/agentKnowledge.ts",
+    "apps/dashboard/src/services/sourceQuestions.ts",
+    "apps/dashboard/src/features/knowledge/SourceQuestionPicker.tsx",
+    "apps/dashboard/src/features/knowledge/AgentKnowledgePanel.tsx",
+    "apps/dashboard/src/__tests__/QuestionSuggestions.test.tsx",
+    "docs/development/local-question-suggestions.md"
+  ],
+  "local_private_changes": "Configured the existing isolated model environment and cached QNLI model. Backed up private runtime settings. Corrected saved Admin sign-in link to /admin/login without changing credentials.",
+  "limits": [
+    "Model scores affect ordering only; they do not establish answerability.",
+    "The optional ranking process is unavailable outside development/test and customer mode.",
+    "Automatic rephrased-question matching remains 5/13; choosing a source question is a different workflow."
+  ],
+  "patch_sha256": "687e79389440d12251d9b650f9bb4fafb778af76dc5fe7e0bf0e08c0e5e17ce9",
+  "github_updated": false,
+  "deployed": false,
+  "ranking_evaluation_limit": {
+    "agents_with_multiple_choices": 1,
+    "agents_with_one_choice": 12,
+    "note": "Ranking accuracy is meaningfully exercised only where multiple questions exist. Single-question catalogues verify scope, worker execution and the guided flow, not ranking discrimination."
+  },
+  "historical_full_suite": {
+    "date": "2026-12-04",
+    "stage": "Before this question-ranking feature, after FAQ evidence isolation. Not rerun for this feature.",
+    "passed": 2886,
+    "skipped": 156,
+    "expected_failures": 4,
+    "line_coverage_percent": 84.43
+  },
+  "worker_privacy": "Model files loaded locally by an isolated Python process; runtime telemetry disabled and Python socket connections blocked during inference. Numeric ordering scores only are returned. This is not an OS-level network audit.",
+  "known_warnings": [
+    "Existing backend Starlette/httpx deprecation warning.",
+    "Existing frontend Vite configuration warning."
+  ]
+}

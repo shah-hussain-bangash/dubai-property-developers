@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-12",
+  "timezone": "Asia/Dubai",
+  "tool": "OpenAI image_gen",
+  "reference": {
+    "url": "https://whatarethebestinvestment.com/",
+    "use": "Observed visual palette only; no marketing claims copied",
+    "navy": "#031329",
+    "gold": "#D7A64D"
+  },
+  "assets": [
+    {
+      "path": "apps/dashboard/public/images/developers/offer-partnership-concept.webp",
+      "prompt": "Premium editorial photograph for a Dubai real estate developer website offer card. Close view of an architectural consultation in a sophisticated Dubai office at golden hour: two anonymous professionals' hands reviewing a physical architectural scale model of contemporary residential towers and unbranded floor plans on a dark navy table, warm bronze accents, floor-to-ceiling window with softly blurred Dubai skyline, tasteful cream and gold interior, realistic materials and natural light, clear professional composition. Wide landscape 16:9, high-end architectural business photography. No readable text, no brand, no logo, no watermark, no recognizable people. Fictional staged illustration, not a real partnership or client meeting.",
+      "fictional": true,
+      "bytes": 195380,
+      "format": "WebP quality 84; 1672x941; original PNG preserved locally"
+    },
+    {
+      "path": "apps/dashboard/public/images/developers/offer-construction-concept.webp",
+      "prompt": "Premium editorial architectural photograph for a Dubai developer website. A well-organised fictional construction site in Dubai, contemporary residential building concrete structure being built, tower cranes, a foundation piling rig in foreground, warm afternoon light and clear sky, precise believable engineering geometry, light sandstone ground, navy blue and muted gold colour harmony, clean composed wide landscape 16:9, photorealistic professional construction photography. No logos, no readable signs, no text, no watermarks, no identifiable real development, no identifiable workers. Show construction progress as a general concept, not a specific project.",
+      "fictional": true,
+      "bytes": 323892,
+      "format": "WebP quality 84; 1672x941; original PNG preserved locally"
+    },
+    {
+      "path": "apps/dashboard/public/images/developers/offer-interior-concept.webp",
+      "prompt": "Premium architectural interior photograph for a modern luxury Dubai property development website. A fictional contemporary apartment living room and dining space with elegant limestone, warm oak cabinetry, brushed bronze details, sculptural understated furniture, navy upholstery, warm indirect architectural lighting and a refined open-plan kitchen. Afternoon light through full-height glazing; realistic materials, clean crisp perspective, editorial design magazine quality. Wide landscape 16:9, no people, no logos, no text, no watermark, no identifiable actual development. This is a fictional interior design concept.",
+      "fictional": true,
+      "bytes": 277812,
+      "format": "WebP quality 84; 1672x941; original PNG preserved locally"
+    }
+  ]
+}

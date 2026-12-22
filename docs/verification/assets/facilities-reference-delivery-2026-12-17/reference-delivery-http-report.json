@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "transport": "real numeric-loopback HTTP with disposable PostgreSQL",
+  "fault": "receipt persistence fails after receiver acceptance; repository/session recreated",
+  "methods": [
+    "GET",
+    "POST",
+    "GET"
+  ],
+  "attempt_id": "37581aeb-0961-4df8-848c-f9461eb75fc9",
+  "source_reference": "47121775-741f-5246-b11c-8f5c0a806dbf",
+  "receipt_id": "dcc5df04-57f5-4268-b493-4ac5fc196fe1",
+  "ledger_state": "completed",
+  "receipt_encrypted": true,
+  "outbox_status": "held_reference",
+  "operational_dispatch": false,
+  "process_restart_verified": false,
+  "external_acceptance": false
+}

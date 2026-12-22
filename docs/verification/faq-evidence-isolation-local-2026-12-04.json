@@ -1,0 +1,161 @@
+{
+  "date": "2026-12-04",
+  "environment": "local only",
+  "change": "Score each explicit English FAQ section separately instead of pooling unrelated sections in one citation chunk. Check requested operations against that section answer text. Ignore a leading how for query coverage. Exclude FAQ headings with no following answer and dangling headings at citation boundaries.",
+  "changed_files": [
+    "knowledge/assigned_sources.py",
+    "knowledge/retrieval/source_terms.py",
+    "knowledge/retrieval/faq_evidence.py",
+    "tests/unit/test_faq_evidence_isolation.py"
+  ],
+  "before_regressions": {
+    "failed": 11,
+    "passed": 2
+  },
+  "additional_boundary_regression": {
+    "failed_before_fix": 1,
+    "tested_offsets": 7
+  },
+  "final_new_regressions_passed": 21,
+  "full_backend_junit": {
+    "tests": 3708,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 160
+  },
+  "line_coverage_percent": 84.43,
+  "coverage_minimum_percent": 80,
+  "lint": "passed",
+  "type_check": "passed",
+  "local_api_checks": {
+    "original_passed": 26,
+    "guided_flows_passed": 13,
+    "paraphrases_passed": 5,
+    "paraphrases_total": 13,
+    "customer_choices_excluded": 13,
+    "preserved_sources": 14,
+    "results": [
+      {
+        "agent": "supervisor",
+        "original_passed": 2,
+        "guided_flow_passed": true,
+        "customer_questions_excluded": true,
+        "paraphrase_passed": false
+      },
+      {
+        "agent": "lead_intake",
+        "original_passed": 2,
+        "guided_flow_passed": true,
+        "customer_questions_excluded": true,
+        "paraphrase_passed": false
+      },
+      {
+        "agent": "qualification",
+        "original_passed": 2,
+        "guided_flow_passed": true,
+        "customer_questions_excluded": true,
+        "paraphrase_passed": true
+      },
+      {
+        "agent": "property_recommendation",
+        "original_passed": 2,
+        "guided_flow_passed": true,
+        "customer_questions_excluded": true,
+        "paraphrase_passed": false
+      },
+      {
+        "agent": "sales_conversation",
+        "original_passed": 2,
+        "guided_flow_passed": true,
+        "customer_questions_excluded": true,
+        "paraphrase_passed": false
+      },
+      {
+        "agent": "followup",
+        "original_passed": 2,
+        "guided_flow_passed": true,
+        "customer_questions_excluded": true,
+        "paraphrase_passed": true
+      },
+      {
+        "agent": "crm",
+        "original_passed": 2,
+        "guided_flow_passed": true,
+        "customer_questions_excluded": true,
+        "paraphrase_passed": true
+      },
+      {
+        "agent": "email",
+        "original_passed": 2,
+        "guided_flow_passed": true,
+        "customer_questions_excluded": true,
+        "paraphrase_passed": true
+      },
+      {
+        "agent": "whatsapp",
+        "original_passed": 2,
+        "guided_flow_passed": true,
+        "customer_questions_excluded": true,
+        "paraphrase_passed": true
+      },
+      {
+        "agent": "voice",
+        "original_passed": 2,
+        "guided_flow_passed": true,
+        "customer_questions_excluded": true,
+        "paraphrase_passed": false
+      },
+      {
+        "agent": "marketing",
+        "original_passed": 2,
+        "guided_flow_passed": true,
+        "customer_questions_excluded": true,
+        "paraphrase_passed": false
+      },
+      {
+        "agent": "documents",
+        "original_passed": 2,
+        "guided_flow_passed": true,
+        "customer_questions_excluded": true,
+        "paraphrase_passed": false
+      },
+      {
+        "agent": "analytics",
+        "original_passed": 2,
+        "guided_flow_passed": true,
+        "customer_questions_excluded": true,
+        "paraphrase_passed": false
+      }
+    ]
+  },
+  "citation_compatibility": "Original source IDs, page numbers, raw citation chunks and approval references remain unchanged; validated by regression tests.",
+  "limits": [
+    "This isolates matching evidence; returned raw citation chunks may still contain neighbouring material for review.",
+    "FAQ recognition is a bounded English layout heuristic, not a complete document parser or semantic answerability check.",
+    "No semantic model was enabled."
+  ],
+  "patch_sha256": "9c5e009cdc3d36cf49e677653a037b13df0a9cea66fa39ed72a9e9e3db3ee928",
+  "github_updated": false,
+  "deployed": false,
+  "full_backend_console": {
+    "passed": 2886,
+    "skipped": 156,
+    "expected_failures": 4,
+    "subtests_passed": 662,
+    "warnings": 6,
+    "seconds": 215.59
+  },
+  "expected_failure_notes": [
+    "Existing PostgreSQL claim API does not require the Redis gate closed before ownership transfer.",
+    "Redis gate loss can reauthorize an old owner without a durable cross-system handoff.",
+    "Redis-only fencing cannot reject a generation while PostgreSQL publication is ahead.",
+    "Redis transition does not enforce the PostgreSQL recovery lease fence."
+  ],
+  "skip_note": "External integration and execution-ledger database checks are disabled; one Unix file-mode check is skipped on Windows. These were not run against live services.",
+  "full_backend_junit_note": "JUnit totals include subtests and group expected failures under skipped. Use full_backend_console for the separate pytest counts.",
+  "commands": {
+    "backend": "python -m pytest -q --tb=short -p no:cacheprovider --basetemp=../faq-evidence-full-20261204 --junitxml=../durable-actions-dec4/faq-evidence-isolation/backend-full.xml --cov --cov-report=term:skip-covered --cov-report=xml:../durable-actions-dec4/faq-evidence-isolation/coverage.xml",
+    "types": "python -m mypy knowledge/retrieval/faq_evidence.py knowledge/retrieval/source_terms.py knowledge/assigned_sources.py --no-incremental",
+    "lint": "python -m ruff check knowledge/retrieval/faq_evidence.py knowledge/retrieval/source_terms.py knowledge/assigned_sources.py tests/unit/test_faq_evidence_isolation.py"
+  }
+}

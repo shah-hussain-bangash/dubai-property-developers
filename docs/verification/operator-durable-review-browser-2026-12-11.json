@@ -1,0 +1,184 @@
+{
+  "milestone": "M1s",
+  "date": "2026-12-11",
+  "base_revision": "5c07c5f7a7a952c6ab6e04b20014d980e80e13bd",
+  "published_revision_record": "PR #87 top status records exact revision containing these source hashes",
+  "source_sha256_lf": [
+    {
+      "path": "apps/api/app/operator_composition.py",
+      "sha256": "f629f825adca78250639dec1c6a55717e583f8342607b057ee2434702d122fe4"
+    },
+    {
+      "path": "tests/unit/test_operator_composition.py",
+      "sha256": "0417efb5e6ed5d1c02a705d9c0635ee7188e431c4511225cca05ebac774cce2c"
+    },
+    {
+      "path": "tests/operator_review_support.py",
+      "sha256": "dc763d3b08b42fa07331be3026816db3f6e613e39aba01c0234891295a24cb01"
+    },
+    {
+      "path": "tests/browser/recipient_durable_support.py",
+      "sha256": "77f806187489ac7325329fd476394ea026ba4c4127775e2006ff9c2db6a815bf"
+    },
+    {
+      "path": "tests/browser/test_operator_outcome_browser.py",
+      "sha256": "fbb62fb67020e0c91da3d06ccd1675ecdbe25fd08c67a052b78e474912d1c235"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "5b2c0dc130b1d6505b917614ee7d78c78869e9d7704ca40a28e476009b3be8d7"
+    },
+    {
+      "path": "scripts/maintenance/check_recipient_durable_browser.ps1",
+      "sha256": "9d893f9b821cc16fdc2fa805d8bcea14fed9be2b88cd695124cb7ba565cb0d0f"
+    }
+  ],
+  "scope": "Explicit local composition; actual Chromium, HTTPS, PostgreSQL operator sessions and protected outcome page; operator identity/MFA and provider remain synthetic",
+  "checks": {
+    "focused_unit": {
+      "command": "python -m pytest tests/unit/test_operator_composition.py tests/unit/test_invitation_outcomes.py tests/unit/test_operator_session_review.py -q",
+      "passed": 77,
+      "new_cases": 19,
+      "warnings": 2
+    },
+    "disposable_database_browser": {
+      "command": "./scripts/maintenance/check_recipient_durable_browser.ps1 -PythonExecutable <existing-python> -BrowserExecutable <existing-chromium> -OutputDirectory <new-output>",
+      "passed": 36,
+      "browser_cases": 7,
+      "durable_operator_browser_cases": 2,
+      "retained_database_cases": 29,
+      "skipped": 0,
+      "warnings": 2,
+      "seconds": 38.68,
+      "cases": [
+        "test_durable_operator_inspects_lost_acknowledgement_without_retry[revoked]",
+        "test_durable_operator_inspects_lost_acknowledgement_without_retry[expired]",
+        "test_durable_browser_enforces_revocation_suspension_and_interruption[revoked-invitation]",
+        "test_durable_browser_enforces_revocation_suspension_and_interruption[suspended-member]",
+        "test_durable_browser_enforces_revocation_suspension_and_interruption[interrupted-acceptance]",
+        "test_browser_acceptance_requires_fresh_durable_owned_member_session[agent-organization]",
+        "test_browser_acceptance_requires_fresh_durable_owned_member_session[auditor-organization]",
+        "test_pending_and_committed_acceptance_have_distinct_audited_reads",
+        "test_failed_acknowledgement_reconciles_then_reports_current_suspension",
+        "test_authority_is_rechecked_after_page_load_before_data_or_audit[stale]",
+        "test_authority_is_rechecked_after_page_load_before_data_or_audit[future]",
+        "test_authority_is_rechecked_after_page_load_before_data_or_audit[wrong_operator]",
+        "test_authority_is_rechecked_after_page_load_before_data_or_audit[unapproved]",
+        "test_authority_is_rechecked_after_page_load_before_data_or_audit[inactive]",
+        "test_audit_failure_returns_no_snapshot_and_rolls_back",
+        "test_revoked_and_conflicting_acceptance_records_fail_closed",
+        "test_nonallowlisted_org_or_review_rejected_before_storage",
+        "test_existing_page_cannot_inspect_after_operator_session_ends[revoked]",
+        "test_existing_page_cannot_inspect_after_operator_session_ends[expired]",
+        "test_session_and_issue_audit_survive_independent_repository_restart",
+        "test_concurrent_scoped_revocation_is_audited_once_and_persists",
+        "test_persisted_sessions_never_override_time_review_or_scope[expiry]",
+        "test_persisted_sessions_never_override_time_review_or_scope[future]",
+        "test_persisted_sessions_never_override_time_review_or_scope[review_changed]",
+        "test_persisted_sessions_never_override_time_review_or_scope[review_expired]",
+        "test_persisted_sessions_never_override_time_review_or_scope[wrong_org]",
+        "test_persisted_sessions_never_override_time_review_or_scope[unknown_token]",
+        "test_current_database_authority_blocks_existing_and_new_sessions[operator_inactive]",
+        "test_current_database_authority_blocks_existing_and_new_sessions[approval_withdrawn]",
+        "test_current_database_authority_blocks_existing_and_new_sessions[platform_inactive]",
+        "test_current_database_authority_blocks_existing_and_new_sessions[target_inactive]",
+        "test_audit_failure_rolls_back_session_mutation[issue]",
+        "test_audit_failure_rolls_back_session_mutation[revoke]",
+        "test_revocation_requires_reviewed_fresh_operator",
+        "test_real_durable_verifier_drives_existing_http_contract",
+        "test_operator_migration_constraints_and_reversible_empty_upgrade"
+      ]
+    },
+    "backend": {
+      "command": "python -m pytest --cov --cov-report=term --cov-report=xml:<output> --junitxml=<output>",
+      "passed": 3522,
+      "skipped": 377,
+      "xfail": 4,
+      "warnings": 7,
+      "seconds": 213.99,
+      "coverage_percent": 83.14,
+      "lines_covered": 12321,
+      "lines_valid": 14819
+    },
+    "static": {
+      "ruff": "passed",
+      "format": "passed",
+      "mypy_source_files": 383,
+      "powershell_parser": "passed",
+      "workflow_yaml": "parsed"
+    }
+  },
+  "browser_traces": [
+    {
+      "passed": true,
+      "review_id": "aaf2c026-85a4-4da1-b434-b5c52ff20a37",
+      "organization_id": "7c80cb98-732e-453c-be12-90892d8a14f0",
+      "inspection_audit_ids": [
+        "ab2b3cd6-2a5a-4665-9990-4d9524766491",
+        "cca725e9-48ae-494b-9d50-222e2dc1f046"
+      ],
+      "operator_session": {
+        "session_id": "13114559-0593-4f23-9a50-1281a0261ddb",
+        "state": "revoked",
+        "authentication_audit_ids": [
+          "ba8edd51-59a3-413c-8a34-1487d69d06bb",
+          "06427ed9-cf19-4e34-a719-ce3a8e32eb78"
+        ],
+        "verification": "Durable SQL row and separate repository instances; no memory fallback"
+      },
+      "scenario": "revoked",
+      "checks": [
+        "Missing synthetic operator cookie denied before any inspection audit",
+        "A durable credential issued for the other organization cannot open the review page",
+        "Separate operator profile inspected committed acceptance after interrupted acknowledgement",
+        "Refresh appended a second inspection audit without redemption, exchange or member session",
+        "Durable operator session ended (revoked); refresh and new page load denied, prior result hidden and inspection audit count unchanged",
+        "Recipient required fresh normal sign-in and logout; profiles did not share authority"
+      ],
+      "limits": "Actual local durable operator sessions and Chromium; operator identity/MFA assertions and identity provider remain synthetic"
+    },
+    {
+      "passed": true,
+      "review_id": "6ab9ecb6-29c8-496b-992c-54160f56724d",
+      "organization_id": "c770a9d5-3e10-440d-9a50-0788ea315c24",
+      "inspection_audit_ids": [
+        "9f31ccde-e2ed-406a-abc4-26db6b6d398f",
+        "fe901b55-03da-42a4-9df3-a3317d5b30c0"
+      ],
+      "operator_session": {
+        "session_id": "9df03ad6-3685-4992-908e-6cd35508567d",
+        "state": "expired",
+        "authentication_audit_ids": [
+          "919732bf-6cee-43b3-8b8e-16fffbd1fd69"
+        ],
+        "verification": "Durable SQL row and separate repository instances; no memory fallback"
+      },
+      "scenario": "expired",
+      "checks": [
+        "Missing synthetic operator cookie denied before any inspection audit",
+        "A durable credential issued for the other organization cannot open the review page",
+        "Separate operator profile inspected committed acceptance after interrupted acknowledgement",
+        "Refresh appended a second inspection audit without redemption, exchange or member session",
+        "Durable operator session ended (expired); refresh and new page load denied, prior result hidden and inspection audit count unchanged",
+        "Recipient required fresh normal sign-in and logout; profiles did not share authority"
+      ],
+      "limits": "Actual local durable operator sessions and Chromium; operator identity/MFA assertions and identity provider remain synthetic"
+    }
+  ],
+  "screenshots": [
+    "docs/verification/screenshots/durable-operator-accepted-2026-12-11.png",
+    "docs/verification/screenshots/durable-operator-revoked-2026-12-11.png",
+    "docs/verification/screenshots/durable-operator-expired-2026-12-11.png"
+  ],
+  "remaining": [
+    "Reviewed local operator reauthentication/recovery controls",
+    "Real identity/MFA/provider acceptance, platform enrollment and legacy/request/job cutover",
+    "Existing four recovery/fencing xfails and database publication-gap xfail remain blockers"
+  ],
+  "limits": [
+    "No startup registration or production activation; no public credential issuance or login endpoint",
+    "Identity/MFA assertions and provider remain synthetic",
+    "Revocation/expiry checked at request admission; no in-flight cancellation or push invalidation",
+    "No primary migration, merge, deployment, real messages, payments or paid provisioning"
+  ]
+}

@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { randomBytes, scryptSync } from 'node:crypto';
-import { mkdtemp, readdir, rm } from 'node:fs/promises';
+import { mkdtemp, open, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, it, vi } from 'vitest';
@@ -48,6 +48,19 @@ function cookie(response: Response, name: string) {
   expect(header).toContain('Path=/api/saas-pilot');
   expect(header).not.toContain('Domain=');
   return header!.split(';')[0];
+}
+
+async function supportsDirectorySync(directory: string) {
+  let handle;
+  try {
+    handle = await open(directory, 'r');
+    await handle.sync();
+    return true;
+  } catch {
+    return false;
+  } finally {
+    if (handle) await handle.close();
+  }
 }
 
 it('scopes two simultaneous brand journeys and denies access outside the selected workspace', async () => {
@@ -114,7 +127,7 @@ it('scopes two simultaneous brand journeys and denies access outside the selecte
       }));
       const workspace = await data(await api(origin, 'GET', 'workspace', { cookie: agent }));
       expect(workspace.clients.map((record: {id: string}) => record.id)).toEqual([converted.client.id]);
-      return { origin, owner, agent, enquiryId: enquiry.id, memberId, client, version: assigned.version };
+      return { brandId: id, origin, owner, agent, enquiryId: enquiry.id, memberId, client, version: assigned.version };
     }));
 
     const denied = await Promise.all([
@@ -180,17 +193,27 @@ it('scopes two simultaneous brand journeys and denies access outside the selecte
     await data(await sync(a, a.agent), 403);
     await data(await sync(b, b.owner, a.enquiryId), 404);
     expect(provider).not.toHaveBeenCalled();
-    expect((await data(await sync(a), 409)).error).toContain('pending');
-    expect((await data(await sync(a))).crmLeadId).toBe('cedar-lead');
-    const simultaneous = await Promise.all([sync(b), sync(b)]);
-    expect(simultaneous.some(response => response.status === 200)).toBe(true);
-    expect(simultaneous.every(response => [200, 409].includes(response.status))).toBe(true);
-    expect((await data(await sync(b))).crmLeadId).toBe('pearl-lead');
-    expect(creates.sort()).toEqual(['cedar', 'pearl']);
-    expect(await readdir(join(root, 'saas-pilot', 'cedar', 'crm-attempts'))).toEqual([a.enquiryId]);
-    returnDuplicate = true;
-    expect((await data(await sync(a), 409)).error).toContain('Multiple CRM leads');
-    expect(creates).toHaveLength(2);
+    if (await supportsDirectorySync(join(root, 'saas-pilot', 'cedar'))) {
+      expect((await data(await sync(a), 409)).error).toContain('pending');
+      expect((await data(await sync(a))).crmLeadId).toBe('cedar-lead');
+      const simultaneous = await Promise.all([sync(b), sync(b)]);
+      expect(simultaneous.some(response => response.status === 200)).toBe(true);
+      expect(simultaneous.every(response => [200, 409].includes(response.status))).toBe(true);
+      expect((await data(await sync(b))).crmLeadId).toBe('pearl-lead');
+      expect(creates.sort()).toEqual(['cedar', 'pearl']);
+      expect(await readdir(join(root, 'saas-pilot', 'cedar', 'crm-attempts'))).toEqual([a.enquiryId]);
+      returnDuplicate = true;
+      expect((await data(await sync(a), 409)).error).toContain('Multiple CRM leads');
+      expect(creates).toHaveLength(2);
+    } else {
+      for (const journey of [a, b]) {
+        expect((await data(await sync(journey), 503)).error).toContain('storage that supports durable directory writes');
+        expect(await readdir(join(root, 'saas-pilot', journey.brandId, 'crm-attempts'))).toEqual([]);
+      }
+      expect(creates).toEqual([]);
+      expect(records.size).toBe(0);
+      expect(provider.mock.calls.every(([, options]) => options.method === 'GET')).toBe(true);
+    }
     const view = (journey: typeof a, actor: string, body?: object, id = journey.enquiryId) =>
       api(journey.origin, body ? 'POST' : 'GET', `enquiries/${id}/viewings`, { cookie: actor, body });
     const start = new Date(Date.now() + 28 * 3600_000).toISOString().slice(0, 16);

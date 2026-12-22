@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-10",
+  "baseline_revision": "a7cb8bf9cd763a66cf0f9373484beeb8fae76e18",
+  "scope": "M1f staged PostgreSQL login attempts/PKCE and receipt-scoped durable nonce consumer; no callback/token exchange activation",
+  "implemented": [
+    "Migration 0013 creates empty tenant-scoped attempt storage with hash uniqueness, five-minute bounds and explicit NULL-safe lifecycle checks; no keys, credentials, attempts or sessions backfilled.",
+    "Immutable provider configuration pins organization, stable configuration epoch, issuer/client/exact HTTPS redirect; state/browser/nonce/receipt are hash-only and PKCE verifier is externally keyed AES-256-GCM encrypted.",
+    "Purpose-bound encryption authenticates tenant/row/state/browser/nonce/provider/challenge/key/lifetime context. S256 only; claim atomically clears ciphertext and releases verifier/receipt after commit once.",
+    "Receipt-scoped adapter supplies the M1e NonceConsumer protocol. PostgreSQL row locks allow one claim and one consumption across independent instances; no memory fallback.",
+    "Current organization/configuration/expiry checks, post-await rechecks, bounded transactions, terminal fail behavior and fail-closed missing/tampered keys/ciphertexts.",
+    "Bounded per-browser active-attempt cap and manual tenant-scoped expired-row cleanup. Crash/uncertain exchange requires fresh login; no automatic PKCE recovery/retry."
+  ],
+  "local_automated": {
+    "python": "3.14.8",
+    "focused_command": "python -m pytest tests/unit/test_oidc_attempts.py tests/unit/test_browser_migration_review.py tests/unit/test_oidc_verification.py tests/integration/test_oidc_attempts.py tests/integration/test_oidc_attempt_migration.py -q --junitxml=../durable-actions-dec5/portfolio-finish/m1f-attempts-focused-dec10.xml",
+    "focused": {
+      "passed": 134,
+      "passing_subtests": 9,
+      "skipped": 28,
+      "failed": 0,
+      "new_unit_cases": 27,
+      "seconds": 2.67
+    },
+    "full_backend_command": "python -m pytest --cov --cov-report=term --cov-report=xml:../durable-actions-dec5/portfolio-finish/m1f-attempts-coverage-dec10.xml --junitxml=../durable-actions-dec5/portfolio-finish/m1f-attempts-backend-dec10.xml",
+    "full_backend": {
+      "passed": 3177,
+      "skipped": 291,
+      "expected_failures": 4,
+      "failed": 0,
+      "warnings": 7,
+      "seconds": 213.35,
+      "line_coverage_percent": 83.21,
+      "covered_lines": 10851,
+      "valid_lines": 13041
+    },
+    "documentation_links": "66 local links resolve across eleven files",
+    "credential_scan": "Twelve-file staging scan with existing rules and full redaction: no leaks. No scanner exceptions changed; full history scanning belongs to final CI.",
+    "static_checks": [
+      "python -m ruff check .: passed",
+      "python -m ruff format --check .: passed, 807 files",
+      "python -m mypy agents core tools integrations schemas database knowledge workflows apps/api apps/worker: passed, 362 source files"
+    ],
+    "migration_sql": [
+      "python -m alembic upgrade head --sql: passed; offline only",
+      "python -m alembic downgrade 0013_oidc_login_attempts:0012_membership_sessions --sql: passed; offline only"
+    ],
+    "fixture_preflight": "pytest tests/integration/test_oidc_attempts.py --fixtures-per-test -q lists both shared setup_case and enrollment_case; no database execution."
+  },
+  "database_acceptance": {
+    "local": "27 attempt cases plus one migration rehearsal skipped because disposable PostgreSQL is unavailable locally; not passes.",
+    "ci": "Existing disposable PostgreSQL/Redis integration jobs run these cases with RUN_INTEGRATION_TESTS=1 and reject unexpected skips. Actual final revision/results are recorded in PR 87.",
+    "coverage": [
+      "Encrypted/hash-only storage, one-shot secret removal, independent store instances and a fresh connection pool/keyring retaining old key.",
+      "Competing claims/consumers, tenant/browser/issuer/client/receipt scoping, missing receipt, expiry/suspension/config epoch, ciphertext swapping and delayed rollback.",
+      "Per-browser cap and bounded tenant cleanup, database lifecycle/NULL checks, isolated-schema upgrade/downgrade/re-upgrade preserving existing session rows.",
+      "Two owned synthetic organizations using durable attempts, local signed non-MFA ID tokens, reviewed enrollment and distinct agent sessions; provider code exchange is simulated and operator MFA remains a setup fixture."
+    ]
+  },
+  "manual_checks": "No actual HTTP/browser callback, OAuth token endpoint, real provider PKCE/MFA, PostgreSQL crash/failover or independent backup/key-recovery acceptance. Separate pools/instances prove same-database persistence/concurrency only.",
+  "remaining_gates": [
+    "No routes, cookie generation/verification, authorization-response issuer checks or actual code exchange are enabled. Caller must supply protected server browser binding and organization context, never client-selected trust.",
+    "Stable provider epochs and encryption keys must be managed outside source/PostgreSQL. Actual key provisioning/rotation and backup/key recovery remain unaccepted; removing needed keys fails closed.",
+    "Expired cleanup is explicit/manual, not scheduled. Per-browser cap is not global abuse protection; ingress rate limits/retention need activation work.",
+    "Claim response loss or uncertain code exchange starts a new attempt; receipt/verifier are never accepted from a client body. Clearing live ciphertext is not backup or memory erasure.",
+    "Google-only identity/enrollment and current MFA profile restrictions remain. Actual provider/MFA acceptance, platform enrollment/recovery and mandatory legacy/session cutover are still pending.",
+    "Known recovery publication/fencing xfails and Authlib JOSE deprecation are unchanged; no complete two-organization browser/customer journey accepted."
+  ],
+  "references": [
+    {
+      "title": "PKCE S256 and public example",
+      "url": "https://www.rfc-editor.org/rfc/rfc7636.html"
+    },
+    {
+      "title": "OAuth 2.0 Security Best Current Practice",
+      "url": "https://www.rfc-editor.org/rfc/rfc9700.html"
+    }
+  ],
+  "next_deliverable": "Protected callback/browser transport with trusted authorization response/token exchange/key management, then actual provider/MFA and legacy sign-in/session cutover.",
+  "preservation": "No primary data/schema writes, real provider calls, paid provisioning, outreach, payments, merge or deployment. Existing credentials/data/sources/preview and unrelated work preserved; tests clean only owned synthetic UUIDs/schemas.",
+  "pr_merged": false,
+  "deployed": false,
+  "commercial_accepted": false
+}

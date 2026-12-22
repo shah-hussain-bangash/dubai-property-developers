@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-04",
+  "environment": "local only",
+  "observed_problem": "At 390x844, opening the menu left keyboard focus behind the overlay. Tab reached Sign out.",
+  "change": "Mobile navigation becomes a labelled modal dialog. Opening focuses Close navigation, covered content becomes inert and hidden from accessibility navigation, Tab wraps inside, Escape/close/backdrop/link selection close it, and focus returns to the trigger. Desktop resize releases the trap and focuses main content. Scroll locking and listeners are cleaned up.",
+  "revision": "Local source snapshot without .git; SHA256 identifies the changed files.",
+  "sha256": {
+    "apps/dashboard/src/components/layout/AppShell.tsx": "bb61c0727164e681303dbdbbadfa694587d85f91bc1e780725f242af20fdd0a4",
+    "apps/dashboard/src/components/layout/Sidebar.tsx": "939c22f7a6552d317e578691c85d6b0dfa95ae5efa1003a749ce1e23084e9d08",
+    "apps/dashboard/src/components/layout/TopBar.tsx": "ea286bf485b73bfc6d56b7b3728c60c474f3b6874430a91cb9d4d702de3627f4",
+    "apps/dashboard/src/__tests__/MobileNavigation.test.tsx": "210208a8ccccf77b1cd6fe79c99e76db78d259150d42fe3d2f2f3bf040926ec4"
+  },
+  "automated": {
+    "dashboard_passed": 1310,
+    "failed": 0,
+    "pending": 0,
+    "new_navigation_tests": 9,
+    "lint": "passed without warnings for changed files",
+    "typecheck": "passed"
+  },
+  "browser_checks": {
+    "url": "http://localhost:3137/knowledge",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "open_focus": "Close navigation",
+    "next_Tab": "Overview link inside dialog",
+    "Tab_from_Settings": "wraps to brand link inside dialog",
+    "Escape": "dialog closes; Open navigation receives focus",
+    "viewport_override_reset": true
+  },
+  "commands": [
+    "npm.cmd run test",
+    "npm.cmd run typecheck",
+    "npm.cmd run build",
+    "node node_modules/eslint/bin/eslint.js src/components/layout/AppShell.tsx src/components/layout/Sidebar.tsx src/components/layout/TopBar.tsx src/__tests__/MobileNavigation.test.tsx"
+  ],
+  "limits": [
+    "Desktop browser at phone-sized viewport, not a physical mobile-device certification.",
+    "No full backend tests were rerun for this frontend-only change.",
+    "Standalone artifact packaging is not certified: the isolated Windows build shares dependencies through a junction."
+  ],
+  "preserved_sources": 14,
+  "knowledge_modified": false,
+  "github_updated": false,
+  "deployed": false,
+  "local_frontend_updated": true,
+  "build": "Next build completed compilation, type checks and route generation; Windows standalone-copy warning retained."
+}

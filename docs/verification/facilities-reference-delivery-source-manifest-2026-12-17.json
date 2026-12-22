@@ -1,0 +1,57 @@
+{
+  "base_revision": "71451d4efe989f83552f9dcc33cd2230be5607da",
+  "files": [
+    {
+      "path": "database/repositories/facilities_reference_intents.py",
+      "sha256": "57df9b3e97a3ea2148c0248c7c7d97e2c76806f87c00efdca7eeb39f0c92417c"
+    },
+    {
+      "path": "database/repositories/facilities_reference_delivery.py",
+      "sha256": "f53eea95ad2d0c3cafd8cddf0ec6fee5e83a646ffddb508f85a31bfd868e0f9f"
+    },
+    {
+      "path": "integrations/maintenance/delivery.py",
+      "sha256": "062d5f4455dbbac8072d3f0e030365ff56343eb1d75b82aca58f9ad2ce6054bb"
+    },
+    {
+      "path": "tests/unit/test_reference_delivery_driver.py",
+      "sha256": "bdb8c12e43b7405ecc50e7e695ad9cbc635725e74bcc1152f72ede23168761d4"
+    },
+    {
+      "path": "tests/unit/test_reference_delivery_bindings.py",
+      "sha256": "930a4b2d0b3aea73b54df4bf70045648850311c98db623e89964764151ef2cd3"
+    },
+    {
+      "path": "tests/integration/test_facilities_reference_delivery.py",
+      "sha256": "aa6e23db38e14b137f6e563d91d08b93677e7ac2b6d6202a2192a047ae2c8ae4"
+    },
+    {
+      "path": "README.md",
+      "sha256": "d5958ad1d94fcf67a324e0e67b0775331b1d05f836d8304a432c109ad4dab488"
+    },
+    {
+      "path": "docs/facilities/README.md",
+      "sha256": "ae869fa126ffc641ea3c96234a891d3551b5ee7c2468537187dc0c0822b56786"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-STATE.json",
+      "sha256": "06f4c7b6de311817375da0c88e7cc948211e439338a123b8f48dad5db4d15d41"
+    },
+    {
+      "path": "docs/facilities/DELIVERY-MATRIX.json",
+      "sha256": "3f273f25621f7d80184513222a695f39d3694c397a28e205d1bda7fa5ac19d8a"
+    },
+    {
+      "path": "docs/verification/facilities-reference-delivery-local-2026-12-17.md",
+      "sha256": "4d20851d73585c0dfcadae941302896a0e3f0b15869e40959b585d8aad433c16"
+    },
+    {
+      "path": "docs/verification/facilities-reference-delivery-local-2026-12-17.json",
+      "sha256": "f67e4ad51ed30086c414abbe1bb37be66e84ada6e7c1a326a3ea634a3b2aa646"
+    },
+    {
+      "path": "docs/verification/assets/facilities-reference-delivery-2026-12-17/reference-delivery-http-report.json",
+      "sha256": "b9e4ee254f61d63fbd678382503d8ae895bf8d3a771b0365687714ba70737d8a"
+    }
+  ]
+}
